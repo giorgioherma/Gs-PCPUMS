@@ -99,3 +99,7 @@ Initial private discovery-index.json published from real reviewed batches and ar
 ## Approximate-sale provisional review
 
 Owner authorized a separate sale-associated ask valuation. Consume the pinned approximate_sales projection; use paid evidence preferentially and provisional weighted historical ask only where no paid reference for that exact unit/country. Maintain approximate_context, conditional provisional_net_eur and approximate_listing_ids separately from existing verified-price and ask-only signals. Unknown costs/access/inclusion stay unknown; no automatic purchase or paid-price promotion. Triage uses proxy evidence to retain plausible value rather than prematurely defer; never use proxy-only evidence to reject a listing. Preserve self-exclusion and history. No schedule or alert-threshold change; operational integration pending.
+
+## Exact-market input for B3
+
+Consume private ledger/current/markets/snapshot.json, verified with its manifest and report via market_ledger.verify_bundle, then scanners.verify. Pin snapshot revision and actual evidence cutoff, not Git commit time as freshness. Do not refresh valuation from the discovery bridge. The first historical snapshot has two singleton provisional references and no verified paid references; lack of match is not a negative buying decision. B3 owns isolated discovery_bridge.py and dedicated tests; primary agent owns ledger publication and final integration. No production index acknowledgements or scheduler changes until combined replay.
