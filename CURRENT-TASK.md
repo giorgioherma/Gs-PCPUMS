@@ -57,7 +57,9 @@ Hypothesis H1 — sourcing used hardware in other EU countries can repeatedly im
 - Show whole-PC ask minus the dated GPU sales benchmark as a discovery metric. Prioritize cases where the GPU alone may recover the cost or where conservative net proceeds from remaining hardware materially improve the case. Never infer seller knowledge. Match board and country before estimating real exits.
 - Compare dismantling, keeping the remaining system together and rebuilding with inventory. Track cash recovered after each sale. Withhold recommendations absent local evidence. No automated contact or bids.
 
-## Discovery validation before implementation
+## Discovery validation before automated ingestion
+
+Verify the broadened scheduled pass and [offline review queue](README.md#discovery-review) on the same permitted sample. Audit description-only and photo-only leads separately. The queue accepts supplied visual readings. Image capture and automatic OCR remain outside this offline pilot.
 
 1. Audit allowed access to categories, pagination, tags, full descriptions, photos, edits and update frequency independently by source. Document restrictions and blind spots before choosing extraction tools.
 2. Build a manually reviewed, time-bounded sample from permitted chronological pages independent of GPU keywords. Include generic titles, misspellings, photo-only evidence, rejected ads and unresolved cases. Keep cross-posts and relists together when separating development and evaluation samples. Keep synthetic tests out of market evidence.
