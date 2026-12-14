@@ -18,3 +18,15 @@ The audit returns latest observations per item. It validates structure and confl
 ## Research records
 
 [Private dated archive](https://github.com/giorgioherma/Gs-PCPUMS-Data) · [Research method](docs/MARKET-RESEARCH.md). The bundled CSV is a fixed test fixture. No archive access is required to run the audit.
+
+## Offline component sales
+
+Run `python3 resale.py sales.csv 2026-11-15 2026-12-14` with a separate reviewed export. Dates are inclusive UTC calendar dates. See [method](docs/ARCHITECTURE.md#component-resale-evidence). Use this header.
+
+```csv
+sale_id,status,kind,origin,sold,observed_utc,url,proof,paid_eur,sku,condition,warranty,months_left,transfer,box,receipt,accessories,seller,basis
+```
+
+- Admit only verified_sale component rows. Use a reconciled transaction ID, two-letter EU origin, ISO sale date, UTC observation timestamp ending in Z, source URL, opaque proof reference and positive EUR amount. The operator verifies evidence. Keep private records outside this repository.
+- Use an exact SKU including variant. Conditions are new_sealed, new_open, used_working, refurbished or faulty. Record warranty as confirmed, claimed, expired, none or unknown. Use whole months remaining or unknown. Use yes, no or unknown for verified transfer, original box and original receipt availability. A claim alone cannot confirm transfer.
+- Normalize accessories to a consistent description, seller to private, business or unknown, and basis to item or delivered. Only compare like bases. Report unknown evidence as unknown. Do not use the test fixture or marketplace summary tables as sales exports.

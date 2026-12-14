@@ -25,3 +25,7 @@ Observe Slovenian exits independently of foreign purchase opportunities. Multipl
 ## Manual review evidence
 
 [Historical review index](https://github.com/giorgioherma/Gs-PCPUMS-Data/blob/main/review/2026/12/14/1519Z-index.md) groups source links and observation history. The initial sample cannot calibrate a daily cutoff. Use recent Slovenian transactions for selling speed, matched on price, condition and configuration. Separate inquiries from sales. Preserve unknown speed when sales are scarce and review below-cutoff samples to detect missed deals.
+
+## Completed component sales
+
+[Initial private register](https://github.com/giorgioherma/Gs-PCPUMS-Data/tree/main/valuations/2026/12/14) contains reference tables, local evidence limits and title-level condition examples. [HWIndex methodology](https://hwindex.de/methodik.html) distinguishes auction and fixed-price records from hidden negotiated prices. Its German platform groups do not certify individual dispatch country, warranty or homogeneous condition. Capture collection dates and measurement windows. Keep posted prices separate even when an ad is marked sold.

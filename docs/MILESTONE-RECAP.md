@@ -24,3 +24,5 @@ Offline CSV audit verified with Python 3.12. Five tests passed covering duplicat
 2026-12-14 · Moved the baseline report and historical research into the private dated archive. Separated desktop observations, component comparisons and scan logs. Retained the original offline test fixture. Scheduled filing still needs end-to-end verification.
 
 2026-12-14 · Designed a minimum score plus daily manual review limit per unique acquisition. Added a private historical source index. Live filtering, score calibration and daily limits remain pending.
+
+2026-12-14 · Added the offline Slovenian-first component sales median and matched EU fallback. Filed a separate private marketplace snapshot. No automatic transaction verification, complete local coverage, new-stock price feed or live scoring yet.

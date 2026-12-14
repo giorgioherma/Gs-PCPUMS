@@ -1,6 +1,12 @@
 # M1 · Slovenian resale evidence
 
-Question — which exact used products sell in Slovenia, at what realized price and how often?
+Question — which exact new and used products sell in Slovenia, at what realized price and how often?
+
+## Component values before scoring
+
+Build current references by exact SKU across PC parts before activating deal scores. Run local searches first. Keep a coverage log even for empty results. Extend the initial marketplace reference to additional EU origins, new stock and missing categories including cases and fans. Verify transaction origin, documentation and condition before admission. Test out-of-sample errors by origin and condition against later Slovenian sales. Keep foreign prices out of domestic selling-time estimates.
+
+## Local evidence pilot
 
 1. Establish an offline ledger and test it against a small source audit. Preserve ambiguous listings for review.
 2. Next, check permissible repeat access and closed-sale visibility separately for Slo-Tech and Bolha. Revisit the four source URLs. Append observations only with evidence. Check relists and alternative configurations manually. Record failed retrievals separately.

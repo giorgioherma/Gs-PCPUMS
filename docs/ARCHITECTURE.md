@@ -133,3 +133,11 @@ Capture broadly and publish a dated private index of all reviewed listings, incl
 4. Link each item directly and include ask, location, discovery time, delivery terms, hardware evidence, missing checks, best route and alternatives, expected net and recovery time where supported. Link the full dated index in every message. Group material updates under the original ID. No repeat for a relist, rank drift or a new day alone. Reevaluate deferred items after a change. Suppress inactive offers. Record review decisions, reasons and delivery timestamps independently of source observations.
 
 Keep live alert policy unchanged during calibration. Record discovery, index visibility, direct alert and manual review separately. A database row alone does not count as owner-visible.
+
+## Component resale evidence
+
+The offline resale module takes a manually reconciled transaction export. A single sale ID denotes one transaction across reposts. Never pass a system price, a group statistic, a last ask, a hidden accepted offer or a sale without a verified paid amount as a component event. Review identity, proof, origin and corrections before export. The observation audit remains separate because it lacks settlement dates and condition detail.
+
+Use an explicit inclusive sale window and exclude later knowledge. Group by exact SKU, condition, evidence for remaining warranty at sale, transfer, original box, receipt, accessories, seller type and price basis. Unknown is its own stratum. Do not equate omission with absence, a receipt with warranty coverage or a claim with verified transfer. Do not assign arbitrary premiums. Match category-specific characteristics such as memory kit layout, disk health, PSU cables and cooler mounting hardware before treating products as comparable.
+
+For each matched cohort report count and median paid EUR by origin. Use Slovenia alone when present. Otherwise use a transaction-weighted pooled median from other EU countries and label it EU_proxy. Each sale contributes once. A single match is a single observation. No evidence yields no value. Coverage gaps and thin samples remain explicit. An EU proxy cannot establish local liquidity. Platform aggregates without per-sale origin or condition stay in a separate reference table. Do not add shipping twice or treat buyer payments as net proceeds.

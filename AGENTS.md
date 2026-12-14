@@ -78,3 +78,5 @@ Use these review conclusions without assuming repository labels or permission to
 File market reports, actual listing observations and scan logs in the private Gs-PCPUMS-Data repository using its dated layout. Keep methods, project decisions and test fixtures here. Verify the destination is private before writing evidence. Never fall back to publishing evidence here if access fails.
 
 Keep direct listing links and the full review index accessible when limiting alerts. Count one acquisition once across alternative resale routes. Record notification and manual review separately.
+
+Use matched completed component sales for resale references. Prefer Slovenian transactions. Label any fallback based on other EU sales. Preserve condition, documentation and warranty evidence independently.
