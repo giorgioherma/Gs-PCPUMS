@@ -118,3 +118,8 @@ During marketplace qualification, test recognition of generic complete PCs, comp
 ## Slovenian source selection — 14 December 2026
 
 [Selected roster](scanners/SOURCE-ROSTER.md): Bolha, Vinted and Facebook Marketplace. Preliminary indexed examples demonstrate cross-category PC discovery on Bolha and sold-marked GPU pages plus bundles/desktops on Vinted. Sold marking is not proof of actual settled amount; foreign listings on Vinted.si must not enter SI evidence without geographic proof. Facebook help access was blocked; official partnership docs do not establish authorized general search access. [Private evidence note](https://github.com/giorgioherma/Gs-PCPUMS-Data/blob/e518e402c10a70dab18fe34ad6644460075ab700/scans/2026/12/14/slovenian-source-roster.md). All three require full qualification. Earlier Slo-Tech research remains available but is not part of the selected primary roster.
+
+
+## Regional source roster — 14 December 2026
+
+[Expanded roster](scanners/SOURCE-ROSTER.md) covers Croatia and representative EU regions. [Private preliminary desk research](https://github.com/giorgioherma/Gs-PCPUMS-Data/blob/8aee201c0f741c3272520f003a854fd0820030ea/scans/2026/12/14/european-source-roster.md). eBay Product Research documents actual sold prices including accepted Best Offers for Seller Hub users; eligibility, access and allowed extraction are untested. Croatian hardware forums, auctions, classifieds and regional sources are qualification targets, not verified feeds. Separate SI/HR resale, independent EU destinations, item/delivery price basis, FX and fees; measure source yield and compare against logistics cost. No current paid amounts or new eligible reference evidence established by roster research.
