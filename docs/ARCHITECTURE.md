@@ -75,3 +75,27 @@ Keep forecasts separate from verified outcomes. Show the faster route, higher ex
 The acquisition unit is one complete desktop including the named GPU. Standalone GPU offers and sales serve only as comparables for this watchlist. Keep whole-system cost once. The historical benchmark gap is PC ask minus the dated GPU reference. It does not represent profit or a guaranteed GPU sale.
 
 For a real break-even calculation, required net proceeds from the rest of the PC equal landed system cost plus shared preparation costs minus expected net GPU receipts. Keep the signed result. Deduct selling costs, taxes, testing, return exposure and other costs exactly once. Compare remaining parts sold separately against keeping the remainder together, accounting for a replacement graphics card if necessary. Track time to GPU payout and full cash recovery independently.
+
+## Finding hardware inside poorly described PCs
+
+### Discovery
+
+For each permitted source, take the union of a chronological desktop category feed, broad local-language searches and targeted model searches. Include workstations, custom builds, relevant mixed categories and generic titles such as “Gamming PC”, “računalnik” and “PC assemblato”. Use spelling normalization for retrieval only. A title hit, GPU tag or price floor must never be required. Record coverage and gaps per channel. If only keyword search is available, mark the blind spot.
+
+Use source IDs and revision fingerprints. Recheck new or changed descriptions, tags, prices and permitted images even when the title stays unchanged. Cache unchanged extraction work. Version claims, invalidate stale evidence after edits and group likely cross-posts without erasing contradictory details.
+
+### Component evidence
+
+Create a separate claim per component and field. Store listing revision, time, source field or permitted image reference and region, minimal supporting text, extraction method and version, candidate identities and unresolved questions. Preserve the difference between what the seller says, what is visible and what is inferred. Avoid retaining identifiers, contact details, serial numbers or unnecessary photos.
+
+1. Parse title, category, tags, specifications and description in the original language. Resolve abbreviations and spacing without silently changing model numbers or suffixes. Bind each claim to the offered configuration, price and inclusion terms. Distinguish comparisons, wanted items, optional upgrades, removed parts and alternative builds.
+2. Where permitted, inspect listing photos, including photos on text-poor listings. Read labels, product codes, invoices and diagnostic screenshots using OCR. Check ambiguous characters against the original crop and verified product references. Record whether the image depicts the installed hardware, packaging, a screenshot or a reference image. A box alone cannot establish inclusion.
+3. Use visual similarity only to suggest candidates for review. Shared coolers, fan count, logos and memory capacity cannot resolve an exact SKU. A copied image, matching description and repeated tags may all originate from one claim. Do not count them as independent confirmations.
+4. Reconcile CPU, GPU, motherboard, memory, storage, PSU, cooling and case independently. Keep exact model, inclusion at quoted price, working condition and evidence of authenticity separate. Treat conflict as a review event. Missing evidence stays unknown.
+
+### Routing
+
+- Send plausible candidates with unresolved identity or inclusion to a review queue with evidence, alternatives, missing checks and the reason they may matter. Include generic listings awaiting image inspection even when no component was extracted. Prioritize fresh and reduced listings while reserving review capacity for unexplored ads.
+- Only use the exact-model path when evidence supports the model and inclusion at the stated whole-PC price. Require separate condition, acquisition and resale checks before ranking. Never price an ambiguous GPU as the most valuable possible variant. Label sensitivity scenarios separately.
+- Route explicit exclusions away from the flagship watchlist while retaining the reason for audits. A source access failure or unreadable image is a coverage gap, never evidence of hardware absence.
+- Keep identification reliability separate from forecast strength. A preliminary review alert must say what needs confirmation and must never imply verified profitability.
