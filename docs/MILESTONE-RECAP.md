@@ -32,3 +32,5 @@ Offline CSV audit verified with Python 3.12. Five tests passed covering duplicat
 2026-12-14 · Updated the existing report schedule to Monday and Thursday at 16:00 Europe/Ljubljana. Defined comparable partial weeks, ordinary listing follow-up and a four-week evidence audit. Hourly monitoring unchanged. First delivery of each edition and cross-week reconciliation await verification. No scoring activated.
 
 2026-12-14 · Added offline ordinal price evidence levels for components and desktops, with Slovenian priority within each evidence type. Separate ranges for asks and actual payments. Synthetic tests cover precedence, repeats, invalid evidence and cutoffs. No predictive calibration or change to deal ranking.
+
+2026-12-14 · Added a batch screen for complete PC asks versus separate matched payments. Domestic and proxy scenarios, lower-quartile stress, unknown costs and duplicate acquisition tests included. The offline tool expects reviewed inputs. Direct marketplace ingestion and realized returns remain unverified.
