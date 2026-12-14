@@ -131,3 +131,6 @@ Treat category, URL slug, title, structured fields, description, linked manufact
 
 
 Owner clarification: for initial desktop/bundle screening, prioritize exact CPU model/suffix and GPU chip model/suffix/VRAM; supporting RAM capacity and PSU wattage need not have exact SKU. Use market-derived specification-group estimates for supporting units when available, separately labelled provisional/manual review. Do not invent missing specifications, assume premium PSU quality, infer working condition, or substitute group averages for exact paid evidence. A missing supporting SKU is not grounds to discard a candidate. Preserve exact identity requirements for final component-specific valuation and all safety/compatibility checks.
+
+
+RAM specification references must separate DDR4 and DDR5 (and other generations) at every capacity, condition and market. Unknown generation remains unpriced unless independently resolved; retain the candidate. All component values, including provisional supporting averages, must derive from dated reviewed Scanner A market evidence. No hardcoded price defaults, predetermined fallback amounts, capacity-based price multipliers or illustrative example prices in operational valuation. Missing evidence is unknown, not zero.
