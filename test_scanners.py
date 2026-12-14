@@ -169,3 +169,37 @@ class ScannerWorkflows(unittest.TestCase):
         r, = screen(v, [a, alias], [candidate('a')])['candidates']
         self.assertFalse(r['active_as_observed'])
         self.assertTrue(r['manual_review'])
+
+    def test_risk_summary_in_both_workflows_no_automatic_penalty(self):
+        warnings = dict(flags={'extreme_price': 'observed price',
+                               'photo_mismatch': 'reviewed photo'},
+                        routes={'shipping': {'flags': {'external_payment_link': 'terms'}}})
+        v = publish([event('sale', 'DE', 'verified_sale', price='150'),
+                     event('pending')],
+                    [selection('sale', 'sale_research', risk=warnings),
+                     selection('pending', admitted=False)])
+        summary = v['risk_summary']
+        self.assertEqual(summary['assessed_items'], 2)
+        self.assertEqual(summary['flagged_items'], ['sale'])
+        self.assertEqual(summary['flagged_valuation_items'], ['sale'])
+        self.assertEqual(summary['incomplete_listing_checks'], ['pending', 'sale'])
+        self.assertEqual(summary['payment_warnings'], [{'item': 'sale', 'routes': ['shipping']}])
+        self.assertEqual(v['references'][0]['by_country']['DE']['paid']['median_eur'], '150')
+        verify(v)
+        result = screen(v, [event('lead')], [candidate('lead', risk=warnings)])
+        self.assertEqual(result['risk_summary']['flagged_items'], ['lead'])
+        self.assertEqual(result['risk_summary']['payment_warnings'],
+                         [{'item': 'lead', 'routes': ['shipping']}])
+        r, = result['candidates']
+        self.assertTrue(r['positive_spread_review'])
+        self.assertTrue(r['manual_review'])
+        self.assertFalse(result['notification_dispatched'])
+
+    def test_missing_risk_evidence_is_not_clearance(self):
+        v = publish([event('a')], [selection('a')])
+        self.assertEqual(v['risk_summary']['flagged_items'], [])
+        self.assertEqual(v['risk_summary']['incomplete_listing_checks'], ['a'])
+        r = screen(v, [event('b')], [candidate('b')])
+        self.assertEqual(r['risk_summary']['incomplete_listing_checks'], ['b'])
+        self.assertEqual(r['candidates'][0]['risk']['listing_risk']['assessment'],
+                         'insufficient coverage')
