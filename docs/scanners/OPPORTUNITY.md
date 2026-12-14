@@ -78,3 +78,6 @@ Existing discovery.review now includes shared catalog recognition for model cand
 
 
 For component or part-out route unconfirmed units, optional supporting_spec contains category, relevant specifications and review proof. The consumer provides per-unit provisional reference context, excluding the acquisition itself, with paid/ask and country/condition separate. Unknown RAM brand flagged possible lower value, no fixed discount; known brand uses its stratum. Case/cooler broad context conditional if not confirmed included or condition unknown; do not treat omissions as verified working stock. No duplicate exact value, no provisional total or net, no economic gate change. Automatic insertion of omitted units not implemented.
+
+
+Consume group-only and exact-annotation supporting references from the same pinned snapshot, recomputed after candidate/alias exclusion. They remain manual-review context, never exact receipts or net, even when the underlying group has verified paid prices. Recognition-to-reviewed-unit mapping and conditional aggregate still pending.
