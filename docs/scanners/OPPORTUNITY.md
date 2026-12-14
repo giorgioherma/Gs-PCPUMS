@@ -75,3 +75,6 @@ Use the pinned generation-specific RAM reference: DDR4 and DDR5 are not intercha
 
 
 Existing discovery.review now includes shared catalog recognition for model candidates, reference VRAM alternatives, RAM generation/capacity/quantity and PSU-labelled wattage from reviewed text/photo readings. Use the same price-free catalog for all sources; missing model/variant, conflicting claims, mobile context or supporting SKU remains manual review. Catalog candidates are not confirmed included units or exact resale cohorts. Actual supporting-group price consumption and configuration-price binding remain pending; use only the verified market ledger for prices.
+
+
+For component or part-out route unconfirmed units, optional supporting_spec contains category, relevant specifications and review proof. The consumer provides per-unit provisional reference context, excluding the acquisition itself, with paid/ask and country/condition separate. Unknown RAM brand flagged possible lower value, no fixed discount; known brand uses its stratum. Case/cooler broad context conditional if not confirmed included or condition unknown; do not treat omissions as verified working stock. No duplicate exact value, no provisional total or net, no economic gate change. Automatic insertion of omitted units not implemented.
