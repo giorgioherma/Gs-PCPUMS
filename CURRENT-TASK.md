@@ -74,3 +74,9 @@ Use [the first report](https://github.com/giorgioherma/Gs-PCPUMS-Data/blob/main/
 ## Alert validation
 
 Measure publication to first sighting when a source timestamp exists, then first sighting to owner notification. Record missed checks separately. Test that an unchanged cross-post produces no duplicate alert, a meaningful cut or newly identified GPU resurfaces the opportunity, and an ambiguous flagship can reach review before valuation. Check how often listings are already inactive at first sighting before changing cadence. Compare permitted native alerts with public search lag.
+
+## Calibrate the manual shortlist
+
+- Replay dated scans in observation order. Label which unique purchases merited manual inspection independently of rank. Include a sample of deferred, uncertain and rejected items. Collect the owner's acceptable daily workload and return versus time preference before activating limits.
+- Compare candidate cutoffs and daily caps on later days. Measure distinct daily requests, peak volume, useful reviews per request, missed opportunities, delayed alerts and expiry before review. Include quiet days. Unknown outcomes remain unresolved.
+- Test no qualifying deals, exact cutoff, ties, multiple exits for one PC, cross-posts, uncertainty, price cuts, exhausted capacity, stale overflow, retries and local midnight. Verify direct URLs and the all-results link. Keep current delivery in place until the policy is selected.

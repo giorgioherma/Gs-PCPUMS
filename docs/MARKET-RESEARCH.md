@@ -21,3 +21,7 @@ The [first review](https://github.com/giorgioherma/Gs-PCPUMS-Data/blob/main/repo
 ## Interpretation
 
 Observe Slovenian exits independently of foreign purchase opportunities. Multiple GPU options in a single PC do not establish separate stock. Repeated snapshots and possible relists need reconciliation. An expired page with checkout controls remains expired. A failed retrieval leaves the previous observation intact. No sale follows from either event.
+
+## Manual review evidence
+
+[Historical review index](https://github.com/giorgioherma/Gs-PCPUMS-Data/blob/main/review/2026/12/14/1519Z-index.md) groups source links and observation history. The initial sample cannot calibrate a daily cutoff. Use recent Slovenian transactions for selling speed, matched on price, condition and configuration. Separate inquiries from sales. Preserve unknown speed when sales are scarce and review below-cutoff samples to detect missed deals.

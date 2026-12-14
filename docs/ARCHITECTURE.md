@@ -97,7 +97,7 @@ Create a separate claim per component and field. Store listing revision, time, s
 
 **Prioritize recall during discovery.** The owner accepts extra false positives to reduce missed flagship PCs. If a credible clue leaves a flagship among the plausible models, surface the PC for owner review even when a lower-tier model appears more likely. Show the clue, the competing models and what would resolve the uncertainty. Missing prices, resale evidence or precise model confidence may block valuation but must not suppress a plausible review lead.
 
-A PC awaiting extraction is still pending. Count a lead as surfaced only when it becomes visible to the owner. Group duplicates and prioritize time-sensitive leads without silently dropping uncertain ones. Preserve explicit evidence that a GPU is excluded or mentioned only for comparison. Reporting format, delivery channel and thresholds remain open.
+A PC awaiting extraction is still pending. Count a lead as surfaced only when it becomes visible to the owner. Group duplicates and prioritize time-sensitive leads without silently dropping uncertain ones. Preserve explicit evidence that a GPU is excluded or mentioned only for comparison. The proposed review policy below distinguishes visibility in the index from a direct alert.
 
 
 - Send plausible candidates with unresolved identity or inclusion to a review queue with evidence, alternatives, missing checks and the reason they may matter. Include generic listings awaiting image inspection even when no component was extracted. Prioritize fresh and reduced listings while reserving review capacity for unexplored ads.
@@ -115,10 +115,21 @@ For news retain the original source, publication date, event date and affected m
 
 Collect evidence more frequently than weekly reporting. The initial chat watch checks hourly. Search indexing and source restrictions may delay first sighting. Treat the run context as temporary. The scanner should persist dated listing revisions independently of alerts and derive one deduplicated observation per item per daily snapshot. This avoids overweighting frequently seen listings or selecting only attractive deals.
 
-Surface credible new opportunities as soon as detected, including preliminary flagship leads. Use listing identity and material changes to suppress repeats. Keep a price cut, clarified inclusion or resolved model as an update to the original lead. Unchanged listings and empty checks require no deal notification. Weekly reports summarize full evidence coverage, news and forecasts independently of deal alerts.
+The current chat watch surfaces credible new opportunities as soon as detected, including preliminary flagship leads. Use listing identity and material changes to suppress repeats. Keep a price cut, clarified inclusion or resolved model as an update to the original lead. Unchanged listings and empty checks require no deal notification. Weekly reports summarize full evidence coverage, news and forecasts independently of deal alerts.
 
 ## Evidence storage
 
 The private [data repository](https://github.com/giorgioherma/Gs-PCPUMS-Data) stores listings, scans and reports under separate YYYY/MM/DD paths. Observations use UTC collection dates, reports use issue dates. Keep posting dates, evidence windows and forecast maturity separate. Preserve previous revisions and failed lookups. A retry of the same run must not create another observation. Compare marketplace and listing ID across days before alerting.
 
 Chat tasks file evidence independently of notification decisions. A failed write leaves a coverage gap. Preserve the result in run context and verify recovery before claiming continuity. The offline Python audit has no GitHub dependency. Its fixed fixture is excluded from production counts.
+
+## Manual review shortlist (design, pending calibration)
+
+Capture broadly and publish a dated private index of all reviewed listings, including exclusions with reasons. Count a purchase once across matching ads and routes. Keep all original URLs, including cross-posts. Flag suspected duplicates for review. Keep unresolved links and search-only sightings visible with an access label. Never imply that a search page is a direct listing.
+
+1. Compare feasible routes using only expected net return and the timing of net receipts over the same horizon. Show revenue, costs, break-even and final sale separately. Use recent Slovenian evidence at comparable asking prices. A missing domestic sample means unknown speed. Keep confidence separate. Prefer a route when it pays at least as much with no slower recovery and settlement, with at least one improvement. Show trade-offs when neither dominates. A numerical score requires an agreed return versus time rule.
+2. Apply an owner-approved minimum score to the best supported route per purchase. Require a score strictly above the cutoff. Rank qualifying purchases by score, then earliest first sighting and stable source ID for ties. Never fill unused places with weaker offers. An unscored candidate remains in a linked research queue. Do not equate unknown with zero. Keep plausible uncertain flagship PCs visible there immediately.
+3. Limit direct review requests to an owner-selected number of distinct purchases per Ljubljana calendar day across all scans. At each check send one combined message for the highest ranked newly qualifying items within the remaining allowance. Include tentative alerts in the same allowance if enabled. Keep overflow ranked and accessible immediately, rechecking eligibility before later delivery. Never promise that early alerts are the best of the entire day.
+4. Link each item directly and include ask, location, discovery time, delivery terms, hardware evidence, missing checks, best route and alternatives, expected net and recovery time where supported. Link the full dated index in every message. Group material updates under the original ID. No repeat for a relist, rank drift or a new day alone. Reevaluate deferred items after a change. Suppress inactive offers. Record review decisions, reasons and delivery timestamps independently of source observations.
+
+Keep live alert policy unchanged during calibration. Record discovery, index visibility, direct alert and manual review separately. A database row alone does not count as owner-visible.
