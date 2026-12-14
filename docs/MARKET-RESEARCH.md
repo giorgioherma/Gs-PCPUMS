@@ -63,3 +63,7 @@ Search mainstream and flagship, AMD, NVIDIA, Intel, office, gaming and workstati
 ### Beyond-title coverage
 
 Sample categories without model terms, alongside targeted queries. Count unique detail opens, inspected galleries, blocked or unreadable images and unresolved backlog per source. Attribute incremental finds to the first qualifying channel in title, description/specs/tags, then actual visual inspection order. Keep uncertain clues separate from confirmed inclusion. Do not count thumbnails listed in text as inspected photos. Compare the same sample across channels before claiming improved recall.
+
+### Warning audit
+
+Apply [risk observation v1](ARCHITECTURE.md#risk-observation-v1) to opportunities and a rotating ordinary comparison sample. Record UTC revision, marketplace ID, evidence references, checks completed and missing, per-route warnings, points and reasons privately. No seller identities, payment details, serial numbers or copied images. Keep alert decisions separate. Distinguish independently confirmed fraud, successful transactions, corrected misunderstandings and unresolved outcomes. Delisting alone resolves nothing. Review misses and false alarms by rule and coverage. Report counts and selection bias before considering calibration.
