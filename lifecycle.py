@@ -64,6 +64,8 @@ def replay(rows, cutoff):
         # A reviewed correction must be reconciled explicitly, not silently merged.
         if identity.setdefault(item, (row["origin"], row["kind"])) != (row["origin"], row["kind"]):
             raise ValueError("Reconcile disputed origin or kind")
+        if row.get("link_proof"):
+            text(row, "link_proof")
         if events.setdefault((key, stamp), row) != row:
             raise ValueError("Conflicting simultaneous source observations")
     histories = defaultdict(list)
@@ -97,9 +99,9 @@ def replay(rows, cutoff):
                          failures=sum(r["status"] == "fetch_failed" for _, r in h))
             source_states.append(state)
         payments = {(euros(r["paid_eur"]), r.get("sold") or None) for _, r in sales}
-        latest_sale = max((t for t, _ in sales), default=None)
-        conflict = len(payments) > 1 or bool(latest_sale and any(
-            t >= latest_sale and r["status"] == "active" for _, t, r in history))
+        first_sale = min((t for t, _ in sales), default=None)
+        conflict = len(payments) > 1 or bool(first_sale and any(
+            t >= first_sale and r["status"] == "active" for _, t, r in history))
         successful = [r for _, _, r in history if r["status"] != "fetch_failed"]
         if conflict:
             status = "review_required"
