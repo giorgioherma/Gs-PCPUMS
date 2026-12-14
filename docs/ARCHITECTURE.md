@@ -84,6 +84,8 @@ For each permitted source, take the union of a chronological desktop category fe
 
 Use source IDs and revision fingerprints. Recheck new or changed descriptions, tags, prices and permitted images even when the title stays unchanged. Cache unchanged extraction work. Version claims, invalidate stale evidence after edits and group likely cross-posts without erasing contradictory details.
 
+The offline discovery.py helper takes complete redacted snapshots and returns the newest per marketplace ID. Its fingerprint covers title, description, specs, terms, tags, price and supplied gallery metadata. Changed pixels require a changed input identifier or reading. Keep earlier observations separately. Model hints retain the field and offset. A match can be an exclusion, comparison or price. No match removes nothing from review. Only a separate inclusion and condition check can promote a hint into the part-out screen.
+
 ### Component evidence
 
 Create a separate claim per component and field. Store listing revision, time, source field or permitted image reference and region, minimal supporting text, extraction method and version, candidate identities and unresolved questions. Preserve the difference between what the seller says, what is visible and what is inferred. Avoid retaining identifiers, contact details, serial numbers or unnecessary photos.
