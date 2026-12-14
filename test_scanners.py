@@ -273,7 +273,7 @@ class ScannerWorkflows(unittest.TestCase):
         target = event('target', 'HR', 'sold_unknown')
         paid = event('paid', 'HR', 'verified_sale', price='150')
         undated = event('undated', 'HR', 'verified_sale', price='160', sold='')
-        unknown = event('unknown', status='expired')
+        unknown = event('expired-item', status='expired')
         v = publish([a, sold, sold, failed, target, paid, undated, unknown],
                     [selection('ordinary', admitted=False),
                      selection('target', 'sale_research'),
