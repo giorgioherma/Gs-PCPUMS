@@ -34,7 +34,8 @@ def validate(row):
     if row.get("posted_utc") and utc(row["posted_utc"]) > stamp:
         raise ValueError("Future posting time")
     if status == "active":
-        euros(text(row, "ask_eur"))
+        if row.get("ask_eur"):
+            euros(text(row, "ask_eur"))
     elif row.get("ask_eur"):
         raise ValueError("Only active checks carry an ask; preserve earlier asks")
     if status == "verified_sale":
@@ -84,7 +85,7 @@ def replay(rows, cutoff):
         source_states, sales = [], []
         for key, h in sorted(sources.items()):
             checked = [(t, r) for t, r in h if r["status"] != "fetch_failed"]
-            active = [(t, r) for t, r in checked if r["status"] == "active"]
+            active = [(t, r) for t, r in checked if r["status"] == "active" and r.get("ask_eur")]
             sales.extend((t, r) for t, r in checked if r["status"] == "verified_sale")
             changes = []
             for t, r in active:
@@ -98,9 +99,10 @@ def replay(rows, cutoff):
                          last_success=last, ask_history=changes,
                          failures=sum(r["status"] == "fetch_failed" for _, r in h))
             source_states.append(state)
-        payments = {(euros(r["paid_eur"]), r.get("sold") or None) for _, r in sales}
+        amounts = {euros(r["paid_eur"]) for _, r in sales}
+        known_sale_dates = {r["sold"] for _, r in sales if r.get("sold")}
         first_sale = min((t for t, _ in sales), default=None)
-        conflict = len(payments) > 1 or bool(first_sale and any(
+        conflict = len(amounts) > 1 or len(known_sale_dates) > 1 or bool(first_sale and any(
             t >= first_sale and r["status"] == "active" for _, t, r in history))
         successful = [r for _, _, r in history if r["status"] != "fetch_failed"]
         if conflict:
@@ -127,7 +129,8 @@ def replay(rows, cutoff):
         items.append(dict(item=item, origin=identity[item][0], kind=identity[item][1],
                           status=status, first_seen=history[0][2]["observed_utc"],
                           observed_events=len(history), sources=source_states,
-                          verified_payment=sales[-1][1] if status == "verified_sale" else None,
+                          verified_payment=max(sales, key=lambda x: (bool(x[1].get("sold")), x[0]))[1]
+                          if status == "verified_sale" else None,
                           history=[r for _, _, r in history]))
     followups.sort(key=lambda r: (utc(r["last_attempt"]), r["source"], r["listing_id"]))
     return dict(cutoff=cutoff.isoformat(), unique_items=len(items),
