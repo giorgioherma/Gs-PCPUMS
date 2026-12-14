@@ -72,3 +72,6 @@ Prioritize exact CPU model/suffix and GPU chip/suffix/VRAM for early PC/bundle v
 
 
 Use the pinned generation-specific RAM reference: DDR4 and DDR5 are not interchangeable. Missing generation or unsupported group means unknown RAM value and manual review, not rejection. Never use hardcoded prices or presumed premiums for RAM, PSU or any other component. Recompute from the current verified market revision; keep historical estimates tied to their original revision.
+
+
+Existing discovery.review now includes shared catalog recognition for model candidates, reference VRAM alternatives, RAM generation/capacity/quantity and PSU-labelled wattage from reviewed text/photo readings. Use the same price-free catalog for all sources; missing model/variant, conflicting claims, mobile context or supporting SKU remains manual review. Catalog candidates are not confirmed included units or exact resale cohorts. Actual supporting-group price consumption and configuration-price binding remain pending; use only the verified market ledger for prices.
