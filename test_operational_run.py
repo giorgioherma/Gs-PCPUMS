@@ -8,7 +8,7 @@ from unittest.mock import patch
 
 import discovery_index as di
 from market_ledger import stage
-from operational_run import stage_scan, verify_stage, verify_run, prepare_market, history_revision
+from operational_run import stage_scan, verify_stage, verify_run, prepare_market, prepare_scan, history_revision
 from scanners import digest
 from test_discovery_bridge import index, observation, request, reviewed, proxy, KEY, KEY2, URL2, LATER, SCOPE
 from test_scanners import CUT
@@ -131,3 +131,24 @@ class OperationalRun(unittest.TestCase):
                 prepare_market(root,"review.json",[],A,B)
             self.assertEqual(out,prepare_market(root,"review.json",["evidence.json"],A,B,
                              out,out["manifest"]["revision"]))
+
+    def test_published_cache_cannot_be_ignored(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp)
+            (root/"opportunities").mkdir()
+            (root/"evidence.json").write_text("fixture",encoding="utf-8")
+            idx,h=index(),history()
+            for name,obj in (("discovery-index.json",idx),("history.json",h)):
+                (root/"opportunities"/name).write_text(json.dumps(obj),encoding="utf-8")
+            q=doc(idx,h,None,request(None))
+            (root/"request.json").write_text(json.dumps(q),encoding="utf-8")
+            first=prepare_scan(root,"request.json",["evidence.json"],A,B,ledger_path=None)
+            (root/"opportunities/current-run.json").write_text(json.dumps(
+                {k:first[k] for k in ("manifest","report","comparisons")}),encoding="utf-8")
+            with self.assertRaisesRegex(ValueError,"Stale operational input lease"):
+                prepare_scan(root,"request.json",["evidence.json"],A,B,ledger_path=None)
+            q["previous_run_revision"]=first["manifest"]["revision"]
+            (root/"request.json").write_text(json.dumps(q),encoding="utf-8")
+            second=prepare_scan(root,"request.json",["evidence.json"],A,B,ledger_path=None)
+            self.assertEqual(second["report"]["counts"]["work_reused"],1)
+            self.assertEqual(second["history"],h)
