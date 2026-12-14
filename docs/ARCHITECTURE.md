@@ -41,3 +41,16 @@ Award one point for each documented check below. Compute 20 × points, on a 0–
 | Track record | The same method beats the frozen baseline on earlier held-out windows for this target and horizon |
 
 At maturity compare predicted and observed values using the frozen definition. Report absolute error in EUR for prices and direction accuracy for directional calls. Compare against unchanged last value for price levels, and a predeclared historical majority direction for direction calls. Publish resolved, missed and unresolved counts with reasons by score, market and horizon. Check whether higher scores actually perform better out of sample before using them in ranking. Never tune and evaluate weights on the same periods.
+
+## Geographic scope of recurring research
+
+Both research areas publish separate facts and forecasts on the same reporting dates. Geography and evidence type are independent dimensions. The initial trading direction is a hypothesis, never a filter on evidence.
+
+| Area | Factual record | Forecasts |
+| --- | --- | --- |
+| Slovenia | Local offers, reductions, verified sale amounts and times, competing stock and domestic purchase alternatives | Achievable resale price, time to sell and local demand by strategy |
+| Other EU countries | Offers by origin country, actual purchases, delivery eligibility to Slovenia, documented fees, currency and observed stock | Repeatable sourcing cost, future supply and price direction by country |
+
+Classify offers by physical dispatch or pickup country, independently of marketplace domain and seller language. An offer shipped from Slovenia on a foreign platform belongs in Slovenia. Keep unknown origins separate. Link cross-posts before counting. Preserve country, marketplace, seller type, original currency and dated exchange rate. Report country results before any EU aggregate, disclosing coverage and weighting.
+
+Join the two areas only for matched comparisons with dated evidence on both sides. A difference between asks is descriptive. Compare landed cost against an equivalent domestic purchase and separately compare expected Slovenian proceeds against all costs for each resale strategy. Do not count the domestic saving as additional profit. Keep conditional results in forecasts and reconcile realized outcomes in facts.
