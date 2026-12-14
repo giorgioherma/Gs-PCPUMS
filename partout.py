@@ -57,9 +57,9 @@ def evaluate(pc, index, start, end):
             line.update(reason="no matched payment", evidence=ref)
             continue
         domestic = ref["evidence_score"] == 4
-        stats = ref["by_country"]["SI"]["paid"] if domestic else ref["EU_proxy"]
+        stats = ref["preferred_paid"]
         (local if domestic else proxy).append(stats)
-        line.update(reason=ref["strongest"], evidence=ref)
+        line.update(reason=ref["strongest"], reference_source=ref["preferred_paid_source"], evidence=ref)
 
     def scenario(selected):
         if not selected:
