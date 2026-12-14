@@ -107,3 +107,6 @@ Offline CSV audit verified with Python 3.12. Five tests passed covering duplicat
 
 
 2026-12-14 · Owner corrected hourly refresh to incremental new-listing discovery after broad initial baseline, with new source discovery and no hourly full rescan. Approved observed provider IDs as primary identity aid, opaque by default. Created partial private discovery seed at data revision 2c10a9b13d35b0992c9cc038757203b12dfee17a: 58 provider IDs across ten families, one URL-only lead; archive-derived, no full coverage or operational cursor. No executable scanner changes, new prices, scheduler changes or completed evaluation claims. Reusable incremental checkpoint logic and expanded source baseline remain next.
+
+
+2026-12-14 · Implemented discovery_index.py and eight regression tests for opaque provider IDs, cross-storefront dedup, lower-ID unseen records, pending work, material revisions, URL fallback resolution, partial/failed scoped checkpoints and stale-base rejection. Full isolated CI 49403012752 passed 138/138 (Python 3.14.4), tested source aeae31191cc1378c04f35ceb36bedc974870b9fd. No live scan, actual private seed initialization/publication, source-specific chronological or cursor proof, automatic recognition handoff, new prices or schedule changes. Verification-only workflow excluded from main.
