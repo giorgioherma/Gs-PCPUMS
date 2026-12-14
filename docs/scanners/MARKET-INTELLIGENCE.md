@@ -29,3 +29,8 @@ Priority: GPU and CPU at model and variant detail; RAM, PSU, coolers and motherb
 
 ## Completion checks
 Separate selected sale research from ordinary counts; duplicate observations/payment/alias count once; stale/failed retrievals do not establish active prices or sales; missing cohorts and unknown paid amounts remain gaps; exact revisions reproducible; last valid reference retained; coverage measured per source; source permissions reviewed. Verify private storage before filing. No new schedule changes during development. Marketplace-specific scope is assigned only after the trials defined in SOURCE-TRIAL.md.
+
+
+## Shared fraud-risk checks (required in the workflow)
+
+Use risk.py v1 to record reviewed evidence for pricing anomalies, unrelated photo reuse, copied descriptions, stock photos, photo/specification mismatch, seller history, contradictory pickup availability, pressure and payment-route warnings. Record completed versus missing checks; no warning without a concrete evidence reference. Review the risk_summary, especially flagged_valuation_items, before publishing market values. Investigate suspect evidence and apply reviewed admission when the underlying identity or price is invalid or disputed; points alone do not reject evidence. A reported sale must still have independent payment proof to enter verified prices. Retain risk and outcome history privately, with no personal data. Source-specific automated recognition remains subject to actual capabilities and permission tests.
