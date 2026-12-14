@@ -18,3 +18,5 @@ Offline CSV audit verified with Python 3.12. Five tests passed covering duplicat
 2026-12-14 · Owner prioritizes surfacing plausible flagship PCs over minimizing false positives. Added owner-visible recall to the validation plan. Reporting format remains undecided. No change to valuation requirements.
 
 2026-12-14 · Published the first market review and scheduled Monday chat reports at 16:00 Europe/Ljubljana starting 21 December. Two forecasts await resolution. Scanner collection and automated repository publication remain separate and inactive.
+
+2026-12-14 · Verified active hourly chat checks for new or changed leads and Monday 16:00 Ljubljana trend reports. Persistent intraday evidence storage, direct marketplace feeds and end-to-end notification latency remain unverified or unimplemented.
