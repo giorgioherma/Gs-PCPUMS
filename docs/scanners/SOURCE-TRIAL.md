@@ -48,3 +48,6 @@ Apply triage to the reviewed broad-discovery sample using the pinned valuation r
 
 
 For identification, compare the same source item revision's title, current description, structured specs, URL slug, selected variation and actual inspected images independently. Log exact component candidate, attributes, quantities, condition/inclusion and unresolved conflicts; record where additional fields add or contradict recognition. Test generic titles, stale reused metadata, mixed new/used, manufacturer identifiers, modified/partial defects, compressed model/VRAM and unreadable photos. Do not count page image links as inspected galleries or claim representative recall from targeted examples. Keep synthetic regression fixtures separate from independent real-source holdout evidence.
+
+
+Qualify source freshness separately for hourly deal discovery/rechecks and weekly market-reference refresh. Test permitted incremental/conditional requests, authoritative unchanged responses, stale index/cache representations, unknown upstream age, failed/blocked retrieval, and changed/terminal status. Measure actual observed/revalidated timestamps, request/coverage counts and backlog. No recrawling restrictions bypass or automatic timestamp renewal from cached content. Test last-valid reference retention and unchanged-listing alert suppression before scheduled integration.
