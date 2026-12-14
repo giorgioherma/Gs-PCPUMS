@@ -173,6 +173,10 @@ def advance(state, batch):
         raise ValueError("Invalid traversal status")
     text(batch["proof"])
     recs = body["records"]
+    by_url = {}
+    for r in recs.values():
+        if r["listing_id"] is not None:
+            by_url.setdefault((r["source"], r["url"]), []).append(r)
     counts = dict(observations=0, new=0, changed=0, unchanged=0, identity_resolved=0)
     # A URL-only lead can be promoted only if this exact public URL now has an
     # observed stable ID. A prior evaluation is invalidated, not silently copied.
@@ -180,6 +184,13 @@ def advance(state, batch):
         i = identity(row["url"], row.get("listing_id"), row.get("identity_proof"))
         if i["source"] != scope["source"]:
             raise ValueError("Observation outside declared source scope")
+        # A later URL-only observation of a resolved item must not recreate it.
+        matching = by_url.get((i["source"], i["url"]), [])
+        if len(matching) > 1 or (i["listing_id"] is not None and matching
+                                and matching[0]["listing_id"] != i["listing_id"]):
+            raise ValueError("Reconcile conflicting URL identities")
+        if i["listing_id"] is None and matching:
+            i = {k: matching[0][k] for k in ("key","source","listing_id","url")}
         k = i["key"]
         fallback = json.dumps([i["source"], "url", i["url"]], separators=(",", ":"))
         counts["observations"] += 1
@@ -201,6 +212,8 @@ def advance(state, batch):
         if fresh:
             recs[k] = new_record(i)
         r = recs[k]
+        if i["listing_id"] is not None and not matching:
+            by_url.setdefault((i["source"], i["url"]), []).append(r)
         before = material_revision(r)
         observe(r, row, cutoff)
         if fresh:
