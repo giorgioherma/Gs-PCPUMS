@@ -48,6 +48,15 @@ def spread(values):
     return {"p25_eur": percentile(1), "p75_eur": percentile(3)}
 
 
+def paid_origins(countries):
+    """Choose one reference population; never blend local and proxy payments."""
+    if "SI" in countries:
+        return ["SI"], "SI"
+    if "HR" in countries:
+        return ["HR"], "HR_proxy"
+    return sorted(countries), "EU_proxy"
+
+
 def summarize(rows, start, end):
     """Inclusive UTC dates. A missing population yields no reference."""
     if start > end:
@@ -77,9 +86,9 @@ def summarize(rows, start, end):
 
     result = []
     for key, countries in sorted(groups.items()):
-        selected = ["SI"] if "SI" in countries else sorted(countries)
+        selected, source = paid_origins(countries)
         sample = {sid: value for c in selected for sid, value in countries[c].items()}
-        result.append(dict(zip(MATCH, key), source="SI" if "SI" in countries else "EU_proxy",
+        result.append(dict(zip(MATCH, key), source=source, selected_origins=selected, provisional=len(sample) == 1,
                            median_eur=str(median(sample.values())), n=len(sample),
                            sales=sorted(sample), **spread(sample.values()), by_country={
                                c: {"n": len(values), "median_eur": str(median(values.values()))}
