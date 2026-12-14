@@ -16,3 +16,5 @@ Offline CSV audit verified with Python 3.12. Five tests passed covering duplicat
 2026-12-14 · Defined discovery beyond title keywords, evidence per component, separate review and valuation paths, and a test plan for missed listings. No photo extraction, automated discovery or measured detection rate yet.
 
 2026-12-14 · Owner prioritizes surfacing plausible flagship PCs over minimizing false positives. Added owner-visible recall to the validation plan. Reporting format remains undecided. No change to valuation requirements.
+
+2026-12-14 · Published the first market review and scheduled Monday chat reports at 16:00 Europe/Ljubljana starting 21 December. Two forecasts await resolution. Scanner collection and automated repository publication remain separate and inactive.
