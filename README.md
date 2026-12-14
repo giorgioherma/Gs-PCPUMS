@@ -188,3 +188,8 @@ The Opportunity Scanner's [regional roster](docs/scanners/SOURCE-ROSTER.md) is a
 ### Shared hardware recognition
 
 `data/hardware_catalog.json` is a price-free, manufacturer-linked desktop seed with 146 CPU/GPU model names (75 CPU, 71 GPU), with GPU memory options. Add reviewed model rows in the catalog rather than per-source names. `recognition.recognize_fields([(field, text), ...])` returns catalog revision, typed model claims, supporting specification claims and warnings. `discovery.review` adds the same output under `recognition`, including supplied readable photo evidence. No automatic inclusion, condition, resale SKU or price confirmation; missing/ambiguous values stay reviewable. The catalog is not comprehensive or a price source. Full CI 118/118 passed in run 49388977122. Supporting market group pricing and independent marketplace validation remain pending.
+
+
+### Supporting component context
+
+Optional market input supporting_annotations bind item, sku, observed_utc, specification and proof to existing admitted standalone price evidence. supporting_values.py publishes reproducible medians/ranges by RAM generation/capacity/brand and optional kit/form factor, PSU wattage/quality, case/cooler type, country, condition and price basis; paid/ask separate. Optional supporting_spec on unconfirmed component or part-out units provides manual-review context only; no assumed inclusion, exact price, net or fixed discount. History retains that context. CI 125/125 (49392463412). Actual annotated data and automatic reviewed-input generation pending.
