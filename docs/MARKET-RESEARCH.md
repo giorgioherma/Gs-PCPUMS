@@ -113,3 +113,8 @@ For resale reporting, show two sections: SI with HR comparator beside it (indepe
 
 
 During marketplace qualification, test recognition of generic complete PCs, component bundles, mixed lots, RAM kits and optional configurations. Include boxed used items, claimed new items, sealed/open-box, refurbished, defective and untested examples. Capture exact condition and packaging separately; evidence of defect is not evidence of fraud. Do not admit whole bundle receipts as component payments. Preserve condition-specific paid and ask evidence, unknowns, inclusion and condition proof, and source coverage. Measure correct included-unit/condition identification and missed leads against the same independently reviewed sample; no claimed recall from synthetic tests.
+
+
+## Slovenian source selection — 14 December 2026
+
+[Selected roster](scanners/SOURCE-ROSTER.md): Bolha, Vinted and Facebook Marketplace. Preliminary indexed examples demonstrate cross-category PC discovery on Bolha and sold-marked GPU pages plus bundles/desktops on Vinted. Sold marking is not proof of actual settled amount; foreign listings on Vinted.si must not enter SI evidence without geographic proof. Facebook help access was blocked; official partnership docs do not establish authorized general search access. [Private evidence note](https://github.com/giorgioherma/Gs-PCPUMS-Data/blob/e518e402c10a70dab18fe34ad6644460075ab700/scans/2026/12/14/slovenian-source-roster.md). All three require full qualification. Earlier Slo-Tech research remains available but is not part of the selected primary roster.
