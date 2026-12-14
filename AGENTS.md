@@ -152,3 +152,6 @@ Owner clarification superseding blanket hourly revalidation: establish a broad i
 
 
 Use discovery_index.py as the shared incremental identity/checkpoint bookkeeping layer; no independent marketplace-specific seen lists. Source ID and URL aliases are identity evidence, not proof of physical uniqueness. Complete traversal is scoped and evidenced; partial or failed searches cannot advance the last successful checkpoint. Only an explicit evaluation bound to the current material revision may mark a listing evaluated, excluded or archived. Keep unknown-age disagreements, preserve missing summary fields and reject stale publication bases. The module is offline bookkeeping, not a collection permission or live availability authority.
+
+
+Use the verified private discovery index as the starting state for subsequent baseline expansion; never reinitialize it over accumulated work. Pending records are not evaluated. Preserve partial/failed scopes, evidence timestamps and source URLs; source identity counts are not complete inventory or physical asset counts.
