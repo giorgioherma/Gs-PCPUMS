@@ -103,3 +103,21 @@ class Recognition(unittest.TestCase):
         self.assertTrue(all(c["inclusion"]=="unknown" for c in r["model_claims"]))
         self.assertTrue(any(c["context_warning"] for c in r["model_claims"]))
         self.assertTrue(all(c["condition"]=="unknown" for c in r["model_claims"]))
+
+    def test_pilot_board_label_and_kit_total(self):
+        c=identify("RTX 4060 Ti Windforce OC 16GB")["model_claims"][0]
+        self.assertEqual((c["status"],c["vram_claim_gb"]),("catalog_candidate",16))
+        c=identify("RTX 4060 Ti Gaming X 32GB RAM")["model_claims"][0]
+        self.assertEqual((c["status"],c["vram_claim_gb"]),("ambiguous_vram",None))
+        for raw in ("32GB (2x16) DDR4","32GB (2x16GB) DDR4","DDR4 RAM 32GB"):
+            s=[s for s in identify(raw)["specification_claims"] if s["kind"]=="ram"]
+            self.assertEqual(len(s),1)
+            self.assertEqual((s[0]["capacity_gb"],s[0]["generation"]),(32,"DDR4"))
+        r=identify("32GB (2x8GB) DDR5")
+        self.assertIsNone(r["specification_claims"][0]["capacity_gb"])
+        self.assertTrue(any(w["reason"]=="kit_quantity_conflict" for w in r["warnings"]))
+
+    def test_mobile_context_across_fields(self):
+        r=recognize_fields([("title","Gaming laptop"),("description","RTX 4090")])
+        self.assertEqual(r["model_claims"][0]["status"],"mobile_context_review")
+        self.assertIsNone(r["model_claims"][0]["model_candidate"])
