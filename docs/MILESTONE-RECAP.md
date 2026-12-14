@@ -8,3 +8,5 @@ Offline CSV audit verified with Python 3.12. Five tests passed covering duplicat
 2026-12-14 · Defined two geographic research areas, Slovenia and other EU countries, each with facts and forecasts. Cross-border sourcing for Slovenian resale is hypothesis H1. No foreign price sample, landed-cost advantage or realized return established in this design update.
 
 2026-12-14 · Specified paired standalone and working-PC estimates, including assembly gain versus separate sales, time to sale, cash recovery and capital exposure. Defined synthetic validation cases. No profit or timing model implemented or calibrated yet.
+
+2026-12-14 · RTX 3090 Ti watchlist pilot identified French search-page outliers and German pickup listings. External November aggregate only. No confirmed obtainable bargain, local profit estimate or automated monitor.
