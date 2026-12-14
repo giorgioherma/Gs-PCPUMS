@@ -29,3 +29,10 @@ Hypothesis H1 — sourcing used hardware in other EU countries can repeatedly im
 2. Use the same observation window and exact Gigabyte RX 9070 XT Gaming OC 16 GB used private-sale cohort as the SI pilot. Separate pickup, verified delivery to Slovenia, unavailable delivery and unknown terms. Include actual travel costs for pickup. Record rejected and unmatched offers with reasons.
 3. For each origin report how many reviewed offers are comparable, obtainable and cheaper delivered than the matched domestic alternative. Report missing costs separately. Keep confirmed purchases distinct from quoted costs.
 4. Test Slovenian resale economics independently for component resale, assembly and dismantling using appropriate matched inputs for each. A card alone cannot validate a dismantling strategy. Compare net proceeds, capital committed, time to cash and losses across repeated windows. Report cases where local sourcing wins or neither route is viable. Missing resale evidence leaves profitability unresolved.
+
+## Paired resale pilot
+
+- For the existing RX 9070 XT cohort, identify comparable standalone cards and separately priced, fixed-configuration working PCs. Document missing inventory and build costs. Withhold estimates where comparable sales or timing data are absent.
+- Produce a comparison of the part, feasible builds and the separate-sale portfolio using the architecture's common-horizon measures. Show missing inputs, evidence dates and forecast uncertainty per metric.
+- Test fixture in EUR, illustrative only. A part nets 50 profit and other owned parts net 70 combined. A PC netting 150 adds 30 over separate sales. A PC netting 110 loses 10 relative to separate sales despite beating the part alone. Verify both signs, build-only purchases, staggered receipts, unsold stock, returns and unknown exit dates.
+- Compare projected time and profit with eventual outcomes, retaining delayed and unsuccessful cases.
