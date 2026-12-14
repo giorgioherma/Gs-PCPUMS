@@ -37,12 +37,12 @@ class GroupOnly(unittest.TestCase):
         a=group_event('a',p)
         for events, selected in (
             ([a,event('a',status='fetch_failed',at='2026-12-02T10:00Z')],[selection('a')]),
-            ([a,event('a',status='sold_unknown',at='2026-12-02T10:00Z')],[selection('a')]),
+            ([a,dict(a,status='sold_unknown',ask_eur=None,observed_utc='2026-12-02T10:00Z')],[selection('a')]),
             ([group_event('a',p,kind='bundle')],[selection('a')]),
             ([a],[selection('a',admitted=False)]),
             ([a],[selection('a','sale_research')]),
             ([group_event('a',spec('ram',capacity_gb=32))],[selection('a')]),
-            ([group_event('a',p,at='2026-11-30T10:00Z')],[selection('a')])):
+            ([group_event('a',p,observed_utc='2026-11-30T10:00Z')],[selection('a')])):
             with self.subTest(events=events, selected=selected):
                 v=publish(events,selected)
                 self.assertFalse(v.get('supporting_group_rows'))
