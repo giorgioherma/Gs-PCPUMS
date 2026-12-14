@@ -40,3 +40,8 @@ Test loose parts, generic/misspelled complete desktop titles, CPU/motherboard/RA
 ## Open-discovery qualification
 
 Include an off-roster search sample in Scanner B trials, with recorded search terms, discovery channel, source domain and original listing URL, date, permission/access limitations, duplicates, unique reviewed leads and gaps. Compare incremental eligible leads against the core roster on the same research window; count each physical acquisition once. A one-off individually reviewed public offer may be surfaced without a recurring adapter. Confirm origin, condition, included contents, availability, seller/terms, costs and warnings before a supported economic claim. An unresolved source or offer remains labelled, not automatically trusted or discarded. Qualify recurring sources under this full procedure before enabling scheduled collection.
+
+
+## First-pass triage and measured yield
+
+Apply triage to the reviewed broad-discovery sample using the pinned valuation revision and explicit freshness policy if established. Compare raw observations, unique reconciled IDs, archive/exclude/deprioritize/retain counts, retained detail checks, source access failures and unique promising leads. Independently audit excluded/deferred examples for missed bundles, condition or country exits and false nonoffers. No target exclusion percentage or assumed complete coverage; report denominators and sampling limitations. Record reasons, source evidence and revisions privately. No live collection or automatic exclusion policy established by synthetic tests.
