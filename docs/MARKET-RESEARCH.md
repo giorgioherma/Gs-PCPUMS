@@ -74,3 +74,7 @@ Scope correction. Earlier loose cards are reference observations only. Manual ta
 Treat the similar Mannheim offers as potentially overlapping pending verification. No protected delivery to Slovenia confirmed. No local net revenue or travel assumption. For Pescara, hypothetical net GPU receipts of €1,300 would leave €550 plus travel and shared costs to recover from the other components. Sensitivity example only.
 
 [Mainhausen](https://www.kleinanzeigen.de/s-anzeige/rtx-3090-ryzen-9-3900x-32gb-ddr4-1tb-m2-gaming-pc/3593882943-228-4824) lists a non-Ti RTX 3090 XLR8 with Ryzen 9 3900X, 32 GB and 1 TB at €1,750 reduced from €1,999. The seller describes periodic reductions. Difference against €1,507.69 non-Ti reference is €242.31. Monitor separately.
+
+## Report archive
+
+[14 December 2026](reports/2026-12-14.md) · Slovenian RTX 3090 listing status, German used sales aggregates, weekly retail context, supply news and two provisional forecasts.
