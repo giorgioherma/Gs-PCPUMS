@@ -53,3 +53,21 @@ class CroatianReference(unittest.TestCase):
         self.assertEqual(r["selected_origins"], ["HR"])
         r, = weekly_sales([hr1, de2], "2026-11-30", "2026-12-07")
         self.assertIsNone(r["vs_previous"])
+
+    def test_geographic_relevance_ladder(self):
+        rows = [DE, HR, SI]
+        asks = [dict(r, item_id=r['item_id'] + '-ask', status='active', paid_eur='') for r in rows]
+        e, = evidence(rows + asks, START, END)
+        for origin, paid, ask in [('SI', 6, 3), ('HR', 5, 2), ('DE', 4, 1)]:
+            self.assertEqual(e['by_country'][origin]['paid']['reference_relevance'], paid)
+            self.assertEqual(e['by_country'][origin]['ask']['reference_relevance'], ask)
+            r, = summarize([next(row for row in rows if row['origin'] == origin)], START, END)
+            self.assertEqual(r['reference_relevance'], paid)
+        self.assertEqual(e['reference_relevance'], 6)
+        self.assertEqual(e['evidence_score'], 4)
+        e, = evidence([DE, asks[1]], START, END)
+        self.assertEqual(e['reference_relevance'], 4)
+        self.assertEqual(e['preferred_paid_source'], 'EU_proxy')
+        e, = evidence([dict(HR, status='sold_unknown', paid_eur='')], START, END)
+        self.assertEqual(e['reference_relevance'], 0)
+        self.assertEqual(e['evidence_score'], 0)
