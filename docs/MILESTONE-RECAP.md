@@ -36,3 +36,5 @@ Offline CSV audit verified with Python 3.12. Five tests passed covering duplicat
 2026-12-14 · Added a batch screen for complete PC asks versus separate matched payments. Domestic and proxy scenarios, lower-quartile stress, unknown costs and duplicate acquisition tests included. The offline tool expects reviewed inputs. Direct marketplace ingestion and realized returns remain unverified.
 
 2026-12-14 · Expanded scheduled generic and category discovery for desktops and parts. Added offline revision and evidence hints for descriptions, tags, specifications and reviewed photos. Synthetic tests include inaccessible photos, screenshot-only hints and revised exclusions. Independent recall measurement remains pending.
+
+2026-12-14 · Added observation-only warning points for reviewed listings and payment routes. Tested separate pickup and shipping, coverage gaps, correlated clues, evidence requirements and caps. No automatic fraud determination or alert filtering. Outcome calibration pending.
