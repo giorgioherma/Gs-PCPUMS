@@ -167,3 +167,6 @@ Discovery reports multi_component_review and offer/component/condition hints fro
 
 
 [Owner-selected marketplace roster](docs/scanners/SOURCE-ROSTER.md): Slovenian targets Bolha, Vinted and Facebook Marketplace; source qualification pending.
+
+
+The [regional marketplace roster](docs/scanners/SOURCE-ROSTER.md) now includes Croatia and representative EU regions, with eBay settlement-price capability research and both scanner roles assigned provisionally. All sources require independent qualification before operational integration.
