@@ -61,3 +61,6 @@ RAM grouping must distinguish DDR4 from DDR5 even at identical capacity; other g
 
 
 Use shared recognition.py and data/hardware_catalog.json to support reviewed evidence import. Keep catalog candidates and technical attributes distinct from confirmed exact-cohort evidence, including unresolved VRAM, mobile variants, condition and quantity. Source-family catalog provenance is not sale evidence. Specification-group price generation from independently reviewed observations (DDR4 and DDR5 disjoint) remains the next implementation; no catalog price values or automatic admission.
+
+
+Supporting groups v1 implemented via optional supporting_annotations on the market input: item, sku, observed_utc, specification, proof. Reference membership gates all prices. RAM generation/capacity with optional brand, module_count, form_factor; PSU wattage and optional quality; case/cooler optional type. Country/condition/basis/paid-versus-ask medians and ranges with evidence IDs and dates. Broad strata are mixed observations, not equal quality. Unknown generation and wattage not priced. Real annotations and data collection still pending; group-only admission not implemented.
