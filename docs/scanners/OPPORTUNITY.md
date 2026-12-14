@@ -92,3 +92,6 @@ Initial broad baseline, then each hourly run searches new/unseen listings and ne
 
 
 Incremental index v1 implemented in discovery_index.py. Import partial seed as pending, apply new public observations to a pinned index, compare material revisions and process pending queue rather than previously evaluated unchanged listings. Provider IDs remain opaque; unknown URLs/metadata usable with uncertainty. Complete checkpoints are scoped; partial/failed runs retain last successful checkpoint and any observed leads. Acknowledge reviewed results using current material_revision and explicit proof/valuation revision. No live adapter, automatic queue-to-valuation handoff or publication yet.
+
+
+Initial private discovery-index.json published from real reviewed batches and archive seed; 112 pending records at data revision 37e810262b69a20a23ff721157a9e10c0f105e1a. Load this index for continuation and preserve incomplete scopes. No records marked evaluated and no hourly integration yet.
