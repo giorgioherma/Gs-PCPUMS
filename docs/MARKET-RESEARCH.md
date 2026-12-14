@@ -99,3 +99,8 @@ Follow the [two-scanner contract](ARCHITECTURE.md#two-independent-scanner-workfl
 ### Reviewed scanner input pilot
 
 The market CLI distinguishes prospectively selected ordinary items (market_sample) and targeted verified payments (sale_research). Supply and observed outcomes describe only the admitted ordinary sample; report excluded and pending cases through gaps and lifecycle follow-up, never assert market-wide demand. Keep source coverage and selection proof, cohort match proof and admission proof. Targeted sales are valid price context only when exact and dated; reported sold without amounts stays separate. The opportunity CLI consumes a pinned reference snapshot and separate acquisition evidence; known self-comparisons removed. Maintain SI-first research and HR comparator preference while retaining independent direct EU destination values. The existing ledger is not automatically refreshed by this CLI. No new source permissions or marketplace data were established in this implementation.
+
+
+## Marketplace scope qualification
+
+Use [SOURCE-TRIAL.md](scanners/SOURCE-TRIAL.md) for each owner-provided marketplace. Test ordinary comparables and completed-sale evidence independently from fresh acquisition discovery. Inspect real listings, status semantics, price and detail access, repeatability, permissions, buyer terms and coverage. Record concrete examples, counters, access failures and unknowns before defining scanner assignments. No fixed source roster or scope is implied by previous exploratory research. Keep full observations in the private archive and conclusions here. The two operating specifications are [Market Intelligence](scanners/MARKET-INTELLIGENCE.md) and [Opportunity Detection](scanners/OPPORTUNITY.md).
