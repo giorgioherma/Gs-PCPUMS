@@ -75,7 +75,13 @@ RAM = re.compile(r"(?i)(?<!\w)(?:(?P<before>" + RAM_CONTEXT + r")[ \t:=-]*)?"
                  r"(?:(?P<count>\d{1,2})[ \t]*[x×][ \t]*)?(?P<gb>\d{1,4})[ \t]*GB\b"
                  r"(?:[ \t-]*(?P<after>" + RAM_CONTEXT + r")\b)?")
 DDR = re.compile(r"(?i)\bDDR[345]\b")
-VRAM = re.compile(r"(?i)^[ \t-]*(\d{1,2})[ \t]*G(?:B)?\b(?![ \t]*(?:RAM|DDR[345]|SSD|HDD|NVME|DIMM)\b)")
+# Bounded board descriptors or explicit memory labels only. Never scan a whole
+# listing for the nearest arbitrary GB number.
+VRAM = re.compile(r"(?i)^[ \t-]*(?:(?:WINDFORCE|EAGLE|GAMING|X|TRIO|OC|VENTUS|DUAL|TUF|STRIX|SUPRIM|PULSE|NITRO|PURE|SWIFT|MERC|VRAM|GDDR[567]X?)[ \t:+-]+){0,6}"
+                  r"(\d{1,2})[ \t]*G(?:B)?\b(?![ \t]*(?:RAM|DDR[345]|SSD|HDD|NVME|DIMM)\b)")
+KIT_TOTAL = re.compile(r"(?i)(?<!\w)(?:(?P<before>"+RAM_CONTEXT+r")[ \t:=-]*)?"
+                       r"(?P<total>\d{1,4})[ \t]*GB[ \t]*\([ \t]*(?P<count>\d{1,2})[ \t]*[x×][ \t]*"
+                       r"(?P<module>\d{1,3})(?:[ \t]*GB)?[ \t]*\)[ \t-]*(?P<after>"+RAM_CONTEXT+r")?\b")
 SHORTHAND = {"S": "SUPER"}
 UNBOUND_SUFFIX = re.compile(r"(?i)^[ \t-]+(?:TI|SUPER|XT|XTX|GRE|TIS|S|M|LAPTOP|MOBILE)(?!\w)")
 
@@ -123,6 +129,8 @@ def recognize_fields(fields):
     """Fields are (source name, redacted text) pairs, including reviewed photo readings."""
     catalog = load_catalog()
     claims, specs = [], []
+    fields = list(fields)
+    listing_mobile = any(MOBILE.search(text) for _, text in fields)
     for field, text in fields:
         reserved = []
         for kind, pattern in (("gpu", GPU), ("cpu", CPU)):
@@ -135,6 +143,8 @@ def recognize_fields(fields):
                 ids = catalog["aliases"].get((kind, alias), set()) if not m["attached"] else set()
                 claim = _claim(field, text, m, kind, ids, catalog)
                 reserved.append((m.start(), claim["end"]))
+                if listing_mobile and not claim["mobile_context"]:
+                    claim.update(status="mobile_context_review", mobile_context=True, model_candidate=None)
                 claims.append(claim)
         for m in BARE.finditer(text):
             if any(m.start()<b and m.end()>a for a,b in reserved):
@@ -158,12 +168,31 @@ def recognize_fields(fields):
                 kinds &= {"cpu" if cpu_cue else "gpu"}
             for kind in sorted(kinds):
                 same = {i for i in ids if catalog["records"][i]["kind"]==kind}
-                claims.append(_claim(field,text,m,kind,same,catalog,bare=True))
+                claim = _claim(field,text,m,kind,same,catalog,bare=True)
+                if listing_mobile:
+                    claim.update(status="mobile_context_review", mobile_context=True, model_candidate=None)
+                claims.append(claim)
         # Specification evidence stays local to the same line / comma-separated segment.
         for segment_match in re.finditer(r"[^,\n;]+", text):
             segment = segment_match.group()
             offset = segment_match.start()
+            kits = []
+            for m in KIT_TOTAL.finditer(segment):
+                if not (m["before"] or m["after"]):
+                    continue
+                total, count, module = (int(m[k]) for k in ("total","count","module"))
+                if not all(v>0 for v in (total,count,module)):
+                    continue
+                generations = sorted(set(x.upper() for x in DDR.findall(m.group())))
+                specs.append(dict(kind="ram", field=field, offset=offset+m.start(), raw=m.group(),
+                                  capacity_gb=total if total==count*module else None, module_count=count,
+                                  module_gb=module, generation=generations[0] if len(generations)==1 else None,
+                                  generation_claims=generations, quantity_conflict=total!=count*module,
+                                  manual_review=True))
+                kits.append((m.start(),m.end()))
             for m in RAM.finditer(segment):
+                if any(m.start()<b and m.end()>a for a,b in kits):
+                    continue
                 if not (m["before"] or m["after"]):
                     continue
                 count = int(m["count"]) if m["count"] else None
@@ -174,6 +203,9 @@ def recognize_fields(fields):
                 # Capture adjacent DDR when a RAM label occupied the optional slot.
                 adjacent = segment[m.end():m.end()+12]
                 next_ddr = re.match(r"(?i)^[ \t-]*(DDR[345])\b", adjacent)
+                prior_ddr = re.search(r"(?i)\b(DDR[345])[ \t:-]*$", segment[max(0,m.start()-12):m.start()])
+                if prior_ddr:
+                    generations = sorted(set(generations + [prior_ddr.group(1).upper()]))
                 if next_ddr:
                     generations = sorted(set(generations + [next_ddr.group(1).upper()]))
                 specs.append(dict(kind="ram", field=field, offset=offset+m.start(), raw=m.group(),
@@ -199,7 +231,9 @@ def recognize_fields(fields):
         capacities = {c["vram_claim_gb"] for c in claims if i in c["compatible_ids"] and c["vram_claim_gb"] is not None}
         if len(capacities)>1:
             warnings.append(dict(kind="gpu", reason="multiple_vram_claims", id=i, capacities_gb=sorted(capacities)))
-    generations = {s["generation"] for s in specs if s["kind"]=="ram" and s["generation"]}
+    if any(s.get("quantity_conflict") for s in specs):
+        warnings.append(dict(kind="ram", reason="kit_quantity_conflict"))
+    generations = {g for s in specs if s["kind"]=="ram" for g in s["generation_claims"]}
     if len(generations)>1:
         warnings.append(dict(kind="ram", reason="multiple_generation_claims", generations=sorted(generations)))
     return dict(catalog_revision=catalog["revision"], catalog_models=len(catalog["records"]),
