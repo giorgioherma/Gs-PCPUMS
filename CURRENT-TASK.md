@@ -10,3 +10,13 @@ Question — which exact used products sell in Slovenia, at what realized price 
 6. Before issuing valuations, document comparable selection, evidence coverage, holding-time censoring and error on later independently verified outcomes. Withhold estimates where unsupported. Before ranking, verify landed costs, inventory and each strategy separately.
 
 No capital, risk or profit limits have been set.
+
+## Recurring research pilot
+
+The initial source audit and four URL rechecks are recorded in docs/MARKET-RESEARCH.md. The following cadence is proposed for testing. No background job is active.
+
+1. Establish repeatable discovery per source. Verify rights, freshness and coverage before automating. Test a daily observation window in Europe/Ljubljana, recording UTC timestamps. Use a permitted manual sample when necessary and label gaps.
+2. Keep the original test fixture fixed. Implement separate historical snapshots and test expiration despite checkout text, conflicting brand fields, relists, retrieval failures and stale caches. Test that forecasts never enter fact aggregates.
+3. Produce a weekly facts report covering the previous complete Monday–Sunday window. Compare to the prior equivalent week. Split components, PCs, retailer and private offers. Show unknown seller type separately. Do not infer demand from disappearance.
+4. Separately test a forecast for the following week's median advertised price of the exact Gigabyte RX 9070 XT Gaming OC 16 GB variant on Bolha, used, private sellers only. Use one last observed eligible ask per reviewed item within each week. Freeze the cohort rules before issuance. Missing comparable coverage or an empty outcome window leaves the target unresolved. This tests asking-price forecasts only.
+5. Review matured forecasts monthly using the index in docs/ARCHITECTURE.md. Keep the premium shortage hypothesis open pending independent demand and realized-price evidence.
