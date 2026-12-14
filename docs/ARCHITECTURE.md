@@ -95,6 +95,11 @@ Create a separate claim per component and field. Store listing revision, time, s
 
 ### Routing
 
+**Prioritize recall during discovery.** The owner accepts extra false positives to reduce missed flagship PCs. If a credible clue leaves a flagship among the plausible models, surface the PC for owner review even when a lower-tier model appears more likely. Show the clue, the competing models and what would resolve the uncertainty. Missing prices, resale evidence or precise model confidence may block valuation but must not suppress a plausible review lead.
+
+A PC awaiting extraction is still pending. Count a lead as surfaced only when it becomes visible to the owner. Group duplicates and prioritize time-sensitive leads without silently dropping uncertain ones. Preserve explicit evidence that a GPU is excluded or mentioned only for comparison. Reporting format, delivery channel and thresholds remain open.
+
+
 - Send plausible candidates with unresolved identity or inclusion to a review queue with evidence, alternatives, missing checks and the reason they may matter. Include generic listings awaiting image inspection even when no component was extracted. Prioritize fresh and reduced listings while reserving review capacity for unexplored ads.
 - Only use the exact-model path when evidence supports the model and inclusion at the stated whole-PC price. Require separate condition, acquisition and resale checks before ranking. Never price an ambiguous GPU as the most valuable possible variant. Label sensitivity scenarios separately.
 - Route explicit exclusions away from the flagship watchlist while retaining the reason for audits. A source access failure or unreadable image is a coverage gap, never evidence of hardware absence.
