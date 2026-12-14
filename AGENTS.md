@@ -84,3 +84,8 @@ Use matched completed component sales for resale references. Prefer Slovenian tr
 Prioritize evidence of realized price over timing precision. Count negotiated outcomes at the actual paid amount. Label rough time estimates. Preserve initial series anchors and unresolved cases in weekly reporting.
 
 Owner clarification: Slovenian and Croatian reference relevance estimates Slovenian resale value only. Never penalize or exclude a viable EU destination merely for being foreign. Missing observed sales alone is neutral: retain the lead, report supply, observed sales, listing persistence/reductions and coverage gaps, and let the owner interpret them. Abundant comparable stock with no observed sales under adequate follow-up is a warning for manual review, not automatic rejection. Do not equate missing evidence with zero demand.
+
+
+## Derived market ledger
+
+Preserve the complete dated evidence archive independently of the replaceable [current market ledger](https://github.com/giorgioherma/Gs-PCPUMS-Data/blob/main/ledger/current/README.md). Follow the [ledger operating contract](https://github.com/giorgioherma/Gs-PCPUMS-Data/blob/main/ledger/README.md). Priority presentation: GPU and CPU at model level, RAM, PSU, coolers and motherboards; this is not a discovery exclusion. Keep country-specific matched sales, asks, platform aggregates and retail evidence separate. Unknown prices or absent observed sales never become zero valuations or automatic opportunity penalties. Verify a refresh against archived source records and publish the current view coherently; retain the previous valid revision on failure. Never overwrite the historical source or a frozen baseline.
