@@ -51,3 +51,6 @@ For identification, compare the same source item revision's title, current descr
 
 
 Qualify source freshness separately for hourly deal discovery/rechecks and weekly market-reference refresh. Test permitted incremental/conditional requests, authoritative unchanged responses, stale index/cache representations, unknown upstream age, failed/blocked retrieval, and changed/terminal status. Measure actual observed/revalidated timestamps, request/coverage counts and backlog. No recrawling restrictions bypass or automatic timestamp renewal from cached content. Test last-valid reference retention and unchanged-listing alert suppression before scheduled integration.
+
+
+Test source identity and incremental discovery: stable public listing ID from URL/fields, namespace/storefront aliases, creation/update ordering if supported, promoted/reordered results, lower-ID unseen and delayed indexed results, relists, duplicate pages, checkpoint scope and failure recovery. IDs are opaque unless monotonic semantics independently established; no enumeration of unobserved IDs. Compare broad initial scope with subsequent incremental runs; distinguish known, pending, reviewed and new records. Public individual research does not require full recurring adapter qualification; source restrictions and evidence limitations still apply.
