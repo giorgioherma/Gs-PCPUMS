@@ -178,3 +178,8 @@ The Opportunity Scanner's [regional roster](docs/scanners/SOURCE-ROSTER.md) is a
 ### Opportunity history postprocessing
 
 `python deal_history.py reviewed-opportunities.json previous-history.json` emits `history` and `comparisons` JSON; omit previous-history for an empty initial state. Stage output and extract the history object to update the private [ledger](https://github.com/giorgioherma/Gs-PCPUMS-Data/blob/main/opportunities/README.md) only after verification. Exact comparable acquisition record-low context, canonical deduplication, separate signed discount from paid/ask reference, retained price/time and cost context. No automatic persistence or scheduling. Seven targeted synthetic tests in test_deal_history.py.
+
+
+### First-pass triage
+
+`python triage.py reviewed-discovery.json valuation.json` outputs per-listing decisions and a detail_queue, with pinned valuation revision, age, counts and price markers. Input object: cutoff, valuation_revision, observations and optional explicit max_valuation_age_seconds (no default). Each observation has listing, url, observed_utc, status and reviewed status proof; optional offer_type/proof, hardware_possible, source/listing_id, origin, kind, ask_eur, match/match_proof and economic_review as documented in architecture. Omit the valuation file and requested revision for evidence-only structural triage. Without established freshness or complete matched reviewed alternatives, do not economically defer. Price markers are gross signals, not forecasts or net profit. All 106 tests passed in isolated CI run 49384184747; real source coverage and live pipeline integration still pending.
