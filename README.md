@@ -121,3 +121,8 @@ Paid references now prefer SI, then HR_proxy, then EU_proxy. A single local paym
 ## Independent resale destinations
 
 `python exits.py candidate.json observations.csv YYYY-MM-DD YYYY-MM-DD` accepts one reviewed acquisition (`listing`, `outlay_eur`, `units`, optional `destination_terms`). Units use unique slots, kind, confirmation and exact cohort fields; an assembly uses its reviewed final desktop configuration and full outlay. For each country, specify access and proof when known, plus the same seven cost categories as part-out; missing costs stay unknown. Part-out also emits `destination_markets`. Each route is a separate alternative, not additive revenue. Verified payments and ask-only context remain separate. Market activity counts describe reviewed observations only; no-sales alone never implies low demand. Manual review remains available. No scheduler dispatch or mixed-country optimizer.
+
+
+## Current market ledger
+
+[Open the private market ledger](https://github.com/giorgioherma/Gs-PCPUMS-Data/blob/main/ledger/current/README.md) for the latest GPU/CPU model-level watch, RAM, PSU, cooler and motherboard tables, and separate destination-market evidence. [Reporting contract](https://github.com/giorgioherma/Gs-PCPUMS-Data/blob/main/ledger/README.md). Full historical records remain in their dated archive folders. The initial ledger is a source-context projection, not a live valuation or automatic deal score.
