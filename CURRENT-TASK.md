@@ -165,3 +165,8 @@ Extended discovery.py with multilingual bundle/desktop/part-out, component-categ
 ## Slovenian marketplace roster
 
 Owner selected Bolha, Vinted and Facebook Marketplace for Slovenia; target both scanners as defined in [SOURCE-ROSTER.md](docs/scanners/SOURCE-ROSTER.md). Preliminary index research recorded privately at e518e402c10a70dab18fe34ad6644460075ab700: six listing examples (2 Bolha, 4 Vinted, 0 Facebook), two indexed sold markers, zero verified payments, no live listing/gallery or longitudinal rechecks. Facebook help blocked. Vinted origin and price basis must be established separately from UI locale. Next: qualify capabilities/permissions per source and extend the roster with owner-selected other countries. Slo-Tech not a primary selected target; preserve historical evidence. No new schedules, adapters, or valuation changes.
+
+
+## Regional source selection checkpoint
+
+Owner requested Njuškalo and Facebook Marketplace in Croatia, additional Croatian sources and eBay plus representative EU regions. Expanded SOURCE-ROSTER.md with Bug.hr, Aukcije.hr, Index Oglasi and nearby/central, eastern, western, southern, Nordic and Baltic marketplaces. Preliminary desk research filed privately at 8aee201c0f741c3272520f003a854fd0820030ea. Next: qualify SI and HR targets first, eBay sold-price capability, then nearby IT/AT/DE and regional sources; measure actual listing discovery, repeat access, price/outcome evidence, conditions, bundle inclusion, costs and source permission. Priorities are trial order, not permanent exclusions or ranking. Non-EU deferred pending separate scope and import-cost review. No executable, schedule, valuation, alert or financial policy change.
