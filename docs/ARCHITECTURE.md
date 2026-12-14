@@ -104,3 +104,9 @@ A PC awaiting extraction is still pending. Count a lead as surfaced only when it
 - Only use the exact-model path when evidence supports the model and inclusion at the stated whole-PC price. Require separate condition, acquisition and resale checks before ranking. Never price an ambiguous GPU as the most valuable possible variant. Label sensitivity scenarios separately.
 - Route explicit exclusions away from the flagship watchlist while retaining the reason for audits. A source access failure or unreadable image is a coverage gap, never evidence of hardware absence.
 - Keep identification reliability separate from forecast strength. A preliminary review alert must say what needs confirmation and must never imply verified profitability.
+
+## Market evaluation report
+
+Maintain dated observations, news and forecast outcomes separately. For each price series preserve geography, item definition, price basis, seller type, observation window, sample size and coverage. Compare matched intervals. Flag changing baskets, seasonal effects and missing observations. Report both component and whole-system movement. Test whether complete PC prices lag GPU sales before inferring a dismantling opportunity.
+
+For news retain the original source, publication date, event date and affected markets. Deduplicate syndicated coverage. Separate confirmed announcements, reported observations and rumors. Log the expected mechanism, competing explanation, affected time horizon and observations that would contradict it. News cannot replace transaction evidence. Preserve the initial forecast and append outcomes, including misses and missing data.
