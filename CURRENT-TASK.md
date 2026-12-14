@@ -20,3 +20,12 @@ The initial source audit and four URL rechecks are recorded in docs/MARKET-RESEA
 3. Produce a weekly facts report covering the previous complete Monday–Sunday window. Compare to the prior equivalent week. Split components, PCs, retailer and private offers. Show unknown seller type separately. Do not infer demand from disappearance.
 4. Separately test a forecast for the following week's median advertised price of the exact Gigabyte RX 9070 XT Gaming OC 16 GB variant on Bolha, used, private sellers only. Use one last observed eligible ask per reviewed item within each week. Freeze the cohort rules before issuance. Missing comparable coverage or an empty outcome window leaves the target unresolved. This tests asking-price forecasts only.
 5. Review matured forecasts monthly using the index in docs/ARCHITECTURE.md. Keep the premium shortage hypothesis open pending independent demand and realized-price evidence.
+
+## Geographic comparison pilot
+
+Hypothesis H1 — sourcing used hardware in other EU countries can repeatedly improve risk-adjusted net returns on Slovenian resale relative to domestic sourcing.
+
+1. Continue Slovenian resale research. In parallel survey source access, delivery terms and evidence quality in other EU countries. Start with Italy and Austria for pickup comparisons and Germany for shipping comparisons. These are exploratory choices, with no ranking or country exclusions.
+2. Use the same observation window and exact Gigabyte RX 9070 XT Gaming OC 16 GB used private-sale cohort as the SI pilot. Separate pickup, verified delivery to Slovenia, unavailable delivery and unknown terms. Include actual travel costs for pickup. Record rejected and unmatched offers with reasons.
+3. For each origin report how many reviewed offers are comparable, obtainable and cheaper delivered than the matched domestic alternative. Report missing costs separately. Keep confirmed purchases distinct from quoted costs.
+4. Test Slovenian resale economics independently for component resale, assembly and dismantling using appropriate matched inputs for each. A card alone cannot validate a dismantling strategy. Compare net proceeds, capital committed, time to cash and losses across repeated windows. Report cases where local sourcing wins or neither route is viable. Missing resale evidence leaves profitability unresolved.
