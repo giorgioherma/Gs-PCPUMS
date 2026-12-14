@@ -6,11 +6,11 @@ from datetime import date
 from pathlib import Path
 from decimal import Decimal
 
-from discovery import review
+from discovery import review, review_contents
 from evidence import evidence
 from exits import evaluate
 from lifecycle import replay, text
-from resale import EU, MATCH, cohort
+from resale import EU, MATCH, STATES, FLAGS, cohort
 from resale_report import market_views, route_view, validate_estimates
 from risk import assess, summarize_reviews
 from tracking import euros, utc
@@ -92,6 +92,9 @@ def market(document):
             key=lambda r: (utc(r['observed_utc']), r['source'], r['listing_id']), default=None)
         if event is None:
             gap('no successful observation')
+            continue
+        if item['kind'] == 'bundle':
+            gap('bundle total is not an individual component price')
             continue
         if not event.get('match'):
             gap('missing reviewed hardware cohort')
@@ -200,8 +203,27 @@ def opportunity(document, snapshot):
         hints = review(dict(discovery, listing=key)) if discovery is not None else None
         if hints and utc(hints['observed_utc']) > cutoff:
             raise ValueError('Future discovery snapshot')
+        contents = None
+        reviewed_condition = reviewed_box = 'unknown'
+        condition_proof = last.get('match_proof') if last else None
+        if (last and isinstance(last.get('match'), dict) and isinstance(condition_proof, str)
+                and condition_proof.strip().lower() not in {'', 'unknown'}):
+            match = last['match']
+            if match.get('condition') in STATES:
+                reviewed_condition = match['condition']
+            if match.get('box') in FLAGS:
+                reviewed_box = match['box']
+        route_inputs = list(candidate.get('routes', []))
+        if 'contents' in candidate:
+            if item['kind'] not in {'desktop', 'bundle'} or any(r['strategy'] == 'partout' for r in route_inputs):
+                raise ValueError('Reconcile reviewed contents and acquisition type')
+            contents, automatic = review_contents(candidate['contents'])
+            if automatic is not None:
+                route_inputs.append(automatic)
+        if item['kind'] == 'bundle' and contents is None and any(r['strategy'] == 'partout' for r in route_inputs):
+            raise ValueError('Bundle part-out requires reviewed contents')
         routes, names = {}, set()
-        for route in candidate.get('routes', []):
+        for route in route_inputs:
             name = route['strategy']
             if name not in {'component', 'complete_pc', 'partout', 'assembly'} or name in names:
                 raise ValueError('Unique reviewed strategy required')
@@ -219,7 +241,7 @@ def opportunity(document, snapshot):
             if name == 'complete_pc' and (item['kind'] != 'desktop' or len(route['units']) != 1 or
                                            route['units'][0]['kind'] != 'desktop'):
                 raise ValueError('Invalid complete PC route')
-            if name == 'partout' and (item['kind'] != 'desktop' or any(u['kind'] != 'component' for u in route['units'])):
+            if name == 'partout' and (item['kind'] not in {'desktop', 'bundle'} or any(u['kind'] != 'component' for u in route['units'])):
                 raise ValueError('Invalid part-out route')
             if name == 'assembly' and (len(route['units']) != 1 or route['units'][0]['kind'] != 'desktop'):
                 raise ValueError('Assembly requires one reviewed final desktop')
@@ -237,6 +259,8 @@ def opportunity(document, snapshot):
                                                             body.get('resale_estimates', []), outlay))
         positive = any(d['review_candidate'] for route in routes.values() for d in route['destinations'].values())
         results[key] = dict(item=key, state=item['status'], last_success_utc=item['last_success_utc'],
+                            acquisition_kind=item['kind'], reviewed_condition=reviewed_condition,
+                            reviewed_box=reviewed_box, contents=contents,
                             failed_refresh=item['failed_refresh'], active_as_observed=available,
                             availability_recheck_required=True,
                             acquisition_age_seconds=int((cutoff-utc(last['observed_utc'])).total_seconds()) if last else None,
@@ -248,6 +272,7 @@ def opportunity(document, snapshot):
                 valuation_age_seconds=int((cutoff-valuation_cutoff).total_seconds()),
                 cutoff=document['cutoff'], archive_revision=text(document, 'archive_revision'),
                 candidates=list(results.values()),
+                interesting_listing_ids=[k for k, r in results.items() if r['positive_spread_review']],
                 risk_summary=summarize_reviews(r['risk'] for r in results.values()),
                 notification_dispatched=False)
 
