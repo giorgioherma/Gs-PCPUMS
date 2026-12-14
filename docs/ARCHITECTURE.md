@@ -110,3 +110,9 @@ A PC awaiting extraction is still pending. Count a lead as surfaced only when it
 Maintain dated observations, news and forecast outcomes separately. For each price series preserve geography, item definition, price basis, seller type, observation window, sample size and coverage. Compare matched intervals. Flag changing baskets, seasonal effects and missing observations. Report both component and whole-system movement. Test whether complete PC prices lag GPU sales before inferring a dismantling opportunity.
 
 For news retain the original source, publication date, event date and affected markets. Deduplicate syndicated coverage. Separate confirmed announcements, reported observations and rumors. Log the expected mechanism, competing explanation, affected time horizon and observations that would contradict it. News cannot replace transaction evidence. Preserve the initial forecast and append outcomes, including misses and missing data.
+
+## Observation and notification timing
+
+Collect evidence more frequently than weekly reporting. The initial chat watch checks hourly. Search indexing and source restrictions may delay first sighting. Treat the run context as temporary. The scanner should persist dated listing revisions independently of alerts and derive one deduplicated observation per item per daily snapshot. This avoids overweighting frequently seen listings or selecting only attractive deals.
+
+Surface credible new opportunities as soon as detected, including preliminary flagship leads. Use listing identity and material changes to suppress repeats. Keep a price cut, clarified inclusion or resolved model as an update to the original lead. Unchanged listings and empty checks require no deal notification. Weekly reports summarize full evidence coverage, news and forecasts independently of deal alerts.
