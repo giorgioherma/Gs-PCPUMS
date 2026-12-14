@@ -54,7 +54,7 @@ Use Europe/Ljubljana for delivery at 16:00. Use UTC for measurement. On Monday c
 
 ### Price evidence in both editions
 
-Apply [price evidence levels](ARCHITECTURE.md#price-evidence-levels) to matched components and whole desktops. Search Slovenia first, Croatia next as a regional comparator, and collect other EU comparisons even with domestic matches. Display matched HR paid/ask samples and actual selected source; never mix Croatian prices into the local series. Display the level and strongest n beside separate country ranges for asks and payments. Report missing searches and unresolved sales. Preserve lower-level evidence for studying negotiation and foreign pricing. Keep scoring independent of alerts.
+Apply [price evidence levels](ARCHITECTURE.md#price-evidence-levels) to matched components and whole desktops. Search Slovenia first, Croatia next as a regional comparator, and collect other EU comparisons even with domestic matches. Display matched HR paid/ask samples and actual selected source; never mix Croatian prices into the local series. Display the level and strongest n beside separate country ranges for asks and payments. Also report reference_relevance v1 (0–6) per country and price type, labelled ordinal relevance, not measured accuracy. Keep Croatian and other EU references distinguishable and test their forecast errors against later Slovenian payments. Report missing searches and unresolved sales. Preserve lower-level evidence for studying negotiation and foreign pricing. Keep scoring independent of alerts.
 
 ### Whole PC screening
 
