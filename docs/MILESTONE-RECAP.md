@@ -80,3 +80,6 @@ Offline CSV audit verified with Python 3.12. Five tests passed covering duplicat
 
 
 2026-12-14 · Added standalone opportunity history postprocessor and initialized empty private ledger at d134e9a8b87f585f543dae37db3c4b47da891219. Seven targeted local synthetic tests passed with hash-matched resale.py; new module and tests hash-verified on staging. No historical prices invented, full regression suite not rerun, no live pipeline/persistence, new source observations, measured resale speed, ranking or schedule changes.
+
+
+2026-12-14 · Owner approved remaining seven-phase execution plan and broad-discovery-first triage using the latest verified market data. Implemented triage.py and 15 new tests (12 isolated, 3 real integration). Local targeted suite 12/12 passed; isolated GitHub Actions full regression 106/106 passed (run 49384184747, Python 3.14.4), including real pinned valuation verification, foreign route, alias exclusion, tampered reference rejection and serialized opportunity history. Tested revision 2a08fdd83d7dbcfed7be482d07f6814b047cf67d; CI-only workflow on dev/triage-verification not merged. Local repository checkout/download blocked; full CI used instead. No live market collection, rejection-rate claims, new prices, thresholds or scheduler changes. Real source qualification remains next.
