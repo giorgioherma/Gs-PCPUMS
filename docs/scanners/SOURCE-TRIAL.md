@@ -54,3 +54,6 @@ Qualify source freshness separately for hourly deal discovery/rechecks and weekl
 
 
 Test source identity and incremental discovery: stable public listing ID from URL/fields, namespace/storefront aliases, creation/update ordering if supported, promoted/reordered results, lower-ID unseen and delayed indexed results, relists, duplicate pages, checkpoint scope and failure recovery. IDs are opaque unless monotonic semantics independently established; no enumeration of unobserved IDs. Compare broad initial scope with subsequent incremental runs; distinguish known, pending, reviewed and new records. Public individual research does not require full recurring adapter qualification; source restrictions and evidence limitations still apply.
+
+
+Use discovery_index.py for replay of reviewed baseline/incremental batches; test source/query/category/filter/sort independently. Establish actual traversal completion and cursor meaning from public source behavior. The module rejects outdated index bases, keeps lower-numbered unseen items and pending reviews, and does not advance complete checkpoints on partial/failed runs. Synthetic tests verify bookkeeping, not live coverage or provider chronology.
