@@ -57,3 +57,6 @@ Test source identity and incremental discovery: stable public listing ID from UR
 
 
 Use discovery_index.py for replay of reviewed baseline/incremental batches; test source/query/category/filter/sort independently. Establish actual traversal completion and cursor meaning from public source behavior. The module rejects outdated index bases, keeps lower-numbered unseen items and pending reviews, and does not advance complete checkpoints on partial/failed runs. Synthetic tests verify bookkeeping, not live coverage or provider chronology.
+
+
+First real baseline replay verified 53 new observed identities and 112 total pending records; 13 attempted scopes, none complete. Bolha/Njuškalo recently dated rows contain older numerical IDs; Czech promoted entries show title/slug conflicts. No monotonic provider ordering or complete cursor claimed. Expand actual category/page coverage and use current index, with public evidence limitations recorded rather than blocking discovery.
