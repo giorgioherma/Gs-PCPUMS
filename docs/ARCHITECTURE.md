@@ -11,3 +11,33 @@ The initial executable is an offline evidence audit using Python standard librar
 - Component resale uses standalone receipts. Assembly uses whole-PC receipts. Compare assembling against selling the same inventory separately using incremental cash flows. Deduct forgone proceeds only in the incremental comparison, avoiding double counting historical cost. Dismantling uses one purchase and separate sale probabilities, dates and expenses per part. Track leftovers separately.
 - Ranking considers expected net profit, invested capital, return, time to cash and risk with owner policy. Notifications link to evidence. Never execute purchases.
 - Retain dated forecasts and reconcile against actual transactions, losses, returns and unsold inventory.
+
+## Recurring market research
+
+### A. Facts
+
+Maintain an append-only observation history per source. Record run ID, source URL and ID, observation time in UTC, source timestamp or cache age when known, exact product or alternatives, seller type, condition, advertised price, currency, fees and evidence for status. Keep seller claims attributed. Preserve corrections as linked revisions. A failed fetch is a coverage gap. It never changes listing state.
+
+Each snapshot records the query and filters, expected and reached pages, failures, duplicate decisions and last successful refresh. Mark coverage partial or unknown where it cannot be measured. Display the as-of time and freshness per source. A missed refresh retains the dated snapshot and marks it stale. Never silently carry it forward as current.
+
+Publish reproducible counts and arithmetic only. Distinguish URLs, reviewed unique items, new offers, reductions on the same item, explicit expiries, reports of sale and verified transactions. Show denominators and exclusions. Compare equivalent windows and cohorts only. A change in the observed median ask is descriptive. Any claim about why it changed, unobserved values or future demand belongs in B.
+
+### B. Forecasts
+
+Read versioned snapshots from A. Never write estimates back into observations. Keep EU and SI markets, components and systems, and asking and realized prices separate. Freeze the forecast ID, issue time, evidence cutoff, cohort, target, horizon, direction or range, baseline, rationale, contrary evidence, invalidation conditions, scoring version and resolution rule before seeing outcomes. Revisions receive new IDs. Record misses and unresolved forecasts alongside successes.
+
+### Proposed prediction strength index v0
+
+This experimental score measures evidence strength at issuance. It has no financial authority and is not a probability. First require a measurable target, dated inputs, comparable periods, known coverage for that target and an independent future observation that can resolve it. Otherwise report **unscored** with the missing evidence. Never substitute asks for actual sales.
+
+Award one point for each documented check below. Compute 20 × points, on a 0–100 scale. Keep the five checks and evidence visible. Unknown checks earn no points. Equal weights are provisional.
+
+| Check | Evidence required for one point |
+|---|---|
+| Freshness | All contributing sources meet the predeclared refresh window |
+| Replication | A second independent source supports the same direction after cross-post removal |
+| Persistence | The movement repeats across two consecutive changes in non-overlapping windows |
+| Robustness | Removing each seller in turn preserves the direction and leaves a measurable target |
+| Track record | The same method beats the frozen baseline on earlier held-out windows for this target and horizon |
+
+At maturity compare predicted and observed values using the frozen definition. Report absolute error in EUR for prices and direction accuracy for directional calls. Compare against unchanged last value for price levels, and a predeclared historical majority direction for direction calls. Publish resolved, missed and unresolved counts with reasons by score, market and horizon. Check whether higher scores actually perform better out of sample before using them in ranking. Never tune and evaluate weights on the same periods.
