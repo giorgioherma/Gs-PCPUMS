@@ -12,3 +12,5 @@ Offline CSV audit verified with Python 3.12. Five tests passed covering duplicat
 2026-12-14 · RTX 3090 Ti watchlist pilot identified French search-page outliers and German pickup listings. External November aggregate only. No confirmed obtainable bargain, local profit estimate or automated monitor.
 
 2026-12-14 · Corrected flagship watchlist scope to complete PCs only. Logged three 3090 Ti desktops and a separate 3090 price reduction. GPU-only listings are comparison evidence. No confirmed arbitrage or automated scan.
+
+2026-12-14 · Defined discovery beyond title keywords, evidence per component, separate review and valuation paths, and a test plan for missed listings. No photo extraction, automated discovery or measured detection rate yet.
