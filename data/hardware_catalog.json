@@ -1,0 +1,505 @@
+{
+  "schema": "hardware-catalog-v1",
+  "reviewed_on": "2026-12-14",
+  "scope": "Curated desktop seed, not exhaustive; standard reference GPU memory options, not board-level SKUs or installed specifications.",
+  "sources": {
+    "nvidia": "https://www.nvidia.com/en-us/geforce/graphics-cards/compare/",
+    "amd_gpu": "https://www.amd.com/en/products/specifications/graphics.html",
+    "amd_cpu": "https://www.amd.com/en/products/specifications/processors.html",
+    "intel_cpu": "https://www.intel.com/content/www/us/en/ark/products/codename/215599/products-formerly-raptor-lake.html",
+    "intel_ultra": "https://www.intel.com/content/www/us/en/products/docs/processors/core-ultra/core-ultra-desktop-processors-series-2-brief.html",
+    "intel_arc": "https://www.intel.com/content/www/us/en/ark/products/series/227960/intel-arc-dedicated-graphics-family.html"
+  },
+  "groups": [
+    {
+      "kind": "gpu",
+      "family": "RTX",
+      "vendor": "NVIDIA",
+      "source": "nvidia",
+      "models": {
+        "2060": [
+          6,
+          12
+        ],
+        "2070": [
+          8
+        ],
+        "2080": [
+          8
+        ],
+        "3050": [
+          6,
+          8
+        ],
+        "3060": [
+          8,
+          12
+        ],
+        "3070": [
+          8
+        ],
+        "3080": [
+          10,
+          12
+        ],
+        "3090": [
+          24
+        ],
+        "4060": [
+          8
+        ],
+        "4070": [
+          12
+        ],
+        "4080": [
+          16
+        ],
+        "4090": [
+          24
+        ],
+        "5050": [
+          8
+        ],
+        "5060": [
+          8
+        ],
+        "5070": [
+          12
+        ],
+        "5080": [
+          16
+        ],
+        "5090": [
+          32
+        ],
+        "2060 SUPER": [
+          8
+        ],
+        "2070 SUPER": [
+          8
+        ],
+        "2080 SUPER": [
+          8
+        ],
+        "2080 TI": [
+          11
+        ],
+        "3060 TI": [
+          8
+        ],
+        "3070 TI": [
+          8
+        ],
+        "3080 TI": [
+          12
+        ],
+        "3090 TI": [
+          24
+        ],
+        "4060 TI": [
+          8,
+          16
+        ],
+        "4070 SUPER": [
+          12
+        ],
+        "4070 TI": [
+          12
+        ],
+        "4070 TI SUPER": [
+          16
+        ],
+        "4080 SUPER": [
+          16
+        ],
+        "5060 TI": [
+          8,
+          16
+        ],
+        "5070 TI": [
+          16
+        ]
+      }
+    },
+    {
+      "kind": "gpu",
+      "family": "GTX",
+      "vendor": "NVIDIA",
+      "source": "nvidia",
+      "models": {
+        "1050": [
+          2,
+          3
+        ],
+        "1060": [
+          3,
+          6
+        ],
+        "1070": [
+          8
+        ],
+        "1080": [
+          8
+        ],
+        "1630": [
+          4
+        ],
+        "1650": [
+          4
+        ],
+        "1660": [
+          6
+        ],
+        "1650 SUPER": [
+          4
+        ],
+        "1660 SUPER": [
+          6
+        ],
+        "1660 TI": [
+          6
+        ],
+        "1050 TI": [
+          4
+        ],
+        "1070 TI": [
+          8
+        ],
+        "1080 TI": [
+          11
+        ]
+      }
+    },
+    {
+      "kind": "gpu",
+      "family": "RX",
+      "vendor": "AMD",
+      "source": "amd_gpu",
+      "models": {
+        "6600": [
+          8
+        ],
+        "6700": [
+          10
+        ],
+        "6800": [
+          16
+        ],
+        "7600": [
+          8
+        ],
+        "9070": [
+          16
+        ],
+        "6600 XT": [
+          8
+        ],
+        "6650 XT": [
+          8
+        ],
+        "6700 XT": [
+          12
+        ],
+        "6750 XT": [
+          12
+        ],
+        "6800 XT": [
+          16
+        ],
+        "6900 XT": [
+          16
+        ],
+        "6950 XT": [
+          16
+        ],
+        "7600 XT": [
+          16
+        ],
+        "7700 XT": [
+          12
+        ],
+        "7800 XT": [
+          16
+        ],
+        "7900 GRE": [
+          16
+        ],
+        "7900 XT": [
+          20
+        ],
+        "7900 XTX": [
+          24
+        ],
+        "9060 XT": [
+          8,
+          16
+        ],
+        "9070 XT": [
+          16
+        ]
+      }
+    },
+    {
+      "kind": "gpu",
+      "family": "ARC",
+      "vendor": "Intel",
+      "source": "intel_arc",
+      "models": {
+        "A380": [
+          6
+        ],
+        "A580": [
+          8
+        ],
+        "A750": [
+          8
+        ],
+        "A770": [
+          8,
+          16
+        ],
+        "B570": [
+          10
+        ],
+        "B580": [
+          12
+        ]
+      }
+    },
+    {
+      "kind": "cpu",
+      "family": "Ryzen 5",
+      "vendor": "AMD",
+      "source": "amd_cpu",
+      "socket": "AM4",
+      "memory": [
+        "DDR4"
+      ],
+      "models": [
+        "3600",
+        "3600X",
+        "5500",
+        "5600",
+        "5600X",
+        "5600G",
+        "5600F"
+      ]
+    },
+    {
+      "kind": "cpu",
+      "family": "Ryzen 7",
+      "vendor": "AMD",
+      "source": "amd_cpu",
+      "socket": "AM4",
+      "memory": [
+        "DDR4"
+      ],
+      "models": [
+        "3700X",
+        "5700X",
+        "5700G",
+        "5700X3D",
+        "5800X",
+        "5800X3D"
+      ]
+    },
+    {
+      "kind": "cpu",
+      "family": "Ryzen 9",
+      "vendor": "AMD",
+      "source": "amd_cpu",
+      "socket": "AM4",
+      "memory": [
+        "DDR4"
+      ],
+      "models": [
+        "3900X",
+        "3950X",
+        "5900X",
+        "5950X"
+      ]
+    },
+    {
+      "kind": "cpu",
+      "family": "Ryzen 5",
+      "vendor": "AMD",
+      "source": "amd_cpu",
+      "socket": "AM5",
+      "memory": [
+        "DDR5"
+      ],
+      "models": [
+        "7500F",
+        "7600",
+        "7600X",
+        "7600X3D",
+        "9600X"
+      ]
+    },
+    {
+      "kind": "cpu",
+      "family": "Ryzen 7",
+      "vendor": "AMD",
+      "source": "amd_cpu",
+      "socket": "AM5",
+      "memory": [
+        "DDR5"
+      ],
+      "models": [
+        "7700",
+        "7700X",
+        "7800X3D",
+        "9700X",
+        "9800X3D",
+        "9850X3D"
+      ]
+    },
+    {
+      "kind": "cpu",
+      "family": "Ryzen 9",
+      "vendor": "AMD",
+      "source": "amd_cpu",
+      "socket": "AM5",
+      "memory": [
+        "DDR5"
+      ],
+      "models": [
+        "7900",
+        "7900X",
+        "7900X3D",
+        "7950X",
+        "7950X3D",
+        "9900X",
+        "9900X3D",
+        "9950X",
+        "9950X3D"
+      ]
+    },
+    {
+      "kind": "cpu",
+      "family": "Core i3",
+      "vendor": "Intel",
+      "source": "intel_cpu",
+      "socket": "LGA1700",
+      "memory": [
+        "DDR4",
+        "DDR5"
+      ],
+      "models": [
+        "13100",
+        "13100F"
+      ]
+    },
+    {
+      "kind": "cpu",
+      "family": "Core i5",
+      "vendor": "Intel",
+      "source": "intel_cpu",
+      "socket": "LGA1700",
+      "memory": [
+        "DDR4",
+        "DDR5"
+      ],
+      "models": [
+        "13400",
+        "13400F",
+        "13500",
+        "13600K",
+        "13600KF",
+        "14400",
+        "14400F",
+        "14500",
+        "14600K",
+        "14600KF"
+      ]
+    },
+    {
+      "kind": "cpu",
+      "family": "Core i7",
+      "vendor": "Intel",
+      "source": "intel_cpu",
+      "socket": "LGA1700",
+      "memory": [
+        "DDR4",
+        "DDR5"
+      ],
+      "models": [
+        "13700",
+        "13700F",
+        "13700K",
+        "13700KF",
+        "14700",
+        "14700F",
+        "14700K",
+        "14700KF"
+      ]
+    },
+    {
+      "kind": "cpu",
+      "family": "Core i9",
+      "vendor": "Intel",
+      "source": "intel_cpu",
+      "socket": "LGA1700",
+      "memory": [
+        "DDR4",
+        "DDR5"
+      ],
+      "models": [
+        "13900",
+        "13900K",
+        "13900KF",
+        "14900",
+        "14900K",
+        "14900KF"
+      ]
+    },
+    {
+      "kind": "cpu",
+      "family": "Core Ultra 5",
+      "vendor": "Intel",
+      "source": "intel_ultra",
+      "socket": "LGA1851",
+      "memory": [
+        "DDR5"
+      ],
+      "models": [
+        "225",
+        "225F",
+        "235",
+        "245",
+        "245K",
+        "245KF"
+      ]
+    },
+    {
+      "kind": "cpu",
+      "family": "Core Ultra 7",
+      "vendor": "Intel",
+      "source": "intel_ultra",
+      "socket": "LGA1851",
+      "memory": [
+        "DDR5"
+      ],
+      "models": [
+        "265",
+        "265F",
+        "265K",
+        "265KF"
+      ]
+    },
+    {
+      "kind": "cpu",
+      "family": "Core Ultra 9",
+      "vendor": "Intel",
+      "source": "intel_ultra",
+      "socket": "LGA1851",
+      "memory": [
+        "DDR5"
+      ],
+      "models": [
+        "285",
+        "285K"
+      ]
+    }
+  ]
+}
