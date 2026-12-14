@@ -181,3 +181,23 @@ Screen all complete desktops regardless of GPU. A reviewer verifies the advertis
 The offline batch command indexes reviewed component evidence once per inclusive UTC window. For each confirmed item use exact item-only matched paid medians, first SI, then other EU only for gaps. Show the domestic subtotal independently. Show the combined scenario only if it uses proxies. Unknowns earn no assumed value. No qualifying payments yields no subtotal. Aggregate platform references and active asks may support clearly separate exploratory comparisons only.
 
 For each scenario subtract the full PC ask from the priced subtotal. A strictly positive difference flags a gross comparison for review. Also show a stress scenario summing the individual lower quartiles only where all exist. This sum is not the portfolio's 25th percentile. Report singletons, counts and missing parts. Subtract the listed expense totals once and keep the full-cost result unknown if any category is missing. Even a positive modeled difference assumes sales at the input prices. Track unsold stock and payout delay separately. Do not equate this comparison with a whole-system resale estimate, a guarantee or realized profit.
+
+## Risk observation v1
+
+Record warning points separately from price evidence, hardware condition, expected margin and deal ranking. Points are experimental, never probabilities or findings of fraud. Do not suppress or promote alerts, quarantine listings or approve payment based on them. Recalculate from current evidence per revision. Retain all reasons and use the maximum in each family, then add across independent families and cap at 100. Do not encode one fact in several families.
+
+| Family | Input and points |
+|---|---|
+| Provenance | unrelated_photo_reuse 35, copied_description 15, stock_only 10 |
+| Specification | photo_mismatch 30, inconsistent_specs 15 |
+| Pricing | low_price 10, extreme_price 20, cheap_inventory 20 |
+| History | new_account 10 |
+| Availability | pickup_refused 20 |
+| Pressure | pressure 10 |
+| Payment per route | external_payment_link 40, unprotected_advance 30 |
+
+Each flag requires an evidence reference. Only use unrelated reuse after checking legitimate cross-posts. Generic templates, ordinary manufacturer images among real photos, a missing seller profile or shipping-only terms cannot establish deceptive behavior. Use pickup_refused only for demonstrated contradiction of offered pickup. Use a dated comparable set and document the reason for any price flag. A positive part-out gap alone earns no points. No fixed discount or account-age cutoff. Omit ambiguous flags, document unresolved clues. Do not treat disclosed damage as deception.
+
+Report listing points and independent pickup and shipping totals. Add only the applicable payment family to each route. Flag any external payment link or required unprotected prepayment explicitly regardless of total. Never follow payment links. Retain safe alternatives as unverified options. Unknown or absent routes stay unassessed. Do not assume platform protection applies.
+
+Bands are low observed 0–19, moderate 20–39, elevated 40–59, high 60–79 and critical 80–100. Mark checked only for completed description, photos, seller_history and comparables checks. For routes also require terms_checked. Report missing checks at every level. Below 20 with incomplete checks show insufficient coverage instead of low. Even complete checks cannot establish legitimacy.
