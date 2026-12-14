@@ -33,3 +33,8 @@ Candidate cannot value itself; duplicate acquisition counted once; unsupported o
 ## Shared fraud-risk checks (required in the workflow)
 
 Use the same risk.py v1 detector as Scanner A. Review description, accessible photos, seller history and comparable prices, distinguishing missing checks from negative findings. Record evidence-backed pricing/provenance/specification anomalies, contradictory pickup availability and pressure. Evaluate pickup and shipping payment terms separately; flag external payment links and unprotected advance payment where supported. Include risk_summary and full per-candidate/route warnings in owner review, regardless of gross spread. No automatic fraud accusation, point-based suppression or purchase clearance. Source-specific automatic recognition must be validated in the marketplace trials.
+
+
+## Required resale presentation
+
+Use the pinned two-field resale_reporting view: Slovenian market with separately counted Croatian supporting evidence, and independent EU resale destinations. Show observed price ranges, reviewed estimated price/time pairs (quick/typical/patient when available), evidence counts, source dates, costs and conditional net ranges. Do not use Croatian timings as Slovenian estimates. Compare alternative prices against capital turnover without invented ranking weights. Unknown time is neutral. Dismantling shows per-unit timings, not a fabricated complete liquidation duration. Preserve prior median-based calculations, uncertain leads and risk warnings. No automated time prediction until evidence validates it.
