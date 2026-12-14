@@ -164,3 +164,6 @@ Both workflows output `resale_reporting`: Slovenia with separately shown Croatia
 ### Bundle and condition review
 
 Discovery reports multi_component_review and offer/component/condition hints from text and supplied reviewed photo readings. Lifecycle supports kind=bundle. Opportunity candidates with reviewed desktop/bundle contents can omit a manual part-out route: provide contents.at_ask, inventory_complete, review_proof, units and optional destination_terms. Each unit has unique slot, kind=component, inclusion, evidence, and confirmed flag; confirmed included units also require exact MATCH, condition_proof and nonoverlapping physical_ids (internal IDs, not serial numbers). The workflow generates the part-out route, excludes optional/excluded units and retains unpriced unknowns. Acquisition and per-unit reports include condition and box status; interesting_listing_ids lists positive-spread review candidates. The existing condition-specific cohorts and costs remain unchanged. Raw text clues are not confirmed inventory or condition, and no live image extraction or marketplace automation is added.
+
+
+[Owner-selected marketplace roster](docs/scanners/SOURCE-ROSTER.md): Slovenian targets Bolha, Vinted and Facebook Marketplace; source qualification pending.
