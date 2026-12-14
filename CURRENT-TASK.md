@@ -2,6 +2,14 @@
 
 Question — which exact new and used products sell in Slovenia, at what realized price and how often?
 
+## Listing lifecycle and Croatian reference pilot
+
+- Use the reviewed append-only lifecycle sidecars in the private evidence archive. Run the offline replay before valuation, verify source IDs and follow-up ordering, and retain unresolved or conflicting records outside paid-price exports. Initial historical backfill is a limited convenience sample, not new stock or a live scan.
+- At each scheduled scan record newly observed items and oldest pending rechecks within permitted coverage. Record failed retrievals separately; verify retry idempotence, private write/read-back, cross-post linkage and recovery after missing data. Compare follow-up queue output with the archived evidence. No automated marketplace access or payment verification.
+- Research Croatia after Slovenia as the preferred regional resale comparison. Start with Njuškalo and Bug.hr public classifieds. Record actual payment evidence, local asks, sold markers without amounts, origin, exact cohorts and coverage separately. Validate terms and closed-price visibility before integrating a source.
+- Use matched Croatian payments (HR_proxy) before other EU payments where a matched SI payment is absent. A singleton SI observation is provisional; show Croatian context alongside it without blending or replacing local evidence. No calibrated sufficiency threshold yet. Test relative errors against later Slovenian payments using frozen cohorts and dates; compare HR with each existing EU proxy. Do not infer Slovenian sale speed from foreign data.
+- Verify first scheduled lifecycle filing and fallback reporting in Operations & Scheduler separately. Existing alerts, financial thresholds and schedule cadence remain unchanged.
+
 ## Risk observation pilot
 
 Check the first scheduled [risk records](docs/ARCHITECTURE.md#risk-observation-v1) against source terms and the offline calculation. Compare pickup and shipping separately. Audit duplicate warnings, missing evidence and outcomes during the four-week review. Keep alert decisions unchanged.
@@ -14,7 +22,7 @@ Run the [part-out comparison](docs/ARCHITECTURE.md#whole-pc-part-out-screen) alo
 
 Include [price evidence levels](docs/ARCHITECTURE.md#price-evidence-levels) in both editions. Verify the first reports against the underlying item IDs. Audit singletons, missing payments and EU fallback frequency. Keep the existing paid benchmarks and deal alert policy unchanged.
 
-Build current references by exact SKU across PC parts before activating deal scores. Run local searches first. Keep a coverage log even for empty results. Extend the initial marketplace reference to additional EU origins, new stock and missing categories including cases and fans. Verify transaction origin, documentation and condition before admission. Test out-of-sample errors by origin and condition against later Slovenian sales. Keep foreign prices out of domestic selling-time estimates.
+Build current references by exact SKU across PC parts before activating deal scores. Run local searches first. Keep a coverage log even for empty results. Extend the initial marketplace reference to Croatia first, then additional EU origins, new stock and missing categories including cases and fans. Verify transaction origin, documentation and condition before admission. Test out-of-sample errors by origin and condition against later Slovenian sales. Keep foreign prices out of domestic selling-time estimates.
 
 ## Local evidence pilot
 
