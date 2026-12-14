@@ -34,3 +34,5 @@ Offline CSV audit verified with Python 3.12. Five tests passed covering duplicat
 2026-12-14 · Added offline ordinal price evidence levels for components and desktops, with Slovenian priority within each evidence type. Separate ranges for asks and actual payments. Synthetic tests cover precedence, repeats, invalid evidence and cutoffs. No predictive calibration or change to deal ranking.
 
 2026-12-14 · Added a batch screen for complete PC asks versus separate matched payments. Domestic and proxy scenarios, lower-quartile stress, unknown costs and duplicate acquisition tests included. The offline tool expects reviewed inputs. Direct marketplace ingestion and realized returns remain unverified.
+
+2026-12-14 · Expanded scheduled generic and category discovery for desktops and parts. Added offline revision and evidence hints for descriptions, tags, specifications and reviewed photos. Synthetic tests include inaccessible photos, screenshot-only hints and revised exclusions. Independent recall measurement remains pending.
