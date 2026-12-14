@@ -134,3 +134,6 @@ Owner clarification: for initial desktop/bundle screening, prioritize exact CPU 
 
 
 RAM specification references must separate DDR4 and DDR5 (and other generations) at every capacity, condition and market. Unknown generation remains unpriced unless independently resolved; retain the candidate. All component values, including provisional supporting averages, must derive from dated reviewed Scanner A market evidence. No hardcoded price defaults, predetermined fallback amounts, capacity-based price multipliers or illustrative example prices in operational valuation. Missing evidence is unknown, not zero.
+
+
+Use the shared price-free hardware catalog in data/hardware_catalog.json and recognition.py for typed model/specification candidates. Extend reviewed catalog rows and source provenance, not per-marketplace model regex lists; generated normalized aliases are lookup hints. Preserve model suffixes, reference VRAM alternatives, source spans, competing claims and unknowns. Catalog identity is not proof of actual installed hardware, included quantity, condition, exact resale SKU or value. Do not select ambiguous VRAM, interpret unbound wattage as PSU, or pool DDR generations. Continue the existing reviewed evidence gates.
