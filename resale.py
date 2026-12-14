@@ -15,6 +15,39 @@ STATES = {"new_sealed", "new_open", "used_working", "refurbished", "faulty"}
 FLAGS = {"yes", "no", "unknown"}
 
 
+def cohort(r):
+    if any(not r[k].strip() for k in MATCH):
+        raise ValueError("Missing match field")
+    if r["condition"] not in STATES or r["sku"] == "unknown":
+        raise ValueError("Unresolved component")
+    if r["basis"] not in {"item", "delivered"} or r["seller"] not in {"private", "business", "unknown"}:
+        raise ValueError("Invalid price basis or seller")
+    if any(r[k] not in FLAGS for k in ("box", "receipt", "transfer")):
+        raise ValueError("Invalid evidence flag")
+    if r["warranty"] not in {"confirmed", "claimed", "expired", "none", "unknown"}:
+        raise ValueError("Invalid warranty")
+    months = r["months_left"]
+    if months != "unknown" and (not months.isdecimal() or r["warranty"] not in {"confirmed", "claimed"}):
+        raise ValueError("Invalid remaining term")
+    if r["transfer"] == "yes" and r["warranty"] != "confirmed":
+        raise ValueError("Unverified transfer")
+    return tuple(r[k] for k in MATCH)
+
+
+def spread(values):
+    """Inclusive linear quartiles for paid prices, never a forecast interval."""
+    data = sorted(values)
+    if len(data) < 2:
+        return {"p25_eur": None, "p75_eur": None}
+
+    def percentile(q):
+        i, rem = divmod((len(data) - 1) * q, 4)
+        value = data[i] + (data[i+1] - data[i]) * rem / 4
+        return str(value.quantize(Decimal(".01")))
+
+    return {"p25_eur": percentile(1), "p75_eur": percentile(3)}
+
+
 def summarize(rows, start, end):
     """Inclusive UTC dates. A missing population yields no reference."""
     if start > end:
@@ -32,23 +65,10 @@ def summarize(rows, start, end):
             raise ValueError("Invalid observation time")
         if not start <= sold <= stamp.date() <= end or r["origin"] not in EU:
             continue
-        if r["condition"] not in STATES or r["sku"] == "unknown":
-            raise ValueError("Unresolved component")
-        if r["basis"] not in {"item", "delivered"} or r["seller"] not in {"private", "business", "unknown"}:
-            raise ValueError("Invalid price basis or seller")
-        if any(r[k] not in FLAGS for k in ("box", "receipt", "transfer")):
-            raise ValueError("Invalid evidence flag")
-        if r["warranty"] not in {"confirmed", "claimed", "expired", "none", "unknown"}:
-            raise ValueError("Invalid warranty")
-        months = r["months_left"]
-        if months != "unknown" and (not months.isdecimal() or r["warranty"] not in {"confirmed", "claimed"}):
-            raise ValueError("Invalid remaining term")
-        if r["transfer"] == "yes" and r["warranty"] != "confirmed":
-            raise ValueError("Unverified transfer")
+        key = cohort(r)
         amount = Decimal(r["paid_eur"])
         if not amount.is_finite() or amount <= 0 or amount != amount.quantize(Decimal(".01")):
             raise ValueError("Invalid sale price")
-        key = tuple(r[k] for k in MATCH)
         identity = key, r["origin"], sold, amount
         sid = r["sale_id"]
         if seen.setdefault(sid, identity) != identity:
@@ -61,7 +81,7 @@ def summarize(rows, start, end):
         sample = {sid: value for c in selected for sid, value in countries[c].items()}
         result.append(dict(zip(MATCH, key), source="SI" if "SI" in countries else "EU_proxy",
                            median_eur=str(median(sample.values())), n=len(sample),
-                           sales=sorted(sample), by_country={
+                           sales=sorted(sample), **spread(sample.values()), by_country={
                                c: {"n": len(values), "median_eur": str(median(values.values()))}
                                for c, values in sorted(countries.items())}))
     return result

@@ -80,3 +80,5 @@ File market reports, actual listing observations and scan logs in the private Gs
 Keep direct listing links and the full review index accessible when limiting alerts. Count one acquisition once across alternative resale routes. Record notification and manual review separately.
 
 Use matched completed component sales for resale references. Prefer Slovenian transactions. Label any fallback based on other EU sales. Preserve condition, documentation and warranty evidence independently.
+
+Prioritize evidence of realized price over timing precision. Count negotiated outcomes at the actual paid amount. Label rough time estimates. Preserve initial series anchors and unresolved cases in weekly reporting.

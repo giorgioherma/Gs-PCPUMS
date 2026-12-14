@@ -30,3 +30,25 @@ sale_id,status,kind,origin,sold,observed_utc,url,proof,paid_eur,sku,condition,wa
 - Admit only verified_sale component rows. Use a reconciled transaction ID, two-letter EU origin, ISO sale date, UTC observation timestamp ending in Z, source URL, opaque proof reference and positive EUR amount. The operator verifies evidence. Keep private records outside this repository.
 - Use an exact SKU including variant. Conditions are new_sealed, new_open, used_working, refurbished or faulty. Record warranty as confirmed, claimed, expired, none or unknown. Use whole months remaining or unknown. Use yes, no or unknown for verified transfer, original box and original receipt availability. A claim alone cannot confirm transfer.
 - Normalize accessories to a consistent description, seller to private, business or unknown, and basis to item or delivered. Only compare like bases. Report unknown evidence as unknown. Do not use the test fixture or marketplace summary tables as sales exports.
+
+## Price tracking
+
+Use reconciled exports, never raw hourly duplicates. See [methods](docs/ARCHITECTURE.md#price-realization-and-time). Example arguments below are illustrative.
+
+```sh
+python3 tracking.py compare original.csv previous.csv current.csv
+python3 tracking.py sales sales.csv 2026-12-14 2026-12-21
+python3 tracking.py value lifecycle.csv 300 2027-01-11T00:00:00Z
+python3 tracking.py speed episodes.csv 2026-12-14T00:00:00Z 2027-01-11T00:00:00Z 300
+```
+
+- compare uses one HWIndex category per file from the same series. Fields are source_url, group, scope, count_check and median_eur_30d. Only platform_context_only rows marked ok are comparable. Supply the original, previous and current reference snapshots in order.
+- sales uses the sales export above with first and reporting Mondays. Use globally reconciled sale IDs. Report gaps and late confirmations separately. No current rows means no current comparison.
+- value uses a predefined launch cohort through the UTC cutoff. The number is the minimum gross amount in EUR. Use one latest known outcome per item at that cutoff, even after repricing. Use the original ask. Exact durations are optional.
+- speed uses the same columns for first-price episodes, ending at first repricing, withdrawal or verified sale. Supply UTC launch start and cutoff. Optional final target defaults to original ask. Last active means the last confirmed activity at that initial ask. Omit unknown posting times. Unknown event time requires unresolved status for timing. No future information or invented dates.
+
+```csv
+item,kind,origin,sku,condition,warranty,months_left,transfer,box,receipt,accessories,seller,basis,ask_eur,posted_utc,last_active_utc,event_utc,observed_utc,status,paid_eur,proof,url
+```
+
+Use component and SI, the match fields above and a stable physical item ID. Status is listed, unresolved, repriced, withdrawn or verified_sale. Only a verified sale has a paid amount. Keep evidence for confirmed events. Use UTC timestamps ending in Z. Preserve links to the original observations outside these derived exports.

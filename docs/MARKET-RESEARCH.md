@@ -29,3 +29,7 @@ Observe Slovenian exits independently of foreign purchase opportunities. Multipl
 ## Completed component sales
 
 [Initial private register](https://github.com/giorgioherma/Gs-PCPUMS-Data/tree/main/valuations/2026/12/14) contains reference tables, local evidence limits and title-level condition examples. [HWIndex methodology](https://hwindex.de/methodik.html) distinguishes auction and fixed-price records from hidden negotiated prices. Its German platform groups do not certify individual dispatch country, warranty or homogeneous condition. Capture collection dates and measurement windows. Keep posted prices separate even when an ad is marked sold.
+
+## Ongoing sales
+
+[Private baseline and evidence log](https://github.com/giorgioherma/Gs-PCPUMS-Data/blob/main/sales/README.md) defines matched weekly comparisons. Collection includes ordinary unsold items. Distinguish reliable price observations from timing guesses. Keep platform-only sales benchmarks separate from confirmed domestic and EU amounts. A missing local sample cannot establish weak demand.
