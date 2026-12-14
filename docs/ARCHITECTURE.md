@@ -69,3 +69,9 @@ For each candidate, show the standalone part alongside each feasible tested PC c
 Show two comparisons. First show the part and the PC as individual transactions. Then compare the PC with separate sales of the candidate and all existing inventory it would consume. Subtract the separate-sale portfolio's expected net profit from the PC's expected net profit to isolate the gain from assembly. Include purchases needed only for assembly on the PC side only. Never deduct forgone proceeds again. Track separate payouts over time, since the first component sale may recover only part of the capital.
 
 Keep forecasts separate from verified outcomes. Show the faster route, higher expected profit and capital requirements independently. Where they conflict, surface the trade-off without inventing a preference or assuming immediate reinvestment.
+
+## Complete-PC flagship watchlist
+
+The acquisition unit is one complete desktop including the named GPU. Standalone GPU offers and sales serve only as comparables for this watchlist. Keep whole-system cost once. The historical benchmark gap is PC ask minus the dated GPU reference. It does not represent profit or a guaranteed GPU sale.
+
+For a real break-even calculation, required net proceeds from the rest of the PC equal landed system cost plus shared preparation costs minus expected net GPU receipts. Keep the signed result. Deduct selling costs, taxes, testing, return exposure and other costs exactly once. Compare remaining parts sold separately against keeping the remainder together, accounting for a replacement graphics card if necessary. Track time to GPU payout and full cash recovery independently.
