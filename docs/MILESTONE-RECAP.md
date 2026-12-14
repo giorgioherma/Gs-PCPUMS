@@ -89,3 +89,6 @@ Offline CSV audit verified with Python 3.12. Five tests passed covering duplicat
 
 
 2026-12-14 · Owner clarified tiered recognition: exact CPU/GPU models first, RAM capacity and PSU wattage as supporting specifications; market-derived specification-group estimates labelled manual review, no exact supporting SKU gate. Documented separate provisional and exact valuation layers; no estimator code, test run, new reference prices, source access or scheduler change.
+
+
+2026-12-14 · Owner explicitly required separate DDR4/DDR5 RAM valuation series and exclusively market-derived supporting values, with no hardcoded examples/default prices. Clarified implementation acceptance tests and scanner specifications; no price research, executable changes, tests or scheduling changes in this checkpoint.
