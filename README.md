@@ -142,3 +142,12 @@ Market input: UTC cutoff (Z), inclusive start date, archive_revision, coverage l
 Opportunity input: cutoff, archive_revision, valuation_revision (the emitted digest), observations (reviewed acquisition lifecycle events), candidates (one per canonical item). Optional snapshot uses discovery.py's redacted fields; optional risk uses risk.py's reviewed checks. Routes are reviewed component, complete_pc, partout or assembly strategies, each with review_proof, units as in exits.py, and destination_terms. Assembly additionally requires explicit outlay_eur including other inputs; the code does not plan or validate builds or manage inventory. For other routes the purchase ask is used once. Confirmed direct resale unit must match the acquisition cohort when one is supplied. The consumer verifies the revision and recomputes references, excludes the acquisition and known aliases from comparables, reports reference/acquisition age, destination costs, conditional net and ROI where supported. No live availability assurance, automatic alert or purchase. Missing/incomplete evidence stays reviewable; unavailable/conflicting acquisition checks cannot produce a positive acquisition screen.
 
 The existing human-facing ledger and platform tables remain separate; this is the machine-readable offline valuation handoff, not automatic ledger publication. Supply counts are reviewed sample counts, not a population estimate. All new tests use synthetic records; archived seed replay is separately documented.
+
+
+## Scanner operating instructions
+
+- [Scanner A — Market Intelligence](docs/scanners/MARKET-INTELLIGENCE.md)
+- [Scanner B — Opportunity Detection](docs/scanners/OPPORTUNITY.md)
+- [Marketplace qualification and scope trial](docs/scanners/SOURCE-TRIAL.md)
+
+Source assignments are pending individual trials; offline workflows remain unchanged and live integration is deferred.
