@@ -71,3 +71,6 @@ Offline CSV audit verified with Python 3.12. Five tests passed covering duplicat
 
 
 2026-12-14 · Owner selected Slovenian marketplace roster: Bolha, Vinted and Facebook Marketplace, intended for both scanner workflows pending capability/permission verification. Preliminary public index check recorded privately at e518e402c10a70dab18fe34ad6644460075ab700 (six listing examples, two sold markers, no confirmed payments, no live gallery or follow-up checks; Facebook help blocked). No source integration, code, tests, schedule or valuation changes. Slo-Tech retained as supplementary historical evidence; other country assignments pending.
+
+
+2026-12-14 · Expanded intended source roster per owner request: Croatia (Njuškalo, Facebook Marketplace plus Bug.hr, Aukcije.hr and Index Oglasi), eBay and regional EU sources. Preliminary public category/homepage and help research archived at 8aee201c0f741c3272520f003a854fd0820030ea. No full source trials, live integration, final-price verification, new eligible valuations, executable/test or schedule change. Non-EU markets deferred for separate scope/import-cost assessment.
