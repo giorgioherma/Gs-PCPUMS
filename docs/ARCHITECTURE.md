@@ -155,3 +155,19 @@ The optional speed mode measures reaching the target before a price revision or 
 ### Fixed comparisons
 
 Use initial, prior and current snapshots with identical source definitions. Compare gross values by subtraction and divide the signed difference by the reference for percentage change. Do not infer price movement from a missing period, a source switch, a disputed aggregate or a first observation. Direct transaction summaries use first eligible matched week, separate local and fallback series, and split EU comparisons on origin set. Changes in country weights can still affect pooled values. Keep each country's series separately by running the same export per origin. The weekly sales view includes evidence known by that week-end. Retain late confirmations in a separate reconciliation, never backfill a forecast input.
+
+## Price evidence levels
+
+Version 1 ranks the strongest available evidence per exact matched cohort and window. Levels are ordinal. Never add, average or multiply them by prices. Keep seller class, delivered versus item basis, condition, variant and configuration separate.
+
+| Level | Strongest evidence | Interpretation |
+|---|---|---|
+| 4 | Verified SI payment | Local paid reference |
+| 3 | Verified payment elsewhere in EU | EU_proxy, domestic paid value unknown |
+| 2 | Checked SI ask | Domestic advertised range only |
+| 1 | Checked ask elsewhere in EU | Foreign advertised range only |
+| 0 | No qualifying price | No supported figure |
+
+Show each country's ask and paid distributions independently, including lower levels even when stronger observations exist. Pool other EU payments only as a labelled comparison. Use the actual negotiated amount. A sold marker without a payment can support status only. Keep platform aggregates separate. Retain the latest successful observation per unit in the window. An in-window payment supersedes its earlier ask in this view. A past sale discovered late is reconciled separately. Keep launch asks for negotiation analysis in the lifecycle history. A failed fetch contributes no price and cannot establish availability.
+
+Report the strongest sample count, dates, matched attributes, observed minimum and maximum, median and quartiles. Flag singletons as provisional. An empty input yields no groups. For tracked targets absent from results show level 0 and coverage separately. Levels measure evidence type alone. They do not measure confidence, chance of sale, profit, market demand or alert eligibility. Validate against later independent payments before considering predictive weights.
