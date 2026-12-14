@@ -1,3 +1,21 @@
+# Active assignment — approximate sale evidence
+
+Owner decision: use approximate evidence of sales commercially, not require verified settlement for every usable price. Explicit sold searches are a primary Scanner A task; track advertisement lifetime and early removal to estimate otherwise unresolved outcomes. Verified payments remain distinct and strongest price evidence; reported sold markers outrank indirect predictions. Use approximate prices in a separate, labelled provisional valuation and opportunity review path, not as paid amounts. Preserve country, exact reviewed cohort, condition, basis, canonical identity, cache chronology, relists and contradictory outcomes.
+
+| Workstream | Owner | Deliverable |
+| --- | --- | --- |
+| A — implementation | Primary agent | Extend existing lifecycle/sold_prices/scanner reporting and triage with removal inference, separate ranked proxy price series and weighted provisional valuation. Test real scanner integration, replay and backward compatibility. Own shared engine/doc edits. |
+| B2 — new parallel assignment | Parallel research agent | Research marketplace-specific ad lifetimes, renewal/repost/expiry/removal/reservation semantics, explicit sold search strategies; collect matched ordinary cohort follow-ups and targeted sold outcomes with chronological evidence; publish dated source policy matrix, reviewed lifecycle-ready inputs, counterexamples and calibration holdout. No engine/scheduler edits. |
+| C — operations | Operations & Scheduler | Existing jobs unchanged until coordinated integration. |
+
+B2 instructions: prioritize Bolha and Njuškalo, then Willhaben, Kleinanzeigen, Subito and Bazoš; eBay/Tradera sale evidence independently. Use public permitted access only. Reuse 29 frozen ordinary candidates and 168-record final discovery index; don't replace selected candidates or reinitialize. Distinguish original publication/renewal, expected expiry versus observed dates, first/last active, first confirmed removal, reservation, price changes, relist/withdrawal/moderation, failed retrieval and cache age. Never treat missing page or failed request as an observed removal without evidence. Search explicit sold labels independently and keep targeted outcomes outside ordinary denominators. For each usable early removal provide last active price, reviewed current-cycle expiry with provenance, source-observed time or explicitly verified fresh direct observation, evidence of removal and supporting clues. Record actual positive and negative outcomes; test whether signals distinguish reported sold from confirmed expiry/withdrawal/relist. Do not assign arbitrary probabilities, publish invented prices, or wait for complete market coverage. Deliver bounded source matrix, dated private evidence/selection files, validation counts and handoff, with commit links. A owns admission, weighting and integration; do not edit shared engine or CURRENT-TASK.md. Preserve previous final baseline and guarded publication.
+
+Primary implementation acceptance: separate confirmed/explicit/strong/moderate/weak evidence; no payment inferred; use only positive sale-associated estimates in a combined provisional price series, keep weak natural-expiry/unexplained disappearance as context. Initial ordinal relative weights 4/3/2 are uncalibrated heuristic weights, not probabilities; verified payments retain independent precedence. No invented price discounts. Same item counts once, exact country/cohort and condition preserved. Retain prior confirmed economics; expose provisional opportunity signals independently and prevent premature deferral when evidence suggests value. Legacy snapshots remain readable. Test expiry, early removal, reservation, price cut, unknown cache age, failed retrieval, relist, conflicting aliases, missing price, mixed condition/country, self-reference and repeat replay. No financial or notification threshold change.
+
+Prior completed workstreams/checkpoints remain below. A reconciles this section after implementation; B2 publishes only private research artifacts.
+
+---
+
 # Active handoff — 14 December 2026
 
 This section is the current execution queue; the historical checkpoints below provide evidence, not competing priorities. Re-read the latest engine and private-data heads before resuming. Owner assigned a parallel agent and requested a clean handoff.
