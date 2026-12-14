@@ -28,3 +28,5 @@ Offline CSV audit verified with Python 3.12. Five tests passed covering duplicat
 2026-12-14 · Added the offline Slovenian-first component sales median and matched EU fallback. Filed a separate private marketplace snapshot. No automatic transaction verification, complete local coverage, new-stock price feed or live scoring yet.
 
 2026-12-14 · Pinned initial platform references and configured hourly sale checks and weekly price comparisons. Added offline target-payment bounds, paid quartiles and optional follow-up by horizon. No calibrated Slovenian probabilities or verified first weekly execution yet.
+
+2026-12-14 · Updated the existing report schedule to Monday and Thursday at 16:00 Europe/Ljubljana. Defined comparable partial weeks, ordinary listing follow-up and a four-week evidence audit. Hourly monitoring unchanged. First delivery of each edition and cross-week reconciliation await verification. No scoring activated.
