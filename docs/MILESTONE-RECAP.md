@@ -4,3 +4,5 @@
 Offline CSV audit verified with Python 3.12. Five tests passed covering duplicate sightings, ambiguous exits, evidence requirements, conflicts and price changes. Four example asks, zero verified sales. No marketplace automation or financial actions.
 
 2026-12-14 · Second public review covered nine Slovenian listing URLs, including four same-day rechecks. One explicit expiry retained a checkout amount and one retailer listing had conflicting brand metadata. Zero verified transaction amounts. Specified separate facts and forecast reports and a provisional strength index. Neither the schedule nor scoring is running. No automated source access established.
+
+2026-12-14 · Defined two geographic research areas, Slovenia and other EU countries, each with facts and forecasts. Cross-border sourcing for Slovenian resale is hypothesis H1. No foreign price sample, landed-cost advantage or realized return established in this design update.
