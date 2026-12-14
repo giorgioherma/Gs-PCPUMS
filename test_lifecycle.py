@@ -23,6 +23,7 @@ class Lifecycle(unittest.TestCase):
         state = r["items"][0]["sources"][0]
         self.assertEqual(state["last_success"], cut)
         self.assertEqual(state["last_attempt_status"], "fetch_failed")
+        self.assertTrue(r["items"][0]["failed_refresh"])
         self.assertEqual([x["ask_eur"] for x in state["ask_history"]], ["400", "350"])
         self.assertEqual(r["followups"][0]["reason"], "fetch_failed")
 
@@ -81,6 +82,6 @@ class Lifecycle(unittest.TestCase):
     def test_no_invented_payments(self):
         for patch in (dict(status="fetch_failed"), dict(paid_eur="50"),
                       dict(status="verified_sale", ask_eur="", paid_eur="50"),
-                      dict(status="active", ask_eur="0")):
+                      dict(status="active", ask_eur="0"), dict(ask_eur=0)):
             with self.assertRaises(ValueError):
                 replay([dict(BASE, **patch)], CUTOFF)
