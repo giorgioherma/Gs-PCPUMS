@@ -11,7 +11,7 @@ CUTOFF = utc("2026-12-14T23:59Z")
 
 
 def event(hour, **patch):
-    return dict(BASE, observed_utc=f"2026-12-14T{hour:02}:00Z", **{}) | patch
+    return dict(BASE, observed_utc=f"2026-12-14T{hour:02}:00Z") | patch
 
 
 class Lifecycle(unittest.TestCase):
@@ -66,6 +66,17 @@ class Lifecycle(unittest.TestCase):
         r = replay([failed, BASE], CUTOFF)
         self.assertEqual(r["followups"][0]["item"], BASE["item"])
         self.assertIsNone(r["items"][0]["sources"][0]["last_success"])
+
+    def test_price_unknown_and_sale_date_refined(self):
+        no_ask = event(11, ask_eur="")
+        r = replay([BASE, no_ask], CUTOFF)
+        self.assertEqual(len(r["items"][0]["sources"][0]["ask_history"]), 1)
+        self.assertEqual(r["items"][0]["sources"][0]["last_success"], no_ask)
+        paid = event(12, status="verified_sale", ask_eur="", paid_eur="320",
+                     proof="fixture-paid")
+        dated = dict(paid, observed_utc="2026-12-14T13:00Z", sold="2026-12-14")
+        r = replay([BASE, paid, dated], CUTOFF)
+        self.assertEqual(r["items"][0]["verified_payment"], dated)
 
     def test_no_invented_payments(self):
         for patch in (dict(status="fetch_failed"), dict(paid_eur="50"),
