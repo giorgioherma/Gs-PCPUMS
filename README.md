@@ -193,3 +193,6 @@ The Opportunity Scanner's [regional roster](docs/scanners/SOURCE-ROSTER.md) is a
 ### Supporting component context
 
 Optional market input supporting_annotations bind item, sku, observed_utc, specification and proof to existing admitted standalone price evidence. supporting_values.py publishes reproducible medians/ranges by RAM generation/capacity/brand and optional kit/form factor, PSU wattage/quality, case/cooler type, country, condition and price basis; paid/ask separate. Optional supporting_spec on unconfirmed component or part-out units provides manual-review context only; no assumed inclusion, exact price, net or fixed discount. History retains that context. CI 125/125 (49392463412). Actual annotated data and automatic reviewed-input generation pending.
+
+
+Group-only supporting price evidence may be admitted without an exact SKU via reviewed standalone event.supporting_group={specification,condition,basis,proof}, subject to the existing market selection/lifecycle gates. The separate supporting_group_rows are not exact valuation_rows; reference recomputation and self-exclusion cover both supporting populations. Full CI 130/130 (49395770170). Actual market pilot remains research-only; no production price data admitted.
