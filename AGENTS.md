@@ -1,6 +1,6 @@
 # European Used PC Hardware Scanner
 
-Find undervalued European hardware for profitable resale in Slovenia. Independently evaluate component resale, assembling PCs and dismantling purchased systems. Optimize sustainable risk-adjusted net profit, capital efficiency and turnover.
+Find undervalued European hardware for profitable resale in Slovenia or another feasible European resale market. Independently evaluate component resale, assembling PCs and dismantling purchased systems. Optimize sustainable risk-adjusted net profit, capital efficiency and turnover.
 
 ## 1. Mandatory project rules
 
@@ -82,3 +82,5 @@ Keep direct listing links and the full review index accessible when limiting ale
 Use matched completed component sales for resale references. Prefer Slovenian transactions. When local evidence is absent or thin, research Croatia first as the owner-selected regional comparator; use matched Croatian payments before other EU payments if no Slovenian payment exists. Label all foreign fallback evidence and keep local and foreign samples separate. Market similarity remains a hypothesis. Report the separate ordinal resale-reference relevance v1 (0–6), preferring Croatia within each foreign evidence type. Do not equate this relevance with measured accuracy, probability, commercial ranking or a percentage. Preserve condition, documentation and warranty evidence independently.
 
 Prioritize evidence of realized price over timing precision. Count negotiated outcomes at the actual paid amount. Label rough time estimates. Preserve initial series anchors and unresolved cases in weekly reporting.
+
+Owner clarification: Slovenian and Croatian reference relevance estimates Slovenian resale value only. Never penalize or exclude a viable EU destination merely for being foreign. Missing observed sales alone is neutral: retain the lead, report supply, observed sales, listing persistence/reductions and coverage gaps, and let the owner interpret them. Abundant comparable stock with no observed sales under adequate follow-up is a warning for manual review, not automatic rejection. Do not equate missing evidence with zero demand.
