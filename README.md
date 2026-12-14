@@ -196,3 +196,8 @@ Optional market input supporting_annotations bind item, sku, observed_utc, speci
 
 
 Group-only supporting price evidence may be admitted without an exact SKU via reviewed standalone event.supporting_group={specification,condition,basis,proof}, subject to the existing market selection/lifecycle gates. The separate supporting_group_rows are not exact valuation_rows; reference recomputation and self-exclusion cover both supporting populations. Full CI 130/130 (49395770170). Actual market pilot remains research-only; no production price data admitted.
+
+
+### Incremental discovery index
+
+`python discovery_index.py initialize discovery-baseline-seed.json` emits a new pending index; seed optional. `python discovery_index.py advance index.json reviewed-batch.json` emits staged `{index,counts,pending,scope_checkpoint}`. Batch fields: base_revision, cutoff, scope={source,query,category,filters,sort}, status (complete/partial/failed), proof, observations, optional cursor and evaluations. Observations require public redacted URL, retrieved_utc and evidence; optional genuinely dated observed_utc, observed provider metadata ID with proof and material fields. Never restamp stale page data as current. Evaluations bind key/material_revision/state/proof and valuation_revision if evaluated. Counts are observation-level, not marketplace coverage. Save staged index only with expected prior revision; no automatic publication or collection. Full CI 138/138 (49403012752). Actual private seed initialization and core baseline expansion still pending.
