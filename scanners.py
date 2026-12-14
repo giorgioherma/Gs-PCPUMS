@@ -164,7 +164,7 @@ def market(document):
                                    {(r['kind'], *cohort(r)): r for r in references})
     tracked_sales = sale_outcomes(state, selected)
     result = dict(schema=SCHEMA, cutoff=document['cutoff'], start=document['start'],
-                  resale_estimates=estimates, resale_reporting=market_views(references, estimates),
+                  resale_estimates=estimates, resale_reporting_version=2,
                   risk_summary=risk_summary,
                   archive_revision=archive_revision, coverage=coverage, selections=admissions,
                   gaps=gaps, aliases=aliases, ordinary_rows=ordinary, valuation_rows=rows,
@@ -173,6 +173,7 @@ def market(document):
                   followups=state['followups'], sale_tracking=tracked_sales,
                   sold_associated=sold_prices(state, selected, start, cutoff, aliases, admissions,
                                               tracked_sales['items']))
+    result['resale_reporting'] = market_views(references, estimates, result['sold_associated'])
     risk_summary['flagged_sold_associated_items'] = sorted(
         set(risk_summary['flagged_items']) & {r['item'] for r in result['sold_associated']['rows']})
     if 'supporting_annotations' in document or group_rows:
@@ -197,10 +198,14 @@ def verify(snapshot):
                                                      utc(body['cutoff']), body['aliases'], body['selections'],
                                                      body['sale_tracking']['items']):
             raise ValueError('Sold-associated references do not reproduce')
-    if 'resale_estimates' in body or 'resale_reporting' in body:
+    if any(k in body for k in ('resale_estimates', 'resale_reporting', 'resale_reporting_version')):
         estimates = validate_estimates(body['resale_estimates'],
                                        {(r['kind'], *cohort(r)): r for r in body['references']})
-        if estimates != body['resale_estimates'] or market_views(body['references'], estimates) != body['resale_reporting']:
+        version = body.get('resale_reporting_version', 1)
+        if type(version) is not int or version not in {1, 2} or (version == 2 and 'sold_associated' not in body):
+            raise ValueError('Invalid resale reporting version')
+        proxies = body['sold_associated'] if version == 2 else None
+        if estimates != body['resale_estimates'] or market_views(body['references'], estimates, proxies) != body['resale_reporting']:
             raise ValueError('Resale reporting does not reproduce')
     if any(k in body for k in ('supporting_annotations', 'supporting_references', 'supporting_group_rows')):
         groups = body.get('supporting_group_rows', [])

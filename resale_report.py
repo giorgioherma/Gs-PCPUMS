@@ -55,7 +55,7 @@ def observed(stats):
                 evidence_ids=stats['ids'])
 
 
-def resale_view(reference, estimates=()):
+def resale_view(reference, estimates=(), sold_by_country=None):
     """HR supports SI separately and may also be a direct EU destination."""
     countries = reference.get('by_country', {})
     k = key(reference)
@@ -65,19 +65,49 @@ def resale_view(reference, estimates=()):
         admitted_ids = price_ids(reference, country)
         forecasts = [e for e in estimates if key(e) == k and e['country'] == country
                      and set(e['evidence_ids']) <= admitted_ids]
-        return dict(country=country, paid=observed(data.get('paid')), asks=observed(data.get('ask')),
-                    activity=reference.get('market_activity', {}).get(country),
-                    price_time_estimates=forecasts, timing_status='reviewed_estimate' if any(
-                        e['days'] is not None for e in forecasts) else 'unknown')
+        result = dict(country=country, paid=observed(data.get('paid')))
+        if sold_by_country is not None:
+            series = sold_by_country.get(country, {})
+            result['price_evidence_order'] = ['paid', 'pre_marker_ask',
+                                              'marker_displayed_ask', 'asks']
+            proxies = {}
+            for name in ('pre_marker_ask', 'marker_displayed_ask'):
+                stats = series.get(name)
+                proxies[name] = dict(observed(stats),
+                                     price_type='historical_ask_not_payment',
+                                     first_marker_observed_utc=stats['first_marker_observed_utc'] if stats else None,
+                                     last_marker_observed_utc=stats['last_marker_observed_utc'] if stats else None)
+            result['sold_associated_asks'] = proxies
+            result['unique_sold_proxy_items'] = len({item for s in series.values() for item in s['ids']})
+        result.update(asks=observed(data.get('ask')),
+                      activity=reference.get('market_activity', {}).get(country),
+                      price_time_estimates=forecasts, timing_status='reviewed_estimate' if any(
+                          e['days'] is not None for e in forecasts) else 'unknown')
+        return result
 
     return dict(slovenian_market=dict(SI=country_view('SI'), HR_comparator=country_view('HR'),
                                       pooled=False),
-                eu_resale={c: country_view(c) for c in sorted(countries) if c != 'SI'})
+                eu_resale={c: country_view(c) for c in
+                           sorted(set(countries) | set(sold_by_country or {})) if c != 'SI'})
 
 
-def market_views(references, estimates):
-    return [dict(zip(('kind', *MATCH), key(ref)), **resale_view(ref, estimates))
-            for ref in references]
+def market_views(references, estimates, sold_associated=None):
+    """Report exact matched paid and ask proxies; never add proxies to references.
+
+    None preserves the v1 view for verification of archived snapshots.
+    """
+    if sold_associated is None:
+        return [dict(zip(('kind', *MATCH), key(ref)), **resale_view(ref, estimates))
+                for ref in references]
+    index = {key(ref): ref for ref in references}
+    proxies = {}
+    for series in sold_associated['series']:
+        k = key(series)
+        index.setdefault(k, dict(zip(('kind', *MATCH), k)))
+        proxies.setdefault(k, {}).setdefault(series['origin'], {})[series['series']] = series
+    return [dict(zip(('kind', *MATCH), k),
+                 **resale_view(index[k], estimates, proxies.get(k, {})))
+            for k in sorted(index)]
 
 
 def route_view(units, index, destinations, estimates, outlay):
