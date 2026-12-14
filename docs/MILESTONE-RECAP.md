@@ -77,3 +77,6 @@ Offline CSV audit verified with Python 3.12. Five tests passed covering duplicat
 
 
 2026-12-14 · Owner confirmed the regional marketplace roster is a core search set rather than a limit on Opportunity Scanner discovery. Added open-source discovery lane, one-off reviewed off-roster leads, original-offer verification, source-specific coverage and independent recurring-source qualification. Existing valuation, fraud-risk, geography, financial and scheduling rules unchanged. Documentation only; no new marketplace search, code, tests, live integration or verified opportunities in this checkpoint.
+
+
+2026-12-14 · Added standalone opportunity history postprocessor and initialized empty private ledger at d134e9a8b87f585f543dae37db3c4b47da891219. Seven targeted local synthetic tests passed with hash-matched resale.py; new module and tests hash-verified on staging. No historical prices invented, full regression suite not rerun, no live pipeline/persistence, new source observations, measured resale speed, ranking or schedule changes.
