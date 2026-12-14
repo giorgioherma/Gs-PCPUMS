@@ -1,3 +1,23 @@
+# Active handoff — 14 December 2026
+
+This section is the current execution queue; the historical checkpoints below provide evidence, not competing priorities. Re-read the latest engine and private-data heads before resuming. Owner assigned a parallel agent and requested a clean handoff.
+
+| Workstream | Owner | Current responsibility / completion boundary |
+| --- | --- | --- |
+| A — primary integration | Primary agent | Consume the existing verified sold-associated projection in the human-facing market view/ledger without changing paid references, forecasts, rankings or opportunity thresholds. Then connect reviewed discovery revisions to recognition/triage, and implement guarded publication/last-valid recovery using existing infrastructure. Coordinate full regression and actual archive replay before integration. |
+| B — parallel research | Parallel agent | Expand the existing private discovery index (not reinitialize); add representative inexpensive, midrange and premium complete PCs and parts; inspect accessible descriptions/specifications/images, preserve unknowns; independent prospective ordinary follow-up cohorts and targeted sale-marker research; finish source coverage/status/settlement capability matrices; verify ingestion, dedup and checkpoints; publish dated evidence and handoff. No valuation-module, scheduler or primary integration edits. |
+| C — operations | Operations & Scheduler | Existing hourly discovery and Monday/Thursday 16:00 reports remain unchanged during modular work. Verify first actual scheduled filing and delivery during coordinated integration. |
+
+Parallel completion is a bounded, usable evidence contribution, not comprehensive European coverage or guaranteed settlement prices. Explicitly record partial/blocked access, cache ambiguity, image coverage and missing payments; continue permitted accessible research. Never infer payment from a sold label. Ordinary samples must be selected prospectively, separately from deal-selected or targeted sold observations.
+
+Starting verified engine checkpoint: c6d236ed0f33c293634ecea995342c328313202a, full CI 49408610819 (148/148), frozen private replay 49408669549 (25 observations / 17 items / six explicit markers, zero admitted proxy rows and zero verified payments). Latest engine head inspected before this handoff: 9a96b95a1a6e482fba980bcf62f296b36ef67b90. Historical initial index: 112 pending records, 110 stable IDs, 13 scopes (12 partial, one failed); do not assume these remain the latest counts while B is active.
+
+**Integration sequence:** B publishes its actual private data revision, source/provenance matrix, sample/selection records, measured recognition evidence, targeted test results and outstanding gaps. A independently reads back the new data head, replays the combined evidence and index with pinned engine, validates identity, chronology, admission, conflicts and unchanged economic outputs, then runs the full regression suite. A owns reconciliation of this shared execution queue; B may append dated research/checkpoint details in its own artifact and report commit links. Never overwrite another agent's newer changes; re-read and reconcile on conflict. No workflow/scheduler changes, fabricated prices, or automatic financial actions.
+
+**Immediate A task:** expose existing sold-associated price series in Scanner A's human-facing country/cohort report (paid first, two distinct proxy series next, active asks last). Include proxy-only cohorts, evidence dates/counts/IDs and gaps, never count proxy rows as paid, never silently allow them into route economics or existing reviewed estimate admission. Test empty/legacy input, distinct SI/HR/EU and price series, proxy-only and paid-plus-proxy cohorts, and unchanged opportunity outputs. Next use B's reviewed evidence for actual admission/replay and publication. If evidence remains insufficient, report gaps rather than manufacture values.
+
+---
+
 # M1 · Slovenian resale evidence
 
 Question — which exact new and used products sell in Slovenia, at what realized price and how often?
