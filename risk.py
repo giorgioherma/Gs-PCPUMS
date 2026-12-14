@@ -63,6 +63,28 @@ def assess(row):
     return out
 
 
+def summarize_reviews(reviews):
+    """Expose evidence-backed warnings and coverage gaps without ranking/filtering."""
+    by_item = {}
+    for r in reviews:
+        item = r["listing"]
+        if by_item.setdefault(item, r) != r:
+            raise ValueError("Reconcile conflicting risk assessments")
+    flagged, payment, incomplete = [], [], []
+    for item, r in sorted(by_item.items()):
+        payment_routes = sorted(name for name, route in r["routes"].items()
+                                if route["payment_warning"])
+        if r["flags"] or payment_routes:
+            flagged.append(item)
+        if payment_routes:
+            payment.append(dict(item=item, routes=payment_routes))
+        if r["listing_risk"]["missing"]:
+            incomplete.append(item)
+    return dict(assessed_items=len(by_item), flagged_items=flagged,
+                payment_warnings=payment, incomplete_listing_checks=incomplete,
+                mode="observe")
+
+
 if __name__ == "__main__":
     with open(sys.argv[1], encoding="utf-8") as f:
         print(json.dumps([assess(r) for r in json.load(f)], indent=2))
