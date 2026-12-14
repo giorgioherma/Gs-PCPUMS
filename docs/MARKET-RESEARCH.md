@@ -36,3 +36,27 @@ Six Slo-Tech threads plus three Bolha pages yield nine distinct URLs. Four PC an
 ### Repeat access
 
 [Slo-Tech rules, classified ads](https://slo-tech.com/ostalo/pravila/) allow deletion after one month and specify eventual removal. [Bolha describes saved searches and email alerts](https://www.bolha.com/help/o-nas/o-portalu-bolha-com/bolha-com-z-vami-ze-20-let-cid362). These can support discovery but cannot establish full coverage or sales. No alert was activated. Neither source has a verified automated collection route in this audit. Preserve permitted minimal observations, avoid contact data and record cache age separately from review time.
+
+## 2026-12-14 · 14:55 UTC · NVIDIA desktop watchlist
+
+Targeted public search, incomplete coverage. [Hardware Loadout](https://hardwareloadout.at/gpu-preisindex/gebraucht) reports eBay.de used private sales including shipping. Rows below show comparison windows of July 17–August 15 and November 1–30, 2026. Sales counts are as printed. No independent transaction records obtained.
+
+| GPU | Earlier median | November median | Sales column |
+|---|---:|---:|---:|
+| RTX 2080 Ti | €242 | €327.19 | 54 |
+| RTX 3090 | €1,049 | €1,507.69 | 98 |
+| RTX 3090 Ti | €1,113.99 | €1,700 | 15 |
+| RTX 4090 | €2,105.24 | €2,810 | 53 |
+
+The RTX 3090 Ti rose 52.6% between the reported windows. No inference about seller awareness, December prices or Slovenian buyers follows from this. Different board variants, fees, condition, dates and countries limit comparisons.
+
+| RTX 3090 Ti lead | Advertised EUR | Evidence and access |
+|---|---:|---|
+| [Zotac AMP Extreme HoloBlack, Valserhône](https://www.leboncoin.fr/ck/accessoires_informatique/rtx-3090-ti) | 550 | Search page, marked reduced and very good. Large outlier |
+| [EVGA, La Fare-les-Oliviers](https://www.leboncoin.fr/ck/accessoires_informatique/rtx-3090-ti) | 1,000 | Search page, delivery shown from €7.49 with destination unknown |
+| [Suprim X 24 GB, Saint-Denis](https://www.leboncoin.fr/ck/accessoires_informatique/rtx-3090-ti) | 1,000 | Search page, described as like new |
+| [MSI Gaming X Trio, Elz](https://www.kleinanzeigen.de/s-anzeige/msi-geforce-rtx-3090-ti-gaming-x-trio-24gb-gddr6x/3564828611-225-4373) | 1,400 | Nov 9, collection only. Seller reports tests. Snapshot last week |
+| [Gigabyte Gaming, Ebstorf](https://www.kleinanzeigen.de/s-anzeige/gigabyte-nvidia-geforce-rtx-3090-ti-gaming-24gb/3596958452-225-3249) | 1,600 | Dec 12, no shipping |
+| [Gigabyte Gaming, Moliterno](https://www.subito.it/informatica/gigabyte-nvidia-geforce-rtx-3090-ti-gaming-24gb-potenza-666968083.htm) | 500 | Month-old index entry, detail unavailable. Exclude from current offers |
+
+French results crawled today. Detail pages restricted by robots.txt. No individual URLs or verified availability. Treat these as discovery only. No protected shipping to Slovenia confirmed. [Bolha example](https://www.bolha.com/nvidia-graficne-kartice/msi-rtx-3090-ti-gaming-trio-x-24gb-hdmi-3xdisplayport-graficna-kar-oglas-15616888) expired. [Komponentko example](https://komponentko.si/graficne-kartice/msi-rtx-3090-ti-gaming-trio-x-24gb-hdmi-3xdisplayport-graficna-kartica2/) out of stock in historical snapshot. No verified Slovenian exit or net margin.
