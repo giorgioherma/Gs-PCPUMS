@@ -59,3 +59,7 @@ Apply [price evidence levels](ARCHITECTURE.md#price-evidence-levels) to matched 
 ### Whole PC screening
 
 Search mainstream and flagship, AMD, NVIDIA, Intel, office, gaming and workstation desktops, generic and misspelled titles. Follow the [part-out method](ARCHITECTURE.md#whole-pc-part-out-screen). Retain fails and partial matches. Show source IDs, age, confirmed parts, unpriced items, domestic subtotal, EU fallback, ask, signed gaps, costs and missing checks. Keep tentative market context separate. Preserve the independent early flagship review.
+
+### Beyond-title coverage
+
+Sample categories without model terms, alongside targeted queries. Count unique detail opens, inspected galleries, blocked or unreadable images and unresolved backlog per source. Attribute incremental finds to the first qualifying channel in title, description/specs/tags, then actual visual inspection order. Keep uncertain clues separate from confirmed inclusion. Do not count thumbnails listed in text as inspected photos. Compare the same sample across channels before claiming improved recall.
