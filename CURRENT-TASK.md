@@ -13,9 +13,9 @@ No capital, risk or profit limits have been set.
 
 ## Recurring research pilot
 
-The initial source audit and four URL rechecks are recorded in docs/MARKET-RESEARCH.md. The following cadence is proposed for testing. A separate Monday research report is scheduled in chat. No marketplace polling job is active.
+The initial source audit and four URL rechecks are recorded in docs/MARKET-RESEARCH.md. Hourly public-search checks and weekly Monday trend reports are active in chat. The scanner has no direct marketplace polling or durable observation history yet.
 
-1. Establish repeatable discovery per source. Verify rights, freshness and coverage before automating. Test a daily observation window in Europe/Ljubljana, recording UTC timestamps. Use a permitted manual sample when necessary and label gaps.
+1. Establish repeatable discovery per source. Verify rights, freshness and coverage before automating. Retain intraday observations with UTC timestamps and derive daily snapshots in Europe/Ljubljana. Include ordinary, unsold and rejected listings alongside potential deals. Use a permitted manual sample when necessary and label gaps.
 2. Keep the original test fixture fixed. Implement separate historical snapshots and test expiration despite checkout text, conflicting brand fields, relists, retrieval failures and stale caches. Test that forecasts never enter fact aggregates.
 3. Produce a weekly facts report covering the previous complete Monday–Sunday window. Compare to the prior equivalent week. Split components, PCs, retailer and private offers. Show unknown seller type separately. Do not infer demand from disappearance.
 4. Separately test a forecast for the following week's median advertised price of the exact Gigabyte RX 9070 XT Gaming OC 16 GB variant on Bolha, used, private sellers only. Use one last observed eligible ask per reviewed item within each week. Freeze the cohort rules before issuance. Missing comparable coverage or an empty outcome window leaves the target unresolved. This tests asking-price forecasts only.
@@ -70,3 +70,7 @@ Hypothesis H1 — sourcing used hardware in other EU countries can repeatedly im
 ## Market review follow-up
 
 Use [the first report](docs/reports/2026-12-14.md) as the baseline. Check EU-RET-001 on 21 December 2026 and DE-USED-001 on 11 January 2027. Retain the exact source windows. Track weekly changes and report longer trends only as comparable history accumulates. Reconcile monthly against benchmarks and preserve unresolved cases.
+
+## Alert validation
+
+Measure publication to first sighting when a source timestamp exists, then first sighting to owner notification. Record missed checks separately. Test that an unchanged cross-post produces no duplicate alert, a meaningful cut or newly identified GPU resurfaces the opportunity, and an ambiguous flagship can reach review before valuation. Check how often listings are already inactive at first sighting before changing cadence. Compare permitted native alerts with public search lag.
