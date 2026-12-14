@@ -125,3 +125,6 @@ Maintain a compact opportunity history for all reviewed candidates, not only att
 
 
 Use broad discovery followed by conservative first-pass triage before detailed opportunity evaluation. Use Scanner A's latest valid pinned valuation, never a manually supplied unsupported receipt estimate. Explicit evidence is required for non-offer exclusions or terminal status. Keep unknown, defective, incomplete, unpriced and unresolved opportunities eligible; a negative SI route must not hide a feasible EU exit. Only defer an economic candidate on reviewed complete alternatives, paid evidence and established snapshot freshness. Deferral is reversible, not proof of no resale value. Preserve counts and exclusion reasons privately; audit sampled exclusions. No new fixed financial or freshness threshold is authorized.
+
+
+Treat category, URL slug, title, structured fields, description, linked manufacturer model references and inspected image readings as separate identity evidence. Reconcile conflicting model, quantity, variant, inclusion and condition claims before exact valuation. A configurable listing requires the selected configuration and bound price; seller's historical new-price breakdown is not a set of independently purchasable items. Product identifiers and box/diagnostic photos are evidence, not proof of authenticity or working condition.
