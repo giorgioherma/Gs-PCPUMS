@@ -101,3 +101,6 @@ The offline scanner entry points in scanners.py implement the reviewed valuation
 ## Scanner operating specifications
 
 Use [Scanner A — Market Intelligence](docs/scanners/MARKET-INTELLIGENCE.md) and [Scanner B — Opportunity Detection](docs/scanners/OPPORTUNITY.md) as the role-specific operating instructions. The owner will supply marketplaces for independent capability trials using [SOURCE-TRIAL.md](docs/scanners/SOURCE-TRIAL.md). Do not assign definitive coverage or enable automation before those trials. The specs preserve the existing financial, evidence, retention and review policies; they do not authorize new thresholds or financial actions.
+
+
+Both scanner roles must run the shared risk v1 observation checks and expose their risk summary. Preserve evidence-backed warnings, incomplete checks, and route-specific payment warnings. Scanner A explicitly reports flagged evidence admitted to the price calculation so its admission can be reviewed; Scanner B reports flagged candidates alongside economics. Missing checks never mean cleared. Warning points do not automatically alter valuation, suppress alerts or establish fraud. Real source extraction and evidence review must be verified per marketplace.
