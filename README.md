@@ -104,3 +104,16 @@ Run `python3 risk.py reviewed-risk.json` on a private array of reviewed observat
 ```
 
 The optional listing-level flags object uses the same warning-to-evidence mapping as route flags. Each record describes a single revision. Use private redacted references. The command scores supplied observations only. It does not retrieve listings, detect copied images or control alerts.
+
+
+## Reviewed lifecycle and Croatian reference
+
+Run `python3 lifecycle.py /path/to/private/archive 2026-12-14T23:59Z` to replay the dated JSONL sidecars or pass one JSONL file. Redirect the output only to a private location. One redacted JSON object per line:
+
+```json
+{"item":"fixture-1","source":"fixture","listing_id":"1","url":"https://example.org/1","origin":"SI","kind":"component","observed_utc":"2026-12-14T10:00Z","status":"active","evidence":"fixture","ask_eur":"400"}
+```
+
+See [lifecycle rules](docs/ARCHITECTURE.md#reviewed-listing-lifecycle-replay). Supply explicit link_proof for an additional reviewed alias; keep raw historical records intact. Use verified_sale only with actual paid_eur and proof; sold date may be omitted until known. Record fetch_failed with no price. Status is last known, not current availability. The output is a review queue and history, not an automatic valuation export. No new dependencies.
+
+Paid references now prefer SI, then HR_proxy, then EU_proxy. A single local payment remains provisional, with Croatia reported separately. The evidence ladder is unchanged; `preferred_paid_source`, `preferred_paid_origins` and `preferred_paid` identify the selected paid reference. `EU_proxy` in the evidence output remains the all-foreign comparison, not necessarily the selected reference. Part-out output labels the reference per part; do not treat any proxy as local liquidity or profit.
