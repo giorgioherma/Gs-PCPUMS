@@ -92,3 +92,6 @@ Offline CSV audit verified with Python 3.12. Five tests passed covering duplicat
 
 
 2026-12-14 · Owner explicitly required separate DDR4/DDR5 RAM valuation series and exclusively market-derived supporting values, with no hardcoded examples/default prices. Clarified implementation acceptance tests and scanner specifications; no price research, executable changes, tests or scheduling changes in this checkpoint.
+
+
+2026-12-14 · Added price-free shared hardware catalog seed (146 models, 75 CPU and 71 GPU; VRAM options) and recognition.py with additive discovery integration. Normalized aliases, source spans, ambiguity/context, RAM generation/quantity and labelled PSU wattage preserved. Initial CI 116/116 passed (49388598387); strengthened CI 118/118 passed (49388977122), 12 new tests. Tested source 3205ee84a7b29f8ba104ce4841ccf3096907af13, verification-only workflow not merged. Disposable test branch reset between runs, no main history rewrite. Catalog nonexhaustive, no independent holdout, individual catalog audit, automatic exact SKU admission, new prices, group estimator or scheduling changes.
