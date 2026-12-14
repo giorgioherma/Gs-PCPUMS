@@ -50,3 +50,8 @@ Consult [SOURCE-ROSTER.md](SOURCE-ROSTER.md) for owner-selected targets. Sloveni
 
 
 The [expanded regional roster](SOURCE-ROSTER.md) prioritizes SI and HR price evidence and eBay sold-price capability trials. Other EU sources provide independent destination context according to verified capabilities. Current bids, archived ads and expired listings are not verified payments. Preserve country, currency, conversion basis and origin; no geographic pooling or unauthorized repeat access.
+
+
+## Supporting specification-group references (planned)
+
+Alongside exact CPU/GPU and other exact-model references, research separate RAM capacity/DDR groups and PSU wattage/quality groups, with additional supporting categories as evidence permits. Keep country, condition, group definition, paid vs ask, count, average/range, dates and price basis explicit. Do not infer missing specifications or pool materially different conditions or known incompatible types. Publish provisional group context separately from exact cohorts for Scanner B manual-review estimates. No guessed generic prices or promotion of grouped evidence to exact SKU. Implementation and real data collection pending.
