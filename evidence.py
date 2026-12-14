@@ -57,6 +57,7 @@ def evidence(rows, start, end):
             raise ValueError("Conflicting observations")
 
     groups = defaultdict(lambda: defaultdict(dict))
+    activity = defaultdict(lambda: defaultdict(lambda: defaultdict(int)))
     for uid, (key, origin, events) in items.items():
         bucket = groups[key][origin]
         payments = {e for e in events.values() if e[0] == "verified_sale"}
@@ -69,6 +70,13 @@ def evidence(rows, start, end):
         else:
             label = "ask" if status == "active" else "excluded"
         bucket.setdefault(label, {})[uid] = price
+        counts = activity[key][origin]
+        counts['reviewed_items'] += 1
+        counts[{'ask': 'active', 'paid': 'verified_sales', 'late': 'late_payments'}.get(label, status)] += 1
+        if label == 'ask':
+            asks = [e[1] for _, e in sorted(events.items()) if e[0] == 'active']
+            if any(b < a for a, b in zip(asks, asks[1:])):
+                counts['active_with_observed_cut'] += 1
 
     result = []
     for key, countries in sorted(groups.items()):
@@ -92,6 +100,14 @@ def evidence(rows, start, end):
                                            if k in {"ask", "paid"} else sorted(v)
                                            for k, v in data.items()}
                                        for c, data in sorted(countries.items())},
+                           market_activity={c: dict(
+                               {k: counts.get(k, 0) for k in (
+                                   'reviewed_items', 'active', 'verified_sales', 'sold_unknown',
+                                   'late_payments', 'expired', 'withdrawn', 'unresolved',
+                                   'active_with_observed_cut')},
+                               scope='reviewed_sample_only', coverage='not_established',
+                               no_in_window_sale_observed=not (counts['verified_sales'] or counts['sold_unknown']))
+                               for c, counts in sorted(activity[key].items())},
                            EU_proxy=describe(levels[2][1]),
                            HR_proxy=describe(paid_countries.get("HR", {})),
                            preferred_paid_source=source if preferred else None,
