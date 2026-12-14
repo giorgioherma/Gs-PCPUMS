@@ -11,6 +11,7 @@ from evidence import evidence
 from exits import evaluate
 from lifecycle import replay, text
 from resale import EU, MATCH, cohort
+from resale_report import market_views, route_view, validate_estimates
 from risk import assess, summarize_reviews
 from tracking import euros, utc
 
@@ -129,11 +130,15 @@ def market(document):
     risk_summary = summarize_reviews(a['risk'] for a in admissions)
     risk_summary['flagged_valuation_items'] = sorted(
         set(risk_summary['flagged_items']) & {r['item_id'] for r in rows})
+    references = index_rows(rows, ordinary, start, end)
+    estimates = validate_estimates(document.get('resale_estimates', []),
+                                   {(r['kind'], *cohort(r)): r for r in references})
     result = dict(schema=SCHEMA, cutoff=document['cutoff'], start=document['start'],
+                  resale_estimates=estimates, resale_reporting=market_views(references, estimates),
                   risk_summary=risk_summary,
                   archive_revision=archive_revision, coverage=coverage, selections=admissions,
                   gaps=gaps, aliases=aliases, ordinary_rows=ordinary, valuation_rows=rows,
-                  references=index_rows(rows, ordinary, start, end),
+                  references=references,
                   lifecycle_counts=dict(unique_items=state['unique_items'], observations=state['observations']),
                   followups=state['followups'])
     return dict(result, revision=digest(result))
@@ -146,6 +151,11 @@ def verify(snapshot):
     if body['references'] != index_rows(body['valuation_rows'], body['ordinary_rows'],
                                        date.fromisoformat(body['start']), utc(body['cutoff']).date()):
         raise ValueError('Valuation references do not reproduce')
+    if 'resale_estimates' in body or 'resale_reporting' in body:
+        estimates = validate_estimates(body['resale_estimates'],
+                                       {(r['kind'], *cohort(r)): r for r in body['references']})
+        if estimates != body['resale_estimates'] or market_views(body['references'], estimates) != body['resale_reporting']:
+            raise ValueError('Resale reporting does not reproduce')
     return body
 
 
@@ -222,7 +232,9 @@ def opportunity(document, snapshot):
                 d['estimated_roi_pct'] = (str((100 * net / (outlay + d['known_costs_eur'])).quantize(
                     Decimal('.01'))) if net is not None else None)
             routes[name] = dict(outlay_eur=str(outlay), review_proof=route['review_proof'],
-                                destinations=destinations)
+                                destinations=destinations,
+                                resale_reporting=route_view(route['units'], index, destinations,
+                                                            body.get('resale_estimates', []), outlay))
         positive = any(d['review_candidate'] for route in routes.values() for d in route['destinations'].values())
         results[key] = dict(item=key, state=item['status'], last_success_utc=item['last_success_utc'],
                             failed_refresh=item['failed_refresh'], active_as_observed=available,
