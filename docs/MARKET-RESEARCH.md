@@ -149,3 +149,8 @@ Catalog seed uses manufacturer reference families: NVIDIA GeForce comparison, AM
 
 
 Collect PSU price observations by rated wattage and reviewed quality, report median and range rather than assuming a constant PSU price. Keep RAM brand strata within DDR generation/capacity and known module configuration; unknown brand is possible lower value, not a predetermined discount. Collect independent case/cooler prices, including broad type-unknown comparison context; do not assume working condition/inclusion from omission. Existing admitted standalone component observations may now receive dated reviewed supporting_annotations for reproducible group references. No new observations or group prices have been collected in this implementation checkpoint.
+
+
+## Supporting-component source pilot — 14 December 2026
+
+[Private evidence](https://github.com/giorgioherma/Gs-PCPUMS-Data/blob/4f091eaca407ba8a94241223e6331646082b3a68/scans/2026/12/14/supporting-market-pilot.md). 24 targeted item-page attempts, 21 readable, 3 failed, SI/HR; no confirmed payments, no photos checked, seven terminal representations and one bundle not admitted. Mixed cache ages and unresolved permission/condition, sparse targeted sample; descriptive ask medians are not representative or production references. A PC holdout has exact model claims and RAM/PSU specifications, but omitted supporting details. Existing group estimator required exact SKU even for a clear supporting specification; separate reviewed group-only admission now implemented, preserving country/condition/basis/paid/ask and exact-cohort separation. No actual price admission or ledger refresh. Obtain permitted dated observations, then independently run holdout and verify group coverage.
