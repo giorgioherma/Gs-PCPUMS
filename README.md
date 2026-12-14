@@ -126,3 +126,7 @@ Paid references now prefer SI, then HR_proxy, then EU_proxy. A single local paym
 ## Current market ledger
 
 [Open the private market ledger](https://github.com/giorgioherma/Gs-PCPUMS-Data/blob/main/ledger/current/README.md) for the latest GPU/CPU model-level watch, RAM, PSU, cooler and motherboard tables, and separate destination-market evidence. [Reporting contract](https://github.com/giorgioherma/Gs-PCPUMS-Data/blob/main/ledger/README.md). Full historical records remain in their dated archive folders. The initial ledger is a source-context projection, not a live valuation or automatic deal score.
+
+## Two scanner workflows
+
+[Market Intelligence and Opportunity Scanner architecture](docs/ARCHITECTURE.md#two-independent-scanner-workflows). The first publishes market valuation from ordinary comparable observations and sales follow-up; the second consumes a frozen reference revision to screen purchasable opportunities across EU. Both use common evidence and offline modules. Live pipelines and unified automation are pending.
