@@ -62,3 +62,25 @@ item_id,status,kind,origin,sold,observed_utc,url,proof,paid_eur,ask_eur,sku,cond
 ```
 
 Use the sales field conventions above. Assign a stable item_id across relists and observations of one unit in one selling cycle. Use component or desktop, with exact configuration in sku for a PC. Use active with a checked positive ask, verified_sale with a dated confirmed payment and proof reference, or sold_unknown, expired, withdrawn, unresolved or fetch_failed. Leave unused prices blank. Reconcile conflicting identities before use. Keep aggregate, uncertain, incomplete and stale evidence outside this input. The program trusts manually reviewed classifications.
+
+## Whole PC part-out screen
+
+Run `python3 partout.py desktops.json reviewed.csv 2026-12-01 2026-12-14` with private inputs. Use the price evidence CSV above. The JSON accepts one reviewed machine or an array. Example with an identified processor and an uncertain GPU follows.
+
+```json
+{
+  "listing": "fixture/1",
+  "kind": "desktop",
+  "complete_at_ask": true,
+  "ask_eur": "450",
+  "costs_eur": {"transport": "25"},
+  "parts": [
+    {"slot":"cpu","confirmed":true,"sku":"fixture-v1","condition":"used_working",
+     "warranty":"unknown","months_left":"unknown","transfer":"unknown","box":"unknown",
+     "receipt":"unknown","accessories":"unknown","seller":"private","basis":"item"},
+    {"slot":"gpu","confirmed":false}
+  ]
+}
+```
+
+Use one canonical listing ID per acquisition, one unique slot per independent sale unit, and reviewed component attributes for the intended resale. Include unvalued parts too. Enter nonnegative EUR totals for transport, payment, tax_duty, testing_repairs_accessories, selling_fees, packing_delivery, returns_warranty. Omit unknowns. Zero asserts no cost. See [interpretation](docs/ARCHITECTURE.md#whole-pc-part-out-screen).
