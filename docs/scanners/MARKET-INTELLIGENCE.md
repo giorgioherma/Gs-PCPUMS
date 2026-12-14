@@ -55,3 +55,6 @@ The [expanded regional roster](SOURCE-ROSTER.md) prioritizes SI and HR price evi
 ## Supporting specification-group references (planned)
 
 Alongside exact CPU/GPU and other exact-model references, research separate RAM capacity/DDR groups and PSU wattage/quality groups, with additional supporting categories as evidence permits. Keep country, condition, group definition, paid vs ask, count, average/range, dates and price basis explicit. Do not infer missing specifications or pool materially different conditions or known incompatible types. Publish provisional group context separately from exact cohorts for Scanner B manual-review estimates. No guessed generic prices or promotion of grouped evidence to exact SKU. Implementation and real data collection pending.
+
+
+RAM grouping must distinguish DDR4 from DDR5 even at identical capacity; other generations separate. Unknown generation cannot populate either series. Compute and refresh all provisional prices from dated reviewed observations only, keeping paid and ask context separate. Never publish predetermined prices, assumed generation premiums or unsupported per-GB values.
