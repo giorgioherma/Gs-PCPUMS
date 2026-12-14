@@ -160,3 +160,6 @@ Owner-approved research refresh cadence: market reference sources refreshed week
 
 
 Discovery and valuation baselines are independent. Use initial broad public research of core markets, then hourly new/unseen discovery; weekly market-reference refresh remains independent of deal searches. Preserve public indexed/cached evidence as dated context with uncertainty, not independently verified current availability or paid amounts. Do not require full source integration for individual public research. Validate provider IDs/order and record per-scope coverage, overlap, promoted/relisted and delayed items. No assumption numeric IDs represent creation order. The initial private discovery seed from existing archives is partial, not market stock or a new price admission.
+
+
+Incremental index now supports source-namespaced provider IDs and scoped checkpoints over reviewed discovery batches. In core market trials record actual public search scope, newest sort or alternative order, promoted repeats, delayed/lower-ID unseen results, partial traversal and failure; never invent chronological thresholds or mark complete from one known row. The existing private seed is archive-derived; no new listing collection, live baseline completion, or price admission in this implementation checkpoint.
