@@ -113,3 +113,6 @@ Search component bundles and complete PCs for separate component resale opportun
 
 
 Use the owner-selected [source roster](docs/scanners/SOURCE-ROSTER.md). The primary Slovenian targets are Bolha, Vinted and Facebook Marketplace for both scanner roles, subject to independently verified capabilities and permissible access. Slo-Tech remains supplementary/historical unless explicitly added to the roster. A Slovenian-language interface is not Slovenian transaction evidence.
+
+
+Use the expanded [regional source roster](docs/scanners/SOURCE-ROSTER.md): SI and HR first for resale evidence, eBay for documented settlement-price capability trials, nearby markets for logistics research and broader EU for independent acquisition/resale. Source inclusion is a qualification target only; actual country, native currency/FX, permissions, availability and costs require verification. No region-based profitability assumptions or new financial thresholds.
