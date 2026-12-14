@@ -34,3 +34,8 @@ Separate selected sale research from ordinary counts; duplicate observations/pay
 ## Shared fraud-risk checks (required in the workflow)
 
 Use risk.py v1 to record reviewed evidence for pricing anomalies, unrelated photo reuse, copied descriptions, stock photos, photo/specification mismatch, seller history, contradictory pickup availability, pressure and payment-route warnings. Record completed versus missing checks; no warning without a concrete evidence reference. Review the risk_summary, especially flagged_valuation_items, before publishing market values. Investigate suspect evidence and apply reviewed admission when the underlying identity or price is invalid or disputed; points alone do not reject evidence. A reported sale must still have independent payment proof to enter verified prices. Retain risk and outcome history privately, with no personal data. Source-specific automated recognition remains subject to actual capabilities and permission tests.
+
+
+## Required resale presentation
+
+Publish a Slovenian market field (SI evidence with HR comparator alongside, separate sale counts and price ranges) and an independent EU resale field by destination. Keep verified payments, asks and unknown sale amounts separate. Report observed ranges and quartiles, plus reviewed price/time estimates for quick, typical and patient sales where justified. Rough time ranges may be judgment-based with a stated basis, not guaranteed. Missing duration remains unknown. Do not pool SI and HR or transfer timings automatically. Use optional resale_estimates in the market CLI and its validated resale_reporting output; actual forecast accuracy awaits source trials and realized outcomes.
