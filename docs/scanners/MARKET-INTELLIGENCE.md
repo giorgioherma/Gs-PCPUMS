@@ -58,3 +58,6 @@ Alongside exact CPU/GPU and other exact-model references, research separate RAM 
 
 
 RAM grouping must distinguish DDR4 from DDR5 even at identical capacity; other generations separate. Unknown generation cannot populate either series. Compute and refresh all provisional prices from dated reviewed observations only, keeping paid and ask context separate. Never publish predetermined prices, assumed generation premiums or unsupported per-GB values.
+
+
+Use shared recognition.py and data/hardware_catalog.json to support reviewed evidence import. Keep catalog candidates and technical attributes distinct from confirmed exact-cohort evidence, including unresolved VRAM, mobile variants, condition and quantity. Source-family catalog provenance is not sale evidence. Specification-group price generation from independently reviewed observations (DDR4 and DDR5 disjoint) remains the next implementation; no catalog price values or automatic admission.
