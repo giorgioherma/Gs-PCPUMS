@@ -86,3 +86,6 @@ Offline CSV audit verified with Python 3.12. Five tests passed covering duplicat
 
 
 2026-12-14 · Phase 2 component identification pilot documented in private archive df6148726e01b28d911090b3213928b7be47dae4. 13 readable original-page representations, 2 failed Subito direct opens, Facebook search blocked, 2 category pages, 3 image attempts (1 readable, 1 insufficient resolution, 1 failed). Isolated existing regex check on 14 short observed hardware fragments exposed specific model misses and truncations. No full recognition accuracy or live availability verified; no source code, full test suite, prices or scheduler changed. Next typed recognition and independent holdout trials.
+
+
+2026-12-14 · Owner clarified tiered recognition: exact CPU/GPU models first, RAM capacity and PSU wattage as supporting specifications; market-derived specification-group estimates labelled manual review, no exact supporting SKU gate. Documented separate provisional and exact valuation layers; no estimator code, test run, new reference prices, source access or scheduler change.
