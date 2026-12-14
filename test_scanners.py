@@ -203,3 +203,64 @@ class ScannerWorkflows(unittest.TestCase):
         self.assertEqual(r['risk_summary']['incomplete_listing_checks'], ['b'])
         self.assertEqual(r['candidates'][0]['risk']['listing_risk']['assessment'],
                          'insufficient coverage')
+
+    def test_resale_report_separate_si_hr_and_eu(self):
+        rows = [event('si1', status='verified_sale', price='100'),
+                event('si2', status='verified_sale', price='140'),
+                event('hr', 'HR', 'verified_sale', price='120'),
+                event('de', 'DE', 'verified_sale', price='180')]
+        v = publish(rows, [selection(r['item'], 'sale_research') for r in rows])
+        r, = v['resale_reporting']
+        self.assertEqual(r['slovenian_market']['SI']['paid']['middle_half_eur'], ['110.00','130.00'])
+        self.assertEqual(r['slovenian_market']['HR_comparator']['paid']['n'], 1)
+        self.assertIsNone(r['slovenian_market']['HR_comparator']['paid']['middle_half_eur'])
+        self.assertFalse(r['slovenian_market']['pooled'])
+        self.assertEqual(set(r['eu_resale']), {'DE', 'HR'})
+        self.assertEqual(r['eu_resale']['DE']['timing_status'], 'unknown')
+        verify(v)
+
+    def test_resale_estimate_pair_and_conditional_net(self):
+        from exits import COSTS
+        sale = event('de', 'DE', 'verified_sale', price='180')
+        e = dict(MATCHED, kind='component', country='DE', scenario='quick',
+                 price_low_eur='150', price_high_eur='170', days=[2, 5],
+                 evidence_ids=['de'], rationale='fixture price judgment', timing_basis='fixture follow-up')
+        v = market(dict(cutoff=CUT, start='2026-12-01', archive_revision='fixture',
+                        coverage=[], observations=[sale], selections=[selection('de', 'sale_research')],
+                        resale_estimates=[e]))
+        c = candidate('lead')
+        c['routes'][0]['destination_terms'] = {'DE':dict(access='feasible', proof='fixture',
+                                                        costs_eur=dict.fromkeys(COSTS,'0'))}
+        r, = screen(v, [event('lead')], [c])['candidates']
+        report = r['routes']['component']['resale_reporting']
+        pair, = report['eu_resale']['DE']['price_time_estimates']
+        self.assertEqual(pair['days'], [2,5])
+        self.assertEqual(pair['conditional_net_range_eur'], ['50','70'])
+        self.assertIsNone(report['portfolio_selling_time_days'])
+        self.assertEqual(report['unit_evidence'][0]['eu_resale']['DE']['timing_status'], 'reviewed_estimate')
+        c['routes'][0].pop('destination_terms')
+        r, = screen(v, [event('lead')], [c])['candidates']
+        self.assertIsNone(r['routes']['component']['resale_reporting']['eu_resale']['DE']['price_time_estimates'][0]['conditional_net_range_eur'])
+        for patch in (dict(country='SI'), dict(evidence_ids=['other']), dict(days=[5,2]), dict(timing_basis='')):
+            with self.assertRaises(ValueError):
+                market(dict(cutoff=CUT, start='2026-12-01', archive_revision='fixture',
+                            coverage=[], observations=[sale], selections=[selection('de', 'sale_research')],
+                            resale_estimates=[dict(e, **patch)]))
+
+    def test_resale_estimates_exclude_candidate_and_keep_old_snapshot(self):
+        a = event('a')
+        e = dict(MATCHED, kind='component', country='SI', scenario='typical',
+                 price_low_eur='90', price_high_eur='110', days=None,
+                 evidence_ids=['a'], rationale='fixture asking context')
+        v = market(dict(cutoff=CUT, start='2026-12-01', archive_revision='fixture',
+                        coverage=[], observations=[a], selections=[selection('a')], resale_estimates=[e]))
+        r, = screen(v, [dict(a, ask_eur='40')], [candidate('a')])['candidates']
+        self.assertEqual(r['routes']['component']['resale_reporting']['unit_evidence'][0]['slovenian_market']['SI']['price_time_estimates'], [])
+        old = {k:x for k,x in v.items() if k not in {'resale_reporting','resale_estimates','revision'}}
+        old['revision'] = digest(old)
+        verify(old)
+        corrupt = copy.deepcopy(v)
+        corrupt['resale_reporting'][0]['slovenian_market']['SI']['asks']['n'] = 999
+        corrupt['revision'] = digest({k:x for k,x in corrupt.items() if k != 'revision'})
+        with self.assertRaises(ValueError):
+            verify(corrupt)
