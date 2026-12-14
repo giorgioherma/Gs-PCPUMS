@@ -72,3 +72,7 @@ Use these review conclusions without assuming repository labels or permission to
 - For a confirmed regression, first contain the impact. Suspend affected estimates or notifications and identify the last verified revision. Prefer a narrow, reversible rollback of the responsible change when safe and authorized. Preserve unrelated work and never rewrite shared history.
 - A code rollback may leave incorrect records behind. Preserve original observations and transaction history, isolate affected derived results and verify recomputation before restoring them. Never discard source evidence to make a test pass.
 - Capture the failing case in a regression test before reintroducing the change. Record material findings and remaining uncertainty in the appropriate project documents.
+
+## 7. Research records
+
+File market reports, actual listing observations and scan logs in the private Gs-PCPUMS-Data repository using its dated layout. Keep methods, project decisions and test fixtures here. Verify the destination is private before writing evidence. Never fall back to publishing evidence here if access fails.

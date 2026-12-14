@@ -116,3 +116,9 @@ For news retain the original source, publication date, event date and affected m
 Collect evidence more frequently than weekly reporting. The initial chat watch checks hourly. Search indexing and source restrictions may delay first sighting. Treat the run context as temporary. The scanner should persist dated listing revisions independently of alerts and derive one deduplicated observation per item per daily snapshot. This avoids overweighting frequently seen listings or selecting only attractive deals.
 
 Surface credible new opportunities as soon as detected, including preliminary flagship leads. Use listing identity and material changes to suppress repeats. Keep a price cut, clarified inclusion or resolved model as an update to the original lead. Unchanged listings and empty checks require no deal notification. Weekly reports summarize full evidence coverage, news and forecasts independently of deal alerts.
+
+## Evidence storage
+
+The private [data repository](https://github.com/giorgioherma/Gs-PCPUMS-Data) stores listings, scans and reports under separate YYYY/MM/DD paths. Observations use UTC collection dates, reports use issue dates. Keep posting dates, evidence windows and forecast maturity separate. Preserve previous revisions and failed lookups. A retry of the same run must not create another observation. Compare marketplace and listing ID across days before alerting.
+
+Chat tasks file evidence independently of notification decisions. A failed write leaves a coverage gap. Preserve the result in run context and verify recovery before claiming continuity. The offline Python audit has no GitHub dependency. Its fixed fixture is excluded from production counts.

@@ -13,7 +13,7 @@ No capital, risk or profit limits have been set.
 
 ## Recurring research pilot
 
-The initial source audit and four URL rechecks are recorded in docs/MARKET-RESEARCH.md. Hourly public-search checks and weekly Monday trend reports are active in chat. The scanner has no direct marketplace polling or durable observation history yet.
+The initial audit and rechecks are in the private archive linked from docs/MARKET-RESEARCH.md. Verify the next hourly and weekly writes, cross-date deduplication and recovery after a failed write. Direct marketplace polling remains unimplemented.
 
 1. Establish repeatable discovery per source. Verify rights, freshness and coverage before automating. Retain intraday observations with UTC timestamps and derive daily snapshots in Europe/Ljubljana. Include ordinary, unsold and rejected listings alongside potential deals. Use a permitted manual sample when necessary and label gaps.
 2. Keep the original test fixture fixed. Implement separate historical snapshots and test expiration despite checkout text, conflicting brand fields, relists, retrieval failures and stale caches. Test that forecasts never enter fact aggregates.
@@ -69,7 +69,7 @@ Hypothesis H1 — sourcing used hardware in other EU countries can repeatedly im
 
 ## Market review follow-up
 
-Use [the first report](docs/reports/2026-12-14.md) as the baseline. Check EU-RET-001 on 21 December 2026 and DE-USED-001 on 11 January 2027. Retain the exact source windows. Track weekly changes and report longer trends only as comparable history accumulates. Reconcile monthly against benchmarks and preserve unresolved cases.
+Use [the first report](https://github.com/giorgioherma/Gs-PCPUMS-Data/blob/main/reports/2026/12/14/1508Z-market.md) as the baseline. Check EU-RET-001 on 21 December 2026 and DE-USED-001 on 11 January 2027. Retain the exact source windows. Track weekly changes and report longer trends only as comparable history accumulates. Reconcile monthly against benchmarks and preserve unresolved cases.
 
 ## Alert validation
 
