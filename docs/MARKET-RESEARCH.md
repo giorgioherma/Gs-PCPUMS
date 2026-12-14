@@ -78,3 +78,7 @@ Treat the similar Mannheim offers as potentially overlapping pending verificatio
 ## Report archive
 
 [14 December 2026](reports/2026-12-14.md) · Slovenian RTX 3090 listing status, German used sales aggregates, weekly retail context, supply news and two provisional forecasts.
+
+## Discovery latency · 14 December 2026
+
+[Kleinanzeigen help](https://hilfe.kleinanzeigen.de/hc/de/articles/17102975598492-Ich-m%C3%B6chte-automatisch-neue-Suchergebnisse-zu-meiner-Suche-erhalten-Wie-richte-ich-das-ein) describes native email notifications for matching new ads. No native alert was configured. Actual delivery time and public search lag are unmeasured. Fast sale of attractive listings remains a hypothesis.
