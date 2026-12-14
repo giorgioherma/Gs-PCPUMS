@@ -19,11 +19,11 @@ No capital, risk or profit limits have been set.
 
 ## Recurring research pilot
 
-The initial audit and rechecks are in the private archive linked from docs/MARKET-RESEARCH.md. Verify the next hourly and weekly writes, cross-date deduplication and recovery after a failed write. Direct marketplace polling remains unimplemented.
+The initial audit and rechecks are in the private archive linked from docs/MARKET-RESEARCH.md. Run the [twice-weekly evidence pilot](docs/MARKET-RESEARCH.md#twice-weekly-evidence-pilot) before scoring. Verify Thursday 17 December 2026 and Monday 21 December 2026 delivery and private read-back, cross-date deduplication and recovery after a failed write. Review the first four UTC weeks on 11 January 2027, flagging partial initial coverage. Direct marketplace polling remains unimplemented.
 
 1. Establish repeatable discovery per source. Verify rights, freshness and coverage before automating. Retain intraday observations with UTC timestamps and derive daily snapshots in Europe/Ljubljana. Include ordinary, unsold and rejected listings alongside potential deals. Use a permitted manual sample when necessary and label gaps.
 2. Keep the original test fixture fixed. Implement separate historical snapshots and test expiration despite checkout text, conflicting brand fields, relists, retrieval failures and stale caches. Test that forecasts never enter fact aggregates.
-3. Produce a weekly facts report covering the previous complete Monday–Sunday window. Compare to the prior equivalent week. Split components, PCs, retailer and private offers. Show unknown seller type separately. Do not infer demand from disappearance.
+3. Produce a provisional Thursday comparison of like Monday–Wednesday UTC windows and a Monday facts report covering the previous complete Monday–Sunday window. Compare to the prior equivalent week. Split components, PCs, retailer and private offers. Show unknown seller type separately. Do not infer demand from disappearance.
 4. Separately test a forecast for the following week's median advertised price of the exact Gigabyte RX 9070 XT Gaming OC 16 GB variant on Bolha, used, private sellers only. Use one last observed eligible ask per reviewed item within each week. Freeze the cohort rules before issuance. Missing comparable coverage or an empty outcome window leaves the target unresolved. This tests asking-price forecasts only.
 5. Review matured forecasts monthly using the index in docs/ARCHITECTURE.md. Keep the premium shortage hypothesis open pending independent demand and realized-price evidence.
 
