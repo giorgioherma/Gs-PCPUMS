@@ -2,6 +2,10 @@
 
 Question — which exact new and used products sell in Slovenia, at what realized price and how often?
 
+## Risk observation pilot
+
+Check the first scheduled [risk records](docs/ARCHITECTURE.md#risk-observation-v1) against source terms and the offline calculation. Compare pickup and shipping separately. Audit duplicate warnings, missing evidence and outcomes during the four-week review. Keep alert decisions unchanged.
+
 ## Whole PC discovery
 
 Run the [part-out comparison](docs/ARCHITECTURE.md#whole-pc-part-out-screen) alongside the flagship watch. Review underpriced complete systems across all GPU families. Track coverage, rejected matches and false positives against later component sales, including unsold parts. Verify the first scheduled filing independently of offline tests.
