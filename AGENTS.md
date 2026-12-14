@@ -110,3 +110,6 @@ Use two resale reporting fields: Slovenian market with separate Croatian compari
 
 
 Search component bundles and complete PCs for separate component resale opportunities, including generically titled offers and mixed-condition lots. Distinguish new sealed, new open-box, working used, refurbished, faulty and unknown/untested conditions; retain packaging as a separate attribute. Do not equate box ownership with new condition, a mention with inclusion, or an untested item with working stock. Review the fixed purchase price, included and separately saleable physical units, condition and overlaps before valuation. Price only matched condition cohorts, never substitute working references for defective items. Preserve incomplete leads and explicit unknowns. Keep one acquisition cost and prevent double-counting kits and their children.
+
+
+Use the owner-selected [source roster](docs/scanners/SOURCE-ROSTER.md). The primary Slovenian targets are Bolha, Vinted and Facebook Marketplace for both scanner roles, subject to independently verified capabilities and permissible access. Slo-Tech remains supplementary/historical unless explicitly added to the roster. A Slovenian-language interface is not Slovenian transaction evidence.
