@@ -2,7 +2,7 @@
 
 Find undervalued European hardware for profitable resale in Slovenia. Independently evaluate component resale, assembling PCs and dismantling purchased systems. Optimize sustainable risk-adjusted net profit, capital efficiency and turnover.
 
-## Mandatory rules
+## 1. Mandatory project rules
 
 1. Investigate, implement, test and verify autonomously within scope. Preserve owner policy, approved architecture and acceptance criteria.
 2. Before development read AGENTS.md, CURRENT-TASK.md, docs/ARCHITECTURE.md, docs/MARKET-RESEARCH.md and docs/MILESTONE-RECAP.md. Continue from verified state. Maintain all five after material changes. Keep execution plans in CURRENT-TASK.md.
@@ -23,3 +23,52 @@ Find undervalued European hardware for profitable resale in Slovenia. Independen
 17. Protect credentials, personal information and financial records. Research, scanning, analysis, ranking and notification may be autonomous. Require explicit owner authorization for purchases, bids, seller contact, listing publication and financial commitments.
 18. Owner controls capital, risk tolerance, minimum profit, acquisition limits and strategy. Never invent thresholds or permanently exclude segments without evidence and approval.
 19. Report concise verified findings, useful opportunities, uncertainties, failures and next priorities. Distinguish activity from progress.
+
+## 2. Issues and bug reports
+
+- Search open and recently closed issues and related pull requests before filing. Match on the failing behavior, source, model and calculation involved. Add new evidence to the existing report when authorized. Explain what differs if opening a separate issue.
+- Record the affected commit, command, relevant runtime, expected and actual results, and smallest reproducible input. For source changes include observation time in UTC, source reference, cache state and the affected field. For valuation errors include the comparison set, cost inputs and calculation that produced the error.
+- Redact contact details, account identifiers, credentials and private financial evidence. Use a minimal permitted fixture or a clearly marked synthetic example. Never count test fixtures as market observations.
+- A missing listing, a failed fetch and a confirmed sale are distinct events. Preserve the last successful observation when retrieval fails. Record the failure separately.
+
+## 3. Should this change land?
+
+Apply this check before implementation and again before merging. It applies to direct commits as well as pull requests.
+
+1. **Purpose.** Identify the owner request, documented goal or reproduced defect. Explain which decision or failure the change affects. A clear owner request does not require a separate issue.
+2. **Overlap.** Check existing code, current work and open pull requests. Reuse an adequate solution. Identify dependencies and merge order for overlapping changes.
+3. **Scope.** Prefer the smallest complete change that preserves the architecture. Keep unrelated refactors separate so each change can be tested and reverted independently.
+4. **Cost.** Explain new dependencies, configuration, requests per scan, storage, migrations or recurring costs where relevant. Give temporary switches a removal condition. Avoid source-specific exceptions in shared valuation logic.
+5. **Proof.** State what would demonstrate success and what could regress. Do not merge a speculative fix solely because existing tests pass.
+
+## 4. Verification and evidence
+
+- Run the relevant tests against the exact revision under review. For the Python pilot run `python3 -m unittest -v` or `py -3 -m unittest -v` from the repository root. For documentation-only changes verify affected references, commands and consistency with project policy.
+- Add a regression test for each fixed defect. Reproduce the failure before the fix and show the same case passing afterward. If reproduction is blocked, explain the gap and limit the claim.
+- Test source behavior with permitted offline examples before live checks. Cover repeated imports, changed prices, missing fields, stale data and failures where relevant. Replaying a snapshot must not create additional supply or sales.
+- Test identification changes against close variants, configurable PCs, relists and defective items. A choice of two GPUs in one PC listing does not establish two available cards.
+- For valuation and ranking changes, compare old and new results on the same dated inputs. Show changed inclusions, exclusions, uncertainty and cost assumptions. Verify that missing costs stay unknown and that inventory and purchase costs are counted once. Evaluate predictive accuracy only on outcomes unavailable at prediction time.
+- For performance claims use the same workload, environment and cache state. Report before and after measurements and check output equivalence. A faster scan that silently loses listings is a regression.
+- Report checks actually run, their results and any unverified behavior. Offline tests establish no live access permission, availability or realized profit.
+
+## 5. Pull requests and reviews
+
+Keep one independently reviewable purpose per change. Summarize the problem, evidence, scope, operating cost, tests, limitations and recovery path. Link related work where available.
+
+Read previous comments and verify the current head commit before reviewing. Apply section 3 first. Cite the affected file and line, explain the consequence and give a concrete reproduction or check. Inspect changes to workflows, dependencies and executable scripts before running untrusted contributions with access to secrets or write permissions.
+
+Use these review conclusions without assuming repository labels or permission to post, merge or close work.
+
+| Verdict | When to use it |
+| --- | --- |
+| APPROVE | The change serves a project goal and the required checks support it. |
+| REQUEST CHANGES | The goal is justified but a specific defect, safety issue or missing check remains. |
+| PARK | Evidence or a dependency is missing. State what would allow work to resume. |
+| DECLINE | The proposal duplicates an adequate solution, conflicts with policy or adds unjustified complexity. |
+
+## 6. Releases and regression recovery
+
+- Before a stable release, verify affected workflows in supported environments, including a clean run and a repeat run against existing data. Record the revision, checks and known limits.
+- For a confirmed regression, first contain the impact. Suspend affected estimates or notifications and identify the last verified revision. Prefer a narrow, reversible rollback of the responsible change when safe and authorized. Preserve unrelated work and never rewrite shared history.
+- A code rollback may leave incorrect records behind. Preserve original observations and transaction history, isolate affected derived results and verify recomputation before restoring them. Never discard source evidence to make a test pass.
+- Capture the failing case in a regression test before reintroducing the change. Record material findings and remaining uncertainty in the appropriate project documents.
