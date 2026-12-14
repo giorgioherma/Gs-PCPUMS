@@ -157,3 +157,6 @@ Collect PSU price observations by rated wattage and reviewed quality, report med
 
 
 Owner-approved research refresh cadence: market reference sources refreshed weekly using permitted mechanisms; twice-weekly reports retain original delivery cadence and distinguish newest valid reference, incremental evidence and stale/failed sources. Record source observation and cache/retrieval times, compare only eligible windows, preserve prior valid values when refresh fails. Hourly acquisition checks are independent and cannot make deal-selected asks into ordinary market evidence. No new observations or prices in this checkpoint.
+
+
+Discovery and valuation baselines are independent. Use initial broad public research of core markets, then hourly new/unseen discovery; weekly market-reference refresh remains independent of deal searches. Preserve public indexed/cached evidence as dated context with uncertainty, not independently verified current availability or paid amounts. Do not require full source integration for individual public research. Validate provider IDs/order and record per-scope coverage, overlap, promoted/relisted and delayed items. No assumption numeric IDs represent creation order. The initial private discovery seed from existing archives is partial, not market stock or a new price admission.
