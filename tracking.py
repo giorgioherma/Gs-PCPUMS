@@ -68,7 +68,7 @@ def weekly_sales(rows, first, monday):
 
 
 def origins(row):
-    return ('SI',) if row['source'] == 'SI' else tuple(sorted(row['by_country']))
+    return tuple(row['selected_origins'])
 
 
 def benchmark(rows):
