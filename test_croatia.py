@@ -5,10 +5,14 @@ from evidence import evidence
 from resale import summarize
 from tracking import weekly_sales
 from partout import screen
-import test_resale
 
 START, END = date(2026, 12, 1), date(2026, 12, 14)
-DE = dict(test_resale.Resale.base, item_id="de", ask_eur="140")
+DE = dict(sale_id="de", item_id="de", status="verified_sale", kind="component",
+          origin="DE", sold="2026-12-01", observed_utc="2026-12-02T00:00Z",
+          proof="fixture", url="https://example.org/1", paid_eur="100", ask_eur="140",
+          sku="test-v1", condition="used_working", warranty="unknown",
+          months_left="unknown", transfer="unknown", box="unknown", receipt="unknown",
+          accessories="unknown", seller="private", basis="item")
 HR = dict(DE, item_id="hr", sale_id="hr", origin="HR", paid_eur="80")
 SI = dict(DE, item_id="si", sale_id="si", origin="SI", paid_eur="90")
 
