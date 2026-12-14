@@ -70,3 +70,7 @@ Group-only admission is supported for reviewed standalone component events witho
 
 
 Refresh permitted market-reference sources weekly; validate before replacing the current revision. Twice-weekly report delivery is independent: report the actual reference/evidence dates and incremental observations distinctly. Failed/partial refresh must not silently replace last usable data or restamp old observations. Track source cache/revalidation evidence and coverage; no claim of fresh data from unknown-age cached pages.
+
+## Sale outcome summary
+
+Use sale_tracking to report observed outcomes independent of price admission, grouped by purpose, origin and kind. Preserve marker evidence/observation time, latest disposition, failures, historical ask in source archive and verified paid amount/date/proof where known. Reserved/pending, expiry, deletion and failed retrieval do not prove a sale; an explicit sold heading is reported status only. Keep targeted sale-marker research apart from ordinary sample outcomes and report historical markers separately from latest states. Follow ordinary cohort during permitted weekly market research refresh; include actual evidence dates in twice-weekly editions. No new schedule, fixed threshold or automatic price/demand inference.

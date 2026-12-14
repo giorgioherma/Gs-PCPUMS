@@ -155,3 +155,5 @@ Use discovery_index.py as the shared incremental identity/checkpoint bookkeeping
 
 
 Use the verified private discovery index as the starting state for subsequent baseline expansion; never reinitialize it over accumulated work. Pending records are not evaluated. Preserve partial/failed scopes, evidence timestamps and source URLs; source identity counts are not complete inventory or physical asset counts.
+
+Scanner A must track explicit sale markers and verified payments separately from ordinary asks and price admission. Reuse lifecycle and sale_tracking; retain historical markers and reactivation, pending/reserved claims, failures and cache provenance. Targeted/unselected observations must not enter prospective ordinary outcome counts. No payment inferred from disappearance, expiry or last ask.

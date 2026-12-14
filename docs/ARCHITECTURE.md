@@ -343,3 +343,7 @@ discovery_index.identity derives a source family and opaque observed ID from kno
 
 
 The first real discovery index has been published privately (data revision 37e810262b69a20a23ff721157a9e10c0f105e1a), produced by actual pinned Python initialize/advance/verify replay from the original seed and reviewed public batches. 112 records, all pending; 13 attempted scopes, no complete cursor. Subsequent collection loads this current index and stages updates against its revision. The private archive retains source batches separately; no new parallel source of truth, price admission or automatic scheduler wiring. Private one-off verification workflow did not enter main.
+
+### Sale-status research output
+
+The additive sale_tracking field is derived via lifecycle.sale_outcomes(state, selections). Separate market_sample, sale_research and unselected items by country and kind, including pending admissions. Groups count latest replay states, historical explicit markers, verified payments, dated-payment subset and failed refreshes. Per-item records link first marker observation/evidence and verified payment observation/date/proof/amount. Reactivation retains prior marker; aliases/repeats count once. Counts describe the archive at cutoff, not period sales or live inventory. Valuation gates and Scanner B ranking unchanged; digest covers new field, original archive replay verifies derivation. No new adapter or schedule.
