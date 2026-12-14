@@ -94,3 +94,13 @@ Run `python3 discovery.py snapshots.json` on a private array of redacted observa
 ```
 
 Supply full snapshots with a marketplace-qualified ID. Missing fields mean unknown access. Use an empty image list only for an observed empty gallery. Photo states are pending, blocked, unreadable and read. Inspected photos require kind installed, screenshot, box, document, reference or unknown. Record an image revision identifier when available. Supply only redacted visual readings. The helper extracts some common hardware tokens from text and supplied readings. It downloads no images and performs no OCR. Review original evidence before admitting any component to the part-out input.
+
+## Risk review
+
+Run `python3 risk.py reviewed-risk.json` on a private array of reviewed observations. See [warning rules](docs/ARCHITECTURE.md#risk-observation-v1). Example input follows.
+
+```json
+[{"listing":"fixture/1","checked":["description"],"routes":{"pickup":{"terms_checked":true},"shipping":{"terms_checked":true,"flags":{"unprotected_advance":"terms-1"}}}}]
+```
+
+The optional listing-level flags object uses the same warning-to-evidence mapping as route flags. Each record describes a single revision. Use private redacted references. The command scores supplied observations only. It does not retrieve listings, detect copied images or control alerts.
