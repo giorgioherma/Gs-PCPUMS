@@ -109,7 +109,7 @@ class BridgeTests(unittest.TestCase):
     def test_material_change_reopens_only_changed_and_stale_ack_rejected(self):
         idx=index(observation(),observation(URL2))
         v=proxy()
-        doc=request(v,{KEY:reviewed(idx)})
+        doc=request(v,{KEY:reviewed(idx)},max_valuation_age_seconds=3600)
         r=bridge.run(idx,v,doc)
         evaluated=bridge.apply(idx,v,doc,r)
         new=advance(evaluated,[observation(price="90",at=LATER,observed=LATER)],at=LATER)
