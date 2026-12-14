@@ -131,7 +131,6 @@ def market(document):
         set(risk_summary['flagged_items']) & {r['item_id'] for r in rows})
     result = dict(schema=SCHEMA, cutoff=document['cutoff'], start=document['start'],
                   risk_summary=risk_summary,
-
                   archive_revision=archive_revision, coverage=coverage, selections=admissions,
                   gaps=gaps, aliases=aliases, ordinary_rows=ordinary, valuation_rows=rows,
                   references=index_rows(rows, ordinary, start, end),
