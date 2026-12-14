@@ -282,3 +282,8 @@ The owner-selected [source roster](scanners/SOURCE-ROSTER.md) defines intended m
 
 
 The expanded [regional roster](scanners/SOURCE-ROSTER.md) defines intended coverage for both roles by capability, not separate duplicate adapters per locale. Deduplicate cross-border storefronts and shared platform families by reviewed identity. Country remains physical/transaction geography, native currency and FX basis explicit. Auction bid/archived advertisement is not paid evidence. Only verified source capabilities can enter operational collection.
+
+
+### Opportunity discovery beyond the core roster
+
+Keep two complementary discovery lanes in Scanner B: repeatable search of the core regional roster, and open discovery of permitted third-party offers. Both feed the same reviewed acquisition/lifecycle schema, canonical identity, risk checks and pinned valuation consumer. Preserve discovery channel, source URL and original listing, observation date, actual origin and provenance; aggregator entries and cross-posts are not additional physical stock. Off-roster source identity must not itself block a credible lead. Individual evidence review can admit a one-off candidate; recurring integration requires source-specific qualification. Missing details stay unknown and do not become positive availability or net-profit claims. Separate off-roster coverage and unique yield from roster coverage. No new adapter layer, price/risk formula or geographic expansion implied by this policy.
