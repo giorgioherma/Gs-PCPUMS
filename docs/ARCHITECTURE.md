@@ -259,3 +259,8 @@ The valuation JSON includes normalized rows and ordinary rows, country reference
 ### Scanner operating specifications and marketplace qualification
 
 The role-specific run procedures, input/output requirements, guards and completion checks are maintained in [Scanner A](scanners/MARKET-INTELLIGENCE.md) and [Scanner B](scanners/OPPORTUNITY.md). The [source trial](scanners/SOURCE-TRIAL.md) defines the evidence needed to assign a marketplace and particular capability to either workflow. One source can serve both workflows, one, or neither; source-specific assignments remain pending owner-provided marketplaces and actual listing tests. These specifications do not alter the offline executable, change alert thresholds or assert permission or live integration.
+
+
+### Shared scanner risk visibility
+
+Both scanners use risk.assess and risk.summarize_reviews. The new additive risk_summary identifies assessed items, flagged IDs, payment warnings by acquisition route and incomplete listing checks. Scanner A includes flagged_valuation_items (intersection of flagged IDs with admitted normalized evidence rows, not necessarily every row used in a price statistic). This makes suspicious evidence visible for admission review rather than silently deleting it. Scanner B retains full per-item and per-route risk observations alongside opportunity economics. Existing v1 weights, bands, reviewed admission, price and alert calculations are unchanged. No flags is not clearance; unassessed routes and missing checks remain visible per item. These are reviewed-input warnings, not automatic image analysis, scam classification or a calibrated probability. No schema-breaking change to valuation snapshots.
