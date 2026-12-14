@@ -81,3 +81,6 @@ For component or part-out route unconfirmed units, optional supporting_spec cont
 
 
 Consume group-only and exact-annotation supporting references from the same pinned snapshot, recomputed after candidate/alias exclusion. They remain manual-review context, never exact receipts or net, even when the underlying group has verified paid prices. Recognition-to-reviewed-unit mapping and conditional aggregate still pending.
+
+
+Each hourly run attempts fresh permitted discovery and revalidation of actionable/tracked unresolved listings, prioritizing new and changed offers. Reuse shared same-run evidence; do not carry a cached old ask/status forward as a fresh check. Record actual successful revalidation and failure/unknown cache age, retain last observation with original time, and avoid repeat alerts for unchanged items. Use latest verified weekly market-reference revision with actual reference age; stale/unresolved leads remain manual review. Respect source limits and recheck before owner action.
