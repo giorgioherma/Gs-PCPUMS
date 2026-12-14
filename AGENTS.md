@@ -96,3 +96,8 @@ Maintain two independent workflows as specified in [architecture](docs/ARCHITECT
 
 
 The offline scanner entry points in scanners.py implement the reviewed valuation producer and read-only opportunity consumer. Keep prospectively selected ordinary samples independent of targeted sales and acquisition discovery. Require dated review evidence for price admission, validate canonical aliases, verify the pinned snapshot digest and recomputed references, and exclude the candidate from its own comparison. No unverified sale promotion, automatic demand penalty or live-availability guarantee. Geographic priorities apply to future permitted collection, not an exclusion of other EU destinations. Preserve last valid output on failed verification.
+
+
+## Scanner operating specifications
+
+Use [Scanner A — Market Intelligence](docs/scanners/MARKET-INTELLIGENCE.md) and [Scanner B — Opportunity Detection](docs/scanners/OPPORTUNITY.md) as the role-specific operating instructions. The owner will supply marketplaces for independent capability trials using [SOURCE-TRIAL.md](docs/scanners/SOURCE-TRIAL.md). Do not assign definitive coverage or enable automation before those trials. The specs preserve the existing financial, evidence, retention and review policies; they do not authorize new thresholds or financial actions.
