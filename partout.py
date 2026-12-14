@@ -9,6 +9,7 @@ from exits import COSTS, evidence_index, evaluate as evaluate_exits
 from resale import cohort
 from tracking import euros
 
+
 def screen(pc, rows, start, end):
     return scan([pc], rows, start, end)[0]
 
