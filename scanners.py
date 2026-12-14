@@ -14,6 +14,7 @@ from resale import EU, MATCH, STATES, FLAGS, cohort
 from resale_report import market_views, route_view, validate_estimates
 from risk import assess, summarize_reviews
 from tracking import euros, utc
+from supporting_values import build_groups, unit_context
 
 SCHEMA = 'scanner-market-v1'
 
@@ -144,6 +145,10 @@ def market(document):
                   references=references,
                   lifecycle_counts=dict(unique_items=state['unique_items'], observations=state['observations']),
                   followups=state['followups'])
+    if 'supporting_annotations' in document:
+        annotations = sorted(document['supporting_annotations'], key=lambda a: a['item'])
+        result['supporting_annotations'] = annotations
+        result['supporting_references'] = build_groups(rows, references, annotations)
     return dict(result, revision=digest(result))
 
 
@@ -159,6 +164,9 @@ def verify(snapshot):
                                        {(r['kind'], *cohort(r)): r for r in body['references']})
         if estimates != body['resale_estimates'] or market_views(body['references'], estimates) != body['resale_reporting']:
             raise ValueError('Resale reporting does not reproduce')
+    if 'supporting_annotations' in body or 'supporting_references' in body:
+        if build_groups(body['valuation_rows'], body['references'], body['supporting_annotations']) != body['supporting_references']:
+            raise ValueError('Supporting references do not reproduce')
     return body
 
 
@@ -192,6 +200,8 @@ def opportunity(document, snapshot):
                           [r for r in body['ordinary_rows'] if r['item_id'] not in excluded],
                           date.fromisoformat(body['start']), valuation_cutoff.date())
         index = {(r['kind'], *cohort(r)): r for r in refs}
+        supporting = build_groups([r for r in body['valuation_rows'] if r['item_id'] not in excluded], refs,
+                                  [a for a in body.get('supporting_annotations', []) if a['item'] not in excluded])
         active = [s['last_success'] for s in item['sources'] if s['last_success'] and
                   s['last_success']['status'] == 'active' and s['last_success'].get('ask_eur')]
         last = max(active, key=lambda r: (utc(r['observed_utc']), r['source'], r['listing_id']), default=None)
@@ -257,6 +267,10 @@ def opportunity(document, snapshot):
                                 destinations=destinations,
                                 resale_reporting=route_view(route['units'], index, destinations,
                                                             body.get('resale_estimates', []), outlay))
+            if name in {'component', 'partout'}:
+                context = unit_context(route['units'], supporting)
+                if context:
+                    routes[name]['supporting_context'] = context
         positive = any(d['review_candidate'] for route in routes.values() for d in route['destinations'].values())
         results[key] = dict(item=key, state=item['status'], last_success_utc=item['last_success_utc'],
                             acquisition_kind=item['kind'], reviewed_condition=reviewed_condition,
