@@ -5,20 +5,16 @@ import sys
 from datetime import date
 from decimal import Decimal
 
-from evidence import evidence
+from exits import COSTS, evidence_index, evaluate as evaluate_exits
 from resale import cohort
 from tracking import euros
-
-COSTS = ("transport", "payment", "tax_duty", "testing_repairs_accessories",
-         "selling_fees", "packing_delivery", "returns_warranty")
-
 
 def screen(pc, rows, start, end):
     return scan([pc], rows, start, end)[0]
 
 
 def scan(pcs, rows, start, end):
-    index = {cohort(r): r for r in evidence(rows, start, end) if r["kind"] == "component"}
+    index = evidence_index(rows, start, end)
     results = {}
     for pc in pcs:
         key = pc["listing"].strip()
@@ -52,7 +48,7 @@ def evaluate(pc, index, start, end):
             continue
         if p["basis"] != "item":
             raise ValueError("Use item-only prices")
-        ref = index.get(cohort(p))
+        ref = index.get(("component", *cohort(p)))
         if not ref or ref["evidence_score"] < 3:
             line.update(reason="no matched payment", evidence=ref)
             continue
@@ -77,7 +73,9 @@ def evaluate(pc, index, start, end):
 
     return dict(listing=pc["listing"], start=str(start), end=str(end), ask_eur=ask,
                 known_costs_eur=known, missing_costs=missing, parts=parts,
-                SI=scenario(local), SI_with_EU_fallback=scenario(local+proxy) if proxy else None)
+                SI=scenario(local), SI_with_EU_fallback=scenario(local+proxy) if proxy else None,
+                destination_markets=evaluate_exits([dict(p, kind="component") for p in pc["parts"]],
+                                                  index, ask, pc.get("destination_terms")))
 
 
 if __name__ == "__main__":
