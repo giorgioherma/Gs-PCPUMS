@@ -98,3 +98,6 @@ Offline CSV audit verified with Python 3.12. Five tests passed covering duplicat
 
 
 2026-12-14 · Implemented supporting_values.py and additive scanner/history integration for researched PSU wattage medians, RAM brand and DDR/capacity strata, broad conditional case/cooler estimates. Seven new tests; isolated full CI 49392463412 passed 125/125 on Python 3.14.4 (tested source 5a546b7a813df74cbdb3e60d221f16f323629cc4). No fixed prices, automatic discounts, new live evidence, financial alert changes or schedule modifications. Only exact-admitted price observations with reviewed annotations populate groups; real group coverage and automatic reviewed-input generation remain pending.
+
+
+2026-12-14 · Archived independent supporting-component pilot in private data revision 4f091eaca407ba8a94241223e6331646082b3a68 (24 item attempts, 21 readable, 3 failures, zero verified payments). Found exact-SKU prerequisite limits group coverage. Implemented separate reviewed group-only admission and snapshot recomputation, own-item exclusion, no exact price admission. First CI 49395548007 failed two bad fixtures, corrected and full CI 49395770170 passed 130/130, five new tests. No actual production prices, executed holdout, scheduler or access authorization changes. Verification workflow excluded.
