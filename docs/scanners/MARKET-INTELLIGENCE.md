@@ -64,3 +64,6 @@ Use shared recognition.py and data/hardware_catalog.json to support reviewed evi
 
 
 Supporting groups v1 implemented via optional supporting_annotations on the market input: item, sku, observed_utc, specification, proof. Reference membership gates all prices. RAM generation/capacity with optional brand, module_count, form_factor; PSU wattage and optional quality; case/cooler optional type. Country/condition/basis/paid-versus-ask medians and ranges with evidence IDs and dates. Broad strata are mixed observations, not equal quality. Unknown generation and wattage not priced. Real annotations and data collection still pending; group-only admission not implemented.
+
+
+Group-only admission is supported for reviewed standalone component events without match: supporting_group with specification, condition, basis and review proof. The same selection/lifecycle/condition/origin/risk gates apply; only valid active asks or verified in-window payments. Publish separate supporting_group_rows (sku=null) and reproducible supporting references, never fabricated exact identities or exact-cohort activity. Reject duplicate identity, failed refresh, conflict, terminal ask, bundle and missing required attributes. Current evidence pilot is research-only pending permitted dated admission.
