@@ -16,6 +16,7 @@ from risk import assess, summarize_reviews
 from tracking import euros, utc
 from supporting_values import build_groups, unit_context, group_row
 from sold_prices import build as sold_prices, summarize as summarize_sold_prices
+from approximate_sales import build as approximate_sales, removal_inputs, reference_index as approximate_index
 
 SCHEMA = 'scanner-market-v1'
 
@@ -174,6 +175,8 @@ def market(document):
                   sold_associated=sold_prices(state, selected, start, cutoff, aliases, admissions,
                                               tracked_sales['items']))
     result['resale_reporting'] = market_views(references, estimates, result['sold_associated'])
+    result['approximate_sales'] = approximate_sales(removal_inputs(state, selected), result['sold_associated'],
+        start, cutoff, aliases, admissions, tracked_sales['items'])
     risk_summary['flagged_sold_associated_items'] = sorted(
         set(risk_summary['flagged_items']) & {r['item'] for r in result['sold_associated']['rows']})
     if 'supporting_annotations' in document or group_rows:
@@ -198,6 +201,12 @@ def verify(snapshot):
                                                      utc(body['cutoff']), body['aliases'], body['selections'],
                                                      body['sale_tracking']['items']):
             raise ValueError('Sold-associated references do not reproduce')
+    if 'approximate_sales' in body:
+        approximate = body['approximate_sales']
+        if approximate != approximate_sales(approximate['removal_inputs'], body['sold_associated'],
+                date.fromisoformat(body['start']), utc(body['cutoff']), body['aliases'],
+                body['selections'], body['sale_tracking']['items']):
+            raise ValueError('Approximate sale references do not reproduce')
     if any(k in body for k in ('resale_estimates', 'resale_reporting', 'resale_reporting_version')):
         estimates = validate_estimates(body['resale_estimates'],
                                        {(r['kind'], *cohort(r)): r for r in body['references']})
@@ -255,6 +264,7 @@ def opportunity(document, snapshot):
                           [r for r in body['ordinary_rows'] if r['item_id'] not in excluded],
                           date.fromisoformat(body['start']), valuation_cutoff.date())
         index = {(r['kind'], *cohort(r)): r for r in refs}
+        approximate = approximate_index(body.get('approximate_sales', {}).get('rows', []), excluded)
         supporting = build_groups([r for r in body['valuation_rows'] if r['item_id'] not in excluded], refs,
                                   [a for a in body.get('supporting_annotations', []) if a['item'] not in excluded],
                                   [r for r in body.get('supporting_group_rows', []) if r['item'] not in excluded],
@@ -315,7 +325,7 @@ def opportunity(document, snapshot):
             if name in {'component', 'complete_pc'} and last.get('match') and route['units'][0].get('confirmed') is True:
                 if cohort(last['match']) != cohort(route['units'][0]):
                     raise ValueError('Resale unit differs from reviewed acquisition cohort')
-            destinations = evaluate(route['units'], index, outlay, route.get('destination_terms'))
+            destinations = evaluate(route['units'], index, outlay, route.get('destination_terms'), approximate)
             for d in destinations.values():
                 net = d['estimated_net_eur']
                 d['estimated_roi_pct'] = (str((100 * net / (outlay + d['known_costs_eur'])).quantize(
@@ -329,6 +339,8 @@ def opportunity(document, snapshot):
                 if context:
                     routes[name]['supporting_context'] = context
         positive = any(d['review_candidate'] for route in routes.values() for d in route['destinations'].values())
+        approximate_positive = any(d.get('approximate_review_candidate', False)
+                                   for route in routes.values() for d in route['destinations'].values())
         results[key] = dict(item=key, state=item['status'], last_success_utc=item['last_success_utc'],
                             acquisition_kind=item['kind'], reviewed_condition=reviewed_condition,
                             reviewed_box=reviewed_box, contents=contents,
@@ -339,11 +351,14 @@ def opportunity(document, snapshot):
                             excluded_reference_items=sorted(excluded), discovery=hints,
                             risk=assess(dict(candidate.get('risk', {}), listing=key)), routes=routes,
                             positive_spread_review=positive, manual_review=True)
+        if approximate_positive:
+            results[key]['approximate_spread_review'] = True
     return dict(valuation_revision=snapshot['revision'], valuation_cutoff=body['cutoff'],
                 valuation_age_seconds=int((cutoff-valuation_cutoff).total_seconds()),
                 cutoff=document['cutoff'], archive_revision=text(document, 'archive_revision'),
                 candidates=list(results.values()),
                 interesting_listing_ids=[k for k, r in results.items() if r['positive_spread_review']],
+                approximate_listing_ids=[k for k, r in results.items() if r.get('approximate_spread_review')],
                 risk_summary=summarize_reviews(r['risk'] for r in results.values()),
                 notification_dispatched=False)
 

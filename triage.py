@@ -6,6 +6,7 @@ from decimal import Decimal, InvalidOperation
 from pathlib import Path
 
 from resale import EU, cohort
+from approximate_sales import reference_index as approximate_index
 
 TERMINAL = {'expired', 'withdrawn', 'sold_unknown', 'verified_sale'}
 STATES = TERMINAL | {'active', 'unresolved', 'fetch_failed', 'review_required'}
@@ -47,6 +48,7 @@ class MarketContext:
         self.revision = self.age = None
         self.fresh = False
         self.index, self.estimates, self.aliases, self.observations = {}, {}, {}, {}
+        self.approximate_rows, self.approximate, self._filtered_approximate = [], {}, {}
         self.cutoff = stamp(document['cutoff'])
         limit = document.get('max_valuation_age_seconds')
         if limit is not None and (type(limit) is not int or limit < 0):
@@ -66,6 +68,8 @@ class MarketContext:
         self.age = int(age)
         self.fresh = limit is not None and age <= limit
         self.index = {(r['kind'], *cohort(r)): r for r in body['references']}
+        self.approximate_rows = body.get('approximate_sales', {}).get('rows', [])
+        self.approximate = approximate_index(self.approximate_rows)
         self.aliases = {(a['source'], a['listing_id']): a['item'] for a in body['aliases']}
         for r in body['valuation_rows']:
             self.observations.setdefault(r['item_id'], []).append(r['observed_utc'])
@@ -78,6 +82,10 @@ class MarketContext:
         if alias is not None:
             ids.add(alias)
         return ids
+
+    def countries(self, unit):
+        k = key(unit)
+        return set(self.index.get(k, {}).get('by_country', {})) | set(self.approximate.get(k, {}))
 
     def prices(self, unit, country, excluded):
         k = key(unit)
@@ -96,9 +104,21 @@ class MarketContext:
         estimates = [e for e in self.estimates.get((k, country), [])
                      if e['evidence_ids'] and set(e['evidence_ids']) <= admitted]
         highs.extend(amount(e['price_high_eur']) for e in estimates)
-        return dict(country=country, cohort=list(k) if k else None, paid=result.get('paid'),
-                    asks=result.get('ask'), estimates=estimates, self_reference_withheld=withheld,
-                    highest_supported_eur=str(max(highs)) if highs else None)
+        original = self.approximate.get(k, {}).get(country, {})
+        if set(original.get('ids', [])) & excluded:
+            withheld = True
+        cache_key = tuple(sorted(excluded))
+        if cache_key not in self._filtered_approximate:
+            self._filtered_approximate[cache_key] = approximate_index(self.approximate_rows, excluded)
+        proxy = self._filtered_approximate[cache_key].get(k, {}).get(country)
+        if proxy:
+            highs.append(amount(proxy['max_eur']))  # research signal, not a paid price or hard upper bound
+        result = dict(country=country, cohort=list(k) if k else None, paid=result.get('paid'),
+                      asks=result.get('ask'), estimates=estimates, self_reference_withheld=withheld,
+                      highest_supported_eur=str(max(highs)) if highs else None)
+        if proxy:
+            result['approximate_sale_context'] = proxy
+        return result
 
 
 def economic_signals(row, market):
@@ -121,7 +141,7 @@ def economic_signals(row, market):
         if key(unit):
             scenarios = [dict(strategy='component' if unit['kind']=='component' else 'complete_pc',
                               country=c, units=[unit], minimum_outlay_eur=str(ask))
-                         for c in sorted(market.index.get(key(unit), {}).get('by_country', {}))]
+                         for c in sorted(market.countries(unit))]
     result, seen, supported = [], set(), set()
     for s in scenarios:
         identity = (s.get('strategy'), s.get('country'))
@@ -137,8 +157,10 @@ def economic_signals(row, market):
             raise ValueError('Unique physical resale slots required')
         for u in units:
             if u.get('confirmed') is True and key(u):
-                supported.update((identity[0], c) for c, data in market.index.get(key(u), {}).get('by_country', {}).items()
-                                 if data.get('paid', {}).get('n') or data.get('ask', {}).get('n'))
+                supported.update((identity[0], c) for c in market.countries(u)
+                                 if market.approximate.get(key(u), {}).get(c) or
+                                 any(market.index.get(key(u), {}).get('by_country', {}).get(c, {}).get(t, {}).get('n')
+                                     for t in ('paid', 'ask')))
         prices = [dict(slot=u['slot'], **market.prices(u, identity[1], excluded))
                   for u in units if u.get('confirmed') is True and key(u)]
         fully_priced = bool(units) and len(prices)==len(units) and all(p['highest_supported_eur'] is not None for p in prices)

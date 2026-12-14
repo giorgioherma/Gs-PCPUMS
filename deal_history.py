@@ -73,6 +73,12 @@ def route_summary(c):
                 observed_middle_half_sum_eur=view.get('observed_middle_half_sum_eur'),
                 conditional_net_range_eur=view.get('conditional_net_range_eur'),
                 price_time_estimates=view.get('price_time_estimates', []))
+            if 'approximate_context' in d:
+                approx = d['approximate_context']
+                destinations[country]['approximate_context'] = dict(
+                    basis=approx['basis'], proxy_references=approx['proxy_references'], uses_proxy=approx['uses_proxy'],
+                    scenario=price_context(approx['scenario']), provisional_net_eur=approx['provisional_net_eur'],
+                    approximate_review_candidate=d['approximate_review_candidate'])
         result[name] = dict(outlay_eur=str(outlay), destinations=destinations,
                             review_proof=route.get('review_proof'),
                             unit_evidence=report.get('unit_evidence', []),
@@ -149,6 +155,8 @@ def update(report, history=None):
                         acquisition_kind=c['acquisition_kind'], condition=c.get('reviewed_condition'),
                         valuation_revision=report['valuation_revision'], valuation_cutoff=report['valuation_cutoff'],
                         routes=route_summary(c), risk=c.get('risk'), positive_spread_review=c['positive_spread_review'])
+        if c.get('approximate_spread_review'):
+            material['approximate_spread_review'] = True
         record = dict(material, first_observed_utc=observed, last_observed_utc=observed,
                       first_evaluated_utc=report['cutoff'], last_evaluated_utc=report['cutoff'],
                       first_archive_revision=report['archive_revision'], last_archive_revision=report['archive_revision'])

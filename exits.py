@@ -17,13 +17,14 @@ def evidence_index(rows, start, end):
     return {(r['kind'], *cohort(r)): r for r in evidence(rows, start, end)}
 
 
-def evaluate(units, index, outlay, terms=None):
+def evaluate(units, index, outlay, terms=None, approximate_index=None):
     """One acquisition/outlay, mutually exclusive country scenarios, no pooling."""
     outlay = euros(str(outlay))
     terms = {} if terms is None else terms
     if not isinstance(terms, dict) or set(terms) - EU:
         raise ValueError('Invalid destination country')
-    reviewed, countries = {}, set(terms) | {'SI'}
+    reviewed, approximate, countries = {}, {}, set(terms) | {'SI'}
+    approximate_index = approximate_index or {}
     for unit in units:
         slot = unit['slot'].strip().lower()
         if not slot or slot in reviewed:
@@ -37,6 +38,9 @@ def evaluate(units, index, outlay, terms=None):
                 raise ValueError('Use item-only receipts')
             ref = index.get((kind, *cohort(unit)))
         reviewed[slot] = ref
+        if unit.get('confirmed') is True:
+            approximate[slot] = approximate_index.get((kind, *cohort(unit)), {})
+            countries.update(approximate[slot])
         if ref:
             countries.update(ref['by_country'])
     if not reviewed:
@@ -93,6 +97,25 @@ def evaluate(units, index, outlay, terms=None):
                                 review_signal=signal, review_candidate=bool(signal and access != 'unavailable'),
                                 market_activity=activity,
                                 manual_review=True, selling_time=None)
+        # A separate provisional scenario: paid references are preferred per slot;
+        # approximate evidence can fill gaps without becoming confirmed receipts.
+        proxies = {slot: values[country] for slot, values in approximate.items() if country in values}
+        if proxies:
+            selected = dict(paid)
+            for slot, stats in proxies.items():
+                if slot not in selected:
+                    selected[slot] = dict(stats, median_eur=stats['weighted_median_eur'],
+                                          p25_eur=None, p75_eur=None)
+            provisional = scenario(selected, missing, known)
+            uses_proxy = any(slot not in paid for slot in proxies)
+            results[country]['approximate_context'] = dict(
+                basis='paid_preferred_else_weighted_sale_associated_ask_not_payment',
+                proxy_references=proxies, uses_proxy=uses_proxy,
+                scenario=provisional if uses_proxy else None,
+                provisional_net_eur=(str(provisional['after_all_costs_eur']) if uses_proxy and
+                    not provisional['unpriced_slots'] and not missing and access == 'feasible' else None))
+            results[country]['approximate_review_candidate'] = bool(uses_proxy and
+                provisional['after_known_costs_eur'] > 0 and access != 'unavailable')
     return results
 
 
