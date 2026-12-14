@@ -140,3 +140,6 @@ For opportunity trials collect broad category and open-source discovery before t
 
 
 Owner prioritized exact CPU/GPU recognition and specification-based supporting values. Research RAM groups by capacity and known DDR generation/module count and PSU groups by wattage and known quality/condition (other supporting components where evidence permits). Preserve group definitions, sample count, arithmetic average/range or median as explicitly labelled, dates, country, condition, item/delivered basis and paid versus ask separation. Do not infer DDR generation from capacity, PSU quality from wattage or a new condition from packaging. Group estimates remain provisional and do not enter exact-cohort statistics or replace exact prices; unsupported groups stay unknown. Test against the same reviewed listing sample and record manual-review requirements. No group estimates calculated in this checkpoint.
+
+
+Maintain independent DDR4 and DDR5 series at each observed capacity, country and condition, with kit attributes where known. Do not combine generations or infer a price premium. Publish only evidence-derived ranges/averages, dates, counts and paid/ask basis; refresh from reviewed research and retain prior dated values for comparison. No predetermined RAM or other component prices. Unknown generation or unsupported reference remains unpriced.
