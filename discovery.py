@@ -6,6 +6,7 @@ import sys
 
 from tracking import utc
 from resale import cohort
+from recognition import recognize_fields
 
 # Retrieval hints only. Unknown patterns never exclude an offer.
 MODEL = re.compile(r"""(?ix)
@@ -104,11 +105,13 @@ def review(row):
     snapshot = {k: row.get(k) for k in (*FIELDS, "price", "images")}
     revision = hashlib.sha256(json.dumps(snapshot, sort_keys=True).encode()).hexdigest()
     gaps, hints, inspected = [], [], []
+    recognition_fields = []
     offer_hints, condition_hints, component_hints = [], [], []
 
     def extract(field, text):
         if not isinstance(text, str):
             raise ValueError("Expected redacted text")
+        recognition_fields.append((field, text))
         for m in MODEL.finditer(text):
             hints.append(dict(field=field, token=m.group(), offset=m.start()))
         for patterns, found in ((OFFER_PATTERNS, offer_hints), (CONDITION_PATTERNS, condition_hints),
@@ -146,6 +149,7 @@ def review(row):
         extract(f"{source} {photo['kind']} {photo['region']}", photo["reading"])
     return dict(listing=row["listing"], observed_utc=row["observed_utc"], revision=revision,
                 hints=hints, gaps=gaps, inspected=inspected, requires_review=True,
+                recognition=recognize_fields(recognition_fields),
                 offer_hints=offer_hints, condition_hints=condition_hints, component_hints=component_hints,
                 multi_component_review=bool(offer_hints) or len({h["type"] for h in component_hints}) > 1)
 
