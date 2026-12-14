@@ -28,3 +28,8 @@ Search broadly across acquisition markets after source validation: individual co
 
 ## Completion checks
 Candidate cannot value itself; duplicate acquisition counted once; unsupported or failed availability cannot produce actionable screen; different GPU/CPU variants not silently matched; foreign positive route survives negative/missing SI; cost gaps leave net/ROI unknown; no-sales not penalized; incomplete/ambiguous leads visible; reproducible pinned revision; no automatic financial action. Source profile tests and assignments follow SOURCE-TRIAL.md. The offline opportunity CLI consumes reviewed JSON; source adapters, automated scheduling and notification delivery are pending.
+
+
+## Shared fraud-risk checks (required in the workflow)
+
+Use the same risk.py v1 detector as Scanner A. Review description, accessible photos, seller history and comparable prices, distinguishing missing checks from negative findings. Record evidence-backed pricing/provenance/specification anomalies, contradictory pickup availability and pressure. Evaluate pickup and shipping payment terms separately; flag external payment links and unprotected advance payment where supported. Include risk_summary and full per-candidate/route warnings in owner review, regardless of gross spread. No automatic fraud accusation, point-based suppression or purchase clearance. Source-specific automatic recognition must be validated in the marketplace trials.
