@@ -179,3 +179,8 @@ Lead research with matched paid outcomes, sold-associated asking-price ranges, e
 ### Sold-associated series v1 — implemented
 
 Use verified payments first; report the two separate sold-associated ask series (pre-marker last ask with supported source chronology, displayed ask on the explicit sold page) as the strongest non-payment proxies, then active asks. Each series has exact country/cohort, n, range, median, quartiles, observation dates and linked evidence; singleton provisional. Count a canonical item once per series, not two sales when it has both prices. Do not assume negotiation discount, actual event date or representative demand. The actual archive replay retained six markers but zero admitted proxy prices because reviewed admissions remain pending. Next obtain matched, reviewed actual records, preserve provenance and validate against future payments. No prices or new forecasts established by the code tests.
+
+
+### Parallel coverage research — 14 December 2026
+
+See [coverage handoff](MARKET-COVERAGE-HANDOFF-20261214.md) for private dated source matrices, ordinary cohort selection and verified incremental replay. Keep reported final winning auction price distinct from a settled payment and from an asking price; do not infer a sale from a redirect or disappearance. Cache disagreement prevents reliable chronology. Permission and source completeness remain outstanding. No new admitted market values.
