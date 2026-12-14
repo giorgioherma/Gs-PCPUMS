@@ -50,6 +50,8 @@ Hypothesis H1 — sourcing used hardware in other EU countries can repeatedly im
 1. Audit allowed access to categories, pagination, tags, full descriptions, photos, edits and update frequency independently by source. Document restrictions and blind spots before choosing extraction tools.
 2. Build a manually reviewed, time-bounded sample from permitted chronological pages independent of GPU keywords. Include generic titles, misspellings, photo-only evidence, rejected ads and unresolved cases. Keep cross-posts and relists together when separating development and evaluation samples. Keep synthetic tests out of market evidence.
 3. Compare title-only discovery with full text and tags, then add permitted image evidence on the same held-out sample. Report eligible PCs found / known eligible PCs, exact-model precision, false inclusion at quoted price, unresolved counts, delay to review, review load and processing cost. Break down by source and language. Audit missed and rejected listings. Report inaccessible coverage separately.
+   - Make owner-visible recall the primary discovery metric. Divide known eligible PCs surfaced for review by all known eligible PCs in the independently reviewed sample. Report raw counts and leave recall undefined if there are no known positives. Flag listings surfaced only after expiry separately. Pending extraction does not count as surfaced.
+   - Track false positives and review workload separately. Compare the actual missed listings before accepting a stricter filter. A cleaner queue alone cannot justify suppressing plausible flagship leads. Audit a sample of low-ranked and rejected listings for systematic misses.
 4. Use these cases as initial checks. The Pescara example is a historical description hit, not a confirmed sale. The remaining examples are synthetic.
 
 | Input | Expected action |
@@ -63,3 +65,4 @@ Hypothesis H1 — sourcing used hardware in other EU countries can repeatedly im
 | 3090 Ti optional at additional cost | Exclude from base offer, evaluate explicit full configuration separately |
 | Unchanged title, edited description removes GPU | Invalidate former inclusion and dependent valuation |
 | Photo access denied | Record incomplete coverage and keep usable text evidence |
+| Generic PC, cooler consistent with both flagship and lower-tier GPUs | Surface for owner review with alternatives even if the lower-tier card is more likely. Withhold exact-model pricing |
