@@ -15,6 +15,7 @@ from resale_report import market_views, route_view, validate_estimates
 from risk import assess, summarize_reviews
 from tracking import euros, utc
 from supporting_values import build_groups, unit_context, group_row
+from sold_prices import build as sold_prices, summarize as summarize_sold_prices
 
 SCHEMA = 'scanner-market-v1'
 
@@ -168,7 +169,8 @@ def market(document):
                   gaps=gaps, aliases=aliases, ordinary_rows=ordinary, valuation_rows=rows,
                   references=references,
                   lifecycle_counts=dict(unique_items=state['unique_items'], observations=state['observations']),
-                  followups=state['followups'], sale_tracking=sale_outcomes(state, selected))
+                  followups=state['followups'], sale_tracking=sale_outcomes(state, selected),
+                  sold_associated=sold_prices(state, selected, start, cutoff, aliases, admissions))
     if 'supporting_annotations' in document or group_rows:
         annotations = sorted(document.get('supporting_annotations', []), key=lambda a: a['item'])
         result['supporting_annotations'] = annotations
@@ -185,6 +187,11 @@ def verify(snapshot):
     if body['references'] != index_rows(body['valuation_rows'], body['ordinary_rows'],
                                        date.fromisoformat(body['start']), utc(body['cutoff']).date()):
         raise ValueError('Valuation references do not reproduce')
+    if 'sold_associated' in body:
+        proxy = body['sold_associated']
+        if proxy['series'] != summarize_sold_prices(proxy['rows'], date.fromisoformat(body['start']),
+                                                     utc(body['cutoff']), body['aliases'], body['selections']):
+            raise ValueError('Sold-associated references do not reproduce')
     if 'resale_estimates' in body or 'resale_reporting' in body:
         estimates = validate_estimates(body['resale_estimates'],
                                        {(r['kind'], *cohort(r)): r for r in body['references']})
