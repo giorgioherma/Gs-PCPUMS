@@ -3,6 +3,7 @@ from collections import defaultdict
 from itertools import combinations
 from statistics import median
 from decimal import Decimal
+from datetime import date
 from resale import EU, STATES, cohort, spread
 from tracking import euros, utc
 
@@ -67,7 +68,54 @@ def projections(s):
             yield dict(base, **{k:s[k] for k in subset})
 
 
-def build_groups(rows, references, annotations):
+def group_row(event, item, start, cutoff):
+    """Reviewed group-only admission; caller applies shared selection/lifecycle gates."""
+    if event.get("kind") != "component" or event.get("match"):
+        raise ValueError("Group-only admission requires a standalone unresolved SKU")
+    raw = event["supporting_group"]
+    spec = specification(raw["specification"])
+    if spec is None or raw.get("condition") not in STATES or raw.get("basis") not in {"item", "delivered"}:
+        return None
+    if not token(raw.get("proof")):
+        raise ValueError("Reviewed group evidence required")
+    status = event["status"]
+    if status not in {"active", "verified_sale"}:
+        return None
+    row = dict(item=item, sku=None, origin=event["origin"], kind="component",
+               source=event["source"], listing_id=event["listing_id"], url=event["url"],
+               observed_utc=event["observed_utc"], status=status, evidence=event["evidence"],
+               specification=spec, specification_proof=raw["proof"],
+               condition=raw["condition"], basis=raw["basis"],
+               ask_eur=event.get("ask_eur"), paid_eur=event.get("paid_eur"),
+               sold=event.get("sold"), proof=event.get("proof"))
+    if not start <= utc(row["observed_utc"]).date() <= cutoff.date():
+        return None
+    if status == "verified_sale" and (not row["sold"] or not start <= date.fromisoformat(row["sold"]) <= cutoff.date()):
+        return None
+    validate_group_row(row, start, cutoff)
+    return row
+
+
+def validate_group_row(row, start, cutoff):
+    if (row.get("sku") is not None or row.get("kind") != "component" or row.get("origin") not in EU
+            or row.get("condition") not in STATES or row.get("basis") not in {"item", "delivered"}
+            or any(not token(row.get(k)) for k in ("item", "source", "listing_id", "url", "evidence", "specification_proof"))
+            or specification(row["specification"]) != row["specification"]):
+        raise ValueError("Invalid reviewed group-only row")
+    t = utc(row["observed_utc"])
+    if not start <= t.date() or t > cutoff:
+        raise ValueError("Group-only observation outside window")
+    if row["status"] == "verified_sale":
+        if (row.get("ask_eur") or not token(row.get("proof")) or not row.get("sold")
+                or not start <= date.fromisoformat(row["sold"]) <= t.date()):
+            raise ValueError("Invalid group-only payment evidence")
+        return "paid", euros(row["paid_eur"])
+    if row["status"] != "active" or row.get("paid_eur") or row.get("sold"):
+        raise ValueError("Invalid group-only ask evidence")
+    return "ask", euros(row["ask_eur"])
+
+
+def build_groups(rows, references, annotations, group_rows=(), start=None, cutoff=None):
     # Reuse admitted exact-reference membership. No bundle price allocation,
     # no new price admission, no reuse of terminal or failed-refresh asks.
     by_item = defaultdict(list)
@@ -109,6 +157,24 @@ def build_groups(rows, references, annotations):
                                    observed_utc=r["observed_utc"],sold=r.get("sold") or None,
                                    url=r["url"],evidence=r["evidence"],specification=s,
                                    specification_proof=a["proof"])
+    # Separate reviewed group-only population. Never feed an invented SKU into
+    # exact references; no overlap with exact observations or duplicate aliases.
+    group_ids, source_ids = set(), set()
+    for r in sorted(group_rows, key=lambda x:x["item"]):
+        if start is None or cutoff is None:
+            raise ValueError("Group-only window required")
+        item, source_id = r["item"], (r["source"], r["listing_id"])
+        if item in by_item or item in seen or item in group_ids or source_id in source_ids:
+            raise ValueError("Reconcile group-only and exact identities")
+        group_ids.add(item)
+        source_ids.add(source_id)
+        label, price = validate_group_row(r, start, cutoff)
+        for group in projections(r["specification"]):
+            k = (key(group),r["origin"],r["condition"],r["basis"],label)
+            groups[k][item] = dict(item=item,sku=None,price_eur=str(price),
+                                   observed_utc=r["observed_utc"],sold=r.get("sold"),
+                                   url=r["url"],evidence=r["evidence"],specification=r["specification"],
+                                   specification_proof=r["specification_proof"])
     result = []
     for (spec,country,condition,basis,label),sample in sorted(groups.items(),key=lambda x:repr(x[0])):
         evidence = [sample[i] for i in sorted(sample)]
