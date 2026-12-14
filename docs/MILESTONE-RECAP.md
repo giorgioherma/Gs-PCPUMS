@@ -101,3 +101,6 @@ Offline CSV audit verified with Python 3.12. Five tests passed covering duplicat
 
 
 2026-12-14 · Archived independent supporting-component pilot in private data revision 4f091eaca407ba8a94241223e6331646082b3a68 (24 item attempts, 21 readable, 3 failures, zero verified payments). Found exact-SKU prerequisite limits group coverage. Implemented separate reviewed group-only admission and snapshot recomputation, own-item exclusion, no exact price admission. First CI 49395548007 failed two bad fixtures, corrected and full CI 49395770170 passed 130/130, five new tests. No actual production prices, executed holdout, scheduler or access authorization changes. Verification workflow excluded.
+
+
+2026-12-14 · Owner specified hourly deal-cache refresh and weekly market-reference refresh. Interpreted the latter as weekly underlying data refresh with existing twice-weekly report delivery unchanged. Documented freshness/revalidation evidence, failure handling and source restrictions. No runtime, tests, live source collection, valuation or scheduler changes.
