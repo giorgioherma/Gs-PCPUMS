@@ -54,3 +54,18 @@ Both research areas publish separate facts and forecasts on the same reporting d
 Classify offers by physical dispatch or pickup country, independently of marketplace domain and seller language. An offer shipped from Slovenia on a foreign platform belongs in Slovenia. Keep unknown origins separate. Link cross-posts before counting. Preserve country, marketplace, seller type, original currency and dated exchange rate. Report country results before any EU aggregate, disclosing coverage and weighting.
 
 Join the two areas only for matched comparisons with dated evidence on both sides. A difference between asks is descriptive. Compare landed cost against an equivalent domestic purchase and separately compare expected Slovenian proceeds against all costs for each resale strategy. Do not count the domestic saving as additional profit. Keep conditional results in forecasts and reconcile realized outcomes in facts.
+
+## Part versus working PC
+
+For each candidate, show the standalone part alongside each feasible tested PC configuration. Keep dismantling as a separate strategy for complete acquisitions. Use the same evidence cutoff, market and evaluation horizon. Price PCs from comparable working systems, with supporting parts, condition and warranty matched explicitly. Do not infer a PC sale price by summing component asks.
+
+| Output | Method |
+| --- | --- |
+| Selling speed | Estimate time from listing to confirmed sale and probability of sale by the common horizon. Show a range and evidence coverage. Include outstanding listings as right-censored where appropriate. Track withdrawals separately and leave ambiguous exits unresolved. Withhold the median if the data cannot establish it. |
+| Cash recovery | Track dated outlays and cleared receipts from first spend, including sourcing, assembly, testing, listing and payout delays. Report time to recover invested cash, remaining exposure and final settlement separately. |
+| Expected net profit | Weight mutually exclusive outcomes including discounts, returns and unsold stock. Deduct all applicable costs once. Show expected cash result and separately disclose any estimated residual inventory value at the horizon. Never report that value as cash received. |
+| Capital efficiency | Report additional cash needed, peak capital tied up including inventory at cost, and expected net profit divided by peak capital over the same horizon. Show capital-days as the sum of daily unrecovered capital. Withhold ratios with missing or zero denominators. |
+
+Show two comparisons. First show the part and the PC as individual transactions. Then compare the PC with separate sales of the candidate and all existing inventory it would consume. Subtract the separate-sale portfolio's expected net profit from the PC's expected net profit to isolate the gain from assembly. Include purchases needed only for assembly on the PC side only. Never deduct forgone proceeds again. Track separate payouts over time, since the first component sale may recover only part of the capital.
+
+Keep forecasts separate from verified outcomes. Show the faster route, higher expected profit and capital requirements independently. Where they conflict, surface the trade-off without inventing a preference or assuming immediate reinvestment.
