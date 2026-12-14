@@ -110,3 +110,6 @@ Offline CSV audit verified with Python 3.12. Five tests passed covering duplicat
 
 
 2026-12-14 · Implemented discovery_index.py and eight regression tests for opaque provider IDs, cross-storefront dedup, lower-ID unseen records, pending work, material revisions, URL fallback resolution, partial/failed scoped checkpoints and stale-base rejection. Full isolated CI 49403012752 passed 138/138 (Python 3.14.4), tested source aeae31191cc1378c04f35ceb36bedc974870b9fd. No live scan, actual private seed initialization/publication, source-specific chronological or cursor proof, automatic recognition handoff, new prices or schedule changes. Verification-only workflow excluded from main.
+
+
+2026-12-14 · Actual private baseline replay from 59 seed records plus 53 new public observations passed CI 49404857548 with pinned discovery engine. Published private data revision 37e810262b69a20a23ff721157a9e10c0f105e1a, 112 pending records (110 stable IDs, two URL-only), 13 attempted scopes (12 partial, one failed), zero complete checkpoints. No full coverage, actual evaluations, new valuation admission or schedule change. First pass only; remaining baseline expansion and recognition handoff outstanding. Verification workflow excluded.
