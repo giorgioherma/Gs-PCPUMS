@@ -44,3 +44,6 @@ Publish a Slovenian market field (SI evidence with HR comparator alongside, sepa
 ## Condition and bundle evidence
 
 Keep new sealed, new open-box, working used, refurbished and faulty cohorts separate. Untested or unknown condition stays outside exact working valuation until reviewed. Packaging, receipt and warranty remain independent attributes. Never derive a component payment from a bundle or PC total; bundle lifecycle records are retained but are not individual price references. Use reviewed condition evidence, not lexical clues alone. Validate source-specific claims, photos and price semantics during marketplace trials.
+
+
+Consult [SOURCE-ROSTER.md](SOURCE-ROSTER.md) for owner-selected targets. Slovenia: Bolha, Vinted, Facebook Marketplace. Collect SI-origin evidence only into SI series; preserve foreign Vinted evidence separately. Verify actual outcome/price and permitted follow-up before relying on any source.
