@@ -59,3 +59,6 @@ Offline CSV audit verified with Python 3.12. Five tests passed covering duplicat
 
 
 2026-12-14 · Established standalone operating specifications for Market Intelligence and Opportunity Detection, including run procedures, outputs and completion checks, plus a marketplace capability-trial template. Owner will supply marketplaces before source-specific scope is assigned. Documentation only: no new source tests, executable changes, test run, marketplace assignments, schedule changes or financial thresholds.
+
+
+2026-12-14 · Verified existing risk.assess integration in both offline workflows and added shared risk summary, including flagged normalized valuation evidence, incomplete checks and route-specific payment warnings. Full local suite 70/70 passed (two new integration tests); three changed Python files matched staged blob hashes. Initial scanner upload had one extra blank line, corrected and hash-verified. Existing points, admission, financial and notification decisions unchanged. No new marketplace research, automatic fraud inference, live integration or scheduling changes.
