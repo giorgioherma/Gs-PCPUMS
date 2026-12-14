@@ -46,3 +46,6 @@ Review component bundles and complete desktops across all price tiers and hardwa
 
 
 Consult [SOURCE-ROSTER.md](SOURCE-ROSTER.md) for owner-selected targets. Slovenia: Bolha, Vinted, Facebook Marketplace. Investigate generic titles and miscategorized bundles, actual origin and pickup/shipping/payment terms; never infer Slovenian origin from Vinted.si alone. Qualification remains pending.
+
+
+The [expanded regional roster](SOURCE-ROSTER.md) includes Croatia and representative nearby, eastern, western, southern, Nordic and Baltic EU markets. Prioritize nearby logistics research, but keep all feasible country routes eligible. Deduplicate platform locales and cross-posts. Research auctions without bidding, and verify shipping/pickup/payment and landed costs before claiming an obtainable opportunity. Source qualification and automation remain pending.
