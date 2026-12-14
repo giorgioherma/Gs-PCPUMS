@@ -104,3 +104,6 @@ Offline CSV audit verified with Python 3.12. Five tests passed covering duplicat
 
 
 2026-12-14 · Owner specified hourly deal-cache refresh and weekly market-reference refresh. Interpreted the latter as weekly underlying data refresh with existing twice-weekly report delivery unchanged. Documented freshness/revalidation evidence, failure handling and source restrictions. No runtime, tests, live source collection, valuation or scheduler changes.
+
+
+2026-12-14 · Owner corrected hourly refresh to incremental new-listing discovery after broad initial baseline, with new source discovery and no hourly full rescan. Approved observed provider IDs as primary identity aid, opaque by default. Created partial private discovery seed at data revision 2c10a9b13d35b0992c9cc038757203b12dfee17a: 58 provider IDs across ten families, one URL-only lead; archive-derived, no full coverage or operational cursor. No executable scanner changes, new prices, scheduler changes or completed evaluation claims. Reusable incremental checkpoint logic and expanded source baseline remain next.
