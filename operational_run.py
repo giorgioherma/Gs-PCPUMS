@@ -128,7 +128,7 @@ def stage_scan(index, history, ledger, request, source_commit, engine_commit,
             continue
         if result == old_results.get(key):
             continue
-        if (opp["cutoff"] != doc["cutoff"] or opp["valuation_revision"] != report["valuation_revision"]
+        if (utc(opp["cutoff"]) != cutoff or opp["valuation_revision"] != report["valuation_revision"]
                 or opp["archive_revision"] != working["revision"] or len(opp["candidates"]) != 1
                 or opp["candidates"][0]["item"] != key):
             raise ValueError("Opportunity not bound to current review")
@@ -182,6 +182,11 @@ def prepare_scan(root, request_path, evidence_paths, source_commit, engine_commi
     request, hashes = load_reviewed(root, request_path, evidence_paths)
     index = read_json(file_path(root, "opportunities/discovery-index.json"))
     history = read_json(file_path(root, "opportunities/history.json"))
+    current_path = "opportunities/current-run.json"
+    if (root / current_path).exists():
+        if previous_path not in (None, current_path):
+            raise ValueError("Use the current published run; reconcile alternate cache first")
+        previous_path = current_path
     previous = load_previous(root, previous_path, index, history)
     ledger = None
     if ledger_path is not None:
