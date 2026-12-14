@@ -44,3 +44,22 @@ Hypothesis H1 — sourcing used hardware in other EU countries can repeatedly im
 - Record fresh listings and reductions. Verify complete configuration, functionality, duplicates, actual pickup or shipping to Slovenia, payment protection and costs. Preserve ambiguous evidence outside purchase rankings.
 - Show whole-PC ask minus the dated GPU sales benchmark as a discovery metric. Prioritize cases where the GPU alone may recover the cost or where conservative net proceeds from remaining hardware materially improve the case. Never infer seller knowledge. Match board and country before estimating real exits.
 - Compare dismantling, keeping the remaining system together and rebuilding with inventory. Track cash recovered after each sale. Withhold recommendations absent local evidence. No automated contact or bids.
+
+## Discovery validation before implementation
+
+1. Audit allowed access to categories, pagination, tags, full descriptions, photos, edits and update frequency independently by source. Document restrictions and blind spots before choosing extraction tools.
+2. Build a manually reviewed, time-bounded sample from permitted chronological pages independent of GPU keywords. Include generic titles, misspellings, photo-only evidence, rejected ads and unresolved cases. Keep cross-posts and relists together when separating development and evaluation samples. Keep synthetic tests out of market evidence.
+3. Compare title-only discovery with full text and tags, then add permitted image evidence on the same held-out sample. Report eligible PCs found / known eligible PCs, exact-model precision, false inclusion at quoted price, unresolved counts, delay to review, review load and processing cost. Break down by source and language. Audit missed and rejected listings. Report inaccessible coverage separately.
+4. Use these cases as initial checks. The Pescara example is a historical description hit, not a confirmed sale. The remaining examples are synthetic.
+
+| Input | Expected action |
+| --- | --- |
+| PC assemblato with MSI 3090 Ti Suprim X only in description | Surface the claimed model and cite the description |
+| Gamming PC with GPU-Z screenshot only | Inspect permitted image, retain screenshot claim, check inclusion |
+| Unnamed tower with only a triple-fan cooler visible | Keep unresolved, no exact GPU valuation |
+| Title 3090 Ti, tag 3090, unreadable suffix on label | Flag conflict and preserve both candidates |
+| RX 6900 XT wie RTX 3090 | Treat 3090 as comparison only |
+| Brez grafične, senza GPU or ohne Grafikkarte despite photo | Flag exclusion, no included flagship |
+| 3090 Ti optional at additional cost | Exclude from base offer, evaluate explicit full configuration separately |
+| Unchanged title, edited description removes GPU | Invalidate former inclusion and dependent valuation |
+| Photo access denied | Record incomplete coverage and keep usable text evidence |
