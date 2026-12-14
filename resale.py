@@ -48,6 +48,14 @@ def spread(values):
     return {"p25_eur": percentile(1), "p75_eur": percentile(3)}
 
 
+def price_relevance(origin, label):
+    """Ordinal Slovenian resale-reference relevance v1, not predictive accuracy."""
+    if origin not in EU or label not in {"ask", "paid"}:
+        return 0
+    geography = 3 if origin == "SI" else 2 if origin == "HR" else 1
+    return geography + (3 if label == "paid" else 0)
+
+
 def paid_origins(countries):
     """Choose one reference population; never blend local and proxy payments."""
     if "SI" in countries:
@@ -89,9 +97,11 @@ def summarize(rows, start, end):
         selected, source = paid_origins(countries)
         sample = {sid: value for c in selected for sid, value in countries[c].items()}
         result.append(dict(zip(MATCH, key), source=source, selected_origins=selected, provisional=len(sample) == 1,
+                           reference_relevance=max(price_relevance(c, "paid") for c in selected),
                            median_eur=str(median(sample.values())), n=len(sample),
                            sales=sorted(sample), **spread(sample.values()), by_country={
-                               c: {"n": len(values), "median_eur": str(median(values.values()))}
+                               c: {"n": len(values), "median_eur": str(median(values.values())),
+                                   "reference_relevance": price_relevance(c, "paid")}
                                for c, values in sorted(countries.items())}))
     return result
 
