@@ -151,3 +151,6 @@ The existing human-facing ledger and platform tables remain separate; this is th
 - [Marketplace qualification and scope trial](docs/scanners/SOURCE-TRIAL.md)
 
 Source assignments are pending individual trials; offline workflows remain unchanged and live integration is deferred.
+
+
+Both offline workflows include the shared risk v1 assessment and risk_summary. Market output identifies flagged items present in valuation evidence; opportunity output includes listing and acquisition-route warnings. These are reviewed evidence inputs, not automatic external fraud detection. Missing checks are explicit and existing financial/alert policy is unchanged.
