@@ -19,7 +19,7 @@ class SaleFirstReporting(unittest.TestCase):
                 event('paid', status='verified_sale', price='280'),
                 event('asking', price='500'), marker('hr', 'HR', price='300'),
                 marker('de', 'DE', price='250')]
-        v = publish(rows, [selection(i, 'sale_research') for i in
+        v = publish(rows, [selection(i, 'market_sample' if i == 'asking' else 'sale_research') for i in
                            ('a', 'paid', 'asking', 'hr', 'de')])
         report, = v['resale_reporting']
         si = report['slovenian_market']['SI']
