@@ -86,9 +86,10 @@ def route_view(units, index, destinations, estimates, outlay):
     for u in units:
         if u.get('confirmed') is True:
             ref = index.get(key(u), dict(zip(('kind', *MATCH), key(u))))
-            views.append(dict(slot=u['slot'], **resale_view(ref, estimates)))
+            views.append(dict(slot=u['slot'], sku=u['sku'], condition=u['condition'],
+                              box=u['box'], **resale_view(ref, estimates)))
         else:
-            views.append(dict(slot=u['slot'], unconfirmed=True))
+            views.append(dict(slot=u['slot'], condition='unknown', unconfirmed=True))
 
     def destination(country):
         d = destinations.get(country)
