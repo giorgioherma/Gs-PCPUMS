@@ -33,3 +33,21 @@ Observe Slovenian exits independently of foreign purchase opportunities. Multipl
 ## Ongoing sales
 
 [Private baseline and evidence log](https://github.com/giorgioherma/Gs-PCPUMS-Data/blob/main/sales/README.md) defines matched weekly comparisons. Collection includes ordinary unsold items. Distinguish reliable price observations from timing guesses. Keep platform-only sales benchmarks separate from confirmed domestic and EU amounts. A missing local sample cannot establish weak demand.
+
+## Twice-weekly evidence pilot
+
+Use Europe/Ljubljana for delivery at 16:00. Use UTC for measurement. On Monday close the preceding Monday through Sunday. On Thursday compare Monday through Wednesday with the previous Monday through Wednesday. Both windows end at 00:00 UTC on issue day, exclusive. Thursday is provisional and overlaps the next Monday. Never add editions together. Keep the first comparable complete week fixed. Show missing comparisons explicitly. List newer leads and later confirmations separately.
+
+### Repeatable collection
+
+1. Start with Bolha and Slo-Tech. Repeat the same permitted local-language searches, filters, order and depth. Record query, collection time, cache age if available, pages or results examined, exclusions, inaccessible pages and changes in coverage. Retain the full eligible sample in that scope. A search snippet alone cannot confirm availability. Report indexed samples as partial.
+2. Follow RX 9070 XT, RTX 5070 Ti, RTX 3070 and RX 6700 XT separately as loose cards and in complete PCs. Keep exact variants separate within models. Continue the flagship desktop watch independently. Include ordinary and expensive offers. Revisit unresolved items in oldest-check order and record the backlog. Add fresh entrants each edition. Rotate through thin supporting-part categories, retaining ordinary observations. Keep expansion samples separate until comparable.
+3. Repeat matching in Italy including Trieste, Austria, Germany and accessible additional EU markets. Record origin, pickup feasibility and delivery basis. Compare local alternatives. Keep platform aggregates and new retail context separate from matched transactions.
+4. Reconcile hourly records before filing. Use source and ID, then cross-check configuration, location, wording and permitted photos for relists. Link possible duplicates, withhold ambiguous repeats from independent counts. Track one latest eligible ask per physical item per window, preserving all revisions. Count a payment once. Separate newly observed stock from newly posted stock. A failed fetch has no price or disposition.
+
+### What each edition must show
+
+- Coverage by source, unique items, new and revisited counts, confirmed cuts among comparable revisits, explicit withdrawals, sold markers without amounts, confirmed payments and unresolved cases. Separate stock at cutoff from events during the window. Show known prices over all independently confirmed sales. Show missing follow-up over the full tracked cohort. Do not equate either ratio with demand.
+- Paid median, quartiles and n by matching group alongside a separate asking series. For paired listings measure the original ask minus actual payment on the same price basis. Show matched changes from prior and first eligible windows. A single observation is provisional. Record unknowns where matched evidence is missing. Preserve unsuccessful outcomes and time still on market. Compare exact selling times only for dated events with known starts.
+- For each route (component resale, assembly, dismantling), show supported net receipts, capital tied up and time to cash. Charge inventory at its foregone net resale value for route comparison. Include acquisition, travel or shipping, payment and selling fees, taxes, testing, repair, missing accessories, packing and return exposure once. If exits are uncertain, show required receipts to break even plus named unknown costs. Unsold parts are inventory, never cash.
+- Link evidence, explain contrary signals, resolve due forecasts and state the next evidence gap. Preserve late information outside the original cutoff. After four complete weeks audit coverage, new verified payments per source, missing follow-up, relist errors and forecast accuracy against simple baselines. Do not enable scoring on elapsed time alone.
