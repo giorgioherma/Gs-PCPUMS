@@ -52,3 +52,13 @@ item,kind,origin,sku,condition,warranty,months_left,transfer,box,receipt,accesso
 ```
 
 Use component and SI, the match fields above and a stable physical item ID. Status is listed, unresolved, repriced, withdrawn or verified_sale. Only a verified sale has a paid amount. Keep evidence for confirmed events. Use UTC timestamps ending in Z. Preserve links to the original observations outside these derived exports.
+
+## Price evidence
+
+Run `python3 evidence.py reviewed.csv 2026-12-01 2026-12-14` on a private reconciled export with inclusive UTC dates. See [price evidence levels](docs/ARCHITECTURE.md#price-evidence-levels).
+
+```csv
+item_id,status,kind,origin,sold,observed_utc,url,proof,paid_eur,ask_eur,sku,condition,warranty,months_left,transfer,box,receipt,accessories,seller,basis
+```
+
+Use the sales field conventions above. Assign a stable item_id across relists and observations of one unit in one selling cycle. Use component or desktop, with exact configuration in sku for a PC. Use active with a checked positive ask, verified_sale with a dated confirmed payment and proof reference, or sold_unknown, expired, withdrawn, unresolved or fetch_failed. Leave unused prices blank. Reconcile conflicting identities before use. Keep aggregate, uncertain, incomplete and stale evidence outside this input. The program trusts manually reviewed classifications.
