@@ -47,8 +47,15 @@ class SaleFirstReporting(unittest.TestCase):
         self.assertEqual(working['eu_resale']['DE']['paid']['n'], 0)
         lead = event('lead', price='10')
         baseline = publish([], [])
-        self.assertEqual(screen(v, [lead], [candidate('lead')])['candidates'],
-                         screen(baseline, [lead], [candidate('lead')])['candidates'])
+        actual, = screen(v, [lead], [candidate('lead')])['candidates']
+        prior, = screen(baseline, [lead], [candidate('lead')])['candidates']
+        self.assertEqual(actual['routes']['component']['destinations']['SI'],
+                         prior['routes']['component']['destinations']['SI'])
+        de = actual['routes']['component']['destinations']['DE']
+        self.assertIsNone(de['paid'])
+        self.assertIsNone(de['estimated_net_eur'])
+        self.assertTrue(actual['approximate_spread_review'])
+        self.assertFalse(actual['positive_spread_review'])
 
     def test_legacy_and_tampered_projection(self):
         v = publish([marker('a', price='100')], [selection('a', 'sale_research')])
