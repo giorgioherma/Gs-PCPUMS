@@ -47,3 +47,6 @@ Keep new sealed, new open-box, working used, refurbished and faulty cohorts sepa
 
 
 Consult [SOURCE-ROSTER.md](SOURCE-ROSTER.md) for owner-selected targets. Slovenia: Bolha, Vinted, Facebook Marketplace. Collect SI-origin evidence only into SI series; preserve foreign Vinted evidence separately. Verify actual outcome/price and permitted follow-up before relying on any source.
+
+
+The [expanded regional roster](SOURCE-ROSTER.md) prioritizes SI and HR price evidence and eBay sold-price capability trials. Other EU sources provide independent destination context according to verified capabilities. Current bids, archived ads and expired listings are not verified payments. Preserve country, currency, conversion basis and origin; no geographic pooling or unauthorized repeat access.
