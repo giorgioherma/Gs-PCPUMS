@@ -25,7 +25,7 @@ def validate(row):
     for key in REQUIRED:
         if key != "origin":
             text(row, key)
-    if row["origin"] not in EU | {"unknown"} or row["kind"] not in {"component", "desktop"}:
+    if row["origin"] not in EU | {"unknown"} or row["kind"] not in {"component", "desktop", "bundle"}:
         raise ValueError("Invalid origin or kind")
     stamp = utc(row["observed_utc"])
     status = row["status"]
