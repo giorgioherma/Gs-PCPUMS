@@ -90,3 +90,7 @@ Report potential resale in each feasible EU destination independently of the Slo
 
 
 Use [rolling retention](https://github.com/giorgioherma/Gs-PCPUMS-Data/blob/main/ledger/RETENTION.md) to avoid repeatedly storing full unchanged datasets. Preserve weekly trend points, evidence counts, coverage and important changes; retain unique source evidence and all verified transactions. A missing or failed refresh cannot displace the last usable reference. Do not invent continuous availability from repeated checks. Report compaction failures and storage growth separately.
+
+## Independent collection purposes
+
+Follow the [two-scanner contract](ARCHITECTURE.md#two-independent-scanner-workflows). Market research collects ordinary comparable listings and follows their outcomes independently of attractiveness, SI first, HR next and other EU in parallel as feasible. Record selection purpose and follow-up denominator. Opportunity discovery collects purchasable leads across EU, using the last verified valuation revision; it may contribute evidence but must not contaminate the representative market sample. Deduplicate observations across both workflows, preserve verified sale and reported sold distinctions, record separate coverage and failures. Twice-weekly reports consume valuation output; deal notifications consume opportunity output. Collection cadence will be set during coordinated automation integration.
