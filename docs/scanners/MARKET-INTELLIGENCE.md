@@ -67,3 +67,6 @@ Supporting groups v1 implemented via optional supporting_annotations on the mark
 
 
 Group-only admission is supported for reviewed standalone component events without match: supporting_group with specification, condition, basis and review proof. The same selection/lifecycle/condition/origin/risk gates apply; only valid active asks or verified in-window payments. Publish separate supporting_group_rows (sku=null) and reproducible supporting references, never fabricated exact identities or exact-cohort activity. Reject duplicate identity, failed refresh, conflict, terminal ask, bundle and missing required attributes. Current evidence pilot is research-only pending permitted dated admission.
+
+
+Refresh permitted market-reference sources weekly; validate before replacing the current revision. Twice-weekly report delivery is independent: report the actual reference/evidence dates and incremental observations distinctly. Failed/partial refresh must not silently replace last usable data or restamp old observations. Track source cache/revalidation evidence and coverage; no claim of fresh data from unknown-age cached pages.
