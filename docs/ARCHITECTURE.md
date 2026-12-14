@@ -279,3 +279,6 @@ The opportunity CLI accepts lifecycle kind=bundle as one acquisition; Scanner A 
 
 
 The owner-selected [source roster](scanners/SOURCE-ROSTER.md) defines intended marketplace coverage, separate from verified integration capability. Slovenia targets Bolha, Vinted and Facebook Marketplace for both roles. Source locale is not transaction geography; cross-border Vinted evidence remains country-specific. Qualification, permitted access, and scope remain independent per source.
+
+
+The expanded [regional roster](scanners/SOURCE-ROSTER.md) defines intended coverage for both roles by capability, not separate duplicate adapters per locale. Deduplicate cross-border storefronts and shared platform families by reviewed identity. Country remains physical/transaction geography, native currency and FX basis explicit. Auction bid/archived advertisement is not paid evidence. Only verified source capabilities can enter operational collection.
