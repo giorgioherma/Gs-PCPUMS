@@ -1,4 +1,4 @@
-# Market Deal Scanner
+# Personal Computer Private Used Market Scanner - PCPUMS
 
 Slovenian resale research · offline pilot · Python 3.11+ · no dependencies
 
