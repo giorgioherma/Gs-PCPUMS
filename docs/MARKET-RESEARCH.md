@@ -42,7 +42,7 @@ Use Europe/Ljubljana for delivery at 16:00. Use UTC for measurement. On Monday c
 
 1. Start with Bolha and Slo-Tech. Repeat the same permitted local-language searches, filters, order and depth. Record query, collection time, cache age if available, pages or results examined, exclusions, inaccessible pages and changes in coverage. Retain the full eligible sample in that scope. A search snippet alone cannot confirm availability. Report indexed samples as partial.
 2. Follow RX 9070 XT, RTX 5070 Ti, RTX 3070 and RX 6700 XT separately as loose cards and in complete PCs. Keep exact variants separate within models. Continue the flagship desktop watch independently. Include ordinary and expensive offers. Revisit unresolved items in oldest-check order and record the backlog. Add fresh entrants each edition. Rotate through thin supporting-part categories, retaining ordinary observations. Keep expansion samples separate until comparable.
-3. Repeat matching in Italy including Trieste, Austria, Germany and accessible additional EU markets. Record origin, pickup feasibility and delivery basis. Compare local alternatives. Keep platform aggregates and new retail context separate from matched transactions.
+3. Repeat matching in Croatia as the preferred foreign resale reference, and in Italy including Trieste, Austria, Germany and accessible additional EU acquisition markets. Record origin, pickup feasibility and delivery basis. Compare local alternatives. Keep platform aggregates and new retail context separate from matched transactions.
 4. Reconcile hourly records before filing. Use source and ID, then cross-check configuration, location, wording and permitted photos for relists. Link possible duplicates, withhold ambiguous repeats from independent counts. Track one latest eligible ask per physical item per window, preserving all revisions. Count a payment once. Separate newly observed stock from newly posted stock. A failed fetch has no price or disposition.
 
 ### What each edition must show
@@ -54,7 +54,7 @@ Use Europe/Ljubljana for delivery at 16:00. Use UTC for measurement. On Monday c
 
 ### Price evidence in both editions
 
-Apply [price evidence levels](ARCHITECTURE.md#price-evidence-levels) to matched components and whole desktops. Search Slovenia first and collect EU comparisons even with domestic matches. Display the level and strongest n beside separate country ranges for asks and payments. Report missing searches and unresolved sales. Preserve lower-level evidence for studying negotiation and foreign pricing. Keep scoring independent of alerts.
+Apply [price evidence levels](ARCHITECTURE.md#price-evidence-levels) to matched components and whole desktops. Search Slovenia first, Croatia next as a regional comparator, and collect other EU comparisons even with domestic matches. Display matched HR paid/ask samples and actual selected source; never mix Croatian prices into the local series. Display the level and strongest n beside separate country ranges for asks and payments. Report missing searches and unresolved sales. Preserve lower-level evidence for studying negotiation and foreign pricing. Keep scoring independent of alerts.
 
 ### Whole PC screening
 
@@ -67,3 +67,14 @@ Sample categories without model terms, alongside targeted queries. Count unique 
 ### Warning audit
 
 Apply [risk observation v1](ARCHITECTURE.md#risk-observation-v1) to opportunities and a rotating ordinary comparison sample. Record UTC revision, marketplace ID, evidence references, checks completed and missing, per-route warnings, points and reasons privately. No seller identities, payment details, serial numbers or copied images. Keep alert decisions separate. Distinguish independently confirmed fraud, successful transactions, corrected misunderstandings and unresolved outcomes. Delisting alone resolves nothing. Review misses and false alarms by rule and coverage. Report counts and selection bias before considering calibration.
+
+
+## Croatia reference-source pilot
+
+[Njuškalo hardware categories](https://www.njuskalo.hr/graficke-kartice) expose public ads. [Advertising rules](https://www.njuskalo.hr/help/kontakt-i-pomoc/njuskalo-osnove/pravila-oglasavanja-cid386), [sold marking](https://www.njuskalo.hr/help/kontakt-i-pomoc/njuskalo-osnove/kako-oznaciti-oglas-kao-prodan-cid247), [deactivation](https://www.njuskalo.hr/help/kontakt-i-pomoc/njuskalo-osnove/kako-deaktivirati-oglas-cid55) and [deletion reasons](https://www.njuskalo.hr/help/kontakt-i-pomoc/nesto-ne-radi-kako-treba/zasto-se-moj-oglas-brise-umjesto-da-se-deaktivira-cid73) reviewed on 14 December 2026. A sold marker is a status claim, not evidence of payment. Inactive ads may be renewed. No verified closed-price feed or automated access permission established.
+
+[Bug.hr component classifieds example](https://forum.bug.hr/forum/topic/prodaja-komponente/prodaja-graficke-kartice-rx-9070-druge-kompone/314411.aspx) shows seller-updated sold annotations alongside asks. Such figures stay out of verified-payment samples unless the final paid amount is independently established. Investigate permitted repeat access and separate public discussion from actual transaction evidence; do not copy seller identifiers or contact details. Test Slovenia/Croatia matching by exact cohort and report source coverage and all failures. The preferred reference rule concerns resale research, not a restriction on acquisition countries.
+
+## Lifecycle collection
+
+Maintain the [reviewed replay](ARCHITECTURE.md#reviewed-listing-lifecycle-replay) sidecars with dated runs, including ordinary comparables and failures. Recheck oldest pending URLs as permitted; if a search-only or stale snapshot cannot establish active status, record unresolved with its historical ask as context, not a live price. Link explicit status and sale evidence. Keep direct URLs and historical Markdown records. Reconcile cross-posts before counting. Report queue size, attempted versus successful follow-ups, failed refreshes, disputed outcomes and verified payments separately. The first scheduled run and read-back require independent verification.
