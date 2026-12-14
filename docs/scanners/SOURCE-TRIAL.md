@@ -30,3 +30,8 @@ Use verified, partial, unavailable, unresolved or not applicable per capability.
 ## Fraud-risk capability test (both scanners)
 
 For each source record whether descriptions, galleries/provenance, seller-history clues, comparable prices, pickup terms and payment terms can actually be inspected under permitted access. Test concrete warning examples and benign counterexamples; do not infer fraud from price alone, no reviews, blocked photos or missing information. Record source and evidence reference for each applicable v1 rule, incomplete checks, route-specific warnings and unresolved outcomes. Apply the same review to ordinary market evidence and acquisition candidates. No claim of automated recognition or measured fraud accuracy until tested.
+
+
+## Multi-component and condition capability trial
+
+Test loose parts, generic/misspelled complete desktop titles, CPU/motherboard/RAM bundles, mixed lots, multiple identical parts, kits and configurable ads. Inspect price at the stated configuration, included versus optional/excluded items, reviewed physical inventory and separability. Compare title-only with description/specs and permitted images on the same sample. Include sealed, open-box, used with original box, refurbished, defective and untested claims; distinguish claim from verified condition, and record contradictions and missing checks. Measure exact-unit/inclusion and condition recognition and missed opportunities against reviewed evidence, not synthetic fixtures. A bundle total must never become an individual component price. Establish which fields each source can actually expose; no automatic condition authentication or repair-value assumption.
