@@ -2,6 +2,10 @@
 
 Question — which exact new and used products sell in Slovenia, at what realized price and how often?
 
+## Whole PC discovery
+
+Run the [part-out comparison](docs/ARCHITECTURE.md#whole-pc-part-out-screen) alongside the flagship watch. Review underpriced complete systems across all GPU families. Track coverage, rejected matches and false positives against later component sales, including unsold parts. Verify the first scheduled filing independently of offline tests.
+
 ## Component values before deal scoring
 
 Include [price evidence levels](docs/ARCHITECTURE.md#price-evidence-levels) in both editions. Verify the first reports against the underlying item IDs. Audit singletons, missing payments and EU fallback frequency. Keep the existing paid benchmarks and deal alert policy unchanged.
