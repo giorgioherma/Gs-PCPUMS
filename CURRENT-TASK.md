@@ -2,7 +2,9 @@
 
 Question — which exact new and used products sell in Slovenia, at what realized price and how often?
 
-## Component values before scoring
+## Component values before deal scoring
+
+Include [price evidence levels](docs/ARCHITECTURE.md#price-evidence-levels) in both editions. Verify the first reports against the underlying item IDs. Audit singletons, missing payments and EU fallback frequency. Keep the existing paid benchmarks and deal alert policy unchanged.
 
 Build current references by exact SKU across PC parts before activating deal scores. Run local searches first. Keep a coverage log even for empty results. Extend the initial marketplace reference to additional EU origins, new stock and missing categories including cases and fans. Verify transaction origin, documentation and condition before admission. Test out-of-sample errors by origin and condition against later Slovenian sales. Keep foreign prices out of domestic selling-time estimates.
 
