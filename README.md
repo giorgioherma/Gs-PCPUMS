@@ -173,3 +173,8 @@ The [regional marketplace roster](docs/scanners/SOURCE-ROSTER.md) now includes C
 
 
 The Opportunity Scanner's [regional roster](docs/scanners/SOURCE-ROSTER.md) is a core search set, not a whitelist. Its [operating specification](docs/scanners/OPPORTUNITY.md) also requires permitted open discovery of third-party hardware offers, with the same evidence, valuation, fraud-risk and cost checks. New recurring sources require qualification; no live integration or automation change here.
+
+
+### Opportunity history postprocessing
+
+`python deal_history.py reviewed-opportunities.json previous-history.json` emits `history` and `comparisons` JSON; omit previous-history for an empty initial state. Stage output and extract the history object to update the private [ledger](https://github.com/giorgioherma/Gs-PCPUMS-Data/blob/main/opportunities/README.md) only after verification. Exact comparable acquisition record-low context, canonical deduplication, separate signed discount from paid/ask reference, retained price/time and cost context. No automatic persistence or scheduling. Seven targeted synthetic tests in test_deal_history.py.
