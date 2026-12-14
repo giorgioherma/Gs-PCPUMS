@@ -51,3 +51,5 @@ Offline CSV audit verified with Python 3.12. Five tests passed covering duplicat
 
 
 2026-12-14 · Owner approved rolling replacement of redundant historical data. Documented [retention contract](https://github.com/giorgioherma/Gs-PCPUMS-Data/blob/main/ledger/RETENTION.md), including protected evidence, compaction manifest, replay verification and Git storage limitations. Private archive policy published at 5dfb3368ac2c77544fa1e602413b6578d27f2b1b. No raw evidence deleted, retention duration invented, code changed or scheduler modified. Compaction implementation and first verified dry run remain pending.
+
+2026-12-14 · Owner confirmed two independent scanner responsibilities and deferred automation changes until coordinated integration. Defined valuation producer, opportunity consumer, frozen reference/provenance boundary, unbiased market sampling, common canonical evidence, failure isolation and acceptance tests. Reviewed existing offline lifecycle, valuation, discovery and exit helpers. Documentation only; no live connector, new executable pipeline, new test run, schedule changes or marketplace access verification performed.
