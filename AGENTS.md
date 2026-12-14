@@ -140,3 +140,6 @@ Use the shared price-free hardware catalog in data/hardware_catalog.json and rec
 
 
 Use observed PSU medians within wattage, market, condition and price-basis groups, preserving known quality distinctions. RAM known brands receive brand-specific context; unknown brands receive broad matching DDR-generation/capacity context with possible-lower-value warning and manual review, not a fixed haircut. Cases and coolers without precise models may receive broad conditional researched medians, never assume inclusion or working condition. No fixed component prices or automatic promotion of provisional context into confirmed receipts, net, or alert decisions.
+
+
+Permit separately reviewed specification-group-only supporting evidence without an exact SKU under the existing Scanner A selection, lifecycle, origin, condition, price-basis and risk review gates. Never invent an exact identity or place these rows in exact reference statistics. Reject stale failed refresh, conflicting or terminal asks, bundle totals and incomplete group specifications. Research-only cached page representations and descriptive sample medians do not establish production admission or permission. Keep the candidate's own identity excluded from both reference paths.
