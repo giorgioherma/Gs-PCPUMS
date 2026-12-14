@@ -60,3 +60,17 @@ The RTX 3090 Ti rose 52.6% between the reported windows. No inference about sell
 | [Gigabyte Gaming, Moliterno](https://www.subito.it/informatica/gigabyte-nvidia-geforce-rtx-3090-ti-gaming-24gb-potenza-666968083.htm) | 500 | Month-old index entry, detail unavailable. Exclude from current offers |
 
 French results crawled today. Detail pages restricted by robots.txt. No individual URLs or verified availability. Treat these as discovery only. No protected shipping to Slovenia confirmed. [Bolha example](https://www.bolha.com/nvidia-graficne-kartice/msi-rtx-3090-ti-gaming-trio-x-24gb-hdmi-3xdisplayport-graficna-kar-oglas-15616888) expired. [Komponentko example](https://komponentko.si/graficne-kartice/msi-rtx-3090-ti-gaming-trio-x-24gb-hdmi-3xdisplayport-graficna-kartica2/) out of stock in historical snapshot. No verified Slovenian exit or net margin.
+
+## 2026-12-14 · 14:56 UTC · Complete desktops with flagship GPUs
+
+Scope correction. Earlier loose cards are reference observations only. Manual targeted search in German and Italian PC listings. Three leads describe an MSI RTX 3090 Ti Suprim X 24 GB. Subtract the November German model-wide €1,700 benchmark above from each asking price. No board-specific or Slovenian resale assumption.
+
+| Complete PC | Ask | Difference | Checks |
+|---|---:|---:|---|
+| [Mannheim MIFCOM](https://www.kleinanzeigen.de/s-anzeige/gaming-pc-mifcom-battlebox-msi-rtx-3090-ti-24gb-1000watt-wakue/3594690926-228-7981) | €1,799 | +€99 | i7-4790K, 16 GB, 128 GB, 1000 W. Description states €20 shipping via transfer or PayPal Friends payment, or cash pickup |
+| [Pescara PC assemblato](https://www.subito.it/informatica/pc-assemblato-pescara-671766855.htm) | €1,850 | +€150 | i9-10850K, ROG Strix Z590-E, 32 GB, two Samsung 980 drives, Corsair AX850. Indexed description only. In-person test and pickup only |
+| [Mannheim X99](https://www.kleinanzeigen.de/s-anzeige/4k-gaming-pc-intel-wakue-msi-rtx-3090ti-suprim-x-24gb/3598277478-228-7984) | €1,899 | +€199 | i7-5820K, 16 GB, 128 GB, 1000 W. Description states about €30 shipping via transfer or PayPal Friends payment, or cash pickup |
+
+Treat the similar Mannheim offers as potentially overlapping pending verification. No protected delivery to Slovenia confirmed. No local net revenue or travel assumption. For Pescara, hypothetical net GPU receipts of €1,300 would leave €550 plus travel and shared costs to recover from the other components. Sensitivity example only.
+
+[Mainhausen](https://www.kleinanzeigen.de/s-anzeige/rtx-3090-ryzen-9-3900x-32gb-ddr4-1tb-m2-gaming-pc/3593882943-228-4824) lists a non-Ti RTX 3090 XLR8 with Ryzen 9 3900X, 32 GB and 1 TB at €1,750 reduced from €1,999. The seller describes periodic reductions. Difference against €1,507.69 non-Ti reference is €242.31. Monitor separately.
