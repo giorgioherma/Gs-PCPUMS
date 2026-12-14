@@ -33,6 +33,13 @@ class MarketLedger(unittest.TestCase):
         self.assertEqual(b["snapshot"], v)
         self.assertEqual(b, stage(v, A, B, HASH))
 
+    def test_exact_retry_retains_manifest_revision(self):
+        v = snapshot("a")
+        b = stage(v, A, B, HASH)
+        result = stage(v, A, B, HASH, b, b["manifest"]["revision"])
+        self.assertEqual(result, b)
+        self.assertIsNot(result, b)
+
     def test_empty_stale_and_regression_leave_previous_intact(self):
         b = stage(snapshot("a", "b"), A, B, HASH)
         before = copy.deepcopy(b)

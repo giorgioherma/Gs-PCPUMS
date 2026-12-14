@@ -283,6 +283,10 @@ def stage(snapshot, source_commit, engine_commit, hashes, previous=None,
         raise ValueError("Previous ledger revision changed")
     if not current:
         raise ValueError("Empty price refresh cannot replace last valid ledger")
+    if (old and snapshot["revision"] == old["snapshot_revision"] and
+            source_commit == old["source_commit"] and engine_commit == old["engine_commit"] and
+            hashes == old["source_files"] and not reviewed_losses and correction_proof is None):
+        return copy.deepcopy(previous)  # Exact replay is not a new publication.
     losses = {}
     if old:
         if utc(snapshot["cutoff"]) < utc(old["cutoff"]):
