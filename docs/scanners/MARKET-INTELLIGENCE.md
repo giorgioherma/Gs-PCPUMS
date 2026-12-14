@@ -39,3 +39,8 @@ Use risk.py v1 to record reviewed evidence for pricing anomalies, unrelated phot
 ## Required resale presentation
 
 Publish a Slovenian market field (SI evidence with HR comparator alongside, separate sale counts and price ranges) and an independent EU resale field by destination. Keep verified payments, asks and unknown sale amounts separate. Report observed ranges and quartiles, plus reviewed price/time estimates for quick, typical and patient sales where justified. Rough time ranges may be judgment-based with a stated basis, not guaranteed. Missing duration remains unknown. Do not pool SI and HR or transfer timings automatically. Use optional resale_estimates in the market CLI and its validated resale_reporting output; actual forecast accuracy awaits source trials and realized outcomes.
+
+
+## Condition and bundle evidence
+
+Keep new sealed, new open-box, working used, refurbished and faulty cohorts separate. Untested or unknown condition stays outside exact working valuation until reviewed. Packaging, receipt and warranty remain independent attributes. Never derive a component payment from a bundle or PC total; bundle lifecycle records are retained but are not individual price references. Use reviewed condition evidence, not lexical clues alone. Validate source-specific claims, photos and price semantics during marketplace trials.
