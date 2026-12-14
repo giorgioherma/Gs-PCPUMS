@@ -62,3 +62,6 @@ Offline CSV audit verified with Python 3.12. Five tests passed covering duplicat
 
 
 2026-12-14 · Verified existing risk.assess integration in both offline workflows and added shared risk summary, including flagged normalized valuation evidence, incomplete checks and route-specific payment warnings. Full local suite 70/70 passed (two new integration tests); three changed Python files matched staged blob hashes. Initial scanner upload had one extra blank line, corrected and hash-verified. Existing points, admission, financial and notification decisions unchanged. No new marketplace research, automatic fraud inference, live integration or scheduling changes.
+
+
+2026-12-14 · Implemented two-block resale reporting, separate SI/HR verified counts and ranges, independent EU country output, optional reviewed price/time scenarios and conditional net ranges. Local regression suite 73/73 passed (3 new); initial tests found an estimate-basis/cohort-basis collision, fixed and retested. New module and modified scanner/tests hash-verified on staging. Private ledger contract updated without replacing existing evidence. No new market observations, actual price/time forecasts, automatic time model, ranking, source integrations or schedule changes.
