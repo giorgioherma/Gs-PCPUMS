@@ -1,0 +1,27 @@
+# Marketplace assignment and scope trial
+Status: template, no marketplace assignments decided by this document.
+
+The owner will supply marketplaces for investigation. Test each independently before assigning it to Market Intelligence (A), Opportunity Detection (B), both or neither for a specific capability. Source assignment is not a permanent exclusion of a market segment. Respect terms, permitted access, rate limits and privacy; never bypass authentication, CAPTCHA or anti-bot controls. Prefer official interfaces and authorized access. Public visibility alone is not authorization for repeated automated collection.
+
+## Record per marketplace
+- Name, official URL, country/market coverage and trial UTC date; source profile revision; terms/permission references; permissible acquisition method and constraints (manual, authorized API/feed, saved search, public research where permitted, blocked or unresolved).
+- Available categories, search/filter/order, language, pagination, stable listing IDs/direct URLs, posting date/age, visible asks/currency, physical origin, seller classification, condition, exact description/specs, images and access limits.
+- Active/inactive/expired/withdrawn/sold semantics, reported sold versus actual paid amount, completed-sale history, ability to recheck the same ID, relists and reductions. Document actual examples and counterexamples.
+- Purchase/dispatch coverage, pickup and delivery destinations, buyer protection, fees, payment, returns/warranty and seller eligibility where available.
+- Separate scanner A test: prospectively selected ordinary sample, targeted sale evidence, matched hardware cohorts, repeat follow-up and status/payment accuracy; counts per category, unique IDs, checked/blocked, reported sold, verified paid, unresolved, known dates, gaps and selection bias. Do not infer sale from expiration.
+- Separate scanner B test: fresh/category/generic/model discovery, listing detail and accessible galleries, description/visual incremental finds, coverage and freshness, material price changes, availability/terms, dedup and ambiguity, viable route evidence. Compare same reviewed sample across discovery channels; no measured recall without a known denominator.
+- Record evidence URLs, observation timestamps, queries, sample sizes, access/fetch failures, stale snippets, false matches and limitations. Keep broad observations in private archive, no copied personal data.
+
+## Capability matrix (fill after actual trial)
+| Capability | Verified examples / counts | Limitations | A assignment | B assignment |
+|---|---|---|---|---|
+| Ordinary active listings | Pending | Unknown | Pending | Pending |
+| Reported sold status | Pending | Unknown | Pending | Not required for acquisition |
+| Actual paid amounts | Pending | Unknown | Pending | Consume via A |
+| Repeat status/price follow-up | Pending | Unknown | Pending | Pending |
+| Fresh acquisition discovery | Pending | Unknown | Pending | Pending |
+| Detail/specs/gallery access | Pending | Unknown | Pending | Pending |
+| Origin, delivery and payment terms | Pending | Unknown | Pending | Pending |
+| Permitted repeat access | Pending | Unknown | Pending | Pending |
+
+Use verified, partial, unavailable, unresolved or not applicable per capability. Assign scope based on actual demonstrated capabilities and economics, not the marketplace name or a single search result. A source may be useful for ordinary asks and follow-up even without final paid amounts, or for acquisition discovery despite weak sold history. Define permitted queries/category scope, cadence limits, follow-up approach, blind spots, data quality and next decisive test before integration. No final interval, coverage claim, automation change or source adapter before validation. Record assignment decisions in CURRENT-TASK.md and source findings in docs/MARKET-RESEARCH.md; file actual evidence privately.
