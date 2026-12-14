@@ -256,7 +256,7 @@ class ScannerWorkflows(unittest.TestCase):
                         coverage=[], observations=[a], selections=[selection('a')], resale_estimates=[e]))
         r, = screen(v, [dict(a, ask_eur='40')], [candidate('a')])['candidates']
         self.assertEqual(r['routes']['component']['resale_reporting']['unit_evidence'][0]['slovenian_market']['SI']['price_time_estimates'], [])
-        old = {k:x for k,x in v.items() if k not in {'resale_reporting','resale_estimates','revision'}}
+        old = {k:x for k,x in v.items() if k not in {'resale_reporting','resale_estimates','resale_reporting_version','revision'}}
         old['revision'] = digest(old)
         verify(old)
         corrupt = copy.deepcopy(v)
