@@ -104,3 +104,6 @@ Use [Scanner A — Market Intelligence](docs/scanners/MARKET-INTELLIGENCE.md) an
 
 
 Both scanner roles must run the shared risk v1 observation checks and expose their risk summary. Preserve evidence-backed warnings, incomplete checks, and route-specific payment warnings. Scanner A explicitly reports flagged evidence admitted to the price calculation so its admission can be reviewed; Scanner B reports flagged candidates alongside economics. Missing checks never mean cleared. Warning points do not automatically alter valuation, suppress alerts or establish fraud. Real source extraction and evidence review must be verified per marketplace.
+
+
+Use two resale reporting fields: Slovenian market with separate Croatian comparison and verified sale counts, and independent EU resale by destination. Report observed price ranges separately from reviewed price/time estimates. Rough timing is acceptable with a stated basis; unknown timing and absence of observed sales remain neutral. Do not pool SI/HR samples or treat Croatia's time estimates as Slovenian timing. No artificial ranking thresholds.
