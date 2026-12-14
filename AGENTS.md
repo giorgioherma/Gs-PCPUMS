@@ -128,3 +128,6 @@ Use broad discovery followed by conservative first-pass triage before detailed o
 
 
 Treat category, URL slug, title, structured fields, description, linked manufacturer model references and inspected image readings as separate identity evidence. Reconcile conflicting model, quantity, variant, inclusion and condition claims before exact valuation. A configurable listing requires the selected configuration and bound price; seller's historical new-price breakdown is not a set of independently purchasable items. Product identifiers and box/diagnostic photos are evidence, not proof of authenticity or working condition.
+
+
+Owner clarification: for initial desktop/bundle screening, prioritize exact CPU model/suffix and GPU chip model/suffix/VRAM; supporting RAM capacity and PSU wattage need not have exact SKU. Use market-derived specification-group estimates for supporting units when available, separately labelled provisional/manual review. Do not invent missing specifications, assume premium PSU quality, infer working condition, or substitute group averages for exact paid evidence. A missing supporting SKU is not grounds to discard a candidate. Preserve exact identity requirements for final component-specific valuation and all safety/compatibility checks.
