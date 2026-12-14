@@ -95,3 +95,7 @@ Incremental index v1 implemented in discovery_index.py. Import partial seed as p
 
 
 Initial private discovery-index.json published from real reviewed batches and archive seed; 112 pending records at data revision 37e810262b69a20a23ff721157a9e10c0f105e1a. Load this index for continuation and preserve incomplete scopes. No records marked evaluated and no hourly integration yet.
+
+## Approximate-sale provisional review
+
+Owner authorized a separate sale-associated ask valuation. Consume the pinned approximate_sales projection; use paid evidence preferentially and provisional weighted historical ask only where no paid reference for that exact unit/country. Maintain approximate_context, conditional provisional_net_eur and approximate_listing_ids separately from existing verified-price and ask-only signals. Unknown costs/access/inclusion stay unknown; no automatic purchase or paid-price promotion. Triage uses proxy evidence to retain plausible value rather than prematurely defer; never use proxy-only evidence to reject a listing. Preserve self-exclusion and history. No schedule or alert-threshold change; operational integration pending.
