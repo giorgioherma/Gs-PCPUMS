@@ -264,3 +264,57 @@ class ScannerWorkflows(unittest.TestCase):
         corrupt['revision'] = digest({k:x for k,x in corrupt.items() if k != 'revision'})
         with self.assertRaises(ValueError):
             verify(corrupt)
+
+
+    def test_sale_tracking_separates_purpose_and_price_admission(self):
+        a = event('ordinary')
+        sold = event('ordinary', status='sold_unknown', at='2026-12-02T10:00Z')
+        failed = event('ordinary', status='fetch_failed', at='2026-12-03T10:00Z')
+        target = event('target', 'HR', 'sold_unknown')
+        paid = event('paid', 'HR', 'verified_sale', price='150')
+        undated = event('undated', 'HR', 'verified_sale', price='160', sold='')
+        unknown = event('unknown', status='expired')
+        v = publish([a, sold, sold, failed, target, paid, undated, unknown],
+                    [selection('ordinary', admitted=False),
+                     selection('target', 'sale_research'),
+                     selection('paid', 'sale_research'),
+                     selection('undated', 'sale_research')])
+        report = v['sale_tracking']
+        groups = {(g['purpose'], g['origin']): g for g in report['groups']}
+        ordinary = groups['market_sample', 'SI']
+        self.assertEqual(ordinary['tracked'], 1)
+        self.assertEqual(ordinary['states'], {'sold_unknown': 1})
+        self.assertEqual(ordinary['marker_seen'], 1)
+        self.assertEqual(ordinary['failed_refresh'], 1)
+        self.assertEqual(ordinary['verified_payment'], 0)
+        targeted = groups['sale_research', 'HR']
+        self.assertEqual(targeted['tracked'], 3)
+        self.assertEqual(targeted['marker_seen'], 1)
+        self.assertEqual(targeted['verified_payment'], 2)
+        self.assertEqual(targeted['verified_payment_dated'], 1)
+        self.assertEqual(groups['unselected', 'SI']['states'], {'expired': 1})
+        records = {r['item']: r for r in report['items']}
+        self.assertIsNone(records['target']['paid_eur'])
+        self.assertIsNone(records['target']['sale_date'])
+        self.assertEqual(records['ordinary']['first_marker_observed_utc'], sold['observed_utc'])
+        self.assertEqual(records['paid']['paid_eur'], '150')
+        self.assertEqual(v['references'][0]['by_country']['HR']['paid']['n'], 1)
+        verify(v)
+
+    def test_sale_tracking_reactivation_alias_and_cutoff(self):
+        a = event('a')
+        sold = event('a', status='sold_unknown', at='2026-12-02T10:00Z')
+        active = event('a', at='2026-12-03T10:00Z')
+        alias = dict(active, source='second', listing_id='alias', link_proof='fixture')
+        future = event('a', status='verified_sale', at='2026-12-15T10:00Z')
+        v = publish([a, sold, active, alias, future], [selection('a')])
+        r, = v['sale_tracking']['items']
+        self.assertEqual(r['observed_status'], 'active')
+        self.assertEqual(r['first_marker_observed_utc'], sold['observed_utc'])
+        self.assertIsNone(r['paid_eur'])
+        g, = v['sale_tracking']['groups']
+        self.assertEqual(g['tracked'], 1)
+        self.assertEqual(g['states'], {'active': 1})
+        self.assertEqual(g['marker_seen'], 1)
+        self.assertEqual(g['verified_payment'], 0)
+        self.assertEqual(v, publish([alias, active, sold, a, a, future], [selection('a')]))

@@ -9,7 +9,7 @@ from decimal import Decimal
 from discovery import review, review_contents
 from evidence import evidence
 from exits import evaluate
-from lifecycle import replay, text
+from lifecycle import replay, sale_outcomes, text
 from resale import EU, MATCH, STATES, FLAGS, cohort
 from resale_report import market_views, route_view, validate_estimates
 from risk import assess, summarize_reviews
@@ -168,7 +168,7 @@ def market(document):
                   gaps=gaps, aliases=aliases, ordinary_rows=ordinary, valuation_rows=rows,
                   references=references,
                   lifecycle_counts=dict(unique_items=state['unique_items'], observations=state['observations']),
-                  followups=state['followups'])
+                  followups=state['followups'], sale_tracking=sale_outcomes(state, selected))
     if 'supporting_annotations' in document or group_rows:
         annotations = sorted(document.get('supporting_annotations', []), key=lambda a: a['item'])
         result['supporting_annotations'] = annotations

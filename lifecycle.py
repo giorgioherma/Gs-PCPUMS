@@ -140,6 +140,46 @@ def replay(rows, cutoff):
                 items=items, followups=followups)
 
 
+
+def sale_outcomes(state, selections):
+    """Report observed outcomes independently of price/cohort admission.
+
+    Counts describe unique tracked items as of replay cutoff, not sales during
+    a period or live marketplace inventory. Targeted/unselected items never
+    enter the prospectively selected ordinary denominator.
+    """
+    groups = {}
+    records = []
+    for item in state["items"]:
+        purpose = selections.get(item["item"], {}).get("purpose", "unselected")
+        key = (purpose, item["origin"], item["kind"])
+        bucket = groups.setdefault(key, dict(purpose=purpose, origin=item["origin"],
+                            kind=item["kind"], tracked=0, states={}, marker_seen=0,
+                            verified_payment=0, verified_payment_dated=0,
+                            failed_refresh=0))
+        bucket["tracked"] += 1
+        status = item["status"]
+        bucket["states"][status] = bucket["states"].get(status, 0) + 1
+        markers = [e for e in item["history"] if e["status"] == "sold_unknown"]
+        first = markers[0] if markers else None
+        payment = item["verified_payment"]
+        bucket["marker_seen"] += bool(first)
+        bucket["verified_payment"] += bool(payment)
+        bucket["verified_payment_dated"] += bool(payment and payment.get("sold"))
+        bucket["failed_refresh"] += item["failed_refresh"]
+        records.append(dict(item=item["item"], purpose=purpose, origin=item["origin"],
+                            kind=item["kind"], observed_status=status,
+                            failed_refresh=item["failed_refresh"],
+                            first_marker_observed_utc=first["observed_utc"] if first else None,
+                            marker_evidence=first["evidence"] if first else None,
+                            payment_observed_utc=payment["observed_utc"] if payment else None,
+                            paid_eur=payment["paid_eur"] if payment else None,
+                            sale_date=payment.get("sold") or None if payment else None,
+                            payment_proof=payment["proof"] if payment else None))
+    return dict(basis="tracked items at cutoff; not period sales or live inventory",
+                groups=[groups[k] for k in sorted(groups)], items=records)
+
+
 def read(paths):
     for path in paths:
         with path.open(encoding="utf-8-sig") as stream:
