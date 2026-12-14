@@ -11,7 +11,7 @@ from evidence import evidence
 from exits import evaluate
 from lifecycle import replay, text
 from resale import EU, MATCH, cohort
-from risk import assess
+from risk import assess, summarize_reviews
 from tracking import euros, utc
 
 SCHEMA = 'scanner-market-v1'
@@ -126,7 +126,12 @@ def market(document):
     # Retain exact source aliases even for excluded items for self-comparison checks.
     aliases = [dict(item=i['item'], source=s['source'], listing_id=s['listing_id'])
                for i in state['items'] for s in i['sources']]
+    risk_summary = summarize_reviews(a['risk'] for a in admissions)
+    risk_summary['flagged_valuation_items'] = sorted(
+        set(risk_summary['flagged_items']) & {r['item_id'] for r in rows})
     result = dict(schema=SCHEMA, cutoff=document['cutoff'], start=document['start'],
+                  risk_summary=risk_summary,
+
                   archive_revision=archive_revision, coverage=coverage, selections=admissions,
                   gaps=gaps, aliases=aliases, ordinary_rows=ordinary, valuation_rows=rows,
                   references=index_rows(rows, ordinary, start, end),
@@ -231,7 +236,9 @@ def opportunity(document, snapshot):
     return dict(valuation_revision=snapshot['revision'], valuation_cutoff=body['cutoff'],
                 valuation_age_seconds=int((cutoff-valuation_cutoff).total_seconds()),
                 cutoff=document['cutoff'], archive_revision=text(document, 'archive_revision'),
-                candidates=list(results.values()), notification_dispatched=False)
+                candidates=list(results.values()),
+                risk_summary=summarize_reviews(r['risk'] for r in results.values()),
+                notification_dispatched=False)
 
 
 def main():
