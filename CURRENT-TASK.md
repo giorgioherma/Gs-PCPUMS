@@ -36,3 +36,11 @@ Hypothesis H1 — sourcing used hardware in other EU countries can repeatedly im
 - Produce a comparison of the part, feasible builds and the separate-sale portfolio using the architecture's common-horizon measures. Show missing inputs, evidence dates and forecast uncertainty per metric.
 - Test fixture in EUR, illustrative only. A part nets 50 profit and other owned parts net 70 combined. A PC netting 150 adds 30 over separate sales. A PC netting 110 loses 10 relative to separate sales despite beating the part alone. Verify both signs, build-only purchases, staggered receipts, unsold stock, returns and unknown exit dates.
 - Compare projected time and profit with eventual outcomes, retaining delayed and unsuccessful cases.
+
+## NVIDIA flagship watchlist
+
+- Prioritize desktop RTX 3090 Ti. Proposed companion searches include GTX 1080 Ti, RTX 2080 Ti, RTX 3090, RTX 4090 and RTX 5090. Keep separate exact-model histories. Do not mix laptop, regional, modified memory or different board variants without review.
+- Search titles and descriptions, including compact spellings such as 3090ti, generic gaming PCs and component bundles. Split wanted ads, coolers, boxes, faulty units and conditional prices from working cards. Preserve a whole-PC acquisition as a dismantling candidate.
+- Refresh permitted sources incrementally for new or reduced offers. Verify exact listing ID, timestamp, condition, accessories, evidence of operation, protected payment and pickup or delivered cost. Deduplicate across markets. Do not bypass detail restrictions.
+- Display reference market, dates, sample count and price basis. Show the raw percentage difference as 100 × (benchmark − ask) / benchmark for discovery only. Recalculate with landed cost and matched recent evidence before valuation. Escalate extreme gaps for manual checks. Never infer seller ignorance or fraud from price.
+- Evaluate standalone resale and working PC use against independent Slovenian transaction and timing evidence. Do not issue purchase rankings from a foreign median alone. No autonomous purchases or seller contact.
