@@ -14,7 +14,7 @@ from resale import EU, MATCH, STATES, FLAGS, cohort
 from resale_report import market_views, route_view, validate_estimates
 from risk import assess, summarize_reviews
 from tracking import euros, utc
-from supporting_values import build_groups, unit_context
+from supporting_values import build_groups, unit_context, group_row
 
 SCHEMA = 'scanner-market-v1'
 
@@ -56,7 +56,7 @@ def market(document):
         raise ValueError('Coverage records required')
     state = replay(document['observations'], cutoff)
     items = {i['item']: i for i in state['items']}
-    selected, gaps, ordinary, rows, admissions = {}, [], [], [], []
+    selected, gaps, ordinary, rows, admissions, group_rows = {}, [], [], [], [], []
     for selection in sorted(document['selections'], key=lambda s: s['item']):
         key = text(selection, 'item')
         purpose = selection['purpose']
@@ -97,6 +97,30 @@ def market(document):
         if item['kind'] == 'bundle':
             gap('bundle total is not an individual component price')
             continue
+        if event.get('supporting_group') is not None and not event.get('match'):
+            if item['kind'] != 'component':
+                gap('group-only evidence must be a standalone component')
+                continue
+            if item['status'] == 'active':
+                asks = {euros(s['last_success']['ask_eur']) for s in item['sources']
+                        if s['last_success'] and s['last_success']['status'] == 'active'
+                        and s['last_success'].get('ask_eur')}
+                if (item['failed_refresh'] or not event.get('ask_eur') or len(asks) != 1
+                        or any(s['last_success'] and s['last_success']['status'] == 'active'
+                               and s['last_success'].get('supporting_group') != event['supporting_group']
+                               for s in item['sources'])):
+                    gap('group-only ask not refreshed, unknown or conflicting')
+                    continue
+            if item['status'] not in {'active', 'verified_sale'} or event['status'] != item['status']:
+                gap('group-only price unavailable')
+                continue
+            group = group_row(event, key, start, cutoff)
+            if group is None:
+                gap('group-only evidence incomplete or outside window')
+                continue
+            group_rows.append(group)
+            admission['group_only'] = True
+            continue
         if not event.get('match'):
             gap('missing reviewed hardware cohort')
             continue
@@ -133,7 +157,7 @@ def market(document):
                for i in state['items'] for s in i['sources']]
     risk_summary = summarize_reviews(a['risk'] for a in admissions)
     risk_summary['flagged_valuation_items'] = sorted(
-        set(risk_summary['flagged_items']) & {r['item_id'] for r in rows})
+        set(risk_summary['flagged_items']) & ({r['item_id'] for r in rows} | {r['item'] for r in group_rows}))
     references = index_rows(rows, ordinary, start, end)
     estimates = validate_estimates(document.get('resale_estimates', []),
                                    {(r['kind'], *cohort(r)): r for r in references})
@@ -145,10 +169,12 @@ def market(document):
                   references=references,
                   lifecycle_counts=dict(unique_items=state['unique_items'], observations=state['observations']),
                   followups=state['followups'])
-    if 'supporting_annotations' in document:
-        annotations = sorted(document['supporting_annotations'], key=lambda a: a['item'])
+    if 'supporting_annotations' in document or group_rows:
+        annotations = sorted(document.get('supporting_annotations', []), key=lambda a: a['item'])
         result['supporting_annotations'] = annotations
-        result['supporting_references'] = build_groups(rows, references, annotations)
+        if group_rows:
+            result['supporting_group_rows'] = group_rows
+        result['supporting_references'] = build_groups(rows, references, annotations, group_rows, start, cutoff)
     return dict(result, revision=digest(result))
 
 
@@ -164,8 +190,20 @@ def verify(snapshot):
                                        {(r['kind'], *cohort(r)): r for r in body['references']})
         if estimates != body['resale_estimates'] or market_views(body['references'], estimates) != body['resale_reporting']:
             raise ValueError('Resale reporting does not reproduce')
-    if 'supporting_annotations' in body or 'supporting_references' in body:
-        if build_groups(body['valuation_rows'], body['references'], body['supporting_annotations']) != body['supporting_references']:
+    if any(k in body for k in ('supporting_annotations', 'supporting_references', 'supporting_group_rows')):
+        groups = body.get('supporting_group_rows', [])
+        alias_index = {(a['source'], a['listing_id']): a['item'] for a in body['aliases']}
+        group_admissions = {a['item']: a for a in body['selections'] if a.get('group_only') is True}
+        if set(group_admissions) != {r['item'] for r in groups}:
+            raise ValueError('Missing group-only admission')
+        for r in groups:
+            a = group_admissions[r['item']]
+            if (alias_index.get((r['source'], r['listing_id'])) != r['item']
+                    or not text(a, 'admission_proof') or a['purpose'] not in {'market_sample', 'sale_research'}
+                    or (a['purpose'] == 'sale_research' and r['status'] != 'verified_sale')):
+                raise ValueError('Invalid group-only admission')
+        if build_groups(body['valuation_rows'], body['references'], body['supporting_annotations'],
+                        groups, date.fromisoformat(body['start']), utc(body['cutoff'])) != body['supporting_references']:
             raise ValueError('Supporting references do not reproduce')
     return body
 
@@ -201,7 +239,9 @@ def opportunity(document, snapshot):
                           date.fromisoformat(body['start']), valuation_cutoff.date())
         index = {(r['kind'], *cohort(r)): r for r in refs}
         supporting = build_groups([r for r in body['valuation_rows'] if r['item_id'] not in excluded], refs,
-                                  [a for a in body.get('supporting_annotations', []) if a['item'] not in excluded])
+                                  [a for a in body.get('supporting_annotations', []) if a['item'] not in excluded],
+                                  [r for r in body.get('supporting_group_rows', []) if r['item'] not in excluded],
+                                  date.fromisoformat(body['start']), valuation_cutoff)
         active = [s['last_success'] for s in item['sources'] if s['last_success'] and
                   s['last_success']['status'] == 'active' and s['last_success'].get('ask_eur')]
         last = max(active, key=lambda r: (utc(r['observed_utc']), r['source'], r['listing_id']), default=None)
