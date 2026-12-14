@@ -13,7 +13,7 @@ No capital, risk or profit limits have been set.
 
 ## Recurring research pilot
 
-The initial source audit and four URL rechecks are recorded in docs/MARKET-RESEARCH.md. The following cadence is proposed for testing. No background job is active.
+The initial source audit and four URL rechecks are recorded in docs/MARKET-RESEARCH.md. The following cadence is proposed for testing. A separate Monday research report is scheduled in chat. No marketplace polling job is active.
 
 1. Establish repeatable discovery per source. Verify rights, freshness and coverage before automating. Test a daily observation window in Europe/Ljubljana, recording UTC timestamps. Use a permitted manual sample when necessary and label gaps.
 2. Keep the original test fixture fixed. Implement separate historical snapshots and test expiration despite checkout text, conflicting brand fields, relists, retrieval failures and stale caches. Test that forecasts never enter fact aggregates.
@@ -66,3 +66,7 @@ Hypothesis H1 — sourcing used hardware in other EU countries can repeatedly im
 | Unchanged title, edited description removes GPU | Invalidate former inclusion and dependent valuation |
 | Photo access denied | Record incomplete coverage and keep usable text evidence |
 | Generic PC, cooler consistent with both flagship and lower-tier GPUs | Surface for owner review with alternatives even if the lower-tier card is more likely. Withhold exact-model pricing |
+
+## Market review follow-up
+
+Use [the first report](docs/reports/2026-12-14.md) as the baseline. Check EU-RET-001 on 21 December 2026 and DE-USED-001 on 11 January 2027. Retain the exact source windows. Track weekly changes and report longer trends only as comparable history accumulates. Reconcile monthly against benchmarks and preserve unresolved cases.
