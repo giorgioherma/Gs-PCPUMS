@@ -77,6 +77,8 @@ def route_summary(c):
                             review_proof=route.get('review_proof'),
                             unit_evidence=report.get('unit_evidence', []),
                             portfolio_selling_time_days=None)
+        if 'supporting_context' in route:
+            result[name]['supporting_context'] = route['supporting_context']
     return result
 
 
