@@ -8,6 +8,54 @@
 | [Vinted](https://www.vinted.si/) | Slovenian-origin comparables; sold markers and actual payments if verified; foreign evidence separate | Components, boxed hardware, bundles, desktops across reachable origins | Preliminary indexed examples; repeat access, origin and settlement unresolved |
 | [Facebook Marketplace](https://www.facebook.com/marketplace/) | Local supply, asks and follow-up if accessible | Local pickup, components, bundles and desktops | Public help blocked in initial check; listing access and permissions unresolved |
 
-Both scanners target these sources, subject to independently verified capabilities and permissible access. Source locale does not establish seller/transaction country. Vinted.si can show non-SI offers. Never admit them as Slovenian evidence absent verified geography. Apply shared deduplication, condition, inclusion and fraud-risk checks; keep sales and asks separate. Do not equate reported sold or expired with verified payment. No automated access or final cadence approved. Slo-Tech is historical/supplementary evidence, not part of this selected primary Slovenian roster unless the owner adds it. Other countries are pending owner selection; existing Croatian reference preference and independent EU resale strategy remain.
+Both scanners target these sources, subject to independently verified capabilities and permissible access. Source locale does not establish seller/transaction country. Vinted.si can show non-SI offers. Never admit them as Slovenian evidence absent verified geography. Apply shared deduplication, condition, inclusion and fraud-risk checks; keep sales and asks separate. Do not equate reported sold or expired with verified payment. No automated access or final cadence approved. Slo-Tech is historical/supplementary evidence, not part of this selected primary Slovenian roster unless the owner adds it. Croatian and other EU targets follow below; existing Croatian reference preference and independent EU resale strategy remain.
 
 [Source qualification procedure](SOURCE-TRIAL.md). [Private preliminary evidence](https://github.com/giorgioherma/Gs-PCPUMS-Data/blob/e518e402c10a70dab18fe34ad6644460075ab700/scans/2026/12/14/slovenian-source-roster.md).
+
+## Croatia — preferred additional resale evidence
+
+| Source | A: Market Intelligence | B: Opportunity | State |
+|---|---|---|---|
+| [Njuškalo](https://www.njuskalo.hr/pc-komponente) | Primary HR comparables and lifecycle | Parts, PCs, bundles | Owner-selected; category presence checked |
+| [Facebook Marketplace](https://www.facebook.com/marketplace/) | Local supply and follow-up if accessible | Pickup and local acquisitions | Owner-selected; access unresolved |
+| [Bug.hr](https://forum.bug.hr/forum/) | Hardware-specific comparisons and outcome posts | Parts and PCs | Added candidate; classifieds checked |
+| [Aukcije.hr](https://aukcije.hr/lp/racunala-i-komponente) | Auction outcome research | Auction research only; no bids | Added candidate; category checked |
+| [Index Oglasi](https://www.index.hr/oglasi/) | Supplementary if sufficient yield | Supplementary | Added candidate; category depth untested |
+
+## Regional EU qualification roster
+
+Owner authorized expansion to eBay and regional sources. The following are intended qualification targets, not claims of permission, active integration or profitability. Regional labels are practical research groups; Italy is grouped with nearby acquisition markets.
+
+| Region | Country | Marketplaces | Intended A role | Intended B role |
+|---|---|---|---|---|
+| Nearby / central | Germany | [eBay.de](https://www.ebay.de/), [Kleinanzeigen](https://www.kleinanzeigen.de/) | Sold-price research, ordinary comps | Parts, lots and PCs |
+| Nearby / central | Austria | [Willhaben](https://www.willhaben.at/) | Country comparisons | Pickup/shipping, PCs |
+| Nearby / central | Italy | [Subito](https://www.subito.it/), [eBay.it](https://www.ebay.it/), [Wallapop IT](https://it.wallapop.com/) | Country comparisons and eBay outcomes | Northern Italy/Trieste pickup, parts and lots |
+| Central/eastern | Poland | [Allegro Lokalnie](https://allegrolokalnie.pl/), [OLX PL](https://www.olx.pl/) | Independent comps and auction outcomes if evidenced | Parts, bundles, PCs |
+| Central/eastern | Czechia | [Bazoš CZ](https://pc.bazos.cz/) | Country comparisons | Parts and PCs |
+| Central/eastern | Slovakia | [Bazoš SK](https://pc.bazos.sk/) | Country comparisons | Parts and PCs |
+| Central/eastern | Hungary | [HardverApró](https://hardverapro.hu/) | Hardware-specific comparisons | Specialist parts and PCs |
+| Eastern / southeast | Romania | [OLX RO](https://www.olx.ro/) | Country comparisons | Parts, lots and PCs |
+| Eastern / southeast | Bulgaria | [OLX BG](https://www.olx.bg/) | Country comparisons | Parts, lots and PCs |
+| Western | France | [Leboncoin](https://www.leboncoin.fr/) | Country comparisons | Parts and desktops |
+| Western | Netherlands | [Marktplaats](https://www.marktplaats.nl/) | Country comparisons | Parts and lots |
+| Western | Belgium | [2dehands / 2ememain](https://www.2dehands.be/) | Country comparisons | Parts and PCs |
+| Western | Ireland | [Adverts.ie](https://www.adverts.ie/) | Country comparisons | Shipping-dependent opportunities |
+| Southern | Spain | [Wallapop ES](https://es.wallapop.com/) | Country comparisons | Parts and PCs |
+| Southern | Portugal | [OLX PT](https://www.olx.pt/), [Wallapop PT](https://pt.wallapop.com/) | Country comparisons | Parts and PCs |
+| Southern | Greece | [Insomnia](https://www.insomnia.gr/classifieds/) | Hardware classifieds comparison | Parts and PCs |
+| Nordic | Sweden | [Blocket](https://www.blocket.se/), [Tradera](https://www.tradera.com/) | Ordinary and auction-outcome research | Parts, bundles and PCs |
+| Nordic | Denmark | [DBA](https://www.dba.dk/) | Country comparisons | Shipping-dependent opportunities |
+| Nordic | Finland | [Tori](https://www.tori.fi/) | Country comparisons | Shipping-dependent opportunities |
+| Baltic | Estonia | [Osta.ee](https://www.osta.ee/) | Auction outcome research | Auction/fixed-price research |
+| Baltic | Latvia | [SS.com](https://www.ss.com/) | Ordinary and archived ad context | Parts and bundles |
+| Baltic | Lithuania | [Skelbiu](https://www.skelbiu.lt/) | Country comparisons | Parts and PCs |
+
+## Cross-border and priorities
+
+- Scanner A: SI first, HR next; eBay Product Research is a high-priority sale-price capability trial, not an already authorized feed. Collect independent EU destination comparisons wherever feasible. Never pool SI/HR or equate current bids, archived ads, or seller-marked sold with actual payment. All other sources can support A only for verified available capabilities.
+- Scanner B: broad EU coverage, with Slovenia, Croatia, nearby Italy (including Friuli-Venezia Giulia/Trieste), Austria and Germany prioritized for logistics research. Other regions remain eligible for acquisition and independent resale; priority is a research order, not an alert threshold. Include condition variants, bundles, complete PCs and individual parts. Shipping/payment feasibility and total landed/exit costs decide route relevance, not region stereotypes.
+- eBay, Vinted, Facebook Marketplace and other cross-border platforms use shared identity/deduplication across storefronts; extend locale coverage where permitted, not as independent duplicate listings. Record physical origin, actual transaction geography, native currency, FX date/rate, fee basis and delivery terms separately. Belgium's two language sites are one platform family; eBay storefronts and Wallapop locales are not independent datasets by default.
+- All entries pending full source qualification; many category/home pages were checked, but not a representative sample or permissions review. Review source-specific limitations, use permitted access only, and measure yield/coverage before operational integration. No final schedules or alert limits. Non-EU markets (including Norway, UK, Switzerland) are deferred pending separate owner approval/import-cost review; no permanent geographic exclusions.
+
+[Preliminary regional evidence](https://github.com/giorgioherma/Gs-PCPUMS-Data/blob/8aee201c0f741c3272520f003a854fd0820030ea/scans/2026/12/14/european-source-roster.md).
