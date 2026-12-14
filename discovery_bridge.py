@@ -7,6 +7,7 @@ guarded publication. All input reviews are explicit, revision-bound evidence.
 """
 import argparse
 import copy
+import hashlib
 import json
 from pathlib import Path
 
@@ -27,6 +28,19 @@ FACTS = {"observed_utc", "status", "status_proof", "offer_type", "offer_proof",
          "economic_review"}
 CANDIDATE = {"routes", "contents", "risk"}
 TEXT_FIELDS = ("title", "description", "specs", "terms")
+
+
+def implementation_revision():
+    # A previous report is reusable only with the same executable pipeline.
+    # This is content identity, not a second valuation revision.
+    root = Path(__file__).resolve().parent
+    modules = ("discovery_bridge.py", "discovery_index.py", "discovery.py",
+               "recognition.py", "triage.py", "scanners.py", "exits.py",
+               "approximate_sales.py", "sold_prices.py", "supporting_values.py",
+               "resale.py", "resale_report.py", "evidence.py", "lifecycle.py",
+               "tracking.py", "risk.py")
+    return di.digest({name: hashlib.sha256((root / name).read_bytes()).hexdigest()
+                      for name in modules})
 
 
 def serial(value):
@@ -273,6 +287,14 @@ def _context(index, snapshot, document):
     _limit(document, "max_acquisition_age_seconds")
     market = MarketContext(snapshot, document)
     market.snapshot = snapshot
+    # Match the existing opportunity engine's acquisition alias guard across
+    # per-record calls. Known cross-posts remain visible until reconciled.
+    groups = {}
+    for key, record in index["records"].items():
+        alias = market.aliases.get((record["source"], record["listing_id"]))
+        if alias is not None:
+            groups.setdefault(alias, []).append(key)
+    market.disputed_aliases = {key for keys in groups.values() if len(keys) > 1 for key in keys}
     for field in ("reviews", "image_reviews"):
         overlays = document.get(field, {})
         if not isinstance(overlays, dict) or set(overlays) - set(index["records"]):
@@ -293,9 +315,18 @@ def _work(record, document, market, index_revision, catalog_revision, prior=None
     overlay = document.get("reviews", {}).get(key)
     image = document.get("image_reviews", {}).get(key)
     max_age = document.get("max_acquisition_age_seconds")
+    # Reuse recognition across valuation-only changes. For an explicit completion
+    # use the current indexed observation time so independent apply can reproduce it.
+    if overlay and proof(overlay.get("completion_proof")) and prior and (
+            prior.get("recognition_input", {}).get("observed_utc") !=
+            (record["last_retrieved_utc"] or document["cutoff"])):
+        prior = None
     rev, rinput, recognition, image_gaps, reused = _recognition(record, image,
                                                 document["cutoff"], catalog_revision, prior)
     row, facts, gaps, age = _facts(record, overlay, market.cutoff, max_age)
+    if key in market.disputed_aliases:
+        row["status"] = "review_required"
+        gaps.append("known cross-post acquisition requires reconciliation")
     # Cache only successful work at identical material, review, valuation and
     # freshness class. Original result cutoff/age remain visible on cache hits.
     work_revision = di.digest([rev, overlay, market.revision, market.fresh,
@@ -347,10 +378,19 @@ def verify_report(report):
     return body
 
 
+def _skip_final(record, market):
+    return record["state"] in di.FINAL and not (
+        record["state"] == "evaluated" and (
+            record["evaluation"].get("valuation_revision") != market.revision or not market.fresh))
+
+
 def run(index, snapshot, document, previous=None):
     """Produce a pure staged work report; no evaluation state is published."""
     market = _context(index, snapshot, document)
+    pipeline = implementation_revision()
     old = verify_report(previous)["results"] if previous is not None else {}
+    if previous is not None and previous.get("implementation_revision") != pipeline:
+        old = {}
     if previous is not None and utc(previous["cutoff"]) > market.cutoff:
         raise ValueError("Out-of-order bridge cache")
     catalog_revision = load_catalog()["revision"]
@@ -361,10 +401,7 @@ def run(index, snapshot, document, previous=None):
         # Final terminal/excluded reviews do not reopen on a valuation-only change.
         # Completed economic reviews are historical if the valuation pin changes.
         if record["state"] in di.FINAL:
-            previous_valuation = record["evaluation"].get("valuation_revision")
-            stale = record["state"] == "evaluated" and (
-                previous_valuation != market.revision or not market.fresh)
-            if not stale:
+            if _skip_final(record, market):
                 skipped.append(key)
                 counts["skipped_final"] += 1
                 continue
@@ -393,6 +430,7 @@ def run(index, snapshot, document, previous=None):
     return di.seal(dict(schema=SCHEMA, base_revision=index["revision"],
         valuation_revision=market.revision, valuation_cutoff=snapshot["cutoff"] if snapshot else None,
         cutoff=document["cutoff"], request_revision=di.digest(document), catalog_revision=catalog_revision,
+        implementation_revision=pipeline,
         counts=counts, results=results, acknowledgements=acks, skipped_final=skipped,
         needs_revaluation=revaluation, pending=pending))
 
@@ -409,8 +447,8 @@ def apply(index, snapshot, document, report):
             or body["request_revision"] != di.digest(document) or body["cutoff"] != document["cutoff"]):
         raise ValueError("Stale bridge acknowledgement base or valuation/review")
     catalog_revision = load_catalog()["revision"]
-    if body["catalog_revision"] != catalog_revision:
-        raise ValueError("Recognition catalog changed")
+    if body["catalog_revision"] != catalog_revision or body.get("implementation_revision") != implementation_revision():
+        raise ValueError("Recognition catalog or implementation changed")
     acks, seen = body["acknowledgements"], set()
     for ack in acks:
         key = ack["key"]
@@ -418,6 +456,8 @@ def apply(index, snapshot, document, report):
             raise ValueError("Duplicate or unknown acknowledgement")
         seen.add(key)
         record = index["records"][key]
+        if _skip_final(record, market):
+            raise ValueError("Already completed acknowledgement")
         recomputed, _, _ = _work(record, document, market, index["revision"], catalog_revision)
         if (recomputed.get("acknowledgement") != ack or body["results"].get(key) != recomputed
                 or ack["material_revision"] != record["material_revision"]):
