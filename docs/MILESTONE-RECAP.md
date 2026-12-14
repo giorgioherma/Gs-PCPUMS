@@ -74,3 +74,6 @@ Offline CSV audit verified with Python 3.12. Five tests passed covering duplicat
 
 
 2026-12-14 · Expanded intended source roster per owner request: Croatia (Njuškalo, Facebook Marketplace plus Bug.hr, Aukcije.hr and Index Oglasi), eBay and regional EU sources. Preliminary public category/homepage and help research archived at 8aee201c0f741c3272520f003a854fd0820030ea. No full source trials, live integration, final-price verification, new eligible valuations, executable/test or schedule change. Non-EU markets deferred for separate scope/import-cost assessment.
+
+
+2026-12-14 · Owner confirmed the regional marketplace roster is a core search set rather than a limit on Opportunity Scanner discovery. Added open-source discovery lane, one-off reviewed off-roster leads, original-offer verification, source-specific coverage and independent recurring-source qualification. Existing valuation, fraud-risk, geography, financial and scheduling rules unchanged. Documentation only; no new marketplace search, code, tests, live integration or verified opportunities in this checkpoint.
