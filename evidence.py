@@ -6,7 +6,7 @@ from collections import defaultdict
 from datetime import date
 from statistics import median
 
-from resale import EU, MATCH, cohort, spread, paid_origins
+from resale import EU, MATCH, cohort, spread, paid_origins, price_relevance
 from tracking import euros, utc
 
 
@@ -82,10 +82,14 @@ def evidence(rows, start, end):
         paid_countries = {c: data["paid"] for c, data in countries.items() if data.get("paid")}
         selected, source = paid_origins(paid_countries)
         preferred = {i: p for c in selected for i, p in paid_countries[c].items()}
+        relevance = max((price_relevance(c, label) for c, data in countries.items()
+                         for label in ("ask", "paid") if data.get(label)), default=0)
         result.append(dict(zip(("kind", *MATCH), key),
+                           reference_relevance=relevance,
                            evidence_score=score, strongest=levels[score-1][0] if score else None,
                            strongest_n=len(levels[score-1][1]) if score else 0,
-                           by_country={c: {k: describe(v) if k in {"ask", "paid"} else sorted(v)
+                           by_country={c: {k: dict(describe(v), reference_relevance=price_relevance(c, k))
+                                           if k in {"ask", "paid"} else sorted(v)
                                            for k, v in data.items()}
                                        for c, data in sorted(countries.items())},
                            EU_proxy=describe(levels[2][1]),
