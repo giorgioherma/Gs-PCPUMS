@@ -116,3 +116,6 @@ Use the owner-selected [source roster](docs/scanners/SOURCE-ROSTER.md). The prim
 
 
 Use the expanded [regional source roster](docs/scanners/SOURCE-ROSTER.md): SI and HR first for resale evidence, eBay for documented settlement-price capability trials, nearby markets for logistics research and broader EU for independent acquisition/resale. Source inclusion is a qualification target only; actual country, native currency/FX, permissions, availability and costs require verification. No region-based profitability assumptions or new financial thresholds.
+
+
+The regional marketplace roster is the core Opportunity Scanner search set, not a whitelist. Include open-source discovery of third-party public offers within the approved geographic and commercial scope, using permitted access. A credible off-roster lead can be reported after individual evidence review without prior recurring-source qualification. Apply the same canonical identity, condition/inclusion, valuation, landed-cost, fraud-risk and availability checks; unresolved details remain explicit. Qualify new sources before adding recurring collection or an adapter. Do not silently admit deal-selected evidence into Scanner A's ordinary sample or weaken financial/authorization rules.
