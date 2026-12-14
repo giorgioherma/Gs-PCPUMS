@@ -25,3 +25,8 @@ The owner will supply marketplaces for investigation. Test each independently be
 | Permitted repeat access | Pending | Unknown | Pending | Pending |
 
 Use verified, partial, unavailable, unresolved or not applicable per capability. Assign scope based on actual demonstrated capabilities and economics, not the marketplace name or a single search result. A source may be useful for ordinary asks and follow-up even without final paid amounts, or for acquisition discovery despite weak sold history. Define permitted queries/category scope, cadence limits, follow-up approach, blind spots, data quality and next decisive test before integration. No final interval, coverage claim, automation change or source adapter before validation. Record assignment decisions in CURRENT-TASK.md and source findings in docs/MARKET-RESEARCH.md; file actual evidence privately.
+
+
+## Fraud-risk capability test (both scanners)
+
+For each source record whether descriptions, galleries/provenance, seller-history clues, comparable prices, pickup terms and payment terms can actually be inspected under permitted access. Test concrete warning examples and benign counterexamples; do not infer fraud from price alone, no reviews, blocked photos or missing information. Record source and evidence reference for each applicable v1 rule, incomplete checks, route-specific warnings and unresolved outcomes. Apply the same review to ordinary market evidence and acquisition candidates. No claim of automated recognition or measured fraud accuracy until tested.
