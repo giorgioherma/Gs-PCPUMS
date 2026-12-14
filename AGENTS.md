@@ -107,3 +107,6 @@ Both scanner roles must run the shared risk v1 observation checks and expose the
 
 
 Use two resale reporting fields: Slovenian market with separate Croatian comparison and verified sale counts, and independent EU resale by destination. Report observed price ranges separately from reviewed price/time estimates. Rough timing is acceptable with a stated basis; unknown timing and absence of observed sales remain neutral. Do not pool SI/HR samples or treat Croatia's time estimates as Slovenian timing. No artificial ranking thresholds.
+
+
+Search component bundles and complete PCs for separate component resale opportunities, including generically titled offers and mixed-condition lots. Distinguish new sealed, new open-box, working used, refurbished, faulty and unknown/untested conditions; retain packaging as a separate attribute. Do not equate box ownership with new condition, a mention with inclusion, or an untested item with working stock. Review the fixed purchase price, included and separately saleable physical units, condition and overlaps before valuation. Price only matched condition cohorts, never substitute working references for defective items. Preserve incomplete leads and explicit unknowns. Keep one acquisition cost and prevent double-counting kits and their children.
