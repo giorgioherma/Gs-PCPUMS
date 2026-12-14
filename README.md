@@ -84,3 +84,13 @@ Run `python3 partout.py desktops.json reviewed.csv 2026-12-01 2026-12-14` with p
 ```
 
 Use one canonical listing ID per acquisition, one unique slot per independent sale unit, and reviewed component attributes for the intended resale. Include unvalued parts too. Enter nonnegative EUR totals for transport, payment, tax_duty, testing_repairs_accessories, selling_fees, packing_delivery, returns_warranty. Omit unknowns. Zero asserts no cost. See [interpretation](docs/ARCHITECTURE.md#whole-pc-part-out-screen).
+
+## Discovery review
+
+Run `python3 discovery.py snapshots.json` on a private array of redacted observations. Example input follows.
+
+```json
+[{"listing":"fixture/1","observed_utc":"2026-12-14T11:00Z","title":"Gamming PC","description":"32 GB","tags":"","specs":"","terms":"","price":"500 EUR","images":[{"number":1,"state":"read","kind":"screenshot","region":"GPU-Z Name","reading":"RTX 2080 Ti"},{"number":2,"state":"blocked"}]}]
+```
+
+Supply full snapshots with a marketplace-qualified ID. Missing fields mean unknown access. Use an empty image list only for an observed empty gallery. Photo states are pending, blocked, unreadable and read. Inspected photos require kind installed, screenshot, box, document, reference or unknown. Record an image revision identifier when available. Supply only redacted visual readings. The helper extracts some common hardware tokens from text and supplied readings. It downloads no images and performs no OCR. Review original evidence before admitting any component to the part-out input.
