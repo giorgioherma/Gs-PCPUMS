@@ -137,3 +137,6 @@ RAM specification references must separate DDR4 and DDR5 (and other generations)
 
 
 Use the shared price-free hardware catalog in data/hardware_catalog.json and recognition.py for typed model/specification candidates. Extend reviewed catalog rows and source provenance, not per-marketplace model regex lists; generated normalized aliases are lookup hints. Preserve model suffixes, reference VRAM alternatives, source spans, competing claims and unknowns. Catalog identity is not proof of actual installed hardware, included quantity, condition, exact resale SKU or value. Do not select ambiguous VRAM, interpret unbound wattage as PSU, or pool DDR generations. Continue the existing reviewed evidence gates.
+
+
+Use observed PSU medians within wattage, market, condition and price-basis groups, preserving known quality distinctions. RAM known brands receive brand-specific context; unknown brands receive broad matching DDR-generation/capacity context with possible-lower-value warning and manual review, not a fixed haircut. Cases and coolers without precise models may receive broad conditional researched medians, never assume inclusion or working condition. No fixed component prices or automatic promotion of provisional context into confirmed receipts, net, or alert decisions.
