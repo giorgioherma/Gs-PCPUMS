@@ -55,3 +55,7 @@ Use Europe/Ljubljana for delivery at 16:00. Use UTC for measurement. On Monday c
 ### Price evidence in both editions
 
 Apply [price evidence levels](ARCHITECTURE.md#price-evidence-levels) to matched components and whole desktops. Search Slovenia first and collect EU comparisons even with domestic matches. Display the level and strongest n beside separate country ranges for asks and payments. Report missing searches and unresolved sales. Preserve lower-level evidence for studying negotiation and foreign pricing. Keep scoring independent of alerts.
+
+### Whole PC screening
+
+Search mainstream and flagship, AMD, NVIDIA, Intel, office, gaming and workstation desktops, generic and misspelled titles. Follow the [part-out method](ARCHITECTURE.md#whole-pc-part-out-screen). Retain fails and partial matches. Show source IDs, age, confirmed parts, unpriced items, domestic subtotal, EU fallback, ask, signed gaps, costs and missing checks. Keep tentative market context separate. Preserve the independent early flagship review.
