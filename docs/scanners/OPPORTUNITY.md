@@ -84,3 +84,8 @@ Consume group-only and exact-annotation supporting references from the same pinn
 
 
 Each hourly run attempts fresh permitted discovery and revalidation of actionable/tracked unresolved listings, prioritizing new and changed offers. Reuse shared same-run evidence; do not carry a cached old ask/status forward as a fresh check. Record actual successful revalidation and failure/unknown cache age, retain last observation with original time, and avoid repeat alerts for unchanged items. Use latest verified weekly market-reference revision with actual reference age; stale/unresolved leads remain manual review. Respect source limits and recheck before owner action.
+
+
+## Incremental discovery correction
+
+Initial broad baseline, then each hourly run searches new/unseen listings and new sources, not all known ads. Use observed source-namespaced listing IDs and fallback URL identity, with separate discovered/evaluated states. Numeric IDs are opaque unless source ordering is verified; do not guess IDs or exclude unseen lower numbers. Preserve pending/failed work, overlap recent results and advance per-scope checkpoint only on verified successful traversal. Reevaluate known items on material change encountered, explicit follow-up or before acquisition. This supersedes blanket hourly revalidation. Public lead research can proceed without full source integration, with actual evidence quality, access restrictions and risk recorded. Weekly valuation refresh unchanged.
