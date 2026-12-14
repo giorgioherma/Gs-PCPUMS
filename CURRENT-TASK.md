@@ -1,4 +1,20 @@
-# Active integration — operational readiness
+# Active assignment — first operational scan
+
+Owner requested a new parallel assignment and primary implementation. Starting engine 9b1f415844ecbffe5f57db93b6de3d0651111956, full combined CI 49420722394 (179/179). Private base c4392bc9dc65d3036b74c0c887d3b77d5a804062, 168 pending records and verified exact-market ledger snapshot 61584eeb723d48eaf6d386717ef235ed5d403a2644ab5225d9de1d1258731fd1.
+
+| Workstream | Owner | Deliverable |
+| --- | --- | --- |
+| A4 — operational orchestration | Primary | Reuse existing engines to prepare reviewed market inputs, stage opportunity cache, index acknowledgements and history coherently, validate expected base and previous state, support retry/recovery and connect existing scheduled jobs after verification. Own operational_run.py and dedicated tests; current ledger/index/history publication and shared docs. |
+| B4 — real acquisition review | Second agent | Review the 168 pending index records, prioritize promising complete PCs and components, collect missing offer facts and relevant sold-price evidence, deliver actual revision-bound input overlays and valuation evidence in private dated staging paths. No engine/scheduler edits or production index/ledger/history writes. |
+| C — existing operations | Primary after A4/B4 | Existing hourly and Monday/Thursday 16:00 jobs; preserve schedule and research scope, verify first real filing/delivery. |
+
+**B4 execution:** inspect mandatory docs, docs/DISCOVERY-BRIDGE-HANDOFF.md, scanner specs and private contracts. Pin latest engine/private heads; use existing discovery_index, recognition, discovery_bridge, scanners and valuation snapshot. Review the existing 168 records (do not repeat broad baseline searches); first triage archived material, then permitted fresh detail checks for plausible leads. Generic complete-PC titles, hidden flagship GPUs, and potential part-out/assembly value are important. Identify CPU/GPU variants, RAM/PSU/case/cooler and included inventory from available descriptions/specifications/actual images, distinguish seller claims and unknowns. Record current source time or explicitly fresh direct observation, native price/currency/basis, exact source ID, risk, actual feasible acquisition/resale terms and supported costs; never invent zero costs. Collect targeted sold markers and last displayed item asks for hardware encountered, especially SI/HR; separate ordinary samples, paid, reported sold and early-removal predictions. Use provisional evidence commercially; no requirement for settlement proof. Do not select only profitable-looking sale comparables or create arbitrary thresholds/TTLs. Deliver reviewed market input and bridge request overlays using existing schemas, actual measured results (including unresolved/partial), source paths and immutable commits. Keep stale material overlays pending, stage proposed material revisions and do not write production state. No forced target count of deals, comprehensive coverage or false completion. Publish in dated private scans/ or listings/ staging paths, preserve archive evidence, no shared doc edits. Report actual tests and replay limitations. A4 integrates; no additional infrastructure or repeated research.
+
+**A4 interface:** existing scanner-market-v1, market_ledger stage/verify_bundle, discovery_bridge run/apply and deal_history.update; preserve exact inputs and acquisition/valuation revisions. A4 may use frozen B2/168 inputs for offline replay while B4 collects real evidence. No fabricated opportunities, automatic purchase, financial thresholds, new workflows or schedule changes without coordinated validation. Reconcile this queue after meaningful tests and B4 handoff.
+
+---
+
+# Historical integration — operational readiness
 
 Owner requested continued implementation and parallel work. A3 and B3 are complete, verified and integrated. Primary agent owns remaining operational work; no further parallel prerequisite.
 
