@@ -170,3 +170,6 @@ Discovery reports multi_component_review and offer/component/condition hints fro
 
 
 The [regional marketplace roster](docs/scanners/SOURCE-ROSTER.md) now includes Croatia and representative EU regions, with eBay settlement-price capability research and both scanner roles assigned provisionally. All sources require independent qualification before operational integration.
+
+
+The Opportunity Scanner's [regional roster](docs/scanners/SOURCE-ROSTER.md) is a core search set, not a whitelist. Its [operating specification](docs/scanners/OPPORTUNITY.md) also requires permitted open discovery of third-party hardware offers, with the same evidence, valuation, fraud-risk and cost checks. New recurring sources require qualification; no live integration or automation change here.
