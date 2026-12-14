@@ -154,3 +154,8 @@ Source assignments are pending individual trials; offline workflows remain uncha
 
 
 Both offline workflows include the shared risk v1 assessment and risk_summary. Market output identifies flagged items present in valuation evidence; opportunity output includes listing and acquisition-route warnings. These are reviewed evidence inputs, not automatic external fraud detection. Missing checks are explicit and existing financial/alert policy is unchanged.
+
+
+### Resale range and time reporting
+
+Both workflows output `resale_reporting`: Slovenia with separately shown Croatia and independent EU destinations. Market input may contain `resale_estimates` with exact cohort fields, country, scenario (quick/typical/patient), price_low_eur and price_high_eur strings, days as [low,high] integers or null, admitted same-country evidence_ids, rationale and timing_basis when days supplied. These are reviewed estimates, not calibrated forecasts. Actual observed min/max, middle-half range and counts remain separate. Opportunity preserves candidate self-exclusion and conditional profit ranges for reviewed single-unit price/time pairs where costs and access are complete. No automated duration inference or portfolio timing.
