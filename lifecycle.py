@@ -34,16 +34,16 @@ def validate(row):
     if row.get("posted_utc") and utc(row["posted_utc"]) > stamp:
         raise ValueError("Future posting time")
     if status == "active":
-        if row.get("ask_eur"):
+        if row.get("ask_eur") not in (None, ""):
             euros(text(row, "ask_eur"))
-    elif row.get("ask_eur"):
+    elif row.get("ask_eur") not in (None, ""):
         raise ValueError("Only active checks carry an ask; preserve earlier asks")
     if status == "verified_sale":
         euros(text(row, "paid_eur"))
         text(row, "proof")
         if row.get("sold") and date.fromisoformat(row["sold"]) > stamp.date():
             raise ValueError("Future sale date")
-    elif row.get("paid_eur") or row.get("sold"):
+    elif row.get("paid_eur") not in (None, "") or row.get("sold"):
         raise ValueError("Unverified payment or sale date")
     return stamp
 
@@ -128,6 +128,8 @@ def replay(rows, cutoff):
                                       else state["last_attempt_status"]))
         items.append(dict(item=item, origin=identity[item][0], kind=identity[item][1],
                           status=status, first_seen=history[0][2]["observed_utc"],
+                          last_success_utc=successful[-1]["observed_utc"] if successful else None,
+                          failed_refresh=any(s["last_attempt_status"] == "fetch_failed" for s in source_states),
                           observed_events=len(history), sources=source_states,
                           verified_payment=max(sales, key=lambda x: (bool(x[1].get("sold")), x[0]))[1]
                           if status == "verified_sale" else None,
