@@ -162,6 +162,7 @@ def market(document):
     references = index_rows(rows, ordinary, start, end)
     estimates = validate_estimates(document.get('resale_estimates', []),
                                    {(r['kind'], *cohort(r)): r for r in references})
+    tracked_sales = sale_outcomes(state, selected)
     result = dict(schema=SCHEMA, cutoff=document['cutoff'], start=document['start'],
                   resale_estimates=estimates, resale_reporting=market_views(references, estimates),
                   risk_summary=risk_summary,
@@ -169,8 +170,11 @@ def market(document):
                   gaps=gaps, aliases=aliases, ordinary_rows=ordinary, valuation_rows=rows,
                   references=references,
                   lifecycle_counts=dict(unique_items=state['unique_items'], observations=state['observations']),
-                  followups=state['followups'], sale_tracking=sale_outcomes(state, selected),
-                  sold_associated=sold_prices(state, selected, start, cutoff, aliases, admissions))
+                  followups=state['followups'], sale_tracking=tracked_sales,
+                  sold_associated=sold_prices(state, selected, start, cutoff, aliases, admissions,
+                                              tracked_sales['items']))
+    risk_summary['flagged_sold_associated_items'] = sorted(
+        set(risk_summary['flagged_items']) & {r['item'] for r in result['sold_associated']['rows']})
     if 'supporting_annotations' in document or group_rows:
         annotations = sorted(document.get('supporting_annotations', []), key=lambda a: a['item'])
         result['supporting_annotations'] = annotations
@@ -190,7 +194,8 @@ def verify(snapshot):
     if 'sold_associated' in body:
         proxy = body['sold_associated']
         if proxy['series'] != summarize_sold_prices(proxy['rows'], date.fromisoformat(body['start']),
-                                                     utc(body['cutoff']), body['aliases'], body['selections']):
+                                                     utc(body['cutoff']), body['aliases'], body['selections'],
+                                                     body['sale_tracking']['items']):
             raise ValueError('Sold-associated references do not reproduce')
     if 'resale_estimates' in body or 'resale_reporting' in body:
         estimates = validate_estimates(body['resale_estimates'],

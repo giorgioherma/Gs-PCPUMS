@@ -44,8 +44,7 @@ class SoldPrices(unittest.TestCase):
         for a, m in [
             (event("a", price="100"), marker("a")),
             (timed(event("a", price="100")), timed(marker("a"), "2026-11-30T10:00Z")),
-            (timed(event("a", price="100")), marker("a", snapshot_ask_eur="100")),
-        ][:2]:
+        ]:
             v = publish([a, m], [selection("a")])
             self.assertEqual(v["sold_associated"]["rows"], [])
         a = timed(event("a", price="100"))
@@ -97,3 +96,29 @@ class SoldPrices(unittest.TestCase):
         lead = event("lead", price="10")
         r, = screen(v, [lead], [candidate("lead")])["candidates"]
         self.assertFalse(r["positive_spread_review"])
+
+
+    def test_source_dispute_cannot_be_hidden_by_alias(self):
+        m = marker("a", price="100")
+        changed = marker("a", at="2026-12-04T10:00Z", price="120")
+        alias = dict(m, source="second", listing_id="alias", link_proof="fixture")
+        v = publish([m, changed, alias], [selection("a", "sale_research")])
+        self.assertEqual(v["sold_associated"]["rows"], [])
+        self.assertTrue(any("conflicting" in g["reason"] for g in v["sold_associated"]["gaps"]))
+
+    def test_exact_cohorts_and_risk_remain_separate(self):
+        m = marker("a", price="100")
+        faulty = marker("b", price="40", match=dict(m["match"], condition="faulty"))
+        croatia = marker("c", "HR", price="80")
+        risk = dict(flags={"extreme_price": "fixture"})
+        v = publish([m, faulty, croatia], [selection("a", "sale_research", risk=risk),
+                    selection("b", "sale_research"), selection("c", "sale_research")])
+        stats = {(s["origin"], s["condition"]): s["median_eur"] for s in v["sold_associated"]["series"]}
+        self.assertEqual(stats, {("SI", m["match"]["condition"]): "100", ("SI", "faulty"): "40",
+                                ("HR", m["match"]["condition"]): "80"})
+        self.assertEqual(v["risk_summary"]["flagged_sold_associated_items"], ["a"])
+        corrupt = copy.deepcopy(v)
+        corrupt["sale_tracking"]["items"][0]["observed_status"] = "active"
+        corrupt["revision"] = digest({k: x for k, x in corrupt.items() if k != "revision"})
+        with self.assertRaises(ValueError):
+            verify(corrupt)
