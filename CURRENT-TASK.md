@@ -1,3 +1,12 @@
+# ACTIVE UPDATE — public research proceeds normally
+
+
+## Owner clarification — public listing research (2026-12-15)
+
+Publicly accessible advertisement research is not blocked by a general requirement to obtain marketplace permission. Proceed autonomously with accessible public search results, category pages, individual listings and available RSS; do not make operator consent or optional API registration a general prerequisite. Retain existing source-specific restrictions: do not bypass authentication, CAPTCHA or anti-bot controls, use restricted APIs without consent, or perform explicitly prohibited extraction/retention. Record actual access and coverage limitations per source and continue other public research. No change to financial or privacy rules. This clarification supersedes older blanket permission-blocker wording. Agent 2: continue evidence acquisition and valuation, not broad permission audits. Production main promoted; first worker 49464327649 remains under verification at this checkpoint. Daily shared ECB refresh implementation must preserve original evidence cutoff and never fabricate price or rate; use cached last valid dated table, new retrieval only for evaluations at or after retrieval. No extra scheduled task.
+
+---
+
 # CURRENT EXECUTION — production cutover (2026-12-15)
 
 Agent 1: worker CI 49463544994 GREEN (239 tests, actual next scan, OAuth renewal, guarded publication). Production candidate 252 identities / 215 observations / 29 provisional sale-associated asks. Promote verified engine and private data under checked main leases, use existing two schedules through the reviewed-input queue contract in docs/OPERATIONS.md, then verify actual production worker execution. No schedule cadence change, no new financial thresholds. Preserve old pointer and immutable Git history. Do not claim a scheduled acquisition cycle before actual results. Temporary legacy mirrors retained. Agent 2: continue usable price-bearing evidence, lifecycle tracking and exact country-specific valuation expansion from latest immutable handoff; avoid repeated capability audits. No additional owner action unless concrete permission/account blocker.
