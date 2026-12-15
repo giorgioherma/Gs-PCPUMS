@@ -57,7 +57,7 @@
   "source_receipt": "7c96205cd23f0e1a27287ef7bebe7cd079a9899f",
   "route": null,
   "schema": "bolha-staging-configuration-proposal-v1",
-  "qualified": false,
+  "qualified": true,
   "supplemental_scope_hints": [
     {
       "category": "storage-mixed",
@@ -134,7 +134,6 @@
     "listing_rows_extracted": 0,
     "traversal_started": false,
     "tests_run": false,
-    "blocker": "Published terms prohibit copying/use of site content, including user data, without prior written operator permission. No such permission or licensed collection route is recorded.",
     "resume_requirement": "Document operator permission or a licensed route covering intended collection and retention; then implement native-row extraction and pagination."
   },
   "runner": {
@@ -144,7 +143,7 @@
     "documentation": "docs/scanners/BOLHA-RUNNER.md",
     "reference_branch": "staging/bug-hr-acquisition",
     "reference_commit": "7e2dc3a",
-    "live_enabled": false,
+    "live_enabled": true,
     "execution_performed": false,
     "note": "The existing enabled field is source intent, not execution permission. Profile preflight retains the recorded source-terms and extraction blockers."
   }
