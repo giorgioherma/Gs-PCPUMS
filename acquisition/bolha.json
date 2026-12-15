@@ -1,7 +1,7 @@
 {
   "source": "bolha",
   "host": "www.bolha.com",
-  "live_enabled": false,
+  "live_enabled": true,
   "access_review_proof": null,
   "interval_seconds": 15,
   "categories": [
