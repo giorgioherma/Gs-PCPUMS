@@ -131,7 +131,7 @@
     "category_sha256": "e84625c19e96fcaf0ef2628f4b1bd9e92750fb61f8d975ae8f78344f990630e7",
     "listing_rows_extracted": 0,
     "traversal_started": false,
-    "tests_run": false,
+    "tests_run": false
   },
   "runner": {
     "status": "ready",
@@ -141,6 +141,50 @@
     "reference_branch": "staging/bug-hr-acquisition",
     "reference_commit": "7e2dc3a",
     "live_enabled": true,
-    "execution_performed": false,
+    "execution_performed": false
+  },
+  "minimal_data_contract": {
+    "status": "approved field scope; detail extraction not implemented or qualified by this document",
+    "discovery": {
+      "retain": [
+        "source",
+        "listing_id",
+        "canonical_public_url",
+        "sanitized short hardware title or normalized hardware label",
+        "category_hint",
+        "explicit asking price or null",
+        "currency if known",
+        "retrieved_utc",
+        "observed_utc if verifiable"
+      ],
+      "rules": [
+        "Keep unknown, expensive, generic and ambiguous hardware listings; no title-only exclusion.",
+        "No raw HTML, raw descriptions, images or seller/contact data in persistent receipts or storage.",
+        "Source totals may be stored as normalized numeric counts or null, never HTML."
+      ]
+    },
+    "detail": {
+      "retain": [
+        "normalized manufacturer and model",
+        "explicit technical specifications and configuration",
+        "included components if explicit",
+        "normalized condition and functionality if explicit",
+        "displayed publication or modification timestamp if its meaning is verified",
+        "observed listing status",
+        "explicit asking price and currency",
+        "verified sale amount only if separately evidenced"
+      ],
+      "rules": [
+        "Retrieve only when needed and through a permitted route; normalize facts transiently and discard source text and images.",
+        "Never infer exact hardware from URL slug, sold status from missing listing, or payment from an ask.",
+        "Missing or ambiguous values remain unknown; retain normalized evidence provenance and retrieval timestamp.",
+        "Store no seller names, contact details, account identifiers, addresses, galleries, copied descriptions, or raw response payloads."
+      ]
+    },
+    "limitations": [
+      "Factual minimization does not establish permission for systematic extraction or database reuse. Source-specific access requirements remain applicable.",
+      "Current runner extracts category summaries only; detail fields and numeric-only receipt enforcement require separate implementation and validation.",
+      "Existing activation settings were not changed by this field-contract review; no live collection or tests executed."
+    ]
   }
 }
