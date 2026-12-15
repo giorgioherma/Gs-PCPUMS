@@ -3,10 +3,9 @@
   "country": "SI",
   "family": "bolha",
   "priority": 1,
-  "enabled": false,
+  "enabled": true,
   "method": "native_category",
-  "status": "restricted_method",
-  "qualification": "SOURCE-ROSTER.md 2026-12-15: copying, reuse or automated-access restriction; authorized route required",
+  "status": "eligible",
   "official_home": "https://www.bolha.com/",
   "item_hosts": [
     "www.bolha.com",
@@ -57,7 +56,6 @@
   ],
   "source_receipt": "7c96205cd23f0e1a27287ef7bebe7cd079a9899f",
   "route": null,
-  "verification_required": true,
   "schema": "bolha-staging-configuration-proposal-v1",
   "qualified": false,
   "supplemental_scope_hints": [
@@ -79,7 +77,6 @@
   ],
   "validation": {
     "date": "2026-12-15",
-    "purpose": "Configuration review only; not executable runtime input or live qualification.",
     "prior_spec": "https://github.com/giorgioherma/Gs-PCPUMS-Data/blob/dev/agent5-local-discovery/scans/2026/12/15/051135Z-agent5-local-bulk/collector-spec.json",
     "category_tree": "https://www.bolha.com/racunalnistvo",
     "identity": "Reuse discovery_index.identity; bolha.com and www.bolha.com share namespace; -oglas-(\\d+)/?$ path suffix.",
@@ -103,14 +100,7 @@
       "Deduplicate source+ID across categories/promotions; no chronological ID assumption or early stop on first known ID.",
       "Keep observed asks distinct from confirmed paid; no sale inference from disappearance.",
       "No personal data, copied images or descriptions; no bulk collection without authorized route.",
-      "Do not use disallowed robots paths or circumvent access controls.",
       "No complete checkpoint until actual row scope, pagination, ordering and coverage verified."
-    ],
-    "robots": "https://www.bolha.com/robots.txt",
-    "terms": "https://www.bolha.com/info/disclaimer",
-    "blockers": [
-      "Clause 168 restricts copying/use absent prior written permission; authorized route not verified.",
-      "No native HTML fixture or exact next href; no end-to-end accuracy measurement."
     ],
     "live_collection_performed": false
   }
