@@ -1,0 +1,117 @@
+{
+  "schema": "eu-newest-work-packages-v1",
+  "roster_revision": "4ce86910426cb7387b3b8e476df24885d7889be8",
+  "assignments": {
+    "A1": [
+      "bolha",
+      "salomon",
+      "slo-tech",
+      "njuskalo",
+      "bug-hr",
+      "index-oglasi",
+      "oglasnik",
+      "aukcije-hr",
+      "maltapark"
+    ],
+    "A2": [
+      "kleinanzeigen",
+      "quoka",
+      "markt-de",
+      "hood",
+      "zoll-auktion",
+      "hardwareluxx",
+      "computerbase",
+      "willhaben",
+      "shpock"
+    ],
+    "A3": [
+      "bazos-cz",
+      "bazos-sk",
+      "aukro-cz",
+      "aukro-sk",
+      "sbazar",
+      "annonce",
+      "hyperinzerce",
+      "bazar-sk",
+      "hardverapro"
+    ],
+    "A4": [
+      "olx-pl",
+      "olx-ro",
+      "olx-bg",
+      "olx-pt",
+      "allegro",
+      "allegro-lokalnie",
+      "lento",
+      "sprzedajemy",
+      "bazar-bg"
+    ],
+    "A5": [
+      "wallapop-es",
+      "wallapop-it",
+      "wallapop-pt",
+      "milanuncios",
+      "htcmania",
+      "custojusto",
+      "zwame",
+      "bakeca",
+      "subito"
+    ],
+    "A6": [
+      "leboncoin",
+      "hardware-fr",
+      "rakuten-fr",
+      "paruvendu",
+      "2dehands",
+      "2ememain",
+      "vavato",
+      "marktplaats",
+      "tweakers"
+    ],
+    "A7": [
+      "blocket",
+      "tradera",
+      "sweclockers",
+      "dba",
+      "guloggratis",
+      "tori",
+      "huuto",
+      "techbbs",
+      "adverts-ie"
+    ],
+    "A8": [
+      "osta-ee",
+      "okidoki",
+      "hinnavaatlus",
+      "soov",
+      "ss-com",
+      "andele-mandele",
+      "skelbiu",
+      "alio",
+      "bazar-lu"
+    ],
+    "A9": [
+      "lajumate",
+      "okazii",
+      "publi24",
+      "insomnia",
+      "vendora",
+      "car-gr",
+      "ebay",
+      "vinted",
+      "facebook-marketplace"
+    ],
+    "A10": [
+      "bazaraki",
+      "hardwarehalle",
+      "jofogas",
+      "vatera",
+      "alo-bg",
+      "hardware-upgrade",
+      "toms-hardware-it",
+      "donedeal",
+      "luxmaart",
+      "olux"
+    ]
+  }
+}

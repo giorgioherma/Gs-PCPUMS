@@ -331,3 +331,8 @@ Owner correction (2026-12-15): no initial historical baseline phase for opportun
 ## EU-27 prospective discovery expansion (2026-12-15)
 
 Owner approved EU-first expansion: 91 candidate source/storefront entries across all 27 member states plus shared EU platforms (82 family groups). Machine-readable registry: `data/eu_source_roster.json`. This is a target roster, not a live coverage count. Retain prior restrictions and deferrals; all new configurations disabled until their actual discovery route is tested. For each source establish newest ordering, relevant hardware scopes, stable ID, next-page mechanism and minimal source configuration. Start from the current head; no historical baseline. Reuse shared adapters and existing checkpoints. Keep non-EU import routes out of this phase, verify actual EU dispatch and customs status, and retain landed costs. No new financial thresholds, production or scheduler changes. Some candidate names and hardware relevance still need confirmation.
+
+
+## Parallel EU search and newest-first qualification — owner deployment 2026-12-15
+
+The owner approved 10 independent work packages for the 91-source roster. See [EU newest-first work packages](scanners/EU-NEWEST-WORK-PACKAGES.md) (repository-relative path). A1–A9 are dispatched by the owner; A10 is reserved for the coordinating agent, who owns shared registry integration and CI. Exactly 91 unique source IDs allocated; each platform family remains within one package. Record verified search and newest sort controls together; no historical baseline, no automatic source activation or production/schedule changes. Work package assignment is verified against the frozen roster; research and live trials remain pending.
