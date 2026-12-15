@@ -12,7 +12,7 @@ import discovery_index as di
 
 def config(profile):
     return dict(profile["ordering"], extraction_config_revision=di.digest(profile),
-                adapter_version="bug-hr-board-rows-v3")
+                adapter_version="bug-hr-board-rows-v4")
 
 
 def scope(profile):
@@ -57,7 +57,7 @@ def clean(value):
                    "[redacted]", value)
     value = re.sub(r"(?<![\w+])(?:\(0\d{1,2}\)|0\d{1,2})(?:[ ()./\-]*\d){6,8}(?!\w)",
                    "[redacted]", value)
-    value = re.sub(r"(?<![\w+])(?:385(?:[ ./\-]*\d){8,9}|9\d(?:[ ./\-]*\d){6,7})(?!\w)",
+    value = re.sub(r"(?<![\w+])(?:385[ ./\-]+)?9\d(?:[ ./\-]+\d{3}[ ./\-]+\d{3,4}|\d{6,7})(?!\w)",
                    "[redacted]", value)
     return re.sub(r"(?<!\w)\d{9,}(?!\w)", "[redacted]", value)
 

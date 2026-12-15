@@ -22,6 +22,8 @@ class BugHrTitleSanitizerTests(unittest.TestCase):
             "DDR4 3200 16-18-18-36 1.35V",
             "Dell 13 7390 512 16GB",
             "RTX 4090 7900 5800 32GB",
+            "Ryzen 9600 3080", "Ryzen 9800 4090", "GTX 970 980 960",
+            "Ryzen 9900 9070", "Ryzen 9700 7800", "Radeon 9000 1200",
             "NVMe 1TB 7000/5000 MB/s",
             "RAM 2 x 16 GB 6000 MT/s",
         ):
