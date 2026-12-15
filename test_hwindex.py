@@ -59,6 +59,9 @@ class HWIndexTests(unittest.TestCase):
         self.assertEqual(s["median_eur"],"300")
         self.assertEqual(s["target"]["eur"],"180")
         self.assertFalse(signal(p,p["rows"][0],Decimal(181),CUT)["target_hit"])
+        self.assertTrue(signal(p,p["rows"][0],Decimal(181),CUT)["discovery_hit"])
+        self.assertTrue(signal(p,p["rows"][0],Decimal(200),CUT)["discovery_hit"])
+        self.assertFalse(signal(p,p["rows"][0],Decimal("200.01"),CUT)["discovery_hit"])
         historical = provider(entry("cpu-x","Ryzen 5 5600X","Prozessoren",None,None,None))
         s = signal(historical,historical["rows"][0],Decimal(100),CUT)
         self.assertEqual(s["median_basis"],"historical_fallback")
@@ -70,7 +73,8 @@ class HWIndexTests(unittest.TestCase):
         idx = advance(di.initialize(),observation(price="180"))
         first = run(idx,v)
         self.assertEqual(detail(first)["decision"],"priority",first)
-        self.assertEqual(detail(first)["hwindex_context"]["target"]["basis"],"sold_price_lower_quartile_proxy")
+        self.assertIsNone(detail(first)["hwindex_context"]["target"])
+        self.assertEqual(detail(first)["hwindex_context"]["discovery_ceiling_eur"],"200")
         self.assertEqual(first["hwindex_leads"][0]["availability"],"needs_live_verification")
         self.assertEqual(first["hwindex_leads"][0]["event"],"first_evaluation")
         self.assertEqual(run(idx,v,previous=first)["hwindex_leads"],[])
@@ -149,3 +153,19 @@ class HWIndexTests(unittest.TestCase):
             stage(with_local,"c"*40,"b"*40,{"fixture":"f"*64},
                   previous=old_external,expected_previous_revision=old_external["manifest"]["revision"],
                   correction_proof="fixture")
+
+    def test_dynamic_ceiling_without_owner_target(self):
+        from hwindex import watchlist
+        for low in ("199", "240"):
+            p = provider(entry("cpu-x","Ryzen 5 5600X","Prozessoren",low=low))
+            w = watchlist(p,CUT)["rows"][0]
+            self.assertIsNone(w["acquisition_target"])
+            self.assertEqual(w["discovery_ceiling_eur"],low)
+            v = snapshot(p)
+            at = run(advance(di.initialize(),observation(price=low)),v)
+            self.assertEqual(len(at["hwindex_leads"]),1)
+            above = run(advance(di.initialize(),observation(price=str(Decimal(low)+Decimal("0.01")))),v)
+            self.assertEqual(above["hwindex_leads"],[])
+        missing = provider(entry("cpu-x","Ryzen 5 5600X","Prozessoren",None,None,None))
+        self.assertTrue(watchlist(missing,CUT)["rows"][0]["discovery_unrestricted"])
+        self.assertFalse(signal(missing,missing["rows"][0],100,CUT)["discovery_hit"])

@@ -297,7 +297,7 @@ def median_detail_screen(record, recognized, facts, overlay, market):
         ext = market.hwindex_exact(category, value("title"), ask)
         if ext:
             base["hwindex_context"] = ext
-            base["hwindex_priority"] = ext["target_hit"]
+            base["hwindex_priority"] = ext["discovery_hit"]
             return finish(reason="hwindex_exact_title_review")
     if recognition.get("model_claims") and model is None:
         return finish(reason="model_or_variant_uncertain")
@@ -338,7 +338,7 @@ def median_detail_screen(record, recognized, facts, overlay, market):
         ext = market.hwindex_for(model, ask)
         if ext:
             base['hwindex_context'] = ext
-            base['hwindex_priority'] = ext['target_hit']
+            base['hwindex_priority'] = ext['discovery_hit']
     markets = market.sale_medians.medians(group, excluded)
     # An explicit exact match remains the primary bracket. A separately
     # identified chip/model group is a discovery-only fallback if none exists.

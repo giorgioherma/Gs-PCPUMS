@@ -168,11 +168,12 @@ def exact_title_index(doc):
 
 
 def acquisition_target(doc, r):
-    target = doc["targets"].get(r["produkt_id"])
-    if target is None and r["median_30_tage"] and r["p25_30_tage"]:
-        target = dict(eur=r["p25_30_tage"], basis="sold_price_lower_quartile_proxy",
-                      evidence=r["seite"])
-    return target
+    return doc["targets"].get(r["produkt_id"])
+
+
+def discovery_ceiling(r):
+    """Provider Q1 is an inclusive discovery ceiling, not a buy recommendation."""
+    return r["p25_30_tage"] if r["median_30_tage"] is not None else None
 
 
 def watchlist(doc, cutoff):
@@ -182,12 +183,14 @@ def watchlist(doc, cutoff):
     for r in doc["rows"]:
         target = acquisition_target(doc, r)
         recent = r["median_30_tage"]
-        ready = bool(target and recent and Decimal(target["eur"]) < Decimal(recent))
+        ceiling = discovery_ceiling(r)
+        ready = ceiling is not None
         rows.append(dict(product_id=r["produkt_id"], query=r["produkt"], category=r["kategorie"],
                          median_eur=recent or r["median_gesamt"],
                          median_basis="30_day" if recent else "historical_fallback" if r["median_gesamt"] else "unknown",
                          sales_n=r["verkaeufe_30_tage"] if recent else r["verkaeufe_gesamt"],
-                         acquisition_target=target, search_ready=ready, source=r["seite"],
+                         acquisition_target=target, discovery_ceiling_eur=ceiling,
+                         search_ready=ready, discovery_unrestricted=ceiling is None, source=r["seite"],
                          exact_model_and_condition_review_required=True))
     return dict(schema="hwindex-watchlist-v1", source_sha256=doc["source_sha256"],
                 source_date=doc["source_date"], observed_utc=doc["observed_utc"],
@@ -203,7 +206,9 @@ def signal(doc, r, ask, cutoff):
     target = acquisition_target(doc, r)
     ask = Decimal(str(ask))
     spread = Decimal(median) - ask
-    hit = bool(recent and target and ask > 0 and spread > 0 and ask <= Decimal(target["eur"]))
+    ceiling = discovery_ceiling(r)
+    discovery_hit = bool(ceiling is not None and 0 < ask <= Decimal(ceiling))
+    hit = bool(discovery_hit and target and ask <= Decimal(target["eur"]))
     return dict(provider="HWIndex", country="DE", product_id=r["produkt_id"], model=r["produkt"],
                 source=r["seite"], source_date=doc["source_date"],
                 observed_utc=doc["observed_utc"], source_sha256=doc["source_sha256"],
@@ -213,6 +218,7 @@ def signal(doc, r, ask, cutoff):
                 median_eur=median, sales_n=r["verkaeufe_30_tage"] if recent else r["verkaeufe_gesamt"],
                 p25_eur=r["p25_30_tage"], p75_eur=r["p75_30_tage"],
                 quality=r["datenqualitaet"], target=target, target_hit=hit,
+                discovery_ceiling_eur=ceiling, discovery_hit=discovery_hit,
                 gross_difference_eur=str(spread), fast_sale_time_verified=False,
                 local_resale_unverified=True, net_profit_unknown=True)
 
