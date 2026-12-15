@@ -14,7 +14,8 @@ from discovery_index import digest
 from recognition import recognize_fields
 from approximate_sales import reference_index as approximate_index
 from fx_rates import verify_table, quote as fx_quote
-from hwindex import model_index as hwindex_model_index, signal as hwindex_signal
+from hwindex import (model_index as hwindex_model_index, exact_title_index, title_key,
+                     signal as hwindex_signal)
 
 TERMINAL = {'expired', 'withdrawn', 'sold_unknown', 'verified_sale'}
 STATES = TERMINAL | {'active', 'unresolved', 'fetch_failed', 'review_required'}
@@ -280,11 +281,28 @@ def median_detail_screen(record, recognized, facts, overlay, market):
         return finish(reason="multiple_strategy_offer")
     recognition = recognized.get("recognition", {})
     model = _single_model(recognition)
+    hints = {h["type"] for h in recognized.get("condition_hints", [])}
+    # Strict exact-title fallback for legacy catalogue gaps. Only summary-only,
+    # explicit used categories and no conflicting/contextual claim. This path
+    # never defers or completes a review.
+    if (model is None and category in ("cpu", "gpu") and not reviewed
+            and not recognition.get("warnings")
+            and not any(value(f) for f in ("description", "specs", "terms"))
+            and "used_claimed" in hints
+            and not hints & {"new_claimed", "new_open", "new_sealed", "refurbished", "faulty", "untested"}
+            and all(c["status"] == "unrecognized_or_incomplete_model"
+                    and c["kind"] == category and not c["compatible_ids"]
+                    and not c["context_warning"] and not c["mobile_context"]
+                    for c in recognition.get("model_claims", []))):
+        ext = market.hwindex_exact(category, value("title"), ask)
+        if ext:
+            base["hwindex_context"] = ext
+            base["hwindex_priority"] = ext["target_hit"]
+            return finish(reason="hwindex_exact_title_review")
     if recognition.get("model_claims") and model is None:
         return finish(reason="model_or_variant_uncertain")
     if category in ("cpu", "gpu") and (model is None or model[0] != category):
         return finish(reason="category_model_uncertain")
-    hints = {h["type"] for h in recognized.get("condition_hints", [])}
     if hints & {"faulty", "untested"}:
         return finish(reason="condition_requires_review")
     exact = facts.get("match") if reviewed and proof(facts.get("match_proof")) else None
@@ -344,6 +362,7 @@ class MarketContext:
         self.sale_medians = SaleMedianIndex({})
         self.hwindex = None
         self.hwindex_models = {}
+        self.hwindex_titles = {}
         self.fresh = False
         self.index, self.estimates, self.aliases, self.observations = {}, {}, {}, {}
         self.approximate_rows, self.approximate, self._filtered_approximate = [], {}, {}
@@ -364,6 +383,7 @@ class MarketContext:
         self.hwindex = body.get('hwindex')
         if self.hwindex is not None:
             self.hwindex_models = hwindex_model_index(self.hwindex, _sku_model)
+            self.hwindex_titles = exact_title_index(self.hwindex)
         self.revision = snapshot['revision']
         if document.get('valuation_revision') != self.revision:
             raise ValueError('Requested valuation revision differs')
@@ -384,6 +404,13 @@ class MarketContext:
     def hwindex_for(self, model, ask):
         r = self.hwindex_models.get(model)
         return hwindex_signal(self.hwindex, r, ask, self.cutoff.isoformat().replace('+00:00', 'Z')) if r else None
+
+    def hwindex_exact(self, kind, title, ask):
+        r = self.hwindex_titles.get((kind, title_key(kind, title or "")))
+        if not r:
+            return None
+        ext = hwindex_signal(self.hwindex, r, ask, self.cutoff.isoformat().replace("+00:00", "Z"))
+        return dict(ext, match_basis="provider_exact_title_only", inclusion_and_condition_unverified=True) if ext else None
 
     def excluded(self, row):
         ids = {row['listing']}

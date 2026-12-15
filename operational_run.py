@@ -36,9 +36,29 @@ def load_reviewed(root, path, evidence_paths):
 
 def prepare_market(root, document_path, evidence_paths, source_commit, engine_commit,
                    previous=None, expected_previous_revision=None,
-                   reviewed_losses=None, correction_proof=None):
+                   reviewed_losses=None, correction_proof=None,
+                   hwindex_path=None, hwindex_observed_utc=None, hwindex_targets_path=None):
     doc, hashes = load_reviewed(root, document_path, evidence_paths)
     commit_id(doc["archive_revision"])
+    if hwindex_path is not None:
+        from hwindex import normalize
+        if "hwindex" in doc or not hwindex_observed_utc:
+            raise ValueError("Provide one HWIndex input with actual observation time")
+        paths = [hwindex_path] + ([hwindex_targets_path] if hwindex_targets_path else [])
+        if not all(p in hashes for p in paths):
+            raise ValueError("HWIndex export and target inputs must be explicitly pinned evidence")
+        raw = file_path(root, hwindex_path).read_bytes()
+        targets = read_json(file_path(root, hwindex_targets_path)) if hwindex_targets_path else None
+        doc["hwindex"] = normalize(raw, hwindex_observed_utc, targets)
+        if doc["hwindex"]["source_sha256"] != hashes[hwindex_path]:
+            raise ValueError("HWIndex source changed during import")
+    elif hwindex_observed_utc or hwindex_targets_path:
+        raise ValueError("HWIndex export path required")
+    elif previous is not None and "hwindex" not in doc and "hwindex" in previous["snapshot"]:
+        # Preserve the last valid aggregate through unrelated ledger refreshes.
+        # Its original source date, observed timestamp and digest never advance.
+        verify_bundle(previous)
+        doc["hwindex"] = copy.deepcopy(previous["snapshot"]["hwindex"])
     snapshot = market(doc)
     verify(snapshot)
     bundle = stage(snapshot, source_commit, engine_commit, hashes, previous,
@@ -220,6 +240,9 @@ def main():
             q.add_argument("--expected-previous-revision")
             q.add_argument("--reviewed-losses", type=Path)
             q.add_argument("--correction-proof")
+            q.add_argument("--hwindex-export")
+            q.add_argument("--hwindex-observed-utc")
+            q.add_argument("--hwindex-targets")
         else:
             q.add_argument("--previous-run")
             q.add_argument("--without-ledger", action="store_true")
@@ -229,7 +252,8 @@ def main():
         result = prepare_market(*args, load_bundle(a.previous) if a.previous else None,
                                 a.expected_previous_revision,
                                 read_json(a.reviewed_losses) if a.reviewed_losses else None,
-                                a.correction_proof)
+                                a.correction_proof, a.hwindex_export,
+                                a.hwindex_observed_utc, a.hwindex_targets)
     else:
         result = prepare_scan(*args, previous_path=a.previous_run,
                               ledger_path=None if a.without_ledger else "ledger/current/markets")

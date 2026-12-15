@@ -2,6 +2,7 @@
 import argparse
 import hashlib
 import json
+import re
 from datetime import date, datetime
 from decimal import Decimal
 from pathlib import Path
@@ -129,16 +130,77 @@ def model_index(doc, recognize):
     return {k: v for k, v in matches.items() if k not in collisions}
 
 
+def title_key(kind, value):
+    """Only whole provider names; normalize spacing, hyphens and known vendor prefixes."""
+    s = str(value).strip().lower()
+    if kind == "cpu":
+        s = re.sub(r"^(?:amd|intel)\s+", "", s)
+        s = re.sub(r"^core\s+(?=i[3579]\b)", "", s)
+    else:
+        s = re.sub(r"^(?:nvidia|amd|ati|intel)\s+", "", s)
+        s = re.sub(r"^geforce\s+(?=(?:rtx|gtx|gt|gts)\b)", "", s)
+        s = re.sub(r"^radeon\s+(?=(?:rx|r[579])\b)", "", s)
+        s = re.sub(r"(?<=\d)gb\b", "g", s)
+    return re.sub(r"[\s-]+", "", s)
+
+
+def exact_title_index(doc):
+    """Provider-name fallback for otherwise unsupported standalone CPU/GPU titles.
+
+    Ambiguous generic VRAM families cannot inherit a specific variant's valuation.
+    Never match a prefix/substr, infer an unlisted suffix, or override the catalog.
+    """
+    matches, collisions, capacity_families = {}, set(), set()
+    for r in doc["rows"]:
+        kind = CATEGORIES.get(r["kategorie"])
+        if kind is None:
+            continue
+        name = r["produkt"]
+        k = (kind, title_key(kind, name))
+        if k in matches:
+            collisions.add(k)
+        matches[k] = r
+        if kind == "gpu":
+            cap = re.search(r"[\s-]+\d{1,2}\s*g(?:b)?$", name, re.I)
+            if cap:
+                capacity_families.add((kind, title_key(kind, name[:cap.start()])))
+    return {k: v for k,v in matches.items() if k not in collisions | capacity_families}
+
+
+def acquisition_target(doc, r):
+    target = doc["targets"].get(r["produkt_id"])
+    if target is None and r["median_30_tage"] and r["p25_30_tage"]:
+        target = dict(eur=r["p25_30_tage"], basis="sold_price_lower_quartile_proxy",
+                      evidence=r["seite"])
+    return target
+
+
+def watchlist(doc, cutoff):
+    """Generate exact product query suggestions, not a marketplace crawl or sale forecast."""
+    validate(doc, cutoff)
+    rows = []
+    for r in doc["rows"]:
+        target = acquisition_target(doc, r)
+        recent = r["median_30_tage"]
+        ready = bool(target and recent and Decimal(target["eur"]) < Decimal(recent))
+        rows.append(dict(product_id=r["produkt_id"], query=r["produkt"], category=r["kategorie"],
+                         median_eur=recent or r["median_gesamt"],
+                         median_basis="30_day" if recent else "historical_fallback" if r["median_gesamt"] else "unknown",
+                         sales_n=r["verkaeufe_30_tage"] if recent else r["verkaeufe_gesamt"],
+                         acquisition_target=target, search_ready=ready, source=r["seite"],
+                         exact_model_and_condition_review_required=True))
+    return dict(schema="hwindex-watchlist-v1", source_sha256=doc["source_sha256"],
+                source_date=doc["source_date"], observed_utc=doc["observed_utc"],
+                market="DE", currency="EUR", rows=rows)
+
+
 def signal(doc, r, ask, cutoff):
     """Q1 is a low-price sale proxy, never proof of a quick sale."""
     recent = r["median_30_tage"]
     median = recent or r["median_gesamt"]
     if median is None:
         return None
-    target = doc["targets"].get(r["produkt_id"])
-    if target is None and recent and r["p25_30_tage"]:
-        target = dict(eur=r["p25_30_tage"], basis="sold_price_lower_quartile_proxy",
-                      evidence=r["seite"])
+    target = acquisition_target(doc, r)
     ask = Decimal(str(ask))
     spread = Decimal(median) - ask
     hit = bool(recent and target and ask > 0 and spread > 0 and ask <= Decimal(target["eur"]))
@@ -160,7 +222,9 @@ def main():
     parser.add_argument("export", type=Path)
     parser.add_argument("--observed-utc", required=True)
     parser.add_argument("--targets", type=Path)
-    parser.add_argument("--snapshot", type=Path, help="Attach to a verified snapshot whose cutoff is not earlier than retrieval")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--snapshot", type=Path, help="Attach to a verified snapshot whose cutoff is not earlier than retrieval")
+    mode.add_argument("--watchlist", action="store_true", help="Produce exact product query suggestions and search limits")
     args = parser.parse_args()
     targets = json.loads(args.targets.read_text(encoding="utf-8-sig")) if args.targets else None
     provider = normalize(args.export.read_bytes(), args.observed_utc, targets)
@@ -171,6 +235,8 @@ def main():
         body = dict(body, hwindex=provider)
         result = dict(body, revision=digest(body))
         verify(result)
+    elif args.watchlist:
+        result = watchlist(provider, args.observed_utc)
     else:
         result = provider
     print(json.dumps(result, ensure_ascii=False, indent=2))

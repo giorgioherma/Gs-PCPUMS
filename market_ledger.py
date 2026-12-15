@@ -208,6 +208,17 @@ def render(snapshot, archive_commit, engine_commit):
               f'- Unique reported marker histories: {sum(g["marker_seen"] for g in outcomes)}; verified payment histories: {sum(g["verified_payment"] for g in outcomes)}.',
               f'- Early-removal predictions: {len(a.get("predictions", []))}; eligible approximate-price rows: {len(a.get("rows", []))}.',
               "- No comparable prior scheduled exact-market edition is assumed; no price delta or sale-rate inference.", ""]
+    if "hwindex" in snapshot:
+        from hwindex import watchlist
+        p = snapshot["hwindex"]
+        watches = watchlist(p, snapshot["cutoff"])["rows"]
+        lines += ["## External HWIndex — Germany only", "",
+            f'Provider date: {p["source_date"]}; saved export observed: {p["observed_utc"]}.',
+            f'Provider-reported completed-sale aggregates including shipping; {len(watches)} products, '
+            f'{sum(r["median_basis"] == "30_day" for r in watches)} recent medians, '
+            f'{sum(r["search_ready"] for r in watches)} provisional search limits.',
+            "No individual payments added to the ledger. Lower quartile is not proof of fast selling.",
+            "Historical fallback and local resale evidence remain separate.", ""]
     sections = [("Slovenian resale — SI", {"SI"}), ("Croatian comparator and independent EU resale", None)]
     for title, countries in sections:
         lines += ["## " + title, "", "| Country | Exact hardware / condition | Verified paid | Pre-marker ask | Sold-page ask | Provisional weighted ask | Active ask |", "|---|---|---|---|---|---|---|"]

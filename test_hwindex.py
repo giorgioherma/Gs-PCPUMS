@@ -85,3 +85,48 @@ class HWIndexTests(unittest.TestCase):
         self.assertEqual(detail(result)["decision"],"priority",result)
         self.assertTrue(detail(result)["hwindex_pc_context"]["whole_system_value_unknown"])
         self.assertEqual(result["hwindex_leads"][0]["availability"],"needs_live_verification")
+
+
+    def test_exact_title_fallback_and_search_plan(self):
+        from hwindex import exact_title_index, watchlist, title_key
+        p = provider(entry("legacy","Xeon X5650","Prozessoren"),
+                     entry("gpu-generic","GTX 1060","Grafikkarten"),
+                     entry("gpu-6g","GTX 1060 6G","Grafikkarten"))
+        index = exact_title_index(p)
+        self.assertIn(("cpu", title_key("cpu","Intel Xeon X5650")),index)
+        self.assertNotIn(("gpu", title_key("gpu","GTX 1060")),index)
+        self.assertIn(("gpu", title_key("gpu","NVIDIA GeForce GTX 1060 6GB")),index)
+        v = snapshot(p)
+        report = run(advance(di.initialize(),observation(title="Intel Xeon X5650",price="180")),v)
+        self.assertEqual(detail(report)["hwindex_context"]["match_basis"],"provider_exact_title_only")
+        self.assertEqual(len(report["hwindex_leads"]),1)
+        for title in ("Intel Xeon X5650 bundle","Intel Xeon X5650 laptop","Intel Xeon X5660","Intel Xeon X5650 optional"):
+            q = run(advance(di.initialize(),observation(title=title,price="180")),v)
+            self.assertEqual(q["hwindex_leads"],[],title)
+        w = watchlist(p,CUT)
+        self.assertEqual(len(w["rows"]),3)
+        self.assertTrue(all(r["search_ready"] for r in w["rows"]))
+
+    def test_operational_source_hash_and_preservation(self):
+        import tempfile
+        from pathlib import Path
+        from operational_run import prepare_market
+        r = entry("legacy","Xeon X5650","Prozessoren")
+        raw = json.dumps(dict(quelle=LABEL,stand="2026-12-14",hinweis="fixture",produkte=[r]))
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            doc = dict(cutoff=CUT,start="2026-12-14",archive_revision="a"*40,coverage=[],observations=[],selections=[])
+            (root/"request.json").write_text(json.dumps(doc))
+            (root/"preise.json").write_text(raw)
+            (root/"evidence.txt").write_text("fixture")
+            b = prepare_market(root,"request.json",["preise.json","evidence.txt"],"a"*40,"b"*40,
+                               hwindex_path="preise.json",hwindex_observed_utc=CUT)
+            self.assertEqual(len(b["snapshot"]["hwindex"]["rows"]),1)
+            doc["cutoff"]="2026-12-15T16:00:00Z"
+            (root/"request.json").write_text(json.dumps(doc))
+            b2 = prepare_market(root,"request.json",["evidence.txt"],"c"*40,"b"*40,
+                                previous=b,expected_previous_revision=b["manifest"]["revision"])
+            self.assertEqual(b["snapshot"]["hwindex"],b2["snapshot"]["hwindex"])
+            with self.assertRaises(ValueError):
+                prepare_market(root,"request.json",["evidence.txt"],"c"*40,"b"*40,
+                               hwindex_path="preise.json",hwindex_observed_utc=CUT)
