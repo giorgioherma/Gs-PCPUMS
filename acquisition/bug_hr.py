@@ -12,7 +12,7 @@ import discovery_index as di
 
 def config(profile):
     return dict(profile["ordering"], extraction_config_revision=di.digest(profile),
-                adapter_version="bug-hr-board-rows-v2")
+                adapter_version="bug-hr-board-rows-v3")
 
 
 def scope(profile):
@@ -37,9 +37,29 @@ def checked_url(profile, url):
 
 
 def clean(value):
+    """Redact contacts without treating arbitrary adjacent hardware numbers as phones.
+
+    Unlabelled grouped numbers require a telephone prefix/shape. Bare long
+    digit tokens remain conservatively redacted; ambiguous contacts must not
+    be used to infer hardware or price. This is not a general PII detector.
+    """
     value = " ".join(value.split())
     value = re.sub(r"[\w.+-]+@[\w.-]+\.[A-Za-z]{2,}", "[redacted]", value)
-    return re.sub(r"(?<!\d)(?:\+\d{1,3}[ -]*)?(?:\d[ -]*){9,}(?!\d)", "[redacted]", value)
+    # Explicit contact context, including common Croatian abbreviations.
+    value = re.sub(
+        r"(?i)(?<!\w)((?:tel(?:efon)?|mob(?:itel)?|kontakt|contact|phone|"
+        r"whatsapp|viber|sms)\.?\s*[:=]?\s*)"
+        r"(?:\+\s*)?\(?\d(?:[ ()./\-]*\d){6,14}\)?(?!\w)",
+        r"\1[redacted]", value)
+    # International prefixes and Croatian domestic/mobile forms. No arbitrary
+    # run of space/hyphen-separated digits (e.g. CL timings or CPU/GPU pairs).
+    value = re.sub(r"(?<![\w+])(?:\+|00)\s*\d(?:[ ()./\-]*\d){6,14}(?!\w)",
+                   "[redacted]", value)
+    value = re.sub(r"(?<![\w+])(?:\(0\d{1,2}\)|0\d{1,2})(?:[ ()./\-]*\d){6,8}(?!\w)",
+                   "[redacted]", value)
+    value = re.sub(r"(?<![\w+])(?:385(?:[ ./\-]*\d){8,9}|9\d(?:[ ./\-]*\d){6,7})(?!\w)",
+                   "[redacted]", value)
+    return re.sub(r"(?<!\w)\d{9,}(?!\w)", "[redacted]", value)
 
 
 def extract(response, profile, retrieved, evidence, cursor=None):

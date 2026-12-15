@@ -2,7 +2,13 @@
 
 **PARK for production/source qualification.**
 
-## Live scope correction (pending verification)
+## Live baseline and numeric sanitizer correction (2026-12-15)
+
+Both boards subsequently passed independent ID/scope validation across 222 visited native pages (6,629 unique topic IDs). Three titles had numeric false redactions by the original broad phone pattern. The v3 sanitizer requires contact context or telephone-like prefixes/shapes for grouped numbers, retains conservative standalone long-digit and email redaction, and preserves hardware timings/model sequences. Focused stdlib tests cover the three hardware strings, other hardware sequences, and synthetic contact formats. This is not a universal PII detector; atypical unlabeled contact formats remain a limitation. Ambiguous data stays reviewable.
+
+The v3 adapter revision rejects v2 transport journals. Do not recrawl the 222 pages or mutate the immutable evidence merely to change parser revision. The private verified baseline and three separately dated reviewed alternatives remain normal partial discovery inputs; no source-observed timestamp is invented and no uncertain title is silently promoted. Agent 1 must verify the exact staging commit, replay the existing reviewed batches against the current pointer/ledger, and retain prior observations. Production enablement and activity-sort qualification remain pending.
+
+## Live scope correction (historical pre-baseline status)
 
 Network access subsequently succeeded. A three-page pilot was quarantined: the independently checked page contained 30 correct board links and 80 unrelated sidebar links. The parser now positively scopes extraction to `#maincontent .f_tablica table` and its `tr td > a[href]` descendants; missing board markup remains partial. The parser version changed to `bug-hr-board-rows-v2`, requiring a fresh journal at the native entry. Old quarantined evidence and its cursor must not be resumed or imported. Regression cases use synthetic data only. Fresh live precision/recall, price coverage, ordering and terminal behavior remain unverified. No source enablement or production change. Optional Scrapy tooling, shared
 checkpoint integration and synthetic regression cases are implemented. Actual
