@@ -198,3 +198,22 @@ class HWIndexTests(unittest.TestCase):
         pc=run(advance(di.initialize(),observation(title="Gaming PC RXT 4090",category_hint="desktop",price="180")),v)
         self.assertTrue(pc["hwindex_leads"][0]["exact_model_verification_required"])
         self.assertFalse(detail(pc)["hwindex_approximate_context"]["valuation_authorized"])
+
+    def test_unknown_condition_and_price_are_discovery_only(self):
+        v=snapshot(provider(entry("cpu-x","Ryzen 5 5600X","Prozessoren"),
+                            entry("legacy","Xeon X5650","Prozessoren"),
+                            entry("gpu-x","RTX 4090","Grafikkarten")))
+        for title in ("Ryzen 5 5600X","Intel Xeon X5650"):
+            r=run(advance(di.initialize(),observation(title=title,condition=None,price="180")),v)
+            d=detail(r)
+            self.assertEqual(d["decision"],"priority",r)
+            self.assertNotIn("valuation_condition",d)
+            self.assertEqual(len(r["hwindex_leads"]),1)
+        for title,cat in (("Ryzen 5 5600X","cpu"),("RXT 4090","gpu")):
+            r=run(advance(di.initialize(),observation(title=title,category_hint=cat,condition=None,price=None)),v)
+            d=detail(r)
+            self.assertTrue(d["price_lookup_required"])
+            self.assertNotIn("ask_eur",d)
+            self.assertEqual(r["hwindex_leads"],[])
+        r=run(advance(di.initialize(),observation(title="Ryzen 5 5600X faulty",condition=None,price=None)),v)
+        self.assertNotIn("price_lookup_required",detail(r))

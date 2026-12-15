@@ -25,6 +25,9 @@ def collect(manifest, get, lookup, scope, config, pages, cutoff, overlap_pages=1
     prospective = config.get("start_from_head", False)
     if type(prospective) is not bool:
         raise ValueError("Explicit start_from_head boolean required")
+    windowed = config.get("windowed_feed", False)
+    if type(windowed) is not bool or (windowed and not prospective):
+        raise ValueError("Windowed feed requires prospective mode")
     di.text(config["proof"])
     config_revision = di.digest(config)
     meta = hs.read_object(m["objects"]["index/meta"],get)
@@ -45,6 +48,7 @@ def collect(manifest, get, lookup, scope, config, pages, cutoff, overlap_pages=1
     clean = 0
     after_anchor = 0
     status, reason = "partial", "input_ended_before_boundary"
+    feed_high = None
     for page in pages:
         if page.get("scope") != scope:
             raise ValueError("Page outside pinned source scope")
@@ -88,6 +92,25 @@ def collect(manifest, get, lookup, scope, config, pages, cutoff, overlap_pages=1
             ordered_keys_digest=di.digest(keys),rows=len(rows),unseen=unseen,
             changed=sum(v=="changed" for v in plan["work"].values()),
             anchor_reached=reached))
+        if windowed and page["status"] == "complete":
+            if expected_cursor is not None or page["next_cursor"] is not None or promoted or not rows or len(set(keys))!=len(keys):
+                reason="invalid_feed_window"
+                break
+            dates=[di.utc(r["feed_event_utc"]) for r in rows if r.get("feed_event_utc")]
+            if len(dates)!=len(rows) or any(t>end for t in dates) or any(a<b for a,b in zip(dates,dates[1:])):
+                reason="invalid_feed_event_dates"
+                break
+            feed_high=rows[0]["feed_event_utc"]
+            if config["qualified"] and prior is not None:
+                old_high=di.utc(prior["feed_event_high_watermark"])
+                if not reached or dates[0]<old_high:
+                    reason="feed_window_gap_or_regression"
+                else:
+                    # Full-window comparison catches equal-time insertions after an old ID.
+                    # Old tail spill-in is excluded; these are events, not original publication.
+                    leading=[row for row,k,date in zip(rows,keys,dates) if k not in anchors and date>=old_high]
+                    status,reason="complete","qualified_feed_window_overlap"
+                break
         if page["status"] != "complete":
             status = "partial" if observations else "failed"
             reason = "page_"+page["status"]
@@ -169,4 +192,6 @@ def collect(manifest, get, lookup, scope, config, pages, cutoff, overlap_pages=1
         batch["cursor"] = dict(schema=SCHEMA,source_config_revision=config_revision,
             head_listing_key=head[0] if head else None,recent_ordered_identities=head,
             coverage_reason=reason,receipt_revision=di.digest(proof))
+        if windowed:
+            batch["cursor"]["feed_event_high_watermark"]=feed_high
     return dict(batch=batch,receipt=proof,plan=lookup.plan(observations,manifest["revision"]))

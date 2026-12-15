@@ -214,6 +214,30 @@ def median_detail_screen(record, recognized, facts, overlay, market):
         return finish(reason="no_valuation")
     currency, native = value("currency"), value("price")
     if not currency or native is None:
+        # A feed-only title is a reason to check price, not a cheap offer.
+        # No synthetic asking price, profit, or purchase alert.
+        if native is None:
+            title = value("title") or ""
+            category = value("category_hint")
+            recog = recognized.get("recognition", {})
+            hints = {x["type"] for x in recognized.get("condition_hints", [])}
+            if (category in ("cpu","gpu","desktop") and not hints & {"faulty","untested"}
+                    and not MOBILE.search(title) and not CAUTION.search(title)
+                    and not recog.get("warnings") and not re.search(
+                        r"(?i)\b(?:wanted|kupim|kupujem|koupím|kúpim|poptávka|dopyt|suche)\b", title)):
+                models = {}
+                for kind in ("cpu","gpu"):
+                    if category != "desktop" and category != kind:
+                        continue
+                    model = _single_model(dict(model_claims=[c for c in recog.get("model_claims",[]) if c["kind"]==kind],warnings=[]))
+                    ext = market.hwindex_for(model,None) or market.hwindex_exact(kind,title,None)
+                    if ext:
+                        models[kind] = ext
+                approx = market.hwindex_approximate(title,category,None,models.keys())
+                if models or approx:
+                    return finish(decision="priority",reason="hwindex_model_price_lookup_required",
+                        price_lookup_required=True,price_unknown=True,net_profit_unknown=True,
+                        price_lookup_context=dict(exact_model_contexts=models,approximate_model_context=approx))
         return finish(reason="no_supported_eur_ask")
     try:
         if currency == "EUR":
@@ -304,13 +328,12 @@ def median_detail_screen(record, recognized, facts, overlay, market):
     recognition = recognized.get("recognition", {})
     model = _single_model(recognition)
     hints = {h["type"] for h in recognized.get("condition_hints", [])}
-    # Strict exact-title fallback for legacy catalogue gaps. Only summary-only,
-    # explicit used categories and no conflicting/contextual claim. This path
+    # Strict exact-title fallback for legacy catalogue gaps. Summary-only,
+    # used or unknown condition, no conflicting/contextual claim. This path
     # never defers or completes a review.
     if (model is None and category in ("cpu", "gpu") and not reviewed
             and not recognition.get("warnings")
             and not any(value(f) for f in ("description", "specs", "terms"))
-            and "used_claimed" in hints
             and not hints & {"new_claimed", "new_open", "new_sealed", "refurbished", "faulty", "untested"}
             and all(c["status"] == "unrecognized_or_incomplete_model"
                     and c["kind"] == category and not c["compatible_ids"]
@@ -320,6 +343,7 @@ def median_detail_screen(record, recognized, facts, overlay, market):
         if ext:
             base["hwindex_context"] = ext
             base["hwindex_priority"] = ext["discovery_hit"]
+            base["condition_context"] = "seller condition claim or unknown; condition unverified"
             return finish(reason="hwindex_exact_title_review")
     if recognition.get("model_claims") and model is None:
         return finish(reason="model_or_variant_uncertain")
@@ -353,6 +377,13 @@ def median_detail_screen(record, recognized, facts, overlay, market):
             base["valuation_condition"] = condition
             group = ("model", *model, condition)
         else:
+            if not hints & {"new_claimed","new_open","new_sealed","refurbished","faulty","untested"}:
+                ext = market.hwindex_for(model,ask)
+                if ext:
+                    base["hwindex_context"] = ext
+                    base["hwindex_priority"] = ext["discovery_hit"]
+                    base["condition_context"] = "unknown condition; provider discovery only, no resale cohort"
+                    return finish(reason="hwindex_condition_unknown_requires_review")
             return finish(reason="condition_not_comparable")
     if group is None:
         return finish(reason="no_comparable_model_or_cohort")

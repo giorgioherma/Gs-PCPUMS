@@ -75,3 +75,51 @@ class BazosProspective(unittest.TestCase):
             lookup.refresh(m3,store.get,m2["revision"])
             self.assertEqual(lookup.plan(delta["batch"]["observations"],m3["revision"])["unchanged"],1)
             self.assertFalse(bridge.run(latest,v,request,actual_report)["hwindex_leads"])
+
+
+    def test_windowed_feed_checkpoint_and_price_lookup(self):
+        route=bazos.routes("bazos-sk","gpu")
+        def feed(ids, at, date):
+            from xml.sax.saxutils import escape
+            raw=("<rss><channel>"+"".join(
+                "<item><title>RXT 4090</title><link>https://pc.bazos.sk/inzerat/"+str(i)+"/gpu.php</link><pubDate>"+escape(date)+"</pubDate></item>" for i in ids)+"</channel></rss>").encode()
+            return bazos.feed_identities(raw,route,at)
+        date="Mon, 14 Dec 2026 10:00:00 GMT"
+        p,shape=bazos.feed_page(feed([123,124],CUT,date),route,CUT,"fixture")
+        self.assertEqual(p["status"],"complete")
+        self.assertEqual(shape["unpriced"],2)
+        html,_=bazos.head_page(body("sk",[123,124],"100"),route,CUT,"fixture")
+        joined,shape=bazos.feed_page(feed([123,124],CUT,date),route,CUT,"fixture",html)
+        self.assertEqual(shape["price_joined"],2)
+        v=snapshot(provider(entry("gpu","RTX 4090","Grafikkarten",low="200")))
+        qualified=dict(route["feed_config"],qualified=True,proof="synthetic feed qualification only")
+        with tempfile.TemporaryDirectory() as d:
+            store=hs.DirectoryObjects(Path(d)/"objects")
+            lookup=Lookup(Path(d)/"lookup.sqlite")
+            try:
+                idx=di.initialize()
+                req=dict(cutoff=CUT,valuation_revision=v["revision"])
+                m,_=hs.stage(idx,bridge.run(idx,v,req),store.put,store.get)
+                lookup.refresh(m,store.get,None)
+                activation=collect(m,store.get,lookup,route["feed_scope"],qualified,[p],CUT)
+                self.assertEqual(activation["batch"]["observations"],[])
+                self.assertEqual(activation["batch"]["cursor"]["feed_event_high_watermark"],"2026-12-14T10:00:00Z")
+                idx2=di.advance(idx,activation["batch"])["index"]
+                report=bridge.run(idx2,v,req)
+                m2,_=hs.stage(idx2,report,store.put,store.get,m,m["revision"])
+                lookup.refresh(m2,store.get,m["revision"])
+                # New ID after a known ID at the same timestamp must not be missed.
+                p2,_=bazos.feed_page(feed([123,125,124],LATER,date),route,LATER,"fixture")
+                delta=collect(m2,store.get,lookup,route["feed_scope"],qualified,[p2],LATER)
+                self.assertEqual(delta["batch"]["status"],"complete")
+                self.assertEqual([x["listing_id"] for x in delta["batch"]["observations"]],["125"])
+                idx3=di.advance(idx2,delta["batch"])["index"]
+                result=bridge.run(idx3,v,dict(req,cutoff=LATER),report)
+                self.assertEqual(result["counts"]["detail_priority"],1)
+                self.assertEqual(result["hwindex_leads"],[])
+                self.assertTrue(next(iter(result["results"].values()))["detail_screen"]["price_lookup_required"])
+                gap,_=bazos.feed_page(feed([999],LATER,date),route,LATER,"fixture")
+                bad=collect(m2,store.get,lookup,route["feed_scope"],qualified,[gap],LATER)
+                self.assertEqual(bad["batch"]["status"],"partial")
+                self.assertEqual(bad["batch"]["observations"],[])
+            finally:lookup.close()

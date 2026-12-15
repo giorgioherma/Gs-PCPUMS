@@ -346,10 +346,10 @@ def signal(doc, r, ask, cutoff):
     if median is None:
         return None
     target = acquisition_target(doc, r)
-    ask = Decimal(str(ask))
-    spread = Decimal(median) - ask
+    ask = Decimal(str(ask)) if ask is not None else None
+    spread = Decimal(median) - ask if ask is not None else None
     ceiling = discovery_ceiling(r)
-    discovery_hit = bool(ceiling is not None and 0 < ask <= Decimal(ceiling))
+    discovery_hit = bool(ask is not None and ceiling is not None and 0 < ask <= Decimal(ceiling))
     hit = bool(discovery_hit and target and ask <= Decimal(target["eur"]))
     return dict(provider="HWIndex", country="DE", product_id=r["produkt_id"], model=r["produkt"],
                 source=r["seite"], source_date=doc["source_date"],
@@ -361,7 +361,7 @@ def signal(doc, r, ask, cutoff):
                 p25_eur=r["p25_30_tage"], p75_eur=r["p75_30_tage"],
                 quality=r["datenqualitaet"], target=target, target_hit=hit,
                 discovery_ceiling_eur=ceiling, discovery_hit=discovery_hit,
-                gross_difference_eur=str(spread), fast_sale_time_verified=False,
+                gross_difference_eur=str(spread) if spread is not None else None, fast_sale_time_verified=False,
                 local_resale_unverified=True, net_profit_unknown=True)
 
 

@@ -2,6 +2,7 @@
 No network calls or historical traversal; the caller provides current page bytes.
 """
 import html.parser, re, urllib.parse, xml.etree.ElementTree as ET
+from datetime import timezone
 from email.utils import parsedate_to_datetime
 import discovery_index as di
 from eu_sources import profile
@@ -94,6 +95,10 @@ def routes(source, category):
     return dict(source=source,category=category,head=url,feed=feed,
                 scope=dict(source=source,category=category,query=url,filters={"country":cc.upper()},
                            sort="native category order; promotion possible"),
+                feed_scope=dict(source=source,category=category,query=feed,filters={"country":cc.upper()},
+                                sort="native RSS event date"),
+                feed_config=dict(mode="newest_overlap",start_from_head=True,windowed_feed=True,qualified=False,
+                                 proof="Native new-ad feed; original publication semantics unresolved"),
                 config=dict(mode="newest_overlap",start_from_head=True,qualified=False,
                             proof="Native HTML and RSS structural evidence; creation and TOP semantics unresolved"))
 
@@ -135,7 +140,10 @@ def feed_identities(raw, route, stamp):
                 pass
         dates.append(di.utc(date.replace("+00:00","Z")) if date and date.endswith("+00:00") else
                      parsedate_to_datetime(raw_date) if date else None)
-        items.append(dict(key=ident["key"],feed_event_date=date))
+        title=redact(clean(item.findtext("title") or ""))
+        event_utc=dates[-1].astimezone(timezone.utc).isoformat().replace("+00:00","Z") if dates[-1] else None
+        items.append(dict(key=ident["key"],url=ident["url"],listing_id=ident["listing_id"],
+                          title=title,feed_event_date=date,feed_event_utc=event_utc))
     if not items:
         raise ValueError("Empty feed not qualified")
     return dict(items=items,dated=sum(d is not None for d in dates),
@@ -149,3 +157,36 @@ def coverage(page, feed):
                 feed_only=len(rss-html),html_only=len(html-rss),
                 dated=feed["dated"],nonincreasing_feed_dates=feed["nonincreasing_feed_dates"],
                 ordering_qualified=False)
+
+
+def feed_page(feed, route, stamp, proof, html_page=None):
+    """Join prices only on the same ID and matching title. Feed-only rows stay unpriced.
+    Event timestamp is not original publication or confirmed availability.
+    """
+    html = {}
+    if html_page and html_page["status"]=="complete":
+        html={di.identity(r["url"],r["listing_id"],r["identity_proof"])["key"]:r
+              for r in html_page["observations"]}
+    rows=[]
+    joined=conflicts=0
+    for item in feed["items"]:
+        if not item["title"]:
+            continue
+        material=dict(title=item["title"],category_hint=route["category"],currency=CURRENCY[route["source"][-2:]])
+        match=html.get(item["key"])
+        if match:
+            if match["material"]["title"].casefold()==item["title"].casefold():
+                if "price" in match["material"]:
+                    material["price"]=match["material"]["price"]
+                    joined+=1
+            else:
+                conflicts+=1
+        rows.append(dict(url=item["url"],listing_id=item["listing_id"],identity_proof="native RSS item link",
+                         retrieved_utc=stamp,observed_utc=None,feed_event_utc=item["feed_event_utc"],
+                         evidence=proof+"#"+item["listing_id"],material=material))
+    good=bool(rows and len(rows)==len(feed["items"]) and feed["dated"]==len(rows)
+              and feed["nonincreasing_feed_dates"])
+    return dict(scope=route["feed_scope"],request_cursor=None,next_cursor=None,exhausted=False,
+                status="complete" if good else "partial",proof=proof,observations=rows,promoted_keys=[]), \
+        dict(items=len(feed["items"]),price_joined=joined,title_conflicts=conflicts,
+             unpriced=sum("price" not in r["material"] for r in rows),original_publication_verified=False)
