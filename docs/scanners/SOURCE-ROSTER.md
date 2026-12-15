@@ -18,7 +18,7 @@ Both scanners target these sources, subject to independently verified capabiliti
 |---|---|---|---|
 | [Njuškalo](https://www.njuskalo.hr/pc-komponente) | Primary HR comparables and lifecycle | Parts, PCs, bundles | Owner-selected; category presence checked |
 | [Facebook Marketplace](https://www.facebook.com/marketplace/) | Local supply and follow-up if accessible | Pickup and local acquisitions | Owner-selected; access unresolved |
-| [Bug.hr](https://forum.bug.hr/forum/) | Hardware-specific comparisons and outcome posts | Parts and PCs | Added candidate; classifieds checked |
+| [Bug.hr](https://forum.bug.hr/forum/) | Hardware-specific comparisons and outcome posts | Parts and PCs | [Adapter staging](BUG-HR-ADAPTER.md); synthetic tests only, live pilot network-blocked, ordering/coverage unqualified |
 | [Aukcije.hr](https://aukcije.hr/lp/racunala-i-komponente) | Auction outcome research | Auction research only; no bids | Added candidate; category checked |
 | [Index Oglasi](https://www.index.hr/oglasi/) | Supplementary if sufficient yield | Supplementary | Added candidate; category depth untested |
 

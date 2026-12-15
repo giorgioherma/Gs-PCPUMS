@@ -1,5 +1,7 @@
 # System boundaries
 
+Optional [Bug.hr acquisition staging](scanners/BUG-HR-ADAPTER.md) adds Scrapy transport outside the production engine. It consumes the existing verified hybrid manifest/lookup and delegates checkpoint planning to newest_overlap; private page journals are evidence/continuation, not another listing index. The production worker consumes ordinary discovery batches. Actual source extraction/ordering remains unverified; synthetic tests do not authorize production enablement.
+
 The initial executable is an offline evidence audit using Python standard library and CSV. No runtime stack is committed for future integrations.
 
 - Source adapters will capture timestamped observations, source IDs, listing history and access provenance. Store the minimum necessary public facts.

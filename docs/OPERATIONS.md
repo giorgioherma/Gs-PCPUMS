@@ -1,5 +1,7 @@
 # Scheduled operations — existing two jobs
 
+Staging-only [Bug.hr adapter](scanners/BUG-HR-ADAPTER.md) is not enabled for either schedule. Agent 1 must verify real source fixtures/coverage and worker replay before any integration. The environment blocked the live pilot; synthetic fixture batches must never enter production. Existing worker schema and both schedules are unchanged.
+
 Use the latest verified engine and private main, not a frozen old prompt as the authority for implementation. The active job schedules remain hourly at minute 14 and Monday/Thursday 16:00 Europe/Ljubljana. Preserve existing independent plausible-lead alerts and full market reporting, geographic coverage and source/privacy rules. No automatic financial action, arbitrary TTL, profit threshold or fabricated review proof.
 
 ## Before either run

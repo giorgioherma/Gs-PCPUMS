@@ -177,6 +177,8 @@ Owner decision, 2026-12-15: enumerate all accessible relevant category-level lis
 
 ## Bulk acquisition discipline
 
+Optional marketplace acquisition tooling lives under `acquisition/` and emits existing discovery batches. See [Bug.hr staging limits](docs/scanners/BUG-HR-ADAPTER.md). Synthetic fixtures and blocked pilot receipts never establish actual accuracy, inventory or qualified checkpoints. Keep the production worker free of optional Scrapy imports.
+
 Qualify marketplace collection methods once and reuse them, rechecking on material behavior change or failure. Initial discovery is bulk enumeration of accessible relevant listings, not individual manual validation: automatically parse/deduplicate compact rows and preserve unknown fields. Detailed verification is reserved for valuation evidence, materially ambiguous or promising candidates and actionable claims. Record actual pagination and coverage, respect source restrictions, and never represent synthetic fixtures, displayed totals or search excerpts as collected inventory. See current execution plan in CURRENT-TASK.md.
 
 

@@ -1,0 +1,15 @@
+{
+  "source": "bug-hr",
+  "host": "forum.bug.hr",
+  "entry": "https://forum.bug.hr/forum/board/prodaja-komponente/141.aspx?sort=act",
+  "category": "misc-components",
+  "interval_seconds": 15,
+  "ordering": {
+    "mode": "newest_overlap",
+    "qualified": false,
+    "proof": "Public index probe at private dev/agent1-remaining-baseline:ops/remaining-forum-probe.json verified topic URL pattern and native navigation only. Activity sort is not qualified new-listing order. Live extraction, retention and terminal-page behavior remain unverified."
+  },
+  "terminal_css": null,
+  "total_css": null,
+  "scope_proof": "Two public sale boards are known: components 141 and computers 140. This profile covers components 141 only; it is not Croatia-wide or marketplace-wide inventory."
+}

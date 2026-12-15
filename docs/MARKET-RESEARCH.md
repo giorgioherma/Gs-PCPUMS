@@ -1,5 +1,7 @@
 # Market research guide
 
+[Bug.hr adapter staging](scanners/BUG-HR-ADAPTER.md) has synthetic extraction/recovery fixtures only. Published environment network policy blocked the live pilot; actual accuracy, source coverage and price completeness are unmeasured. No new market observations, price references or qualified checkpoints follow from this implementation.
+
 The [private archive](https://github.com/giorgioherma/Gs-PCPUMS-Data) holds research by date. Repository access is required.
 
 - [Market reports](https://github.com/giorgioherma/Gs-PCPUMS-Data/tree/main/reports) contain analysis, dated benchmarks and forecasts.

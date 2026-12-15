@@ -1,3 +1,7 @@
+# Isolated Bug.hr adapter staging — 2026-12-15
+
+Current owner task: one remaining-marketplace adapter without production main, Bazoš or schedule changes. Isolated engine branch `staging/bug-hr-acquisition`; evidence on private `dev/adapter-bug-hr`. Reuse discovery schema, newest_overlap, lookup and operational worker. Code and synthetic fixtures implemented; full regression and worker replay are verification steps. Live pilot blocked by published environment policy denying `forum.bug.hr`; actual accuracy/coverage unknown. Ordering stays unqualified. See [handoff](docs/scanners/BUG-HR-ADAPTER.md). Agent 1 retains production integration authority; prior assignments below continue.
+
 # ACTIVE UPDATE — careful multi-day baseline and source separation (2026-12-15)
 
 Owner accepts several days for the initial acquisition baseline. Apply the following policy to all agents, superseding speed-oriented collection and fatal-on-count-mismatch behavior. See docs/scanners/SOURCE-ROSTER.md for method-specific restricted, unresolved and technical-failure groups.

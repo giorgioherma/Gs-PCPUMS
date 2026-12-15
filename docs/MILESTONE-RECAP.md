@@ -246,3 +246,7 @@ Production CI 49466313306 GREEN: private publication f2defaf4ceff3c618d13af0ebaf
 
 
 
+# Bug.hr adapter staging — 2026-12-15
+
+Optional adapter work is isolated on `staging/bug-hr-acquisition`, with private `dev/adapter-bug-hr` handoff. Reuses discovery_index, newest_overlap, lookup and production worker schemas; no Bazoš, production or schedule edits. Live pilot blocked by environment host policy; actual extraction accuracy/coverage unmeasured and ordering unqualified. Synthetic fixture verification is not collected inventory. See [handoff](scanners/BUG-HR-ADAPTER.md).
+
