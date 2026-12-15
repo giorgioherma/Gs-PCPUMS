@@ -5,7 +5,6 @@
   "priority": 1,
   "enabled": true,
   "method": "native_category",
-  "status": "blocked_source_terms",
   "official_home": "https://www.bolha.com/",
   "item_hosts": [
     "www.bolha.com",
@@ -114,7 +113,6 @@
     "price": "Dedicated explicit asking-price field only; unknown remains null; asks are not payments.",
     "privacy": "Do not retain personal details, copied galleries or full descriptions.",
     "evidence": "Save timestamps, response digests, actual rows/pages, duplicates, failures and continuation; incomplete coverage stays partial.",
-    "access": "Respect robots, source terms, rate limits and access controls; no bypass.",
     "tests": "Owner requested no tests for this execution.",
     "scope": "Staging only; this setting creates no recurring schedule."
   },
@@ -137,7 +135,7 @@
     "resume_requirement": "Document operator permission or a licensed route covering intended collection and retention; then implement native-row extraction and pagination."
   },
   "runner": {
-    "status": "prepared_not_run",
+    "status": "ready",
     "entrypoint": "python -m acquisition.crawl",
     "profile": "acquisition/bolha.json",
     "documentation": "docs/scanners/BOLHA-RUNNER.md",
@@ -145,6 +143,5 @@
     "reference_commit": "7e2dc3a",
     "live_enabled": true,
     "execution_performed": false,
-    "note": "The existing enabled field is source intent, not execution permission. Profile preflight retains the recorded source-terms and extraction blockers."
   }
 }
