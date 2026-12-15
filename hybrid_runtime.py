@@ -7,7 +7,6 @@ after migration, they must match; a failed cloud restore never falls back.
 import argparse
 import json
 from pathlib import Path
-import tempfile
 
 from hybrid_operational import verify_pointer, restore_run, stage_next
 from hybrid_storage import DirectoryObjects
@@ -28,7 +27,8 @@ def read(path):
 def current(root, store, directory):
     root = Path(root)
     history = read(file_path(root,HISTORY))
-    if not (root/POINTER).exists():
+    pointer_path = root/POINTER
+    if not pointer_path.exists() and not pointer_path.is_symlink():
         # Migration is opt-in. Never use this fallback when a pointer exists.
         old = dict(read(file_path(root,CACHE)),index=read(file_path(root,INDEX)),history=history)
         verify_run(old)
