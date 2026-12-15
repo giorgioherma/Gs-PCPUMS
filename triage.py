@@ -221,13 +221,13 @@ def median_detail_screen(record, recognized, facts, overlay, market):
             category = value("category_hint")
             recog = recognized.get("recognition", {})
             hints = {x["type"] for x in recognized.get("condition_hints", [])}
-            if (category in ("cpu","gpu","desktop") and not hints & {"faulty","untested"}
+            if (category in ("cpu","gpu","desktop","mixed","misc-components","components") and not hints & {"faulty","untested"}
                     and not MOBILE.search(title) and not CAUTION.search(title)
                     and not recog.get("warnings") and not re.search(
                         r"(?i)\b(?:wanted|kupim|kupujem|koupím|kúpim|poptávka|dopyt|suche)\b", title)):
                 models = {}
                 for kind in ("cpu","gpu"):
-                    if category != "desktop" and category != kind:
+                    if category in ("cpu","gpu") and category != kind:
                         continue
                     model = _single_model(dict(model_claims=[c for c in recog.get("model_claims",[]) if c["kind"]==kind],warnings=[]))
                     ext = market.hwindex_for(model,None) or market.hwindex_exact(kind,title,None)

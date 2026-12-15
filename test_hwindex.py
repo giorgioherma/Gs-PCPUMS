@@ -209,7 +209,7 @@ class HWIndexTests(unittest.TestCase):
             self.assertEqual(d["decision"],"priority",r)
             self.assertNotIn("valuation_condition",d)
             self.assertEqual(len(r["hwindex_leads"]),1)
-        for title,cat in (("Ryzen 5 5600X","cpu"),("RXT 4090","gpu")):
+        for title,cat in (("Ryzen 5 5600X","cpu"),("RXT 4090","gpu"),("RXT 4090","misc-components")):
             r=run(advance(di.initialize(),observation(title=title,category_hint=cat,condition=None,price=None)),v)
             d=detail(r)
             self.assertTrue(d["price_lookup_required"])
