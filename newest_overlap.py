@@ -22,6 +22,9 @@ def collect(manifest, get, lookup, scope, config, pages, cutoff, overlap_pages=1
     if (config.get("mode") != "newest_overlap" or
             type(config.get("qualified")) is not bool):
         raise ValueError("Explicit newest-overlap qualification required")
+    prospective = config.get("start_from_head", False)
+    if type(prospective) is not bool:
+        raise ValueError("Explicit start_from_head boolean required")
     di.text(config["proof"])
     config_revision = di.digest(config)
     meta = hs.read_object(m["objects"]["index/meta"],get)
@@ -40,6 +43,7 @@ def collect(manifest, get, lookup, scope, config, pages, cutoff, overlap_pages=1
     used_cursors = set()
     reached = False
     clean = 0
+    after_anchor = 0
     status, reason = "partial", "input_ended_before_boundary"
     for page in pages:
         if page.get("scope") != scope:
@@ -86,12 +90,31 @@ def collect(manifest, get, lookup, scope, config, pages, cutoff, overlap_pages=1
             clean += 1
         else:
             clean = 0
+        after_anchor = after_anchor + 1 if was_reached and reached else 0
+        # A prospective source starts at its current head, not at the end of
+        # the historical inventory. Qualification must support the head and
+        # bounded overlap semantics. First sightings are not publication events.
+        if prospective and prior is None:
+            if config["qualified"] and previous is None and (head or page["exhausted"]):
+                status, reason = "complete", "qualified_head_start_no_historical_coverage"
+            else:
+                reason = "head_start_requires_qualified_boundary_or_reconciliation"
+            break
         if config["qualified"]:
             if page["exhausted"]:
                 status,reason = "complete","qualified_scope_exhausted"
                 break
             if prior is not None and reached and clean >= overlap_pages:
                 status,reason = "complete","previous_boundary_plus_clean_overlap"
+                break
+            if prospective and prior is not None and reached and after_anchor >= overlap_pages:
+                # Unknown rows beyond the old head may predate activation.
+                # Preserve them as first sightings, not proof of new publication.
+                # This is bounded overlap, not exhaustive historical coverage.
+                status,reason = "complete","previous_boundary_plus_bounded_prospective_overlap"
+                break
+            if prospective and prior is not None and not anchors and head:
+                status,reason = "complete","qualified_head_start_no_historical_coverage"
                 break
         if page["exhausted"]:
             reason = "unqualified_scope"
@@ -106,7 +129,10 @@ def collect(manifest, get, lookup, scope, config, pages, cutoff, overlap_pages=1
     proof = dict(schema=SCHEMA,scope_revision=sk,source_config_revision=config_revision,
                  base_index_revision=m["index_revision"],cutoff=cutoff,
                  status=status,reason=reason,page_receipts=receipts,
-                 overlap_pages=overlap_pages,clean_overlap_pages=clean)
+                 overlap_pages=overlap_pages,clean_overlap_pages=clean,
+                 prospective_only=prospective,
+                 head_start_only=reason == "qualified_head_start_no_historical_coverage",
+                 after_anchor_pages=after_anchor)
     batch = dict(base_revision=m["index_revision"],scope=scope,cutoff=cutoff,
                  status=status,proof="newest-overlap receipt sha256:"+di.digest(proof),
                  observations=observations)

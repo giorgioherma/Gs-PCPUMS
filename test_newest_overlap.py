@@ -70,3 +70,38 @@ class NewestOverlapTests(unittest.TestCase):
         self.assertEqual(out["receipt"]["reason"],"cursor_gap_or_cycle")
         self.assertEqual(out["batch"]["status"],"partial")
         self.assertFalse(out["receipt"]["page_receipts"][0]["anchor_reached"])
+
+    def test_prospective_start_no_historical_census_and_bounded_overlap(self):
+        self.lookup.refresh(self.m,self.store.get,None)
+        config = dict(self.config(), start_from_head=True)
+        def pages():
+            yield self.page(self.rows[:2],next_cursor="p2")
+            self.fail("Historical page should not be fetched at activation")
+        out = collect(self.m,self.store.get,self.lookup,SCOPE,config,pages(),CUT)
+        self.assertEqual(out["batch"]["status"],"complete")
+        self.assertTrue(out["receipt"]["head_start_only"])
+        idx = di.advance(self.idx,out["batch"])["index"]
+        m,_ = hs.stage(idx,run(idx,self.v,self.report),self.store.put,self.store.get,self.m,self.m["revision"])
+        self.lookup.refresh(m,self.store.get,self.m["revision"])
+        later = observation(url="https://www.bolha.com/cpu/a-oglas-17",at=LATER)
+        partial = collect(m,self.store.get,self.lookup,SCOPE,config,
+            [self.page([later],next_cursor="p2")],LATER)
+        self.assertEqual(partial["batch"]["status"],"partial")
+        before=idx["scopes"][di.scope_key(SCOPE)]["last_complete"]
+        self.assertEqual(di.advance(idx,partial["batch"])["scope_checkpoint"]["last_complete"],before)
+        older = observation(url="https://www.bolha.com/cpu/a-oglas-18",at=LATER)
+        def delta():
+            yield self.page([later,self.rows[0]],next_cursor="p2")
+            yield self.page([older,self.rows[1]],cursor="p2",next_cursor="p3")
+            self.fail("Bounded prospective overlap must not trigger historical census")
+        good = collect(m,self.store.get,self.lookup,SCOPE,config,delta(),LATER)
+        self.assertEqual(good["receipt"]["reason"],"previous_boundary_plus_bounded_prospective_overlap")
+        self.assertFalse(good["receipt"]["head_start_only"])
+
+    def test_unqualified_prospective_head_cannot_advance(self):
+        self.lookup.refresh(self.m,self.store.get,None)
+        config = dict(self.config(False), start_from_head=True)
+        out=collect(self.m,self.store.get,self.lookup,SCOPE,config,
+            [self.page(self.rows[:1],next_cursor="p2")],CUT)
+        self.assertEqual(out["batch"]["status"],"partial")
+        self.assertNotIn("cursor",out["batch"])
