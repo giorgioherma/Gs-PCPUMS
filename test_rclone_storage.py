@@ -1,4 +1,5 @@
 import tempfile
+import json
 import unittest
 from pathlib import Path
 from unittest.mock import patch
@@ -34,3 +35,16 @@ class RcloneStorageTests(unittest.TestCase):
                 (restore/"existing").unlink()
                 (source/h).unlink()
                 with self.assertRaises(ValueError): store.transfer(source,restore,[])
+
+    def test_folder_id_resolved_from_unique_parent_entry(self):
+        with tempfile.TemporaryDirectory() as d:
+            cfg=Path(d)/"conf"; cfg.touch()
+            store=RcloneStorage(cfg)
+            entry={"Name":"objects","IsDir":True,"ID":"folder-id"}
+            with patch.object(store,"_run",return_value=json.dumps([entry])) as run:
+                self.assertEqual(store._folder("pcpums:Gs-PCPUMS-Storage/staging/objects"),"folder-id")
+                run.assert_called_once_with("lsjson","pcpums:Gs-PCPUMS-Storage/staging","--dirs-only","--max-depth","1")
+            for rows in ([],[entry,entry],[{"Name":"objects","IsDir":True}]):
+                with patch.object(store,"_run",return_value=json.dumps(rows)):
+                    with self.assertRaises(ValueError):
+                        store._folder("pcpums:Gs-PCPUMS-Storage/staging/objects")

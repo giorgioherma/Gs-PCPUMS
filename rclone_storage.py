@@ -71,10 +71,17 @@ class RcloneStorage:
         return json.loads(c["token"])["access_token"]
 
     def _folder(self, path):
-        stat = json.loads(self._run("lsjson",path,"--stat"))
-        if stat.get("IsDir") is not True:
-            raise ValueError("Expected Drive folder")
-        return file_id(stat["ID"])
+        # Older rclone Drive --stat treats a named folder as a root and may
+        # omit its ID. Listing its parent yields actual directory entries.
+        remote, relative = path.split(":",1)
+        parent, _, name = relative.rpartition("/")
+        if not name or remote != "pcpums":
+            raise ValueError("Expected named Drive folder")
+        entries = json.loads(self._run("lsjson",remote+":"+parent,"--dirs-only","--max-depth","1"))
+        matches = [e for e in entries if e.get("Name") == name and e.get("IsDir") is True]
+        if len(matches) != 1:
+            raise ValueError("Drive folder missing or ambiguous")
+        return file_id(matches[0].get("ID"))
 
     def _private_store(self):
         # The rclone metadata call also refreshes expired credentials when necessary.
