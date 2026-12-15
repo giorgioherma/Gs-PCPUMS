@@ -399,8 +399,11 @@ def _work(record, document, market, index_revision, catalog_revision, prior=None
         result["hwindex_alert"] = dict(listing_key=key, url=record["url"],
             ask_eur=detail["ask_eur"], material_revision=record["material_revision"],
             availability=("reviewed_active" if row["status"] == "active" and row["offer_type"] == "hardware" else "needs_live_verification"),
-            context=detail.get("hwindex_context") or detail.get("hwindex_pc_context"),
+            context=detail.get("hwindex_context") or detail.get("hwindex_pc_context") or detail.get("hwindex_approximate_context"),
             condition_and_net_profit_require_review=True)
+        if detail.get("hwindex_approximate_context"):
+            result["hwindex_alert"]["approximate_model_context"] = detail["hwindex_approximate_context"]
+            result["hwindex_alert"]["exact_model_verification_required"] = True
     # Explicit human completion is necessary, never sufficient by itself. A
     # completed economic review may use paid or clearly labelled provisional net.
     final = None

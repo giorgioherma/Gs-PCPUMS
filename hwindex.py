@@ -167,6 +167,148 @@ def exact_title_index(doc):
     return {k: v for k,v in matches.items() if k not in collisions | capacity_families}
 
 
+# Approximate discovery is deliberately separate from exact catalogue valuation.
+# Index by intact model digits, never edit a numeric SKU or select the highest price.
+_APPROX_FAMILY = re.compile(
+    r"(?i)^(?:(?:AMD|INTEL|NVIDIA|ATI|GEFORCE|RADEON)\s+)*"
+    r"(?P<family>RYZEN\s*[3579]|(?:CORE\s*)?I[3579]|(?:CORE\s*)?ULTRA\s*[579]|RTX|GTX|RX|ARC)"
+    r"[\s-]*(?P<number>[AB]?\d{3,5})(?P<suffix>[A-Z0-9\s-]*)$")
+_APPROX_MENTION = re.compile(
+    r"(?i)(?<!\w)(?:(?P<prefix>(?:CORE\s*(?:I[3579]|ULTRA\s*[579])|"
+    r"ULTRA\s*[579]|[RI][3579]|[A-Z]{2,8}(?:[ \t]*[3579](?=[ \t-]+\d))?))[\t -]*)?"
+    r"(?P<number>[AB]?\d{3,5})(?P<attached>[A-Z][A-Z0-9]{0,7})?(?!\w)")
+_APPROX_CAPACITY = re.compile(r"(?i)\s+(\d{1,2})\s*G(?:B)?$")
+_APPROX_AFTER_CAPACITY = re.compile(r"(?i)^[ \t-]+(\d{1,2})[ \t]*G(?:B)?\b")
+_APPROX_UNITS = re.compile(r"(?i)^[ \t]*(?:€|EUR\b|GB\b|TB\b|MHz\b|GHz\b|MT/s\b|W\b|Hz\b|Ft\b|Kč\b|zł\b)")
+_APPROX_FAMILIES = {"RTX","GTX","RX","ARC","RYZEN3","RYZEN5","RYZEN7","RYZEN9",
+                    "I3","I5","I7","I9","ULTRA5","ULTRA7","ULTRA9"}
+_APPROX_SUFFIXES = {"","X","X3D","XT","XTX","GRE","G","GE","GT","T","F","K","KF",
+                    "KS","S","TI","SUPER","TISUPER","PRO","E","TE","B","C"}
+_APPROX_DISTINCT = {"X3D","X3","3D","XD","XTX","XT","GRE","TI","TISUPER","SUPER","SUPR","SUPE"}
+_APPROX_NON_MODEL = {"OC","GB","TB","RAM","DDR","SSD","HDD","W","HZ","MHZ","GHZ","EUR","PC"}
+
+
+def _one_edit(a, b):
+    """At most one insertion/deletion/replacement or adjacent transposition."""
+    if a == b:
+        return True
+    if abs(len(a)-len(b)) > 1:
+        return False
+    if len(a) == len(b):
+        different = [i for i,(x,y) in enumerate(zip(a,b)) if x != y]
+        return len(different) == 1 or (len(different) == 2 and
+            different[1] == different[0]+1 and
+            a[different[0]] == b[different[1]] and a[different[1]] == b[different[0]])
+    if len(a) > len(b):
+        a,b = b,a
+    return any(b[:i]+b[i+1:] == a for i in range(len(b)))
+
+
+def _approx_family(value):
+    v = re.sub(r"[\s-]+", "", value.upper())
+    if v.startswith("CORE"):
+        v = v[4:]
+    if re.fullmatch(r"R[3579]", v):
+        v = "RYZEN"+v[1:]
+    return v
+
+
+def approximate_index(doc):
+    """Use actual provider model names only; mainstream CPU/GPU signatures."""
+    index = {}
+    for r in doc["rows"]:
+        kind = CATEGORIES.get(r["kategorie"])
+        if kind is None:
+            continue
+        name = r["produkt"].strip()
+        capacity = _APPROX_CAPACITY.search(name) if kind == "gpu" else None
+        m = _APPROX_FAMILY.fullmatch(name[:capacity.start()] if capacity else name)
+        if not m:
+            continue
+        family = _approx_family(m["family"])
+        suffix = re.sub(r"[\s-]+","",m["suffix"].upper())
+        if suffix not in _APPROX_SUFFIXES:
+            continue
+        index.setdefault(m["number"].upper(), []).append(
+            (kind, family, suffix, int(capacity[1]) if capacity else None, r))
+    return index
+
+
+def approximate_candidates(index, title, category=None, exact_kinds=()):
+    """Review candidates, not an exact match, price or component inclusion.
+
+    Intact model number required. Explicit valid family/suffix wins over a
+    nearby more expensive variant. Bare numbers need hardware category or a
+    distinctive suffix. Never interpret a capacity, price or wattage as a SKU.
+    """
+    if not isinstance(title, str):
+        return []
+    matches = []
+    for m in _APPROX_MENTION.finditer(title):
+        rows = index.get(m["number"].upper(), [])
+        if not rows:
+            continue
+        prefix = _approx_family(m["prefix"] or "")
+        suffix = (m["attached"] or "").upper()
+        tail = title[m.end():]
+        if suffix in _APPROX_NON_MODEL or (not suffix and _APPROX_UNITS.match(tail)):
+            continue
+        if category in ("cpu","gpu"):
+            rows = [r for r in rows if r[0] == category]
+        if not rows:
+            continue
+        exact_family = (prefix in _APPROX_FAMILIES or prefix == "RYZEN")
+        def family_ok(f):
+            return f == prefix or (prefix == "RYZEN" and f.startswith("RYZEN"))
+        if exact_family:
+            rows = [r for r in rows if family_ok(r[1])]
+        else:
+            typo_families = {f for f in _APPROX_FAMILIES if prefix and _one_edit(prefix, f)}
+            if prefix and _one_edit(prefix, "RYZEN"):
+                typo_families |= {f for f in _APPROX_FAMILIES if f.startswith("RYZEN")}
+            if typo_families:
+                rows = [r for r in rows if r[1] in typo_families]
+            elif category not in ("cpu","gpu") and suffix not in _APPROX_DISTINCT:
+                # A missing prefix in a broad scope needs a distinctive model suffix.
+                spaced = re.match(r"(?i)^[ \t-]+(X3D|X3|3D|XTX|XT|GRE|TI|SUPER)\b",tail)
+                if not spaced:
+                    continue
+        if not rows:
+            continue
+        spaced_bad = False
+        # A separated typo such as '4070 T' must not become an exact 4070.
+        if not suffix:
+            s = re.match(r"(?i)^[ \t-]+(TI[ \t-]+SUPER|[A-Z0-9]{1,7})\b",tail)
+            if s:
+                word = re.sub(r"[\s-]+","",s[1].upper())
+                valid = {r[2] for r in rows if r[2]}
+                if word not in _APPROX_NON_MODEL and not word.isdecimal() and (
+                        word in valid or any(_one_edit(word,v) for v in valid)):
+                    suffix = word
+                    spaced_bad = word not in valid
+                    tail = tail[s.end():]
+        cap = _APPROX_AFTER_CAPACITY.match(tail)
+        if cap:
+            rows = [r for r in rows if r[3] is None or r[3] == int(cap[1])]
+        if not rows:
+            continue
+        same_suffix = [r for r in rows if r[2] == suffix]
+        if suffix:
+            rows = same_suffix or [r for r in rows if _one_edit(suffix,r[2])]
+        elif exact_family and same_suffix:
+            rows = same_suffix
+        # Explicit valid model never upgrades to a different suffix. Missing
+        # family or ambiguous memory may be a review even on an exact number.
+        if exact_family and same_suffix and len(same_suffix)==1 and not spaced_bad:
+            continue
+        rows = [r for r in rows if r[0] not in exact_kinds or spaced_bad]
+        if not rows:
+            continue
+        matches.append(dict(raw=title[m.start():m.end()], number=m["number"].upper(),
+                            candidates=[r[4] for r in sorted(rows,key=lambda x:x[4]["produkt_id"])]))
+    return matches
+
+
 def acquisition_target(doc, r):
     return doc["targets"].get(r["produkt_id"])
 

@@ -169,3 +169,32 @@ class HWIndexTests(unittest.TestCase):
         missing = provider(entry("cpu-x","Ryzen 5 5600X","Prozessoren",None,None,None))
         self.assertTrue(watchlist(missing,CUT)["rows"][0]["discovery_unrestricted"])
         self.assertFalse(signal(missing,missing["rows"][0],100,CUT)["discovery_hit"])
+
+    def test_approximate_discovery_is_not_exact_valuation(self):
+        p = provider(entry("5800x3d","Ryzen 7 5800X3D","Prozessoren",low="250"),
+                     entry("5800x","Ryzen 7 5800X","Prozessoren",low="100"),
+                     entry("4090","RTX 4090","Grafikkarten",low="200"),
+                     entry("4070","RTX 4070","Grafikkarten",low="100"),
+                     entry("4070ti","RTX 4070 TI","Grafikkarten",low="200"),
+                     entry("9070xt","RX 9070 XT","Grafikkarten",low="200"))
+        v = snapshot(p)
+        for title,cat,expected in (
+                ("5800 X3D","cpu","5800x3d"), ("Ryzen 7 5800X3","cpu","5800x3d"),
+                ("RXT 4090","gpu","4090"), ("RTX 4070 T","gpu","4070ti"),
+                ("9070XT","gpu","9070xt"), ("5800","cpu","5800x3d")):
+            report = run(advance(di.initialize(),observation(title=title,category_hint=cat,price="180")),v)
+            row = detail(report)
+            ctx = row["hwindex_approximate_context"]
+            self.assertFalse(ctx["valuation_authorized"])
+            self.assertIn(expected,{c["product_id"] for m in ctx["matches"] for c in m["candidates"]})
+            self.assertEqual(row["decision"],"priority",title)
+            self.assertNotIn("hwindex_context",row)
+            self.assertTrue(report["hwindex_leads"][0]["exact_model_verification_required"])
+            self.assertEqual(run(advance(di.initialize(),observation(title=title,category_hint=cat,price="180")),v,previous=report)["hwindex_leads"],[])
+        for title,cat in (("Ryzen 7 5800X","cpu"),("RTX 4070","gpu"),("RTX 4080","gpu"),
+                          ("RXT 4090 laptop","gpu"),("RXT 4090 faulty","gpu")):
+            report = run(advance(di.initialize(),observation(title=title,category_hint=cat,price="180")),v)
+            self.assertEqual(report["hwindex_leads"],[],title)
+        pc=run(advance(di.initialize(),observation(title="Gaming PC RXT 4090",category_hint="desktop",price="180")),v)
+        self.assertTrue(pc["hwindex_leads"][0]["exact_model_verification_required"])
+        self.assertFalse(detail(pc)["hwindex_approximate_context"]["valuation_authorized"])

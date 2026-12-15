@@ -11,11 +11,11 @@ from pathlib import Path
 
 from resale import EU, cohort, valuation_condition
 from discovery_index import digest
-from recognition import recognize_fields
+from recognition import recognize_fields, MOBILE, CAUTION
 from approximate_sales import reference_index as approximate_index
 from fx_rates import verify_table, quote as fx_quote
 from hwindex import (model_index as hwindex_model_index, exact_title_index, title_key,
-                     signal as hwindex_signal)
+                     signal as hwindex_signal, approximate_index, approximate_candidates)
 
 TERMINAL = {'expired', 'withdrawn', 'sold_unknown', 'verified_sale'}
 STATES = TERMINAL | {'active', 'unresolved', 'fetch_failed', 'review_required'}
@@ -249,6 +249,22 @@ def median_detail_screen(record, recognized, facts, overlay, market):
     pc_hint = (category in ("desktop", "desktops") or
                bool(facts and facts.get("kind") in {"desktop", "bundle"}) or
                any(h["type"] == "desktop" for h in recognized.get("offer_hints", [])))
+    recognition = recognized.get("recognition", {})
+    hints = {h["type"] for h in recognized.get("condition_hints", [])}
+    exact_kinds = {kind for kind in ("cpu","gpu") if _single_model(dict(
+        model_claims=[c for c in recognition.get("model_claims",[]) if c["kind"]==kind],
+        warnings=[w for w in recognition.get("warnings",[]) if w["kind"]==kind]))}
+    approx = market.hwindex_approximate(value("title"), category, ask, exact_kinds)
+    uncertain_kinds = set()
+    if approx:
+        base["hwindex_approximate_context"] = approx
+        uncertain_kinds = {c["kind"] for m in approx["matches"] for c in m["candidates"]}
+        base["hwindex_priority"] = (approx["possible_discovery_hit"]
+            and not hints & {"faulty","untested"} and not MOBILE.search(summary)
+            and not CAUTION.search(summary) and not recognition.get("warnings"))
+        if not pc_hint:
+            return finish(decision="priority" if base["hwindex_priority"] else "review",
+                          reason="hwindex_approximate_model_requires_verification")
     if pc_hint:
         # External German aggregate is a discovery signal, not system or net value.
         recog = recognized.get('recognition', {})
@@ -256,6 +272,8 @@ def median_detail_screen(record, recognized, facts, overlay, market):
         if not hints & {'faulty', 'untested'} and not recog.get('warnings'):
             signals = []
             for kind in ('cpu', 'gpu'):
+                if kind in uncertain_kinds:
+                    continue
                 model = _single_model(dict(model_claims=[c for c in recog.get('model_claims', []) if c['kind'] == kind], warnings=[]))
                 ext = market.hwindex_for(model, ask)
                 if ext:
@@ -267,8 +285,12 @@ def median_detail_screen(record, recognized, facts, overlay, market):
                     whole_system_value_unknown=True, net_profit_unknown=True)
                 # Preserve hidden flagship leads when GPU alone covers the ask,
                 # or a matched CPU+GPU partial subtotal exceeds it.
-                base['hwindex_priority'] = any(s['component_kind'] == 'gpu' and Decimal(s['median_eur']) > ask for s in recent) or (len(recent) == 2 and subtotal > ask)
-        contexts = _pc_partial_medians(recognized, market, excluded)
+                base['hwindex_priority'] = bool(base.get('hwindex_priority')) or any(s['component_kind'] == 'gpu' and Decimal(s['median_eur']) > ask for s in recent) or (len(recent) == 2 and subtotal > ask)
+        safe_recognized = recognized
+        if uncertain_kinds:
+            safe_recognized = dict(recognized, recognition=dict(recognition,
+                model_claims=[c for c in recognition.get("model_claims",[]) if c["kind"] not in uncertain_kinds]))
+        contexts = _pc_partial_medians(safe_recognized, market, excluded)
         if contexts and Decimal(contexts[0]["partial_subtotal_eur"]) > ask:
             return finish(decision="priority", reason="partial_same_country_cpu_gpu_medians_above_ask",
                           partial_pc_context=contexts, selected_partial_country=contexts[0]["country"],
@@ -363,6 +385,7 @@ class MarketContext:
         self.hwindex = None
         self.hwindex_models = {}
         self.hwindex_titles = {}
+        self.hwindex_approx = {}
         self.fresh = False
         self.index, self.estimates, self.aliases, self.observations = {}, {}, {}, {}
         self.approximate_rows, self.approximate, self._filtered_approximate = [], {}, {}
@@ -384,6 +407,7 @@ class MarketContext:
         if self.hwindex is not None:
             self.hwindex_models = hwindex_model_index(self.hwindex, _sku_model)
             self.hwindex_titles = exact_title_index(self.hwindex)
+            self.hwindex_approx = approximate_index(self.hwindex)
         self.revision = snapshot['revision']
         if document.get('valuation_revision') != self.revision:
             raise ValueError('Requested valuation revision differs')
@@ -411,6 +435,24 @@ class MarketContext:
             return None
         ext = hwindex_signal(self.hwindex, r, ask, self.cutoff.isoformat().replace("+00:00", "Z"))
         return dict(ext, match_basis="provider_exact_title_only", inclusion_and_condition_unverified=True) if ext else None
+
+    def hwindex_approximate(self, title, category, ask, exact_kinds):
+        matches = approximate_candidates(self.hwindex_approx, title, category, exact_kinds)
+        if not matches:
+            return None
+        candidates = []
+        for m in matches:
+            options = []
+            for r in m["candidates"]:
+                sig = hwindex_signal(self.hwindex, r, ask, self.cutoff.isoformat().replace("+00:00","Z"))
+                options.append(dict(product_id=r["produkt_id"], model=r["produkt"],
+                    kind="cpu" if r["kategorie"]=="Prozessoren" else "gpu",
+                    discovery_ceiling_eur=sig["discovery_ceiling_eur"] if sig else None,
+                    possible_discovery_hit=bool(sig and sig["discovery_hit"]), source=r["seite"]))
+            candidates.append(dict(raw=m["raw"], number=m["number"], candidates=options))
+        return dict(match_basis="approximate_title_review_only", matches=candidates,
+                    possible_discovery_hit=any(c["possible_discovery_hit"] for m in candidates for c in m["candidates"]),
+                    exact_model_unverified=True, valuation_authorized=False, net_profit_unknown=True)
 
     def excluded(self, row):
         ids = {row['listing']}
