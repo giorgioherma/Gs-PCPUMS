@@ -534,3 +534,6 @@ The owner approved 10 independent work packages for the 91-source roster. See [E
 
 
 2026-12-15 · Structural discovery refinement: capture semantic markup and card/detail coverage, conditional HTTP cache support, valid-empty versus error/challenge markers, parser drift fixtures, native delivery and listing-change semantics during the same permitted source inspection. Optional evidence only; no extra crawl, seller dossier, data acquisition or automatic enablement. Section E in EU-NEWEST-WORK-PACKAGES.md defines the additive fields. No change to source assignments or core acceptance.
+
+
+2026-12-15 · Owner simplification supersedes the earlier expanded source-research checklist (including mandatory A–E and optional transport/change diagnostics): follow the Final lean research contract in EU-NEWEST-WORK-PACKAGES.md. Keep the 91-source allocation unchanged. Investigate page structure, not data. Require only search/sort, identity/card mappings, pagination, local language/currency, minimal detail fields, actual access limitations and evidence. Record obvious alternative feeds or change signals opportunistically; no separate advanced diagnostics or additional mandatory investigations. Existing completed evidence remains valid. Coordinator handles shared engine, CI and repeat-poll verification. No source activation or production changes.
