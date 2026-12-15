@@ -15,6 +15,15 @@ STATES = {"new_sealed", "new_open", "used_working", "refurbished", "faulty"}
 FLAGS = {"yes", "no", "unknown"}
 
 
+def valuation_condition(condition):
+    """Two business valuation classes, independent of raw reviewed condition."""
+    if condition == "new_sealed":
+        return "new_sealed"
+    if condition in {"used_working", "new_open", "refurbished"}:
+        return "used_working"
+    return None
+
+
 def cohort(r):
     if any(not r[k].strip() for k in MATCH):
         raise ValueError("Missing match field")

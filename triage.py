@@ -9,7 +9,7 @@ from datetime import datetime
 from decimal import Decimal, InvalidOperation
 from pathlib import Path
 
-from resale import EU, cohort
+from resale import EU, cohort, valuation_condition
 from discovery_index import digest
 from recognition import recognize_fields
 from approximate_sales import reference_index as approximate_index
@@ -51,7 +51,7 @@ def key(unit):
 
 # The fast screen is a review-scheduling hint, not a resale forecast or final
 # rejection. Keep country and price evidence types separate.
-MEDIAN_SCREEN_POLICY = "highest-country-sale-median-v1"
+MEDIAN_SCREEN_POLICY = "highest-country-sale-median-v2-two-condition"
 
 
 def _single_model(recognition):
@@ -82,6 +82,14 @@ def _sku_model(sku):
     return _single_model(recognize_fields([("admitted sku", sku)]))
 
 
+def condition_group(unit):
+    """Exact SKU and item-price basis; packaging/warranty remain metadata."""
+    condition = valuation_condition(unit.get("condition"))
+    if key(unit) is None or condition is None:
+        return None
+    return ("exact", unit["kind"], unit["sku"], condition)
+
+
 class SaleMedianIndex:
     """Derived from admitted price evidence; broad chip groups are screen-only."""
     def __init__(self, body):
@@ -98,17 +106,17 @@ class SaleMedianIndex:
             self._add(row, row["item"], row["ask_eur"], "approximate", row["weight"])
 
     def _add(self, row, item, price, price_type, weight):
-        k = key(row)
-        # Keep faulty evidence in the historical ledger, not the opportunity median index.
-        if k is None or row["origin"] not in EU or row["condition"] == "faulty":
+        k = condition_group(row)
+        # Raw faulty evidence stays in the archive, never in normal medians.
+        if k is None or row["origin"] not in EU:
             return
         value = (amount(price), weight)
         if value[0] <= 0:
             return
-        groups = [("exact", *k)]
+        groups = [k]
         model = _sku_model(row["sku"]) if row["kind"] == "component" else None
         if model is not None:
-            groups.append(("model", *model, row["condition"]))
+            groups.append(("model", *model, valuation_condition(row["condition"])))
         for group in groups:
             samples = self.groups[group][row["origin"]][price_type]
             if samples.setdefault(item, value) != value:
@@ -252,22 +260,25 @@ def median_detail_screen(record, recognized, facts, overlay, market):
     group = None
     condition = None
     if key(unit) is not None:
-        condition = unit["condition"]
-        if ((condition == "used_working" and hints & {"new_claimed", "new_open", "new_sealed", "refurbished"})
-                or (condition in {"new_sealed", "new_open"} and "used_claimed" in hints)):
+        raw_condition = unit["condition"]
+        condition = valuation_condition(raw_condition)
+        if condition is None:
+            return finish(reason="condition_requires_review")
+        if ((condition == "used_working" and "new_sealed" in hints)
+                or (condition == "new_sealed" and hints & {"used_claimed", "new_open", "refurbished"})):
             return finish(reason="condition_conflict")
-        if condition != "used_working":
-            # Other reviewed conditions can be screened against their own
-            # exact cohort; do not silently use the working-used bracket.
-            if condition == "faulty":
-                return finish(reason="condition_requires_review")
-        group = ("exact", *key(unit))
+        if raw_condition == "used_working" and "new_claimed" in hints and not hints & {"new_open", "refurbished"}:
+            return finish(reason="condition_conflict")
+        base["reviewed_condition"] = raw_condition
+        base["valuation_condition"] = condition
+        group = condition_group(unit)
         if model and _sku_model(unit["sku"]) != model:
             return finish(reason="reviewed_model_conflict")
     elif model is not None:
         if "used_claimed" in hints and not hints & {"new_claimed", "new_open", "new_sealed", "refurbished"}:
             condition = "used_working"
             base["condition_context"] = "used category or seller claim; working condition unverified"
+            base["valuation_condition"] = condition
             group = ("model", *model, condition)
         else:
             return finish(reason="condition_not_comparable")
