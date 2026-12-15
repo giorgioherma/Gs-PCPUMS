@@ -48,6 +48,7 @@ def main():
     engine_commit = subprocess.check_output(["git", "-C", str(code), "rev-parse", "HEAD"], text=True).strip()
     profile = json.loads((code / "acquisition/bug_hr.json").read_text())
     fixture = code / "fixtures/acquisition/bug-board.html"
+    expected = json.loads(fixture.with_name("bug-board.expected.json").read_text())
     cutoff = now()
     with tempfile.TemporaryDirectory() as temp:
         store = hs.DirectoryObjects(Path(temp) / "objects")
@@ -58,6 +59,8 @@ def main():
             journal = Journal(Path(temp) / "journal.json", scope(profile), config(profile), manifest["revision"])
             page = extract(HtmlResponse(profile["entry"], body=fixture.read_bytes(), encoding="utf-8"),
                            profile, cutoff, "SYNTHETIC contract fixture sha256:" + sha(fixture))
+            assert [r["listing_id"] for r in page["observations"]] == expected["listing_ids"]
+            assert [r["material"]["title"] for r in page["observations"]] == expected["titles"]
             journal.append(page)
             planned = plan(journal, manifest, store.get, lookup, cutoff)
             batch = planned["batch"]
@@ -78,8 +81,10 @@ def main():
             receipt = dict(schema="acquisition-offline-verification-v1", synthetic=True,
                 cutoff=cutoff, engine_commit=engine_commit, private_base_commit=source_commit,
                 base_index_revision=index["revision"], valuation_manifest_revision=lm["revision"],
-                fixture_sha256=sha(fixture), fixture_topic_occurrences=3, fixture_unique_identities=2,
-                fixture_correct_identities=2, fixture_correct_titles=3,
+                fixture_sha256=sha(fixture), fixture_topic_occurrences=len(page["observations"]),
+                fixture_unique_identities=page["extraction"]["unique_identities"],
+                fixture_correct_identities=len(set(expected["listing_ids"])),
+                fixture_correct_titles=len(expected["titles"]),
                 base_identity_count=len(index["records"]), isolated_synthetic_identity_count=len(staged["index"]["records"]),
                 replay_identical=True, history_unchanged=True, qualified_checkpoint=False,
                 live_requests=0, live_records=0, actual_extraction_accuracy=None,
