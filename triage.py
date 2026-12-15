@@ -15,7 +15,7 @@ from recognition import recognize_fields, MOBILE, CAUTION
 from approximate_sales import reference_index as approximate_index
 from fx_rates import verify_table, quote as fx_quote
 from hwindex import (model_index as hwindex_model_index, exact_title_index, title_key,
-                     signal as hwindex_signal, approximate_index, approximate_candidates)
+                     signal as hwindex_signal, approximate_index as hwindex_approximate_index, approximate_candidates)
 
 TERMINAL = {'expired', 'withdrawn', 'sold_unknown', 'verified_sale'}
 STATES = TERMINAL | {'active', 'unresolved', 'fetch_failed', 'review_required'}
@@ -407,7 +407,7 @@ class MarketContext:
         if self.hwindex is not None:
             self.hwindex_models = hwindex_model_index(self.hwindex, _sku_model)
             self.hwindex_titles = exact_title_index(self.hwindex)
-            self.hwindex_approx = approximate_index(self.hwindex)
+            self.hwindex_approx = hwindex_approximate_index(self.hwindex)
         self.revision = snapshot['revision']
         if document.get('valuation_revision') != self.revision:
             raise ValueError('Requested valuation revision differs')
