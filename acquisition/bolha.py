@@ -1,6 +1,6 @@
 """Bolha native-row adapter. Real selectors and ordering remain unqualified.
 
-Selectors must come from a separately permitted, reviewed representation.
+
 Never search all page links as a fallback for a missing results container.
 """
 import re
