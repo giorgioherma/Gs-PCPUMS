@@ -64,19 +64,19 @@
   "ordering": {
     "mode": "newest_overlap",
     "qualified": false,
-    "proof": "Bolha native row selectors, pagination, promotions and newest-first ordering are unverified; no live collection in runner preparation."
+    "proof": "Native row selectors reviewed only against the owner-supplied AMD category HTML; pagination, promotions and newest-first ordering remain unverified. No live collection in runner preparation."
   },
   "pagination_query_keys": [],
   "extraction": {
-    "review_proof": null,
-    "container_css": null,
-    "row_css": null,
-    "link_css": null,
-    "title_css": null,
-    "price_css": null,
+    "review_proof": "Owner-supplied AMD grafične kartice - bolha.com.htm (sediment://file_0000000028f88210917e8c44247656d4), SHA-256 51b83fd6ba9f780ba2800f42b48e2dafcde4fbd7f37cc810d0a5327a68d5596c; canonical https://www.bolha.com/amd-graficne-kartice. Offline inspection verified one native results container and 24 cards, each with one title link, title and dedicated price, excluding six sidebar latest ads. Displayed count is context only. Scope is this saved AMD category representation; other category layouts, source observation time, native pagination URLs and explicit terminal evidence are unverified. No next link or terminal marker is present; absence does not prove exhaustion. This extraction review does not establish collection/retention permission or enable live execution.",
+    "container_css": ".listingsContainer > ul.listings",
+    "row_css": "li.listing",
+    "link_css": "h3.title > a.link",
+    "title_css": "h3.title",
+    "price_css": ".price > p.amount",
     "next_css": null,
     "terminal_css": null,
-    "total_css": null
+    "total_css": ".listingsContainer .listingResultsHeader .listingsCount"
   },
   "source_terms_record": "docs/scanners/BOLHA-STAGING.json#execution_receipt",
   "reference_commit": "7e2dc3a"
