@@ -100,6 +100,7 @@ class CategorySpider(scrapy.Spider):
         "DOWNLOADER_MIDDLEWARES": {"acquisition.crawl.Pace": 560},
         "TWISTED_REACTOR": "twisted.internet.asyncioreactor.AsyncioSelectorReactor",
         "TELNETCONSOLE_ENABLED": False,
+        "REMOTE_CONTROL_ENABLED": False,
     }
 
     def __init__(self, profile, journal, planner, output, max_pages, provider_state, interval=None, **kwargs):

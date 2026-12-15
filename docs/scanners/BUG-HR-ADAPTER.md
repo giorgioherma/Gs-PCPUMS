@@ -18,6 +18,11 @@ alternate client or paid service routed around that restriction. Zero live
 requests/records; real accuracy and coverage denominators are unknown. All
 HTML fixtures are synthetic contract examples, not provider captures.
 
+Verification: 254/254 tests passed (nine new acquisition cases); isolated worker
+replay reproduced exactly without altering production files/history. An offline
+Scrapy lifecycle smoke test used only an in-memory synthetic downloader, with
+no network requests. Actual-source accuracy and coverage remain unmeasured.
+
 ## Architecture and recovery
 
 `acquisition/bug_hr.py` extracts minimal canonical topic links/titles using the
