@@ -132,7 +132,6 @@
     "listing_rows_extracted": 0,
     "traversal_started": false,
     "tests_run": false,
-    "resume_requirement": "Document operator permission or a licensed route covering intended collection and retention; then implement native-row extraction and pagination."
   },
   "runner": {
     "status": "ready",
