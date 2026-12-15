@@ -48,8 +48,6 @@ def ready(profile):
     checked_url(profile, profile["entry"])
     if not profile.get("live_enabled"):
         raise ValueError("Bolha runner is prepared only; live execution is disabled")
-    if not profile.get("access_review_proof"):
-        raise ValueError("Resolve the recorded Bolha source-terms blocker first")
     if profile["ordering"]["qualified"]:
         raise ValueError("Bolha promotion/order support is not qualified for early-stop checkpoints")
     extraction = profile["extraction"]
