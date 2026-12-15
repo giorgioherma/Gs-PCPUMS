@@ -162,3 +162,27 @@ class BazosProspective(unittest.TestCase):
         self.assertEqual(shape["parsed"],1)
         self.assertEqual(p["observations"][0]["material"]["title"],"GTX 1070 8GB")
         self.assertEqual(p["observations"][0]["material"]["price"],"110")
+
+
+    def test_detail_labeled_price_and_identity(self):
+        route=bazos.routes("bazos-sk","gpu")
+        p,_=bazos.head_page(body("sk",[123],"110"),route,CUT,"fixture")
+        expected=p["observations"][0]
+        html='<h1 class="nadpisdetail">RXT 4090</h1><div class="popisdetail">Tested GPU. <span class="teldetail">Contact widget</span></div><table><tr><td>Model:</td><td>4090</td></tr><tr><td>Cena:</td><td><b>110 €</b></td></tr></table><div class="inzeratycena">999 €</div>'
+        result=bazos.detail_page(html,route,expected["url"],expected,LATER,"detail fixture")
+        self.assertTrue(result["price_confirmed"])
+        self.assertFalse(result["condition_verified"])
+        self.assertFalse(result["availability_verified"])
+        self.assertEqual(result["description"],"Tested GPU.")
+        self.assertEqual(result["price"],"110")
+        different=bazos.detail_page(html.replace("110 €","120 €"),route,expected["url"],expected,LATER,"fixture")
+        self.assertEqual(different["price_status"],"differs_from_summary")
+        self.assertTrue(different["requires_reconciliation"])
+        self.assertFalse(different["price_confirmed"])
+        for bad in (html.replace("110 €","Dohodou"),html.replace("110 €","110 Kč"),html.replace("Cena:","Other:")):
+            result=bazos.detail_page(bad,route,expected["url"],expected,LATER,"fixture")
+            self.assertIsNone(result["price"])
+            self.assertFalse(result["price_confirmed"])
+        with self.assertRaises(ValueError):
+            bazos.detail_page(html,route,expected["url"].replace("/123/","/124/"),expected,LATER,"fixture")
+        self.assertFalse(bazos.detail_page(html.replace("RXT 4090","RTX 4080"),route,expected["url"],expected,LATER,"fixture")["price_confirmed"])

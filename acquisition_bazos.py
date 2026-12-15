@@ -235,3 +235,91 @@ def feed_page(feed, route, stamp, proof, html_page=None):
              price_confirmed=confirmed,price_conflicts=price_conflicts,
              rss_fixed=sum(i.get("price") is not None for i in feed["items"]),
              unpriced=sum("price" not in r["material"] for r in rows),original_publication_verified=False)
+
+
+class Detail(html.parser.HTMLParser):
+    """Minimal structure parser; ignore contact widgets, scripts and images."""
+    VOID={"area","base","br","col","embed","hr","img","input","link","meta","param","source","track","wbr"}
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.stack=[]
+        self.titles=[]
+        self.descriptions=[]
+        self.price_cells=[]
+    def handle_starttag(self,tag,attrs):
+        if tag in self.VOID:
+            return
+        classes=set(dict(attrs).get("class","").split())
+        frame=dict(tag=tag,classes=classes,text=[],cells=[])
+        self.stack.append(frame)
+    def handle_startendtag(self,tag,attrs):
+        self.handle_starttag(tag,attrs)
+        if tag not in self.VOID:
+            self.handle_endtag(tag)
+    def handle_data(self,data):
+        if any(f["tag"] in {"script","style"} or "teldetail" in f["classes"] for f in self.stack):
+            return
+        for f in self.stack:
+            if f["tag"]=="td" or (f["tag"]=="h1" and "nadpisdetail" in f["classes"]) or (f["tag"]=="div" and "popisdetail" in f["classes"]):
+                f["text"].append(data)
+    def handle_endtag(self,tag):
+        for i in range(len(self.stack)-1,-1,-1):
+            if self.stack[i]["tag"]!=tag:
+                continue
+            frame=self.stack[i]
+            del self.stack[i:]
+            value=clean(" ".join(frame["text"]))
+            if tag=="h1" and "nadpisdetail" in frame["classes"]:
+                self.titles.append(value)
+            if tag=="div" and "popisdetail" in frame["classes"]:
+                self.descriptions.append(value)
+            if tag=="td" and self.stack and self.stack[-1]["tag"]=="tr":
+                self.stack[-1]["cells"].append(value)
+            if tag=="tr":
+                cells=frame["cells"]
+                if len(cells)==2 and cells[0].rstrip(":").strip().casefold()=="cena":
+                    self.price_cells.append(cells[1])
+            break
+
+def detail_page(body,route,url,expected,stamp,proof):
+    """Compare a fetched detail to the exact feed/card observation.
+    This is page evidence, not proof of working hardware, seller trust or sale.
+    Return only minimal comparison evidence; description text is caller-local.
+    Never overwrite a conflicting summary silently.
+    """
+    u=urllib.parse.urlsplit(url)
+    ident=di.identity(url)
+    wanted=di.identity(expected["url"],expected["listing_id"],expected.get("identity_proof"))
+    if (u.scheme!="https" or u.hostname!="pc.bazos."+route["source"][-2:]
+            or u.query or ident["key"]!=wanted["key"] or ident["source"]!=route["source"]
+            or not ident["listing_id"] or not re.fullmatch(r"/inzerat/\d+/[^/]+",u.path)):
+        raise ValueError("Detail outside selected listing identity")
+    if di.utc(stamp)<di.utc(expected["retrieved_utc"]):
+        raise ValueError("Detail retrieval precedes summary")
+    di.text(proof)
+    if len(body)>8_000_000:
+        raise ValueError("Oversized detail")
+    parser=Detail()
+    parser.feed(body);parser.close()
+    title=redact(parser.titles[0]) if len(parser.titles)==1 and parser.titles[0] else None
+    description=redact(parser.descriptions[0]) if len(parser.descriptions)==1 else None
+    price=native_price(parser.price_cells[0],route["source"][-2:],require_currency=True) if len(parser.price_cells)==1 else None
+    material=expected["material"]
+    expected_price=material.get("price")
+    title_match=title is not None and title.casefold()==material.get("title","").casefold()
+    if price is None:
+        price_status="unknown"
+    elif expected_price is None:
+        price_status="newly_observed"
+    elif Decimal(expected_price)==Decimal(price) and material.get("currency")==CURRENCY[route["source"][-2:]]:
+        price_status="matches_summary"
+    else:
+        price_status="differs_from_summary"
+    # Do not bind a price to a different or unresolved title.
+    structure_ok=bool(title and len(parser.price_cells)==1)
+    return dict(listing_key=ident["key"],retrieved_utc=stamp,proof=proof,
+        title=title,description=description,price=price,currency=CURRENCY[route["source"][-2:"]],
+        detail_structure_observed=structure_ok,title_matches_summary=title_match,
+        price_status=price_status,price_confirmed=structure_ok and title_match and price_status=="matches_summary",
+        requires_reconciliation=not structure_ok or not title_match or price_status=="differs_from_summary",
+        condition_verified=False,availability_verified=False,net_profit_unknown=True)
