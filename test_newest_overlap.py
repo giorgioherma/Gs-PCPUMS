@@ -80,6 +80,8 @@ class NewestOverlapTests(unittest.TestCase):
         out = collect(self.m,self.store.get,self.lookup,SCOPE,config,pages(),CUT)
         self.assertEqual(out["batch"]["status"],"complete")
         self.assertTrue(out["receipt"]["head_start_only"])
+        self.assertEqual(out["batch"]["observations"],[])
+        self.assertEqual(out["plan"]["work"],{})
         idx = di.advance(self.idx,out["batch"])["index"]
         m,_ = hs.stage(idx,run(idx,self.v,self.report),self.store.put,self.store.get,self.m,self.m["revision"])
         self.lookup.refresh(m,self.store.get,self.m["revision"])
@@ -97,6 +99,14 @@ class NewestOverlapTests(unittest.TestCase):
         good = collect(m,self.store.get,self.lookup,SCOPE,config,delta(),LATER)
         self.assertEqual(good["receipt"]["reason"],"previous_boundary_plus_bounded_prospective_overlap")
         self.assertFalse(good["receipt"]["head_start_only"])
+        self.assertEqual(good["batch"]["observations"],[later])
+        self.assertEqual(good["receipt"]["admitted_rows"],1)
+        self.assertEqual(partial["batch"]["observations"],[])
+        missing=collect(m,self.store.get,self.lookup,SCOPE,config,
+            [self.page([later],exhausted=True)],LATER)
+        self.assertEqual(missing["batch"]["status"],"partial")
+        self.assertEqual(missing["receipt"]["reason"],"prior_boundary_missing")
+        self.assertEqual(missing["batch"]["observations"],[])
 
     def test_unqualified_prospective_head_cannot_advance(self):
         self.lookup.refresh(self.m,self.store.get,None)

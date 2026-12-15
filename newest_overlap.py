@@ -38,7 +38,7 @@ def collect(manifest, get, lookup, scope, config, pages, cutoff, overlap_pages=1
             prior.get("source_config_revision") != config_revision):
         prior = None
     anchors = set(prior["recent_ordered_identities"]) if prior else set()
-    observations, receipts, head = [], [], []
+    observations, receipts, head, leading = [], [], [], []
     expected_cursor = None
     used_cursors = set()
     reached = False
@@ -72,6 +72,13 @@ def collect(manifest, get, lookup, scope, config, pages, cutoff, overlap_pages=1
         plan = lookup.plan(rows,manifest["revision"])
         unseen = sum(v in {"new","identity_review"} for v in plan["work"].values())
         was_reached = reached
+        if prospective and prior is not None and not was_reached:
+            for row, key in zip(rows, keys):
+                if key in promoted:
+                    continue
+                if key in anchors:
+                    break
+                leading.append(row)
         reached = reached or bool(anchors.intersection(set(keys)-promoted))
         if not head and page["status"] == "complete":
             head = list(dict.fromkeys(k for k in keys if k not in promoted))
@@ -102,7 +109,10 @@ def collect(manifest, get, lookup, scope, config, pages, cutoff, overlap_pages=1
             break
         if config["qualified"]:
             if page["exhausted"]:
-                status,reason = "complete","qualified_scope_exhausted"
+                if prospective and prior is not None and anchors and not reached:
+                    reason = "prior_boundary_missing"
+                else:
+                    status,reason = "complete","qualified_scope_exhausted"
                 break
             if prior is not None and reached and clean >= overlap_pages:
                 status,reason = "complete","previous_boundary_plus_clean_overlap"
@@ -114,7 +124,7 @@ def collect(manifest, get, lookup, scope, config, pages, cutoff, overlap_pages=1
                 status,reason = "complete","previous_boundary_plus_bounded_prospective_overlap"
                 break
             if prospective and prior is not None and not anchors and head:
-                status,reason = "complete","qualified_head_start_no_historical_coverage"
+                status,reason = "complete","previous_empty_head_current_head"
                 break
         if page["exhausted"]:
             reason = "unqualified_scope"
@@ -126,13 +136,32 @@ def collect(manifest, get, lookup, scope, config, pages, cutoff, overlap_pages=1
     if not config["qualified"] and status != "failed":
         status = "partial"
         reason = "unqualified_scope"
+    # A qualified prospective run keeps only the checkpoint at activation.
+    # Later successful polls admit unseen/materially changed leading rows before
+    # the first old non-promoted anchor. Overlap is verification, not acquisition.
+    # Partial qualified polls never consume the pending boundary.
+    # Unqualified input remains an explicitly partial evidence/diagnostic path.
+    observed_rows = len(observations)
+    if prospective and config["qualified"]:
+        if status != "complete" or prior is None:
+            observations = []
+        else:
+            work = lookup.plan(leading,manifest["revision"])["work"]
+            observations = []
+            emitted = set()
+            for row in leading:
+                key = di.identity(row["url"],row.get("listing_id"),row.get("identity_proof"))["key"]
+                if key in work and key not in emitted:
+                    observations.append(row)
+                    emitted.add(key)
     proof = dict(schema=SCHEMA,scope_revision=sk,source_config_revision=config_revision,
                  base_index_revision=m["index_revision"],cutoff=cutoff,
                  status=status,reason=reason,page_receipts=receipts,
                  overlap_pages=overlap_pages,clean_overlap_pages=clean,
                  prospective_only=prospective,
                  head_start_only=reason == "qualified_head_start_no_historical_coverage",
-                 after_anchor_pages=after_anchor)
+                 after_anchor_pages=after_anchor,observed_rows=observed_rows,
+                 admitted_rows=len(observations))
     batch = dict(base_revision=m["index_revision"],scope=scope,cutoff=cutoff,
                  status=status,proof="newest-overlap receipt sha256:"+di.digest(proof),
                  observations=observations)
