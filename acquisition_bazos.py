@@ -2,6 +2,7 @@
 No network calls or historical traversal; the caller provides current page bytes.
 """
 import html.parser, re, urllib.parse, xml.etree.ElementTree as ET
+from decimal import Decimal
 from datetime import timezone
 from email.utils import parsedate_to_datetime
 import discovery_index as di
@@ -13,6 +14,31 @@ CATEGORIES = {"gpu":"graficka", "cpu":"procesor", "ram":"pamet", "desktop":"pc",
 CURRENCY = {"cz":"CZK","sk":"EUR"}
 def clean(s): return " ".join(s.split())
 def redact(s): return redact_title(s)
+
+def native_price(text, cc, *, require_currency=False):
+    """Fixed positive amount only. Currency suffix, if present, must match market."""
+    text=clean(text)
+    suffix=r"(?:Kč|CZK)" if cc=="cz" else r"(?:€|EUR)"
+    m=re.fullmatch(r"(\d+|\d{1,3}(?: \d{3})+)(?:[,.](\d{1,2}))?"+(r"\s*"+suffix if require_currency else r"(?:\s*"+suffix+r")?"),text,re.I|re.ASCII)
+    if not m:
+        return None
+    value=m[1].replace(" ","")+("."+m[2] if m[2] else "")
+    return value if Decimal(value)>0 else None
+
+_NONFIXED=re.compile(r"(?i)^(?:dohodou|dohoda|v textu|v texte|nabídněte|nabidnete|ponúknite|ponuknite|nerozhoduje|zdarma|zadarmo|bez ceny|cena dohodou|cena v textu|cena v texte)$")
+
+def split_feed_title(raw, cc):
+    """Native RSS 'title: price' format. Do not treat arbitrary title digits as a price."""
+    raw=clean(raw)
+    title,sep,tail=raw.rpartition(":")
+    if sep and title.strip():
+        price=native_price(tail,cc)
+        if price is not None:
+            return redact(title.strip()),price,"fixed"
+        if _NONFIXED.fullmatch(tail.strip()) or not tail.strip() or re.fullmatch(r"0+(?:[,.]0+)?",tail.strip()):
+            return redact(title.strip()),None,"nonfixed"
+    return redact(raw),None,"unresolved"
+
 class Page(html.parser.HTMLParser):
     def __init__(self):
         super().__init__(convert_charrefs=True)
@@ -23,9 +49,12 @@ class Page(html.parser.HTMLParser):
         if tag=="div" and "inzeraty" in classes and self.card is None:
             self.card={"href":None,"title":[],"price":[]}
         if tag=="a":
-            self.anchor={"href":a.get("href",""),"text":[]}
+            self.anchor={"href":a.get("href",""),"text":[],"is_title":False}
             if self.card is not None and any("inzeratynadpis" in cl or t=="h2" for t,cl in self.stack):
-                self.card["href"]=a.get("href")
+                href=a.get("href","")
+                if re.search(r"/inzerat/\d+/[^/]+",href) and self.card["href"] is None:
+                    self.card["href"]=href
+                    self.anchor["is_title"]=True
         if tag not in {"area","base","br","col","embed","hr","img","input","link","meta","param","source","track","wbr"}:
             self.stack.append((tag,classes))
     def handle_startendtag(self,tag,attrs):
@@ -36,7 +65,7 @@ class Page(html.parser.HTMLParser):
         self.words.append(data)
         if self.anchor is not None:self.anchor["text"].append(data)
         if self.card is not None:
-            if any("inzeratynadpis" in cl or t=="h2" for t,cl in self.stack):self.card["title"].append(data)
+            if self.anchor is not None and self.anchor["is_title"]:self.card["title"].append(data)
             if any("inzeratycena" in cl for _,cl in self.stack):self.card["price"].append(data)
     def handle_endtag(self,tag):
         if tag=="a" and self.anchor is not None:
@@ -61,9 +90,9 @@ def parse(body,url,cc,cat,stamp,ref):
             bad+=1;continue
         material={"title":title,"category_hint":cat,"currency":CURRENCY[cc]}
         price=clean(" ".join(card["price"]))
-        amount=re.fullmatch(r"(\d[\d ]*)(?:[,.](\d{1,2}))?\s*(?:Kč|CZK|€|EUR)",price,re.I)
-        if amount and re.search(r"(?:Kč|CZK)$" if cc=="cz" else r"(?:€|EUR)$",price,re.I):
-            material["price"]=amount.group(1).replace(" ","")+("."+amount.group(2) if amount.group(2) else "")
+        amount=native_price(price,cc,require_currency=True)
+        if amount is not None:
+            material["price"]=amount
         else: unpriced+=1
         rows.append({"url":link,"listing_id":m.group(1),"identity_proof":"native category item URL",
                      "retrieved_utc":stamp,"observed_utc":None,"evidence":ref+"#"+m.group(1),"material":material})
@@ -139,10 +168,10 @@ def feed_identities(raw, route, stamp):
                 pass
         dates.append(di.utc(date.replace("+00:00","Z")) if date and date.endswith("+00:00") else
                      parsedate_to_datetime(raw_date) if date else None)
-        title=redact(clean(item.findtext("title") or ""))
+        title,price,price_status=split_feed_title(item.findtext("title") or "",route["source"][-2:])
         event_utc=dates[-1].astimezone(timezone.utc).isoformat().replace("+00:00","Z") if dates[-1] else None
         items.append(dict(key=ident["key"],url=ident["url"],listing_id=ident["listing_id"],
-                          title=title,feed_event_date=date,feed_event_utc=event_utc))
+                          title=title,price=price,price_status=price_status,feed_event_date=date,feed_event_utc=event_utc))
     if not items:
         raise ValueError("Empty feed not qualified")
     return dict(items=items,dated=sum(d is not None for d in dates),
@@ -159,7 +188,7 @@ def coverage(page, feed):
 
 
 def feed_page(feed, route, stamp, proof, html_page=None):
-    """Join prices only on the same ID and matching title. Feed-only rows stay unpriced.
+    """Use native RSS asking prices. Optional HTML comparison detects disagreements.
     Event timestamp is not original publication or confirmed availability.
     """
     html = {}
@@ -167,19 +196,29 @@ def feed_page(feed, route, stamp, proof, html_page=None):
         html={di.identity(r["url"],r["listing_id"],r["identity_proof"])["key"]:r
               for r in html_page["observations"]}
     rows=[]
-    joined=conflicts=0
+    joined=conflicts=price_conflicts=confirmed=0
     for item in feed["items"]:
         if not item["title"]:
             continue
         material=dict(title=item["title"],category_hint=route["category"],currency=CURRENCY[route["source"][-2:]])
+        if item.get("price") is not None:
+            material["price"]=item["price"]
         match=html.get(item["key"])
         if match:
             if match["material"]["title"].casefold()==item["title"].casefold():
-                if "price" in match["material"]:
-                    material["price"]=match["material"]["price"]
+                native=match["material"].get("price")
+                rss=material.get("price")
+                if rss is not None and native is not None and Decimal(rss)==Decimal(native):
+                    confirmed+=1
+                elif rss is not None and (native is None or Decimal(rss)!=Decimal(native)):
+                    price_conflicts+=1
+                    material.pop("price",None)
+                elif native is not None and item.get("price_status")=="unresolved":
+                    material["price"]=native
                     joined+=1
             else:
                 conflicts+=1
+                material.pop("price",None)
         rows.append(dict(url=item["url"],listing_id=item["listing_id"],identity_proof="native RSS item link",
                          retrieved_utc=stamp,observed_utc=None,feed_event_utc=item["feed_event_utc"],
                          evidence=proof+"#"+item["listing_id"],material=material))
@@ -188,4 +227,6 @@ def feed_page(feed, route, stamp, proof, html_page=None):
     return dict(scope=route["feed_scope"],request_cursor=None,next_cursor=None,exhausted=False,
                 status="complete" if good else "partial",proof=proof,observations=rows,promoted_keys=[]), \
         dict(items=len(feed["items"]),price_joined=joined,title_conflicts=conflicts,
+             price_confirmed=confirmed,price_conflicts=price_conflicts,
+             rss_fixed=sum(i.get("price") is not None for i in feed["items"]),
              unpriced=sum("price" not in r["material"] for r in rows),original_publication_verified=False)

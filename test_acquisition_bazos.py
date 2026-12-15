@@ -123,3 +123,33 @@ class BazosProspective(unittest.TestCase):
                 self.assertEqual(bad["batch"]["status"],"partial")
                 self.assertEqual(bad["batch"]["observations"],[])
             finally:lookup.close()
+
+
+    def test_native_rss_price_format_and_html_title_boundary(self):
+        for raw,cc,title,price in (
+            ("GTX 1650 OC (4 GB): 1 100","cz","GTX 1650 OC (4 GB)","1100"),
+            ("RTX 3080 TI 12GB: 8\u00a0000","cz","RTX 3080 TI 12GB","8000"),
+            ("GTX 1070 8GB: 110","sk","GTX 1070 8GB","110"),
+            ("GPU: 90,50","sk","GPU","90.50"),
+            ("GPU: Dohodou","cz","GPU",None),
+            ("GPU: V texte","sk","GPU",None),
+            ("GPU: 0","sk","GPU",None),
+            ("GPU: 12 34","sk","GPU: 12 34",None),
+            ("GPU: 90 Kč","sk","GPU: 90 Kč",None),
+            ("RTX 4090","sk","RTX 4090",None)):
+            result=bazos.split_feed_title(raw,cc)
+            self.assertEqual(result[:2],(title,price),raw)
+        route=bazos.routes("bazos-sk","gpu")
+        html=body("sk",[123],"110").replace("</h2>","</h2> - [15.12. 2026] unrelated 3080")
+        p,_=bazos.head_page(html,route,CUT,"fixture")
+        self.assertEqual(p["observations"][0]["material"]["title"],"RXT 4090")
+        raw=b'<rss><channel><item><title>RXT 4090: 110</title><link>https://pc.bazos.sk/inzerat/123/gpu.php</link><pubDate>Mon, 14 Dec 2026 10:00:00 GMT</pubDate></item></channel></rss>'
+        feed=bazos.feed_identities(raw,route,CUT)
+        only,shape=bazos.feed_page(feed,route,CUT,"fixture")
+        self.assertEqual(only["observations"][0]["material"]["price"],"110")
+        both,shape=bazos.feed_page(feed,route,CUT,"fixture",p)
+        self.assertEqual(shape["price_confirmed"],1)
+        conflicting,_=bazos.head_page(body("sk",[123],"120"),route,CUT,"fixture")
+        both,shape=bazos.feed_page(feed,route,CUT,"fixture",conflicting)
+        self.assertEqual(shape["price_conflicts"],1)
+        self.assertNotIn("price",both["observations"][0]["material"])
