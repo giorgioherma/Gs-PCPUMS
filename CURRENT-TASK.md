@@ -1,6 +1,3 @@
-# Bolha staging execution — 2026-12-15
-
-Owner requested the same Bug.hr cadence/rules on `staging/bolha-acquisition`, skipping tests. Recorded serial requests with a minimum 15-second interval and native pagination/discovery rules in `docs/scanners/BOLHA-STAGING.json`. Robots, published terms and GPU category returned HTTP 200. No listing rows extracted or baseline traversal started: current terms prohibit copying/use of site content, including user data, without prior written operator permission. No permission or licensed route is recorded. Resume after documenting a route covering collection and retention. Tests were not run. No recurring schedule was created.
 
 # ACTIVE UPDATE — careful multi-day baseline and source separation (2026-12-15)
 
