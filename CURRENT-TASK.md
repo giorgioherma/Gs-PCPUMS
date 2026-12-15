@@ -1,3 +1,7 @@
+# Agent 1 — approved hybrid storage (staged)
+
+Owner approved private Google Drive bulk storage (10 GB available per owner) and GitHub code/manifests. Initial immutable partition and opt-in compact deferral implementation on dev/hybrid-storage; verification pending. See docs/HYBRID-STORAGE.md. Production not migrated. Next: execute regression/scale tests, qualify raw Drive transport and private Git manifest lease, integrate operational readers/publication, independently replay the 180-record production baseline and Agent 2 commit 467ed1f93047c671cc4b99a813e14d47eef5df1a. Agent 2 continues independent acquisition. Existing policies and schedules unchanged.
+
 # Active assignment — broad baseline acquisition and highest-market median screening
 
 Owner reopened baseline coverage: 180 indexed pilot records across all markets/categories is not the intended discovery inventory. Planning scope 100,000–300,000 across EU; SI/HR first, then AT, DE, IT and remaining sources. These are sizing estimates, not quotas, measured accessible coverage or acceptance of any source restriction violation. Prior A4/B4 and manual operational verification remain valid for the pilot, not scale proof.

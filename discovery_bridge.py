@@ -310,11 +310,45 @@ def _recognition(record, image, cutoff, catalog_revision, prior):
     return rev, row, recognize(row), gaps, False
 
 
+def _compact_deferred(result, enabled, overlay, image):
+    # Only summary-only deferrals are disposable detailed recognition work.
+    # Reviewed results and all possible candidates retain the full contract.
+    if (enabled and overlay is None and image is None
+            and result.get("state") == "pending"
+            and result.get("detail_screen", {}).get("decision") == "defer"
+            and not result.get("acknowledgement") and not result.get("opportunity")):
+        result = {k:v for k,v in result.items() if k not in {
+            "recognition_input", "recognition", "image_gaps", "material_conflicts",
+            "reviewed_facts", "opportunity"}}
+        result["compact_deferred"] = True
+    return result
+
+
 def _work(record, document, market, index_revision, catalog_revision, prior=None):
     key = record["key"]
     overlay = document.get("reviews", {}).get(key)
     image = document.get("image_reviews", {}).get(key)
     max_age = document.get("max_acquisition_age_seconds")
+    compact = document.get("compact_deferred_cache", False)
+    if type(compact) is not bool:
+        raise ValueError("compact_deferred_cache must be boolean")
+    if prior and prior.get("compact_deferred"):
+        # No reviewed facts or image overlays were present at compaction.
+        # Reconstruct the same work lease, not an independent screening rule.
+        if compact and overlay is None and image is None:
+            row, _, _, _ = _facts(record, None, market.cutoff, max_age)
+            disputed = key in market.disputed_aliases
+            if disputed:
+                row["status"] = "review_required"
+            rev = di.digest([key, record["material_revision"], None, catalog_revision])
+            work = di.digest([rev, None, market.revision, market.fresh,
+                              document.get("max_valuation_age_seconds"), max_age, row["status"], disputed])
+            if (prior.get("work_revision") == work and prior.get("recognition_revision") == rev
+                    and prior.get("material_revision") == record["material_revision"]
+                    and prior.get("state") == "pending"
+                    and prior.get("detail_screen", {}).get("decision") == "defer"):
+                return copy.deepcopy(prior), True, True
+        prior = None
     # Reuse recognition across valuation-only changes. For an explicit completion
     # use the current indexed observation time so independent apply can reproduce it.
     if overlay and proof(overlay.get("completion_proof")) and prior and (
@@ -334,7 +368,7 @@ def _work(record, document, market, index_revision, catalog_revision, prior=None
                               key in market.disputed_aliases])
     if (prior and prior.get("work_revision") == work_revision and prior.get("state") != "failed"
             and not prior.get("acknowledgement")):
-        return copy.deepcopy(prior), reused, True
+        return _compact_deferred(copy.deepcopy(prior), compact, overlay, image), reused, True
     gaps += image_gaps
     if market.revision is None:
         gaps.append("valuation missing")
@@ -370,7 +404,7 @@ def _work(record, document, market, index_revision, catalog_revision, prior=None
             valuation_revision=market.revision, state=final, proof=overlay["completion_proof"],
             review_revision=di.digest(overlay), result_revision=di.digest(result),
             evaluated_at=document["cutoff"])
-    return result, reused, False
+    return _compact_deferred(result, compact, overlay, image), reused, False
 
 
 def verify_report(report):

@@ -3,6 +3,8 @@ import tempfile
 import unittest
 
 import discovery_index as di
+import discovery_bridge as bridge
+from unittest.mock import patch
 import hybrid_storage as hs
 from test_median_screening import observation, advance, run, market, CPU, CUT, LATER
 
@@ -21,6 +23,33 @@ class HybridStorageTests(unittest.TestCase):
     def stage(self, idx=None, report=None, previous=None, **kw):
         return hs.stage(idx or self.idx, report or self.report, self.store.put,
                         self.store.get, previous, **kw)
+
+    def test_compact_deferred_cache_reopens(self):
+        def scan(idx, v, prev=None, at=CUT, compact=True, reviews=None):
+            return bridge.run(idx, v, dict(cutoff=at, valuation_revision=v["revision"],
+                reviews=reviews or {}, compact_deferred_cache=compact), prev)
+        idx = advance(di.initialize(), observation(observed=CUT))
+        first = scan(idx, self.v)
+        key = next(iter(idx["records"]))
+        row = first["results"][key]
+        self.assertTrue(row["compact_deferred"])
+        self.assertNotIn("recognition", row)
+        self.assertEqual(row["detail_screen"], run(idx, self.v)["results"][key]["detail_screen"])
+        self.assertFalse(first["acknowledgements"])
+        with patch("discovery_bridge.recognize", wraps=bridge.recognize) as recognition:
+            repeat = scan(idx, self.v, first)
+            self.assertEqual(recognition.call_count, 0)
+            self.assertEqual(repeat["counts"]["work_reused"], 1)
+            changed = advance(idx, observation(at=LATER, observed=LATER, price="45"), at=LATER)
+            reopened = scan(changed, self.v, repeat, at=LATER)
+            self.assertEqual(reopened["detail_queue"], [key])
+            self.assertIn("recognition", reopened["results"][key])
+            v2 = market(paid=[("de","DE",350,CPU)])
+            updated = scan(idx, v2, repeat, at=LATER)
+            self.assertEqual(updated["detail_queue"], [key])
+            full = scan(idx, self.v, repeat, compact=False)
+            self.assertIn("recognition", full["results"][key])
+            self.assertEqual(recognition.call_count, 3)
 
     def test_roundtrip_and_retry(self):
         m, stats = self.stage()

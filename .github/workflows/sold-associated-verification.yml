@@ -8,12 +8,19 @@ permissions:
 jobs:
   tests:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
       - run: python3 --version && python3 -m unittest -v
+      - name: Prepare synthetic binary transport probe
+        run: python3 benchmark_hybrid_storage.py 12 --probe hybrid-probe
+      - uses: actions/upload-artifact@v4
+        with:
+          name: hybrid-transport-probe
+          path: hybrid-probe/
+          retention-days: 1
       - name: Measure category-index scaling with 100000 synthetic ads
         run: |
           python3 - <<'PY'
@@ -61,3 +68,8 @@ jobs:
               rss_kib=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,
               note="synthetic single-model offers; not observed market deferral rate")))
           PY
+
+      - name: Measure mixed 100000-record hybrid storage
+        run: python3 benchmark_hybrid_storage.py 100000
+      - name: Measure mixed 300000-record hybrid storage
+        run: python3 benchmark_hybrid_storage.py 300000
