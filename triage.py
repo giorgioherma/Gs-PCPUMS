@@ -99,7 +99,8 @@ class SaleMedianIndex:
 
     def _add(self, row, item, price, price_type, weight):
         k = key(row)
-        if k is None or row["origin"] not in EU:
+        # Keep faulty evidence in the historical ledger, not the opportunity median index.
+        if k is None or row["origin"] not in EU or row["condition"] == "faulty":
             return
         value = (amount(price), weight)
         if value[0] <= 0:

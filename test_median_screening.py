@@ -49,6 +49,45 @@ def detail(result, key=KEY):
 
 
 class MedianScreening(unittest.TestCase):
+    def test_condition_separation_paid_and_provisional(self):
+        from triage import SaleMedianIndex
+        from scanners import verify
+        from resale import cohort
+        sealed = dict(CPU, condition="new_sealed", box="yes")
+        opened = dict(CPU, condition="new_open", box="yes")
+        refurbished = dict(CPU, condition="refurbished")
+        faulty = dict(CPU, condition="faulty")
+        boxed_used = dict(CPU, box="yes")
+        v = market(paid=[("used1","SI",100,CPU),("used2","SI",120,boxed_used),
+                         ("sealed","DE",400,sealed),("open","SI",350,opened),
+                         ("refurb","SI",300,refurbished),("broken","SI",5,faulty)],
+                   proxies=[("used-proxy","HR",130,CPU),("sealed-proxy","HR",450,sealed),
+                            ("broken-proxy","HR",1,faulty)])
+        verify(v)
+        d = detail(run(advance(di.initialize(),observation(price="150")),v))
+        self.assertEqual(d["decision"],"defer",d)
+        self.assertEqual(d["selected"]["country"],"HR")
+        self.assertEqual(Decimal(d["selected"]["median_eur"]),Decimal(130))
+        si = next(x for x in d["country_medians"] if x["country"]=="SI")
+        self.assertEqual(Decimal(si["median_eur"]),Decimal(110))
+        self.assertEqual(si["n"],2)
+        index = SaleMedianIndex(v)
+        for condition, match, expected in (("sealed",sealed,450),("opened",opened,350),
+                                            ("refurbished",refurbished,300)):
+            with self.subTest(condition=condition):
+                rows = index.medians(("exact","component",*cohort(match)))
+                self.assertEqual(Decimal(rows[0]["median_eur"]),Decimal(expected))
+        self.assertEqual(index.medians(("exact","component",*cohort(faulty))),[])
+        self.assertEqual(index.medians(("model",*d["match_group"][1:-1],"faulty")),[])
+        # Retain original faulty evidence for audit; do not silently delete it.
+        self.assertTrue(any(r["condition"]=="faulty" for r in v["valuation_rows"]))
+
+    def test_no_used_median_from_sealed_or_faulty_sales(self):
+        v = market(paid=[("new","SI",400,dict(CPU,condition="new_sealed")),
+                         ("broken","HR",10,dict(CPU,condition="faulty"))])
+        d = detail(run(advance(di.initialize(),observation(price="100")),v))
+        self.assertEqual(d["reason"],"no_admitted_sale_median")
+
     def test_select_highest_country_median_not_max_or_min(self):
         v = market(paid=[("si1","SI",100,CPU),("si2","SI",120,CPU),("si3","SI",1000,CPU),
                          ("hr","HR",180,CPU),("de1","DE",200,CPU),("de2","DE",220,CPU),("de3","DE",240,CPU)])

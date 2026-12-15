@@ -395,3 +395,8 @@ triage.SaleMedianIndex derives medians from verified snapshot paid membership an
 ## Hybrid Drive storage — staged, owner-approved (2026-12-15)
 
 See [HYBRID-STORAGE.md](HYBRID-STORAGE.md). The logical discovery/bridge and market revisions remain unchanged. Bulk state is represented by immutable compressed source/identity objects; the private Git publication pointer binds exact operational manifest and history. Drive credentials are never stored in code. The optional compact deferral path applies only to unreviewed summary deferrals and reopens on exact work-lease changes. Legacy production readers remain active until live authorized transport, exact private replay and scale checks pass. No acquisition or valuation-policy changes.
+
+
+## Owner-approved condition separation (2026-12-15)
+
+Standard weekly market trends and healthy used acquisition/resale medians must use used_working only. New sealed, new opened and refurbished retain separate exact condition cohorts; a used item with its original box remains used. Do not mix verified paid and provisional sale-associated asks. Faulty/damaged/defective items are excluded from normal opportunity screening medians, but original lifecycle and price evidence remains in the historical ledger for audit. Untested or unresolved condition is not promoted to used_working. No fallback from missing healthy used samples to sealed, open-box, refurbished or faulty cohorts. Exact-match new/refurbished opportunities can use their own condition only. Weekly trend report must label separate condition cohorts and distinguish unknowns; no retrospective rewriting of verified legacy ledger render or hashes. Staged implementation and regression tests on dev/hybrid-storage; production and schedules unchanged.

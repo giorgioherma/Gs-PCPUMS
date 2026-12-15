@@ -216,3 +216,8 @@ The 180-record archive is an engineering pilot, not supply. Category counts and 
 
 
 2026-12-15: Agent 1 hybrid storage work does not create, remove, or reclassify market observations. Agent 2's immutable handoff at private commit 467ed1f93047c671cc4b99a813e14d47eef5df1a remains staged pending independent replay and admission. No coverage or sale-price claim follows from synthetic storage tests.
+
+
+## Owner-approved condition separation (2026-12-15)
+
+Standard weekly market trends and healthy used acquisition/resale medians must use used_working only. New sealed, new opened and refurbished retain separate exact condition cohorts; a used item with its original box remains used. Do not mix verified paid and provisional sale-associated asks. Faulty/damaged/defective items are excluded from normal opportunity screening medians, but original lifecycle and price evidence remains in the historical ledger for audit. Untested or unresolved condition is not promoted to used_working. No fallback from missing healthy used samples to sealed, open-box, refurbished or faulty cohorts. Exact-match new/refurbished opportunities can use their own condition only. Weekly trend report must label separate condition cohorts and distinguish unknowns; no retrospective rewriting of verified legacy ledger render or hashes. Staged implementation and regression tests on dev/hybrid-storage; production and schedules unchanged.
