@@ -34,7 +34,7 @@ The recorded [staging source receipt](BOLHA-STAGING.json) remains authoritative
 for the known source-terms blocker. No new terms/robots check was made here.
 Its historical `enabled=true` records source intent; it does not activate this
 runner. `acquisition/bolha.json` has `live_enabled=false`, no access review proof,
-and null extraction selectors. Main requires explicit `--execute` **and** the
+and category selectors reviewed against one saved AMD category fixture only. Main requires explicit `--execute` **and** the
 reviewed profile before opening the lookup/journal or starting the crawler.
 
 Resolve the recorded source-specific access restriction using a documented
@@ -91,3 +91,40 @@ No test suite, crawler, pilot or live request was run for this preparation.
 Actual extraction accuracy, terminal behavior, retention permission and hourly
 coverage remain unverified. Stop invoking the optional tool to recover; retain
 the last valid private index and evidence.
+
+## Minimal detail review handoff
+
+The category adapter v2 records numeric result totals or null, never HTML. Live
+execution is disabled pending a documented permitted source route; the explicit
+execution switch cannot override the gate. A changed adapter/profile revision
+requires a new journal or explicit reconciliation, not reuse as fresh evidence.
+
+`acquisition/bolha_detail.py` is an offline-only parser for a permitted saved
+listing representation. It uses reviewed selectors, transient title/description
+text, existing recognition, dedicated price and exact reviewed condition/status
+label maps; stores only normalized model/specification claims and provenance.
+It does not fetch URLs, store raw text or images, establish inclusion, infer paid
+amounts or publish results. Unknown hardware, supporting parts beyond existing
+recognition, ambiguous configurations and claim warnings require manual review.
+Detail selectors and label maps are intentionally unset until verified against
+actual permitted source fixtures. The result is a review sidecar, not an engine
+batch; use existing reviewed input contracts for any later admission.
+
+Offline verification commands (run from repository root in the existing Scrapy
+environment):
+
+```bash
+python -m unittest -v test_bolha_acquisition test_bolha_detail
+````
+
+After qualifying a permitted local detail representation, Codex can invoke:
+
+```bash
+python -m acquisition.bolha_detail --html PRIVATE/saved-detail.htm \\
+  --url 'OBSERVED_PUBLIC_LISTING_URL' --retrieved-utc ACTUAL_UTC_TIMESTAMP \\
+  --profile acquisition/bolha.json --output PRIVATE/detail-review.json
+```
+
+Keep saved pages out of Git and discard transient source material according to
+the applicable permission and retention policy. No tests or live execution were
+performed by this handoff. No new scheduler or production modification.

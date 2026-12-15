@@ -26,6 +26,7 @@ class ProfileTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "source-terms"):
             bolha.ready(profile)
         profile["access_review_proof"] = "synthetic access review"
+        profile["extraction"] = dict(profile["extraction"], container_css=None)
         with self.assertRaisesRegex(ValueError, "selectors"):
             bolha.ready(profile)
 
@@ -47,6 +48,12 @@ class ProfileTests(unittest.TestCase):
         self.assertEqual(bolha.clean("Ryzen 9950X RTX 5090 CL 30-36-36-76"),
                          "Ryzen 9950X RTX 5090 CL 30-36-36-76")
         self.assertNotIn("123 456", bolha.clean("tel: +386 40 123 456"))
+
+    def test_numeric_displayed_count_only(self):
+        for text, expected in (("1.234 oglasov", 1234), ("24", 24),
+                               ("1 234 rezultati", 1234), ("1-24 od 1.234", None),
+                               ("<div>24</div>", None), ("seller name", None)):
+            self.assertEqual(bolha.displayed_count(text), expected)
 
     def test_journal_resume_and_changed_profile_binding(self):
         with tempfile.TemporaryDirectory() as temp:

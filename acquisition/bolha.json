@@ -1,7 +1,7 @@
 {
   "source": "bolha",
   "host": "www.bolha.com",
-  "live_enabled": true,
+  "live_enabled": false,
   "access_review_proof": null,
   "interval_seconds": 15,
   "categories": [
@@ -79,5 +79,19 @@
     "total_css": ".listingsContainer .listingResultsHeader .listingsCount"
   },
   "source_terms_record": "docs/scanners/BOLHA-STAGING.json#execution_receipt",
-  "reference_commit": "7e2dc3a"
+  "reference_commit": "7e2dc3a",
+  "detail_review": {
+    "enabled": false,
+    "review_proof": null,
+    "selectors": {
+      "title": null,
+      "description": null,
+      "price": null,
+      "condition": null,
+      "status": null
+    },
+    "condition_labels": {},
+    "status_labels": {},
+    "note": "Offline saved representation only. No guessed selectors, live detail fetching or automatic publication. Qualify against actual permitted detail fixtures."
+  }
 }

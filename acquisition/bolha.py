@@ -12,7 +12,7 @@ import discovery_index as di
 
 def config(profile):
     return dict(profile["ordering"], extraction_config_revision=di.digest(profile),
-                adapter_version="bolha-native-rows-v1")
+                adapter_version="bolha-native-rows-v2")
 
 
 def scope(profile):
@@ -48,6 +48,8 @@ def ready(profile):
     checked_url(profile, profile["entry"])
     if not profile.get("live_enabled"):
         raise ValueError("Bolha runner is prepared only; live execution is disabled")
+    if not isinstance(profile.get("access_review_proof"), str) or not profile["access_review_proof"].strip():
+        raise ValueError("Documented permitted source-terms review required")
     if profile["ordering"]["qualified"]:
         raise ValueError("Bolha promotion/order support is not qualified for early-stop checkpoints")
     extraction = profile["extraction"]
@@ -82,6 +84,13 @@ def asking_price(text):
         return None
     amount = Decimal(match[1].replace(".", "").replace(",", "."))
     return format(amount, ".2f")
+
+
+def displayed_count(text):
+    """Only unambiguous numeric result counts; never serialized HTML."""
+    text = " ".join(text.split())
+    match = re.fullmatch(r"(\d{1,3}(?:[. ]\d{3})+|\d+)(?:\s+(?:oglas|oglasa|oglasi|oglasov|rezultat|rezultata|rezultati|rezultatov))?", text, re.I)
+    return int(re.sub(r"[. ]", "", match[1])) if match else None
 
 
 def extract(response, profile, retrieved, evidence, cursor=None):
@@ -129,7 +138,8 @@ def extract(response, profile, retrieved, evidence, cursor=None):
            (not next_url and not terminal) or (terminal and bool(next_url)) or
            (not observations and not terminal))
     keys = [di.identity(r["url"], r["listing_id"])["key"] for r in observations]
-    total = response.css(selectors["total_css"]).get() if selectors.get("total_css") else None
+    totals = response.css(selectors["total_css"]) if selectors.get("total_css") else []
+    total = displayed_count(" ".join(totals[0].xpath(".//text()").getall())) if len(totals) == 1 else None
     return dict(scope=scope(profile), request_cursor=cursor, next_cursor=next_url,
         exhausted=terminal and not next_url, status="partial" if gap else "complete",
         proof=evidence, observations=observations, promoted_keys=[],
