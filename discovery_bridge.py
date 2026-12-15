@@ -38,7 +38,8 @@ def implementation_revision():
                "recognition.py", "triage.py", "scanners.py", "hwindex.py", "exits.py",
                "approximate_sales.py", "sold_prices.py", "supporting_values.py",
                "resale.py", "resale_report.py", "evidence.py", "lifecycle.py",
-               "tracking.py", "risk.py", "partout.py", "fx_rates.py")
+               "tracking.py", "risk.py", "partout.py", "fx_rates.py", "eu_sources.py",
+               "data/eu_source_config.json", "data/eu_source_roster.json")
     return di.digest({name: hashlib.sha256((root / name).read_bytes()).hexdigest()
                       for name in modules})
 

@@ -7,6 +7,7 @@ import sys
 from tracking import utc
 from resale import cohort
 from recognition import recognize_fields
+from eu_sources import listing_source, keyword_hits
 
 # Retrieval hints only. Unknown patterns never exclude an offer.
 MODEL = re.compile(r"""(?ix)
@@ -107,6 +108,8 @@ def review(row):
     gaps, hints, inspected = [], [], []
     recognition_fields = []
     offer_hints, condition_hints, component_hints = [], [], []
+    localized_hints = []
+    source = listing_source(row["listing"])
 
     def extract(field, text):
         if not isinstance(text, str):
@@ -119,6 +122,14 @@ def review(row):
             for kind, pattern in patterns.items():
                 for m in re.finditer(pattern, text, re.IGNORECASE):
                     found.append(dict(type=kind, field=field, token=m.group(), offset=m.start()))
+        destinations = {"offer":offer_hints,"condition":condition_hints,"component":component_hints}
+        for hit in keyword_hits(source, text):
+            localized_hints.append(dict(field=field, **hit))
+            if hit.get("hint_group") in destinations:
+                h=dict(type=hit["hint_type"],field=field,token=hit["token"],offset=hit["offset"])
+                found=destinations[hit["hint_group"]]
+                if h not in found:
+                    found.append(h)
 
     for field in FIELDS:
         if row.get(field) is None:
@@ -151,6 +162,7 @@ def review(row):
                 hints=hints, gaps=gaps, inspected=inspected, requires_review=True,
                 recognition=recognize_fields(recognition_fields),
                 offer_hints=offer_hints, condition_hints=condition_hints, component_hints=component_hints,
+                localized_hints=localized_hints,
                 multi_component_review=bool(offer_hints) or len({h["type"] for h in component_hints}) > 1)
 
 

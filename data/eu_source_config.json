@@ -1,0 +1,5808 @@
+{
+  "schema": "eu-source-config-v1",
+  "evidence": {
+    "repository": "giorgioherma/Gs-PCPUMS-Data",
+    "commit": "71362ebc03fb749ea2c8e6b05a902eb1201475e4",
+    "path": "research/eu-newest/2026-12-15/integration/consolidated/profiles.json"
+  },
+  "sources": [
+    {
+      "source_id": "2dehands",
+      "country": "BE",
+      "family": "2dehands",
+      "reference_url": "https://www.2dehands.be/",
+      "language": "nl-BE, fr-BE",
+      "currency_hint": "EUR",
+      "keyword_groups": {
+        "unclassified": [
+          "PC gamer",
+          "RAM geheugen",
+          "SSD",
+          "alimentation",
+          "boîtier",
+          "bundel",
+          "carte graphique",
+          "carte mère",
+          "comme neuf",
+          "computerbehuizing",
+          "computerkoeler",
+          "computeronderdelen",
+          "defect",
+          "desktop pc",
+          "game pc",
+          "gebruikt",
+          "grafische kaart",
+          "hors service",
+          "kit",
+          "lot",
+          "moederbord",
+          "mémoire RAM",
+          "neuf",
+          "niet getest",
+          "niet werkend",
+          "nieuw",
+          "non testé",
+          "occasion",
+          "ordinateur fixe",
+          "pour pièces",
+          "processeur",
+          "processor",
+          "reconditionné",
+          "refurbished",
+          "très bon état",
+          "unité centrale",
+          "ventirad",
+          "videokaart",
+          "voeding",
+          "voor onderdelen",
+          "werkgeheugen",
+          "zo goed als nieuw"
+        ]
+      },
+      "search_references": [
+        {
+          "label": "category/search",
+          "url": "https://www.2dehands.be/l/computers-en-software/"
+        },
+        {
+          "label": "category/search",
+          "url": "https://www.2dehands.be/l/computers-en-software/videokaarten/"
+        },
+        {
+          "label": "category/search",
+          "url": "https://www.2dehands.be/l/computers-en-software/desktop-pc-s/"
+        }
+      ],
+      "newest_method": {
+        "date_filter": "Aangeboden sinds",
+        "semantics": "unverified; today labels and paid promotions occur together; original publication vs bump not established",
+        "ui_label": "Sorteer op",
+        "verification": "sort select visible, values omitted by rendered text; no verified newest query parameter",
+        "working_url": null
+      },
+      "research_status": "partial",
+      "method_hold": null,
+      "coverage_in_scope": true,
+      "operational_ordering_qualified": false,
+      "enabled": false,
+      "profile_ref": {
+        "agent": "A6",
+        "commit": "b11390828d975caebda1c2cc5bd2ca293d9a807d",
+        "path": "research/eu-newest/2026-12-15/A6/2dehands.json"
+      }
+    },
+    {
+      "source_id": "2ememain",
+      "country": "BE",
+      "family": "2dehands",
+      "reference_url": "https://www.2ememain.be/",
+      "language": "fr-BE, nl-BE",
+      "currency_hint": "EUR",
+      "keyword_groups": {
+        "unclassified": [
+          "PC gamer",
+          "RAM geheugen",
+          "SSD",
+          "alimentation",
+          "boîtier",
+          "bundel",
+          "carte graphique",
+          "carte mère",
+          "comme neuf",
+          "computerbehuizing",
+          "computerkoeler",
+          "computeronderdelen",
+          "defect",
+          "desktop pc",
+          "game pc",
+          "gebruikt",
+          "grafische kaart",
+          "hors service",
+          "kit",
+          "lot",
+          "moederbord",
+          "mémoire RAM",
+          "neuf",
+          "niet getest",
+          "niet werkend",
+          "nieuw",
+          "non testé",
+          "occasion",
+          "ordinateur fixe",
+          "pour pièces",
+          "processeur",
+          "processor",
+          "reconditionné",
+          "refurbished",
+          "très bon état",
+          "unité centrale",
+          "ventirad",
+          "videokaart",
+          "voeding",
+          "voor onderdelen",
+          "werkgeheugen",
+          "zo goed als nieuw"
+        ]
+      },
+      "search_references": [
+        {
+          "label": "category/search",
+          "url": "https://www.2ememain.be/l/informatique-logiciels/"
+        },
+        {
+          "label": "category/search",
+          "url": "https://www.2ememain.be/l/informatique-logiciels/cartes-video/"
+        },
+        {
+          "label": "category/search",
+          "url": "https://www.2ememain.be/l/informatique-logiciels/ordinateurs-de-bureau/"
+        }
+      ],
+      "newest_method": {
+        "date_filter": "Offert depuis",
+        "semantics": "unverified; today labels and paid promotions occur together; original publication vs bump not established",
+        "ui_label": "Trier par",
+        "verification": "sort select visible, values omitted by rendered text; no verified newest query parameter",
+        "working_url": null
+      },
+      "research_status": "partial",
+      "method_hold": null,
+      "coverage_in_scope": true,
+      "operational_ordering_qualified": false,
+      "enabled": false,
+      "profile_ref": {
+        "agent": "A6",
+        "commit": "b11390828d975caebda1c2cc5bd2ca293d9a807d",
+        "path": "research/eu-newest/2026-12-15/A6/2ememain.json"
+      }
+    },
+    {
+      "source_id": "adverts-ie",
+      "country": "IE",
+      "family": "adverts",
+      "reference_url": "https://www.adverts.ie/",
+      "language": "en",
+      "currency_hint": "EUR",
+      "keyword_groups": {
+        "condition": [
+          "faulty",
+          "new",
+          "parts only",
+          "sealed",
+          "sold",
+          "untested",
+          "used",
+          "wanted",
+          "working"
+        ],
+        "hardware": [
+          "PC components",
+          "RAM",
+          "case",
+          "computer parts",
+          "cooler",
+          "desktop PC",
+          "gaming PC",
+          "graphics card",
+          "motherboard",
+          "power supply",
+          "processor"
+        ]
+      },
+      "search_references": [
+        {
+          "label": "keyword components",
+          "url": "https://www.adverts.ie/results/pc%2Bcomponents"
+        },
+        {
+          "label": "keyword parts",
+          "url": "https://www.adverts.ie/results/computer%2Bparts"
+        }
+      ],
+      "newest_method": {
+        "observed_control": "Two select controls visible",
+        "ordering": null,
+        "sort_parameter": null
+      },
+      "research_status": "partial",
+      "method_hold": {
+        "additional": null,
+        "reason": "Existing roster restriction: restricted_method",
+        "url": "https://www.adverts.ie/"
+      },
+      "coverage_in_scope": true,
+      "operational_ordering_qualified": false,
+      "enabled": false,
+      "profile_ref": {
+        "agent": "A7",
+        "commit": "8708acc95e89ab52de2758906379aa384f53add1",
+        "path": "research/eu-newest/2026-12-15/A7/adverts-ie.json"
+      }
+    },
+    {
+      "source_id": "alio",
+      "country": "LT",
+      "family": "alio",
+      "reference_url": "https://www.alio.lt/",
+      "language": [
+        "lt"
+      ],
+      "currency_hint": "EUR",
+      "keyword_groups": {
+        "condition": [
+          "dalimis",
+          "naudotas",
+          "naujas",
+          "neveikiantis",
+          "su defektu"
+        ],
+        "hardware": [
+          "aušintuvas",
+          "kompiuteris",
+          "kompiuterių dalys",
+          "maitinimo blokas",
+          "motininė plokštė",
+          "operatyvioji atmintis",
+          "procesorius",
+          "stacionarūs kompiuteriai",
+          "vaizdo plokštė",
+          "žaidimų kompiuteriai"
+        ],
+        "offer": [
+          "ieško",
+          "parduoda",
+          "siūlo"
+        ]
+      },
+      "search_references": [
+        {
+          "label": "components",
+          "url": "https://www.alio.lt/kompiuterija/kompiuteriu-dalys/parduoda.html"
+        },
+        {
+          "label": "desktop",
+          "url": "https://www.alio.lt/kompiuterija/stacionarus-kompiuteriai/parduoda.html"
+        }
+      ],
+      "newest_method": {
+        "behavior": "Filter values visible but not applied. /paieska/naujausi/ is keyword search, not established newest feed.",
+        "parameter": null,
+        "recent_filter": "Įdėtas ne seniau nei: 1/2/3/7/30 dienų",
+        "sort_label": "Rūšiuoti"
+      },
+      "research_status": "partial",
+      "method_hold": null,
+      "coverage_in_scope": true,
+      "operational_ordering_qualified": false,
+      "enabled": false,
+      "profile_ref": {
+        "agent": "A8",
+        "commit": "2122a529e44aa6ce7b8b7d3fc495798634395a3e",
+        "path": "research/eu-newest/2026-12-15/A8/alio.json"
+      }
+    },
+    {
+      "source_id": "allegro",
+      "country": "PL",
+      "family": "allegro",
+      "reference_url": "https://allegro.pl/",
+      "language": "pl",
+      "currency_hint": "PLN",
+      "keyword_groups": {
+        "unclassified": [
+          "chłodzenie",
+          "do negocjacji",
+          "dysk SSD",
+          "karta graficzna",
+          "komputer gamingowy",
+          "komputer stacjonarny",
+          "na części",
+          "nowy",
+          "obudowa",
+          "pamięć RAM",
+          "podzespoły",
+          "procesor",
+          "płyta główna",
+          "sprawny",
+          "uszkodzony",
+          "używany",
+          "zasilacz",
+          "zestaw komputerowy"
+        ]
+      },
+      "search_references": [
+        {
+          "label": "broad",
+          "url": "https://allegro.pl/kategoria/komputery"
+        },
+        {
+          "label": "components",
+          "url": "https://allegro.pl/kategoria/podzespoly-komputerowe-4226"
+        },
+        {
+          "label": "desktops",
+          "url": "https://allegro.pl/kategoria/komputery-stacjonarne-486"
+        }
+      ],
+      "newest_method": {
+        "behavior": null,
+        "observed": "sortowanie select",
+        "verified_parameter": null
+      },
+      "research_status": "partial",
+      "method_hold": null,
+      "coverage_in_scope": true,
+      "operational_ordering_qualified": false,
+      "enabled": false,
+      "profile_ref": {
+        "agent": "A4",
+        "commit": "03164a3e91ea34346e1dc86b5b51fa10f7b1388f",
+        "path": "research/eu-newest/2026-12-15/A4/allegro.json"
+      }
+    },
+    {
+      "source_id": "allegro-lokalnie",
+      "country": "PL",
+      "family": "allegro",
+      "reference_url": "https://allegrolokalnie.pl/",
+      "language": "pl",
+      "currency_hint": "PLN",
+      "keyword_groups": {
+        "unclassified": [
+          "chłodzenie",
+          "do negocjacji",
+          "dysk SSD",
+          "karta graficzna",
+          "komputer gamingowy",
+          "komputer stacjonarny",
+          "na części",
+          "nowy",
+          "obudowa",
+          "pamięć RAM",
+          "podzespoły",
+          "procesor",
+          "płyta główna",
+          "sprawny",
+          "uszkodzony",
+          "używany",
+          "zasilacz",
+          "zestaw komputerowy"
+        ]
+      },
+      "search_references": [
+        {
+          "label": "components",
+          "url": "https://allegrolokalnie.pl/oferty/komputery/podzespoly-komputerowe-4226"
+        },
+        {
+          "label": "desktops",
+          "url": "https://allegrolokalnie.pl/oferty/komputery/komputery-stacjonarne-486"
+        }
+      ],
+      "newest_method": {
+        "behavior": null,
+        "observed": "Sortuj od select",
+        "verified_parameter": null
+      },
+      "research_status": "partial",
+      "method_hold": null,
+      "coverage_in_scope": true,
+      "operational_ordering_qualified": false,
+      "enabled": false,
+      "profile_ref": {
+        "agent": "A4",
+        "commit": "03164a3e91ea34346e1dc86b5b51fa10f7b1388f",
+        "path": "research/eu-newest/2026-12-15/A4/allegro-lokalnie.json"
+      }
+    },
+    {
+      "source_id": "alo-bg",
+      "country": "BG",
+      "family": "alo-bg",
+      "reference_url": "https://www.alo.bg/",
+      "language": "bg",
+      "currency_hint": "EUR",
+      "keyword_groups": {
+        "condition": [
+          "втора употреба",
+          "за части",
+          "неработещ",
+          "ново"
+        ],
+        "hardware": [
+          "видеокарта",
+          "дънна платка",
+          "захранване",
+          "настолен компютър",
+          "памет",
+          "процесор"
+        ]
+      },
+      "search_references": [
+        {
+          "label": "components and spares",
+          "url": "https://www.alo.bg/obiavi/komputri-ofis-tehnika/komputarni-komponenti/"
+        },
+        {
+          "label": "keyword",
+          "url": "https://www.alo.bg/obiavi/komputri-ofis-tehnika/komputarni-komponenti/?q=%D0%BA%D0%BE%D0%BC%D0%BF%D0%BE%D0%BD%D0%B5%D0%BD%D1%82%D0%B8"
+        }
+      ],
+      "newest_method": {
+        "label": "Днешни обяви (today), Обяви подадени след (posted after)",
+        "semantics": "Date filter visible; sort choices default/price/type, chronological parameter unknown."
+      },
+      "research_status": "partial",
+      "method_hold": null,
+      "coverage_in_scope": true,
+      "operational_ordering_qualified": false,
+      "enabled": false,
+      "profile_ref": {
+        "agent": "A10",
+        "commit": "5dc3ef56d208ae7fcb36ebd04b137bfc9a6559a0",
+        "path": "research/eu-newest/2026-12-15/A10/alo-bg.json"
+      }
+    },
+    {
+      "source_id": "andele-mandele",
+      "country": "LV",
+      "family": "andele-mandele",
+      "reference_url": "https://www.andelemandele.lv/",
+      "language": [
+        "lv",
+        "ru"
+      ],
+      "currency_hint": "EUR",
+      "keyword_groups": {
+        "condition": [
+          "ar defektiem",
+          "jauns",
+          "labā stāvoklī",
+          "lietots",
+          "б/у",
+          "неисправный"
+        ],
+        "hardware": [
+          "barošanas bloks",
+          "dators",
+          "dzesētājs",
+          "komplektējošie",
+          "operatīvā atmiņa",
+          "pamatplate",
+          "procesors",
+          "spēļu dators",
+          "stacionārais dators",
+          "videokarte"
+        ],
+        "offer": [
+          "pārdod",
+          "pērku",
+          "ремонт"
+        ]
+      },
+      "search_references": [
+        {
+          "label": "components_and_desktop",
+          "url": "https://www.andelemandele.lv/perles/tehnika/datori/"
+        }
+      ],
+      "newest_method": {
+        "behavior": "Sort control visible alongside Aktuālie, Populārākie and price sorts; result rows not exposed in category representation.",
+        "label": "Jaunākie",
+        "parameter": null
+      },
+      "research_status": "partial",
+      "method_hold": null,
+      "coverage_in_scope": true,
+      "operational_ordering_qualified": false,
+      "enabled": false,
+      "profile_ref": {
+        "agent": "A8",
+        "commit": "2122a529e44aa6ce7b8b7d3fc495798634395a3e",
+        "path": "research/eu-newest/2026-12-15/A8/andele-mandele.json"
+      }
+    },
+    {
+      "source_id": "annonce",
+      "country": "CZ",
+      "family": "annonce",
+      "reference_url": "https://www.annonce.cz/",
+      "language": "cs",
+      "currency_hint": "CZK",
+      "keyword_groups": {
+        "condition": [
+          "funkční",
+          "na díly",
+          "nefunkční",
+          "nerozbalené",
+          "netestované",
+          "nové",
+          "použité",
+          "poškozené",
+          "repasované",
+          "rozbalené"
+        ],
+        "hardware": [
+          "PC sestava",
+          "SSD",
+          "chladič",
+          "grafická karta",
+          "herní PC",
+          "komponenty",
+          "paměť",
+          "procesor",
+          "stolní počítač",
+          "zdroj",
+          "základní deska"
+        ],
+        "transaction": [
+          "dohodou",
+          "koupím",
+          "nabídka",
+          "poptávka",
+          "prodám",
+          "v textu"
+        ]
+      },
+      "search_references": [
+        {
+          "label": "components",
+          "url": "https://www.annonce.cz/hardware.html"
+        },
+        {
+          "label": "desktop",
+          "url": "https://www.annonce.cz/pccka.html"
+        }
+      ],
+      "newest_method": {
+        "note": "No newest label in hardware page; native HafANN new-listing notifications offered, not configured",
+        "parameter": null,
+        "sort_label": null
+      },
+      "research_status": "partial",
+      "method_hold": null,
+      "coverage_in_scope": true,
+      "operational_ordering_qualified": false,
+      "enabled": false,
+      "profile_ref": {
+        "agent": "A3",
+        "commit": "7b50b6a9df16234b1426f4298cbaadb49de7f686",
+        "path": "research/eu-newest/2026-12-15/A3/annonce.json"
+      }
+    },
+    {
+      "source_id": "aukcije-hr",
+      "country": "HR",
+      "family": "aukcije",
+      "reference_url": "https://aukcije.hr/",
+      "language": "hr",
+      "currency_hint": "EUR",
+      "keyword_groups": {
+        "condition": [
+          "ispravno",
+          "kao nov",
+          "korišteno",
+          "neispravno",
+          "netestirano",
+          "novo",
+          "oštećeno",
+          "rabljeno",
+          "za dijelove"
+        ],
+        "hardware": [
+          "RAM",
+          "gaming računalo",
+          "grafička kartica",
+          "hladnjak",
+          "kompletni PC",
+          "kućište",
+          "matična ploča",
+          "memorija",
+          "napajanje",
+          "procesor",
+          "stolno računalo"
+        ],
+        "transaction": [
+          "dostava",
+          "kupujem",
+          "osobno preuzimanje",
+          "po dogovoru",
+          "prodajem",
+          "zamjena"
+        ]
+      },
+      "search_references": [
+        {
+          "label": "components",
+          "url": "https://aukcije.hr/komponente-za-pc"
+        },
+        {
+          "label": "desktop PCs",
+          "url": "https://aukcije.hr/stolna-racunala"
+        },
+        {
+          "label": "mixed computers",
+          "url": "https://aukcije.hr/lp/racunala-i-komponente"
+        }
+      ],
+      "newest_method": {
+        "label": "Vrijeme > najnoviji",
+        "parameter": null,
+        "semantics": "UI offers newest; default is relevant/best deal; actual sort request and semantics unknown"
+      },
+      "research_status": "partial",
+      "method_hold": null,
+      "coverage_in_scope": true,
+      "operational_ordering_qualified": false,
+      "enabled": false,
+      "profile_ref": {
+        "agent": "A1",
+        "commit": "94a5c5186d041561432392fe5079c4e793e4ff85",
+        "path": "research/eu-newest/2026-12-15/A1/source-profiles.json"
+      }
+    },
+    {
+      "source_id": "aukro-cz",
+      "country": "CZ",
+      "family": "aukro",
+      "reference_url": "https://aukro.cz/",
+      "language": "cs",
+      "currency_hint": "CZK",
+      "keyword_groups": {
+        "condition": [
+          "funkční",
+          "na díly",
+          "nefunkční",
+          "nerozbalené",
+          "netestované",
+          "nové",
+          "použité",
+          "poškozené",
+          "repasované",
+          "rozbalené"
+        ],
+        "hardware": [
+          "PC sestava",
+          "SSD",
+          "chladič",
+          "grafická karta",
+          "herní PC",
+          "komponenty",
+          "paměť",
+          "procesor",
+          "stolní počítač",
+          "zdroj",
+          "základní deska"
+        ],
+        "transaction": [
+          "dohodou",
+          "koupím",
+          "nabídka",
+          "poptávka",
+          "prodám",
+          "v textu"
+        ]
+      },
+      "search_references": [
+        {
+          "label": "components",
+          "url": "https://aukro.cz/pc-komponenty"
+        },
+        {
+          "label": "desktop",
+          "url": "https://aukro.cz/stolni-pocitace"
+        }
+      ],
+      "newest_method": {
+        "behavior": null,
+        "default": "relevance",
+        "parameter": null,
+        "ui_label": "Čas → nejnovější",
+        "verification": "Rendered sort menu exists; did not execute selection. Do not guess sort query."
+      },
+      "research_status": "partial",
+      "method_hold": null,
+      "coverage_in_scope": true,
+      "operational_ordering_qualified": false,
+      "enabled": false,
+      "profile_ref": {
+        "agent": "A3",
+        "commit": "7b50b6a9df16234b1426f4298cbaadb49de7f686",
+        "path": "research/eu-newest/2026-12-15/A3/aukro-cz.json"
+      }
+    },
+    {
+      "source_id": "aukro-sk",
+      "country": "SK",
+      "family": "aukro",
+      "reference_url": "https://aukro.sk/",
+      "language": "sk",
+      "currency_hint": "EUR",
+      "keyword_groups": {
+        "condition": [
+          "funkčné",
+          "na diely",
+          "nefunkčné",
+          "nerozbalené",
+          "netestované",
+          "nové",
+          "používané",
+          "poškodené",
+          "repasované",
+          "rozbalené"
+        ],
+        "hardware": [
+          "PC zostava",
+          "SSD",
+          "chladič",
+          "grafická karta",
+          "herný PC",
+          "komponenty",
+          "pamäť",
+          "procesor",
+          "stolný počítač",
+          "zdroj",
+          "základná doska"
+        ],
+        "transaction": [
+          "dohodou",
+          "dopyt",
+          "kúpim",
+          "ponuka",
+          "predám",
+          "v texte"
+        ]
+      },
+      "search_references": [
+        {
+          "label": "components",
+          "url": "https://aukro.sk/komponenty-pre-pc"
+        },
+        {
+          "label": "desktop",
+          "url": "https://aukro.sk/stolove-pocitace"
+        }
+      ],
+      "newest_method": {
+        "behavior": null,
+        "default": "relevance",
+        "parameter": null,
+        "ui_label": "Čas → najnovšie",
+        "verification": "Rendered sort menu exists; did not execute selection. Do not guess sort query."
+      },
+      "research_status": "partial",
+      "method_hold": null,
+      "coverage_in_scope": true,
+      "operational_ordering_qualified": false,
+      "enabled": false,
+      "profile_ref": {
+        "agent": "A3",
+        "commit": "7b50b6a9df16234b1426f4298cbaadb49de7f686",
+        "path": "research/eu-newest/2026-12-15/A3/aukro-sk.json"
+      }
+    },
+    {
+      "source_id": "bakeca",
+      "country": "IT",
+      "family": "bakeca",
+      "reference_url": "https://www.bakeca.it/",
+      "language": "it",
+      "currency_hint": "EUR",
+      "keyword_groups": {
+        "condition": [
+          "buono",
+          "come nuovo",
+          "da riparare",
+          "guasto",
+          "non funzionante",
+          "per ricambi",
+          "usato"
+        ],
+        "hardware": [
+          "PC gaming",
+          "alimentatore",
+          "componenti PC",
+          "computer fisso",
+          "dissipatore",
+          "memoria RAM",
+          "processore",
+          "scheda madre",
+          "scheda video"
+        ]
+      },
+      "search_references": [
+        {
+          "label": "National Computer - informatica, Accessori and PC fissi filters visible; exact filter URL not recorded",
+          "url": "https://www.bakeca.it/annunci/computer-informatica/"
+        }
+      ],
+      "newest_method": {
+        "control": "Dal più recente",
+        "ordering": "Default displayed; sampled dated cards same day, detail labels Pubblicato il; renewal semantics unverified.",
+        "parameter": null
+      },
+      "research_status": "partial",
+      "method_hold": null,
+      "coverage_in_scope": true,
+      "operational_ordering_qualified": false,
+      "enabled": false,
+      "profile_ref": {
+        "agent": "A5",
+        "commit": "6f0b2962b62ffcaa6a28591a0f465bce4a3c0a72",
+        "path": "research/eu-newest/2026-12-15/A5/bakeca.json"
+      }
+    },
+    {
+      "source_id": "bazar-bg",
+      "country": "BG",
+      "family": "bazar-bg",
+      "reference_url": "https://bazar.bg/",
+      "language": "bg",
+      "currency_hint": "EUR",
+      "keyword_groups": {
+        "unclassified": [
+          "RAM памет",
+          "SSD",
+          "видеокарта",
+          "геймърски компютър",
+          "дънна платка",
+          "за части",
+          "захранване",
+          "използвано",
+          "компютърни компоненти",
+          "кутия",
+          "настолен компютър",
+          "ново",
+          "охлаждане",
+          "по договаряне",
+          "повреден",
+          "процесор"
+        ]
+      },
+      "search_references": [
+        {
+          "label": "components",
+          "url": "https://bazar.bg/obiavi/komponenti-aksesoari"
+        },
+        {
+          "label": "desktops",
+          "url": "https://bazar.bg/obiavi/nastolni-kompyutri"
+        }
+      ],
+      "newest_method": {
+        "behavior": "mixed promoted head; detail publication/renewal combined",
+        "observed": "Подреди по select",
+        "verified_parameter": null
+      },
+      "research_status": "partial",
+      "method_hold": null,
+      "coverage_in_scope": true,
+      "operational_ordering_qualified": false,
+      "enabled": false,
+      "profile_ref": {
+        "agent": "A4",
+        "commit": "03164a3e91ea34346e1dc86b5b51fa10f7b1388f",
+        "path": "research/eu-newest/2026-12-15/A4/bazar-bg.json"
+      }
+    },
+    {
+      "source_id": "bazar-lu",
+      "country": "LU",
+      "family": "bazar-lu",
+      "reference_url": "https://www.bazar.lu/",
+      "language": [
+        "fr",
+        "en",
+        "de",
+        "pt"
+      ],
+      "currency_hint": "EUR",
+      "keyword_groups": {
+        "condition": [
+          "bon état",
+          "défectueux",
+          "neuf",
+          "occasion",
+          "pour pièces"
+        ],
+        "hardware": [
+          "PC gamer",
+          "alimentation",
+          "carte graphique",
+          "carte mère",
+          "composants",
+          "mémoire vive",
+          "ordinateur",
+          "ordinateur fixe",
+          "processeur",
+          "ventirad"
+        ],
+        "offer": [
+          "gratuit",
+          "à discuter",
+          "à vendre"
+        ]
+      },
+      "search_references": [
+        {
+          "label": "components_and_desktop",
+          "url": "https://www.bazar.lu/Scripts/sql.exe?Sql=Search.phs&SqlDB=bazar&category=31"
+        }
+      ],
+      "newest_method": {
+        "behavior": "Visible sort choice; first 3 timestamps descend Aujourd'hui, Hier, Hier, but form state and publication vs renewal unverified.",
+        "label": "Dernières annonces",
+        "parameter": null
+      },
+      "research_status": "partial",
+      "method_hold": null,
+      "coverage_in_scope": true,
+      "operational_ordering_qualified": false,
+      "enabled": false,
+      "profile_ref": {
+        "agent": "A8",
+        "commit": "2122a529e44aa6ce7b8b7d3fc495798634395a3e",
+        "path": "research/eu-newest/2026-12-15/A8/bazar-lu.json"
+      }
+    },
+    {
+      "source_id": "bazar-sk",
+      "country": "SK",
+      "family": "bazar-sk",
+      "reference_url": "https://www.bazar.sk/",
+      "language": "sk",
+      "currency_hint": "EUR",
+      "keyword_groups": {
+        "condition": [
+          "funkčné",
+          "na diely",
+          "nefunkčné",
+          "nerozbalené",
+          "netestované",
+          "nové",
+          "používané",
+          "poškodené",
+          "repasované",
+          "rozbalené"
+        ],
+        "hardware": [
+          "PC zostava",
+          "SSD",
+          "chladič",
+          "grafická karta",
+          "herný PC",
+          "komponenty",
+          "pamäť",
+          "procesor",
+          "stolný počítač",
+          "zdroj",
+          "základná doska"
+        ],
+        "transaction": [
+          "dohodou",
+          "dopyt",
+          "kúpim",
+          "ponuka",
+          "predám",
+          "v texte"
+        ]
+      },
+      "search_references": [
+        {
+          "label": "components sale",
+          "url": "https://pocitace.bazar.sk/pc-komponenty/predaj/"
+        },
+        {
+          "label": "desktop sale",
+          "url": "https://pocitace.bazar.sk/pc-zostavy/predaj/"
+        },
+        {
+          "label": "keyword",
+          "url": "https://pocitace.bazar.sk/vyhladavanie/?p%5Bkeyword%5D=graficka+karta&p%5Bpage%5D=4"
+        }
+      ],
+      "newest_method": {
+        "default_label": "Dátumu (najnovšie)",
+        "note": "Component sale category displays newest as selected; age semantics and promoted ordering unverified.",
+        "parameter": null
+      },
+      "research_status": "verified_search_sort",
+      "method_hold": null,
+      "coverage_in_scope": true,
+      "operational_ordering_qualified": false,
+      "enabled": false,
+      "profile_ref": {
+        "agent": "A3",
+        "commit": "7b50b6a9df16234b1426f4298cbaadb49de7f686",
+        "path": "research/eu-newest/2026-12-15/A3/bazar-sk.json"
+      }
+    },
+    {
+      "source_id": "bazaraki",
+      "country": "CY",
+      "family": "bazaraki",
+      "reference_url": "https://www.bazaraki.com/computers-and-games/hardware/",
+      "language": "en/el",
+      "currency_hint": "EUR",
+      "keyword_groups": {
+        "condition": [
+          "faulty",
+          "for parts",
+          "new",
+          "untested",
+          "used"
+        ],
+        "hardware": [
+          "desktop PC",
+          "gaming PC",
+          "graphics card",
+          "memory",
+          "motherboard",
+          "power supply",
+          "processor"
+        ]
+      },
+      "search_references": [
+        {
+          "label": "desktop components",
+          "url": "https://www.bazaraki.com/computers-and-games/hardware/"
+        },
+        {
+          "label": "GPU",
+          "url": "https://www.bazaraki.com/computers-and-games/hardware/gpu/"
+        },
+        {
+          "label": "CPU",
+          "url": "https://www.bazaraki.com/computers-and-games/hardware/cpu/"
+        },
+        {
+          "label": "broad mixed PCs",
+          "url": "https://www.bazaraki.com/computers-and-games/"
+        }
+      ],
+      "newest_method": {
+        "semantics": "Ordinary rows show Today then Yesterday; exact sort parameter not exposed. TOP and reduced-price listings complicate order."
+      },
+      "research_status": "partial",
+      "method_hold": null,
+      "coverage_in_scope": true,
+      "operational_ordering_qualified": false,
+      "enabled": false,
+      "profile_ref": {
+        "agent": "A10",
+        "commit": "5dc3ef56d208ae7fcb36ebd04b137bfc9a6559a0",
+        "path": "research/eu-newest/2026-12-15/A10/bazaraki.json"
+      }
+    },
+    {
+      "source_id": "bazos-cz",
+      "country": "CZ",
+      "family": "bazos",
+      "reference_url": "https://pc.bazos.cz/",
+      "language": "cs",
+      "currency_hint": "CZK",
+      "keyword_groups": {
+        "condition": [
+          "funkční",
+          "na díly",
+          "nefunkční",
+          "nerozbalené",
+          "netestované",
+          "nové",
+          "použité",
+          "poškozené",
+          "repasované",
+          "rozbalené"
+        ],
+        "hardware": [
+          "PC sestava",
+          "SSD",
+          "chladič",
+          "grafická karta",
+          "herní PC",
+          "komponenty",
+          "paměť",
+          "procesor",
+          "stolní počítač",
+          "zdroj",
+          "základní deska"
+        ],
+        "transaction": [
+          "dohodou",
+          "koupím",
+          "nabídka",
+          "poptávka",
+          "prodám",
+          "v textu"
+        ]
+      },
+      "search_references": [
+        {
+          "label": "gpu",
+          "url": "https://pc.bazos.cz/graficka/"
+        },
+        {
+          "label": "cpu",
+          "url": "https://pc.bazos.cz/procesor/"
+        },
+        {
+          "label": "ram",
+          "url": "https://pc.bazos.cz/pamet/"
+        },
+        {
+          "label": "desktop",
+          "url": "https://pc.bazos.cz/pc/"
+        },
+        {
+          "label": "motherboard",
+          "url": "https://pc.bazos.cz/motherboard/"
+        },
+        {
+          "label": "storage",
+          "url": "https://pc.bazos.cz/hdd/"
+        },
+        {
+          "label": "cooling",
+          "url": "https://pc.bazos.cz/chladic/"
+        },
+        {
+          "label": "case_psu",
+          "url": "https://pc.bazos.cz/case/"
+        }
+      ],
+      "newest_method": {
+        "method": "Native default with TOP mixed; RSS new-ad discovery is preferable as supplementary identity route",
+        "sort_parameter": null,
+        "strict_publication_order_verified": false
+      },
+      "research_status": "partial",
+      "method_hold": null,
+      "coverage_in_scope": true,
+      "operational_ordering_qualified": false,
+      "enabled": false,
+      "profile_ref": {
+        "agent": "A3",
+        "commit": "7b50b6a9df16234b1426f4298cbaadb49de7f686",
+        "path": "research/eu-newest/2026-12-15/A3/bazos-cz.json"
+      }
+    },
+    {
+      "source_id": "bazos-sk",
+      "country": "SK",
+      "family": "bazos",
+      "reference_url": "https://pc.bazos.sk/",
+      "language": "sk",
+      "currency_hint": "EUR",
+      "keyword_groups": {
+        "condition": [
+          "funkčné",
+          "na diely",
+          "nefunkčné",
+          "nerozbalené",
+          "netestované",
+          "nové",
+          "používané",
+          "poškodené",
+          "repasované",
+          "rozbalené"
+        ],
+        "hardware": [
+          "PC zostava",
+          "SSD",
+          "chladič",
+          "grafická karta",
+          "herný PC",
+          "komponenty",
+          "pamäť",
+          "procesor",
+          "stolný počítač",
+          "zdroj",
+          "základná doska"
+        ],
+        "transaction": [
+          "dohodou",
+          "dopyt",
+          "kúpim",
+          "ponuka",
+          "predám",
+          "v texte"
+        ]
+      },
+      "search_references": [
+        {
+          "label": "gpu",
+          "url": "https://pc.bazos.sk/graficka/"
+        },
+        {
+          "label": "cpu",
+          "url": "https://pc.bazos.sk/procesor/"
+        },
+        {
+          "label": "ram",
+          "url": "https://pc.bazos.sk/pamet/"
+        },
+        {
+          "label": "desktop",
+          "url": "https://pc.bazos.sk/pc/"
+        },
+        {
+          "label": "motherboard",
+          "url": "https://pc.bazos.sk/motherboard/"
+        },
+        {
+          "label": "storage",
+          "url": "https://pc.bazos.sk/hdd/"
+        },
+        {
+          "label": "cooling",
+          "url": "https://pc.bazos.sk/chladic/"
+        },
+        {
+          "label": "case_psu",
+          "url": "https://pc.bazos.sk/case/"
+        }
+      ],
+      "newest_method": {
+        "method": "Native default with TOP mixed; RSS new-ad discovery is preferable as supplementary identity route",
+        "sort_parameter": null,
+        "strict_publication_order_verified": false
+      },
+      "research_status": "partial",
+      "method_hold": null,
+      "coverage_in_scope": true,
+      "operational_ordering_qualified": false,
+      "enabled": false,
+      "profile_ref": {
+        "agent": "A3",
+        "commit": "7b50b6a9df16234b1426f4298cbaadb49de7f686",
+        "path": "research/eu-newest/2026-12-15/A3/bazos-sk.json"
+      }
+    },
+    {
+      "source_id": "blocket",
+      "country": "SE",
+      "family": "blocket",
+      "reference_url": "https://www.blocket.se/",
+      "language": "sv",
+      "currency_hint": "SEK",
+      "keyword_groups": {
+        "condition": [
+          "begagnad",
+          "bytes",
+          "defekt",
+          "intressekoll",
+          "köpes",
+          "ny",
+          "nyskick",
+          "oanvänd",
+          "otestad",
+          "säljes"
+        ],
+        "hardware": [
+          "chassi",
+          "datorkomponenter",
+          "gamingdator",
+          "grafikkort",
+          "kylare",
+          "minne",
+          "moderkort",
+          "nätaggregat",
+          "processor",
+          "speldator",
+          "stationär dator"
+        ]
+      },
+      "search_references": [
+        {
+          "label": "components",
+          "url": "https://www.blocket.se/recommerce/forsale/search?product_category=2.93.3215.8368"
+        },
+        {
+          "label": "desktop",
+          "url": "https://www.blocket.se/recommerce/forsale/search?product_category=2.93.3215.44"
+        },
+        {
+          "label": "keyword",
+          "url": "https://www.blocket.se/recommerce/forsale/search?q=grafikkort"
+        },
+        {
+          "label": "parent",
+          "url": "https://www.blocket.se/recommerce/forsale/search?sub_category=1.93.3215"
+        }
+      ],
+      "newest_method": {
+        "observed_control": "Sortering",
+        "ordering": null,
+        "publication_filter": "Publicerad",
+        "sort_parameter": null
+      },
+      "research_status": "partial",
+      "method_hold": null,
+      "coverage_in_scope": true,
+      "operational_ordering_qualified": false,
+      "enabled": false,
+      "profile_ref": {
+        "agent": "A7",
+        "commit": "8708acc95e89ab52de2758906379aa384f53add1",
+        "path": "research/eu-newest/2026-12-15/A7/blocket.json"
+      }
+    },
+    {
+      "source_id": "bolha",
+      "country": "SI",
+      "family": "bolha",
+      "reference_url": "https://www.bolha.com/",
+      "language": "sl",
+      "currency_hint": "EUR",
+      "keyword_groups": {
+        "condition": [
+          "brezhibno",
+          "kot novo",
+          "nedelujoče",
+          "netestirano",
+          "novo",
+          "okvarjeno",
+          "rabljeno",
+          "za dele"
+        ],
+        "hardware": [
+          "RAM",
+          "gaming računalnik",
+          "grafična kartica",
+          "hladilnik",
+          "matična plošča",
+          "namizni računalnik",
+          "napajalnik",
+          "ohišje",
+          "pomnilnik",
+          "procesor"
+        ],
+        "transaction": [
+          "kupim",
+          "menjam",
+          "osebni prevzem",
+          "po dogovoru",
+          "po pošti",
+          "prodam"
+        ]
+      },
+      "search_references": [
+        {
+          "label": "broad mixed computers",
+          "url": "https://www.bolha.com/racunalnistvo"
+        },
+        {
+          "label": "GPU",
+          "url": "https://www.bolha.com/nvidia-graficne-kartice"
+        },
+        {
+          "label": "keyword/category",
+          "url": "https://www.bolha.com/racunalnistvo/graficna-kartica-rtx/?adaptedCategoryId=28968"
+        },
+        {
+          "label": "other desktops",
+          "url": "https://www.bolha.com/ostali-racunalniki?page=3"
+        }
+      ],
+      "newest_method": {
+        "label": "Najnovejši",
+        "parameter": null,
+        "semantics": "default displayed newest; publication vs refresh unverified",
+        "url": "https://www.bolha.com/nvidia-graficne-kartice"
+      },
+      "research_status": "deferred",
+      "method_hold": {
+        "additional": null,
+        "reason": "Existing roster restriction: restricted_method",
+        "url": "https://www.bolha.com/"
+      },
+      "coverage_in_scope": true,
+      "operational_ordering_qualified": false,
+      "enabled": false,
+      "profile_ref": {
+        "agent": "A1",
+        "commit": "94a5c5186d041561432392fe5079c4e793e4ff85",
+        "path": "research/eu-newest/2026-12-15/A1/source-profiles.json"
+      }
+    },
+    {
+      "source_id": "bug-hr",
+      "country": "HR",
+      "family": "bug",
+      "reference_url": "https://forum.bug.hr/",
+      "language": "hr",
+      "currency_hint": "EUR",
+      "keyword_groups": {
+        "condition": [
+          "ispravno",
+          "kao nov",
+          "korišteno",
+          "neispravno",
+          "netestirano",
+          "novo",
+          "oštećeno",
+          "rabljeno",
+          "za dijelove"
+        ],
+        "hardware": [
+          "RAM",
+          "gaming računalo",
+          "grafička kartica",
+          "hladnjak",
+          "kompletni PC",
+          "kućište",
+          "matična ploča",
+          "memorija",
+          "napajanje",
+          "procesor",
+          "stolno računalo"
+        ],
+        "transaction": [
+          "dostava",
+          "kupujem",
+          "osobno preuzimanje",
+          "po dogovoru",
+          "prodajem",
+          "zamjena"
+        ]
+      },
+      "search_references": [
+        {
+          "label": "components",
+          "url": "https://forum.bug.hr/forum/board/prodaja-komponente/141.aspx?sort=act"
+        },
+        {
+          "label": "computers",
+          "url": "https://forum.bug.hr/forum/board/prodaja-racunala/140.aspx?sort=act"
+        }
+      ],
+      "newest_method": {
+        "parameter": "sort",
+        "semantics": "native activity ordering, NOT qualified newest-publication ordering",
+        "value": "act"
+      },
+      "research_status": "partial",
+      "method_hold": null,
+      "coverage_in_scope": true,
+      "operational_ordering_qualified": false,
+      "enabled": false,
+      "profile_ref": {
+        "agent": "A1",
+        "commit": "94a5c5186d041561432392fe5079c4e793e4ff85",
+        "path": "research/eu-newest/2026-12-15/A1/source-profiles.json"
+      }
+    },
+    {
+      "source_id": "car-gr",
+      "country": "GR",
+      "family": "car-gr",
+      "reference_url": "https://www.car.gr/",
+      "language": "el",
+      "currency_hint": [
+        "EUR"
+      ],
+      "keyword_groups": {
+        "unclassified": [
+          "SSD",
+          "αδοκίμαστο",
+          "επεξεργαστής",
+          "ζητείται",
+          "κάρτα γραφικών",
+          "καινούργιο",
+          "κουτί",
+          "μεταχειρισμένο",
+          "μητρική",
+          "μνήμη RAM",
+          "πλήρη συστήματα",
+          "πωλείται",
+          "σταθερός υπολογιστής",
+          "συζητήσιμη",
+          "σφραγισμένο",
+          "τροφοδοτικό",
+          "χαλασμένο",
+          "ψύκτρα"
+        ]
+      },
+      "search_references": [
+        {
+          "label": "hardware cards CPU/GPU/motherboard/upgrades",
+          "url": "https://www.car.gr/xyma/7633/hardware-kartes.html?category=7633&lang=el&pg=1&sort=created"
+        },
+        {
+          "label": "broader hardware upgrades",
+          "url": "https://www.car.gr/xyma/7363/diafora-ypologistwn-aksesoyar.html/?category=7363"
+        },
+        {
+          "label": "keyword PC category returns desktops and PSU; dedicated desktop category ID unknown",
+          "url": "https://www.car.gr/xyma/?category=50&pg=1&q=%CE%93%CE%A1%CE%91%CE%A6%CE%99%CE%9A%CE%A9%CE%9D"
+        }
+      ],
+      "newest_method": {
+        "label": "Καταχώριση",
+        "parameter": "sort=created",
+        "verified": "opened page 1 and linked page 2; creation and last change separately labelled; actual chronology not independently measured"
+      },
+      "research_status": "verified_search_sort",
+      "method_hold": {
+        "reason": "Published terms section 8 prohibit systematic/automated collection absent prior specific written permission.",
+        "url": "https://www.car.gr/information/terms?lang=en"
+      },
+      "coverage_in_scope": true,
+      "operational_ordering_qualified": false,
+      "enabled": false,
+      "profile_ref": {
+        "agent": "A9",
+        "commit": "f380644e699605e48c26d1774f21795c8bf6395f",
+        "path": "research/eu-newest/2026-12-15/A9/car-gr.json"
+      }
+    },
+    {
+      "source_id": "computerbase",
+      "country": "DE",
+      "family": "computerbase",
+      "reference_url": "https://www.computerbase.de/forum/",
+      "language": "de",
+      "currency_hint": "EUR",
+      "keyword_groups": {
+        "components": [
+          "Arbeitsspeicher",
+          "Aufrüstkit",
+          "CPU",
+          "Festplatte",
+          "Gehäuse",
+          "Grafikkarte",
+          "Kühler",
+          "Mainboard",
+          "Netzteil",
+          "Prozessor",
+          "RAM",
+          "SSD"
+        ],
+        "condition": [
+          "Bastler",
+          "Festpreis",
+          "OVP",
+          "VB",
+          "defekt",
+          "funktionsfähig",
+          "gebraucht",
+          "generalüberholt",
+          "neuwertig",
+          "ungetestet"
+        ],
+        "desktop": [
+          "Gaming-PC",
+          "Komplett-PC",
+          "Konvolut",
+          "Mini-PC",
+          "PC",
+          "Rechner",
+          "Workstation"
+        ],
+        "exclude_or_review": [
+          "Gesuch",
+          "Suche",
+          "Tausch",
+          "nur Gehäuse",
+          "ohne Grafikkarte",
+          "ohne SSD"
+        ]
+      },
+      "search_references": [
+        {
+          "label": "offers",
+          "url": "https://www.computerbase.de/forum/forums/biete-tausche-pc-hardware.172/"
+        }
+      ],
+      "newest_method": null,
+      "research_status": "blocked",
+      "method_hold": null,
+      "coverage_in_scope": true,
+      "operational_ordering_qualified": false,
+      "enabled": false,
+      "profile_ref": {
+        "agent": "A2",
+        "commit": "41817c02c58543d8e54615b914c7faff23402884",
+        "path": "research/eu-newest/2026-12-15/A2/computerbase.json"
+      }
+    },
+    {
+      "source_id": "custojusto",
+      "country": "PT",
+      "family": "custojusto",
+      "reference_url": "https://www.custojusto.pt/",
+      "language": "pt",
+      "currency_hint": "EUR",
+      "keyword_groups": {
+        "condition": [
+          "avariado",
+          "bom estado",
+          "como novo",
+          "não funciona",
+          "não testado",
+          "para peças",
+          "usado"
+        ],
+        "hardware": [
+          "componentes",
+          "computador de secretária",
+          "computador desktop",
+          "dissipador",
+          "fonte de alimentação",
+          "memória RAM",
+          "motherboard",
+          "placa gráfica",
+          "processador",
+          "torre"
+        ]
+      },
+      "search_references": [
+        {
+          "label": "Informática e Electrónica; broad, includes non-PC electronics",
+          "url": "https://www.custojusto.pt/portugal/informatica"
+        },
+        {
+          "label": "keyword pieces/computers; indexed route; q path segment",
+          "url": "https://www.custojusto.pt/portugal/informatica/q/pe%C3%A7as%20computadores"
+        }
+      ],
+      "newest_method": {
+        "control": "Ordenar por data",
+        "ordering": "Head displayed non-Montra rows 21:00,21:00,20:59,20:59 in descending order in one render; original publication vs refresh not established.",
+        "parameter": null
+      },
+      "research_status": "partial",
+      "method_hold": null,
+      "coverage_in_scope": true,
+      "operational_ordering_qualified": false,
+      "enabled": false,
+      "profile_ref": {
+        "agent": "A5",
+        "commit": "6f0b2962b62ffcaa6a28591a0f465bce4a3c0a72",
+        "path": "research/eu-newest/2026-12-15/A5/custojusto.json"
+      }
+    },
+    {
+      "source_id": "dba",
+      "country": "DK",
+      "family": "dba",
+      "reference_url": "https://www.dba.dk/",
+      "language": "da",
+      "currency_hint": "DKK",
+      "keyword_groups": {
+        "condition": [
+          "brugt",
+          "defekt",
+          "ny",
+          "reservedele",
+          "som ny",
+          "sælges",
+          "søges",
+          "utestet"
+        ],
+        "hardware": [
+          "RAM",
+          "bundkort",
+          "computerdele",
+          "gamer pc",
+          "grafikkort",
+          "hardware",
+          "kabinet",
+          "køler",
+          "processor",
+          "stationær computer",
+          "strømforsyning"
+        ]
+      },
+      "search_references": [
+        {
+          "label": "components",
+          "url": "https://www.dba.dk/recommerce/forsale/search?product_category=2.93.3215.8368"
+        },
+        {
+          "label": "desktop",
+          "url": "https://www.dba.dk/recommerce/forsale/search?product_category=2.93.3215.44"
+        },
+        {
+          "label": "keyword",
+          "url": "https://www.dba.dk/recommerce/forsale/search?q=grafikkort"
+        },
+        {
+          "label": "parent",
+          "url": "https://www.dba.dk/recommerce/forsale/search?sub_category=1.93.3215"
+        }
+      ],
+      "newest_method": {
+        "observed_control": "Sorterer",
+        "ordering": null,
+        "publication_filter": "Oprettet",
+        "sort_parameter": null
+      },
+      "research_status": "partial",
+      "method_hold": null,
+      "coverage_in_scope": true,
+      "operational_ordering_qualified": false,
+      "enabled": false,
+      "profile_ref": {
+        "agent": "A7",
+        "commit": "8708acc95e89ab52de2758906379aa384f53add1",
+        "path": "research/eu-newest/2026-12-15/A7/dba.json"
+      }
+    },
+    {
+      "source_id": "donedeal",
+      "country": "IE",
+      "family": "donedeal",
+      "reference_url": "https://www.donedeal.ie/",
+      "language": "en",
+      "currency_hint": "EUR",
+      "keyword_groups": {
+        "condition": [
+          "faulty",
+          "for parts",
+          "new",
+          "untested",
+          "used"
+        ],
+        "hardware": [
+          "desktop PC",
+          "gaming PC",
+          "graphics card",
+          "memory",
+          "motherboard",
+          "power supply",
+          "processor"
+        ]
+      },
+      "search_references": [
+        {
+          "label": "mixed PCs and parts",
+          "url": "https://www.donedeal.ie/pc"
+        },
+        {
+          "label": "parts keyword route",
+          "url": "https://www.donedeal.ie/pc/pc-parts"
+        }
+      ],
+      "newest_method": {
+        "parameter": "sort=publishdate desc",
+        "semantics": "URL observed but retrieved UI says Best match; chronological behavior unqualified.",
+        "url": "https://www.donedeal.ie/pc?sort=publishdate+desc&source="
+      },
+      "research_status": "partial",
+      "method_hold": null,
+      "coverage_in_scope": true,
+      "operational_ordering_qualified": false,
+      "enabled": false,
+      "profile_ref": {
+        "agent": "A10",
+        "commit": "5dc3ef56d208ae7fcb36ebd04b137bfc9a6559a0",
+        "path": "research/eu-newest/2026-12-15/A10/donedeal.json"
+      }
+    },
+    {
+      "source_id": "ebay",
+      "country": "EU",
+      "family": "ebay",
+      "reference_url": "https://www.ebay.de/",
+      "language": "de (storefront-dependent)",
+      "currency_hint": [
+        "EUR",
+        "other explicit currency"
+      ],
+      "keyword_groups": {
+        "unclassified": [
+          "Arbeitsspeicher",
+          "Desktop",
+          "Ersatzteil",
+          "Gaming-PC",
+          "Gehäuse",
+          "Grafikkarte",
+          "Kühler",
+          "Mainboard",
+          "Netzteil",
+          "Preisvorschlag",
+          "Prozessor",
+          "SSD",
+          "defekt",
+          "gebraucht",
+          "generalüberholt",
+          "neu",
+          "ungetestet"
+        ]
+      },
+      "search_references": [
+        {
+          "label": "components 175673",
+          "url": "https://www.ebay.de/b/Computer-Komponenten/175673/bn_1618755?_sop=10&rt=nc"
+        },
+        {
+          "label": "desktop category 179, AMD subset",
+          "url": "https://www.ebay.de/b/AMD-PC-Desktops-All-in-Ones/179/bn_86354020"
+        },
+        {
+          "label": "documented API; category_ids 175673 or 179, q supplemental",
+          "url": "https://api.ebay.com/buy/browse/v1/item_summary/search"
+        }
+      ],
+      "newest_method": {
+        "api": {
+          "evidence": "official docs, no authenticated call",
+          "parameter": "sort=newlyListed"
+        },
+        "web": {
+          "additional": "rt=nc",
+          "evidence": "opened after following native sort; Neues Angebot visible",
+          "label": "Neu eingestellt",
+          "parameter": "_sop=10"
+        }
+      },
+      "research_status": "verified_search_sort",
+      "method_hold": null,
+      "coverage_in_scope": true,
+      "operational_ordering_qualified": false,
+      "enabled": false,
+      "profile_ref": {
+        "agent": "A9",
+        "commit": "f380644e699605e48c26d1774f21795c8bf6395f",
+        "path": "research/eu-newest/2026-12-15/A9/ebay.json"
+      }
+    },
+    {
+      "source_id": "facebook-marketplace",
+      "country": "EU",
+      "family": "facebook",
+      "reference_url": "https://www.facebook.com/",
+      "language": null,
+      "currency_hint": null,
+      "keyword_groups": {},
+      "search_references": [],
+      "newest_method": null,
+      "research_status": "blocked",
+      "method_hold": {
+        "additional": null,
+        "reason": "Existing roster restriction: access_denied",
+        "url": "https://www.facebook.com/"
+      },
+      "coverage_in_scope": true,
+      "operational_ordering_qualified": false,
+      "enabled": false,
+      "profile_ref": {
+        "agent": "A9",
+        "commit": "f380644e699605e48c26d1774f21795c8bf6395f",
+        "path": "research/eu-newest/2026-12-15/A9/facebook-marketplace.json"
+      }
+    },
+    {
+      "source_id": "guloggratis",
+      "country": "DK",
+      "family": "guloggratis",
+      "reference_url": "https://www.guloggratis.dk/",
+      "language": "da",
+      "currency_hint": "DKK",
+      "keyword_groups": {
+        "condition": [
+          "brugt",
+          "defekt",
+          "ny",
+          "reservedele",
+          "som ny",
+          "sælges",
+          "søges",
+          "utestet"
+        ],
+        "hardware": [
+          "RAM",
+          "bundkort",
+          "computerdele",
+          "gamer pc",
+          "grafikkort",
+          "hardware",
+          "kabinet",
+          "køler",
+          "processor",
+          "stationær computer",
+          "strømforsyning"
+        ]
+      },
+      "search_references": [
+        {
+          "label": "components",
+          "url": "https://www.guloggratis.dk/kategori/elektronik/computer/hardware"
+        },
+        {
+          "label": "desktop",
+          "url": "https://www.guloggratis.dk/kategori/elektronik/computer/stationaer-computer"
+        },
+        {
+          "label": "keyword",
+          "url": "https://www.guloggratis.dk/kategori/q-grafikkort?display=list&order=desc&sort=updated"
+        }
+      ],
+      "newest_method": {
+        "observed_control": "Sidst oprettet",
+        "observed_query": {
+          "display": "list",
+          "order": "desc",
+          "sort": "updated"
+        },
+        "ordering": "updated token indicates likely activity, not proven creation; cannot assert it corresponds to Sidst oprettet. Creation-sort query unknown."
+      },
+      "research_status": "partial",
+      "method_hold": null,
+      "coverage_in_scope": true,
+      "operational_ordering_qualified": false,
+      "enabled": false,
+      "profile_ref": {
+        "agent": "A7",
+        "commit": "8708acc95e89ab52de2758906379aa384f53add1",
+        "path": "research/eu-newest/2026-12-15/A7/guloggratis.json"
+      }
+    },
+    {
+      "source_id": "hardverapro",
+      "country": "HU",
+      "family": "hardverapro",
+      "reference_url": "https://hardverapro.hu/",
+      "language": "hu",
+      "currency_hint": "HUF",
+      "keyword_groups": {
+        "condition": [
+          "alkatrésznek",
+          "bontatlan",
+          "használt",
+          "hibás",
+          "teszteletlen",
+          "új"
+        ],
+        "hardware": [
+          "alaplap",
+          "asztali gép",
+          "hűtő",
+          "komplett PC",
+          "memória",
+          "processzor",
+          "tápegység",
+          "videokártya"
+        ],
+        "transaction": [
+          "alkuképes",
+          "eladó",
+          "keresem"
+        ]
+      },
+      "search_references": [],
+      "newest_method": null,
+      "research_status": "deferred",
+      "method_hold": {
+        "additional": null,
+        "reason": "Existing roster restriction: restricted_method",
+        "url": "https://hardverapro.hu/"
+      },
+      "coverage_in_scope": true,
+      "operational_ordering_qualified": false,
+      "enabled": false,
+      "profile_ref": {
+        "agent": "A3",
+        "commit": "7b50b6a9df16234b1426f4298cbaadb49de7f686",
+        "path": "research/eu-newest/2026-12-15/A3/hardverapro.json"
+      }
+    },
+    {
+      "source_id": "hardware-fr",
+      "country": "FR",
+      "family": "hardware-fr",
+      "reference_url": "https://forum.hardware.fr/hfr/AchatsVentes/Hardware/liste_sujet-1.htm",
+      "language": "fr",
+      "currency_hint": "EUR",
+      "keyword_groups": {
+        "unclassified": [
+          "PC gamer",
+          "SSD",
+          "[ACH]",
+          "[DON]",
+          "[ECH]",
+          "[VDS]",
+          "alimentation",
+          "boîtier",
+          "carte graphique",
+          "carte mère",
+          "comme neuf",
+          "hors service",
+          "kit",
+          "lot",
+          "main propre",
+          "mémoire RAM",
+          "neuf",
+          "non testé",
+          "occasion",
+          "ordinateur fixe",
+          "pour pièces",
+          "processeur",
+          "reconditionné",
+          "réservé",
+          "très bon état",
+          "unité centrale",
+          "up",
+          "vendu",
+          "ventirad"
+        ]
+      },
+      "search_references": [
+        {
+          "label": "category/search",
+          "url": "https://forum.hardware.fr/hfr/AchatsVentes/Hardware/liste_sujet-1.htm"
+        }
+      ],
+      "newest_method": {
+        "semantics": "Unverified board ordering; forum activity/replies and edits can add or remove items within existing thread; not publication-only.",
+        "verification": "indexed list includes sticky announcements; detail shows updates and bumps",
+        "working_url": null
+      },
+      "research_status": "partial",
+      "method_hold": null,
+      "coverage_in_scope": true,
+      "operational_ordering_qualified": false,
+      "enabled": false,
+      "profile_ref": {
+        "agent": "A6",
+        "commit": "b11390828d975caebda1c2cc5bd2ca293d9a807d",
+        "path": "research/eu-newest/2026-12-15/A6/hardware-fr.json"
+      }
+    },
+    {
+      "source_id": "hardware-upgrade",
+      "country": "IT",
+      "family": "hardware-upgrade",
+      "reference_url": "https://www.hwupgrade.it/forum/forumdisplay.php?f=43",
+      "language": "it",
+      "currency_hint": "EUR",
+      "keyword_groups": {
+        "condition": [
+          "guasto",
+          "non testato",
+          "nuovo",
+          "per ricambi",
+          "usato"
+        ],
+        "hardware": [
+          "PC completo",
+          "RAM",
+          "alimentatore",
+          "processore",
+          "scheda madre",
+          "scheda video"
+        ]
+      },
+      "search_references": [
+        {
+          "label": "component sales forum",
+          "url": "https://www.hwupgrade.it/forum/forumdisplay.php?f=45"
+        }
+      ],
+      "newest_method": {
+        "label": "Ultimo messaggio",
+        "semantics": "Activity order; sticky rows first; sort controls Ordinati per/Ordinamento present, creation option unverified"
+      },
+      "research_status": "partial",
+      "method_hold": null,
+      "coverage_in_scope": true,
+      "operational_ordering_qualified": false,
+      "enabled": false,
+      "profile_ref": {
+        "agent": "A10",
+        "commit": "5dc3ef56d208ae7fcb36ebd04b137bfc9a6559a0",
+        "path": "research/eu-newest/2026-12-15/A10/hardware-upgrade.json"
+      }
+    },
+    {
+      "source_id": "hardwarehalle",
+      "country": "AT",
+      "family": "hardwarehalle",
+      "reference_url": "https://hardwarehalle.com/en/inserate",
+      "language": "de/en",
+      "currency_hint": "EUR",
+      "keyword_groups": {
+        "condition": [
+          "defekt",
+          "gebraucht",
+          "neu",
+          "ungetestet"
+        ],
+        "hardware": [
+          "Arbeitsspeicher",
+          "Grafikkarte",
+          "Komplett-PC",
+          "Mainboard",
+          "Netzteil",
+          "Prozessor"
+        ]
+      },
+      "search_references": [
+        {
+          "label": "all",
+          "url": "https://hardwarehalle.com/en/inserate"
+        },
+        {
+          "label": "components",
+          "url": "https://hardwarehalle.com/en/inserate?kategorie=komponenten"
+        }
+      ],
+      "newest_method": null,
+      "research_status": "partial",
+      "method_hold": null,
+      "coverage_in_scope": true,
+      "operational_ordering_qualified": false,
+      "enabled": false,
+      "profile_ref": {
+        "agent": "A10",
+        "commit": "5dc3ef56d208ae7fcb36ebd04b137bfc9a6559a0",
+        "path": "research/eu-newest/2026-12-15/A10/hardwarehalle.json"
+      }
+    },
+    {
+      "source_id": "hardwareluxx",
+      "country": "DE",
+      "family": "hardwareluxx",
+      "reference_url": "https://www.hardwareluxx.de/community/",
+      "language": "de",
+      "currency_hint": "EUR",
+      "keyword_groups": {
+        "components": [
+          "Arbeitsspeicher",
+          "Aufrüstkit",
+          "CPU",
+          "Festplatte",
+          "Gehäuse",
+          "Grafikkarte",
+          "Kühler",
+          "Mainboard",
+          "Netzteil",
+          "Prozessor",
+          "RAM",
+          "SSD"
+        ],
+        "condition": [
+          "Bastler",
+          "Festpreis",
+          "OVP",
+          "VB",
+          "defekt",
+          "funktionsfähig",
+          "gebraucht",
+          "generalüberholt",
+          "neuwertig",
+          "ungetestet"
+        ],
+        "desktop": [
+          "Gaming-PC",
+          "Komplett-PC",
+          "Konvolut",
+          "Mini-PC",
+          "PC",
+          "Rechner",
+          "Workstation"
+        ],
+        "exclude_or_review": [
+          "Gesuch",
+          "Suche",
+          "Tausch",
+          "nur Gehäuse",
+          "ohne Grafikkarte",
+          "ohne SSD"
+        ]
+      },
+      "search_references": [
+        {
+          "label": "forum",
+          "url": "https://www.hardwareluxx.de/community/"
+        }
+      ],
+      "newest_method": null,
+      "research_status": "blocked",
+      "method_hold": null,
+      "coverage_in_scope": true,
+      "operational_ordering_qualified": false,
+      "enabled": false,
+      "profile_ref": {
+        "agent": "A2",
+        "commit": "41817c02c58543d8e54615b914c7faff23402884",
+        "path": "research/eu-newest/2026-12-15/A2/hardwareluxx.json"
+      }
+    },
+    {
+      "source_id": "hinnavaatlus",
+      "country": "EE",
+      "family": "hinnavaatlus",
+      "reference_url": "https://foorum.hinnavaatlus.ee/",
+      "language": [
+        "et"
+      ],
+      "currency_hint": "EUR",
+      "keyword_groups": {
+        "condition": [
+          "kasutatud",
+          "töökorras",
+          "uus",
+          "varuosadeks",
+          "vigane"
+        ],
+        "hardware": [
+          "arvuti",
+          "emaplaat",
+          "jahuti",
+          "komponendid",
+          "lauaarvuti",
+          "mälu",
+          "mänguriarvuti",
+          "protsessor",
+          "toiteplokk",
+          "varuosad",
+          "videokaart"
+        ],
+        "offer": [
+          "M/V:",
+          "M:",
+          "müüa",
+          "soovin osta"
+        ]
+      },
+      "search_references": [
+        {
+          "label": "Arvutitehnika ja tarkvara müük/vahetus",
+          "url": "https://foorum.hinnavaatlus.ee/viewforum.php?f=3"
+        }
+      ],
+      "newest_method": {
+        "behavior": "Observed default latest activity, not publication; original topic time and latest reply time both visible; no true creation sort verified.",
+        "url": "https://foorum.hinnavaatlus.ee/viewforum.php?f=3"
+      },
+      "research_status": "partial",
+      "method_hold": null,
+      "coverage_in_scope": true,
+      "operational_ordering_qualified": false,
+      "enabled": false,
+      "profile_ref": {
+        "agent": "A8",
+        "commit": "2122a529e44aa6ce7b8b7d3fc495798634395a3e",
+        "path": "research/eu-newest/2026-12-15/A8/hinnavaatlus.json"
+      }
+    },
+    {
+      "source_id": "hood",
+      "country": "DE",
+      "family": "hood",
+      "reference_url": "https://www.hood.de/",
+      "language": "de",
+      "currency_hint": "EUR",
+      "keyword_groups": {
+        "components": [
+          "Arbeitsspeicher",
+          "Aufrüstkit",
+          "CPU",
+          "Festplatte",
+          "Gehäuse",
+          "Grafikkarte",
+          "Kühler",
+          "Mainboard",
+          "Netzteil",
+          "Prozessor",
+          "RAM",
+          "SSD"
+        ],
+        "condition": [
+          "Bastler",
+          "Festpreis",
+          "OVP",
+          "VB",
+          "defekt",
+          "funktionsfähig",
+          "gebraucht",
+          "generalüberholt",
+          "neuwertig",
+          "ungetestet"
+        ],
+        "desktop": [
+          "Gaming-PC",
+          "Komplett-PC",
+          "Konvolut",
+          "Mini-PC",
+          "PC",
+          "Rechner",
+          "Workstation"
+        ],
+        "exclude_or_review": [
+          "Gesuch",
+          "Suche",
+          "Tausch",
+          "nur Gehäuse",
+          "ohne Grafikkarte",
+          "ohne SSD"
+        ]
+      },
+      "search_references": [
+        {
+          "label": "components",
+          "url": "https://www.hood.de/computer/hardware"
+        },
+        {
+          "label": "pcs",
+          "url": "https://www.hood.de/computer/pc-systeme"
+        }
+      ],
+      "newest_method": {
+        "caution": "sb=sortIndex&so=desc observed on desktop filter, not proven chronological.",
+        "ordering": "Named new-auctions page contains retail fixed-price offers as well; category-specific newest parameter and date semantics unverified.",
+        "verified_global_page": "https://www.hood.de/neue-auktionen.htm"
+      },
+      "research_status": "partial",
+      "method_hold": null,
+      "coverage_in_scope": true,
+      "operational_ordering_qualified": false,
+      "enabled": false,
+      "profile_ref": {
+        "agent": "A2",
+        "commit": "41817c02c58543d8e54615b914c7faff23402884",
+        "path": "research/eu-newest/2026-12-15/A2/hood.json"
+      }
+    },
+    {
+      "source_id": "htcmania",
+      "country": "ES",
+      "family": "htcmania",
+      "reference_url": "https://www.htcmania.com/",
+      "language": "es",
+      "currency_hint": "EUR",
+      "keyword_groups": {
+        "condition": [
+          "averiado",
+          "buen estado",
+          "como nuevo",
+          "no funciona",
+          "para piezas",
+          "segunda mano",
+          "sin probar"
+        ],
+        "hardware": [
+          "PC gaming",
+          "componentes",
+          "disipador",
+          "fuente de alimentación",
+          "memoria RAM",
+          "ordenador de sobremesa",
+          "placa base",
+          "procesador",
+          "tarjeta gráfica",
+          "torre"
+        ]
+      },
+      "search_references": [
+        {
+          "label": "Otras ventas no relacionadas; f=457 observed in indexed URL; session-stripped URL proposed, not tested",
+          "url": "https://www.htcmania.com/forumdisplay.php?f=457"
+        }
+      ],
+      "newest_method": null,
+      "research_status": "blocked",
+      "method_hold": null,
+      "coverage_in_scope": true,
+      "operational_ordering_qualified": false,
+      "enabled": false,
+      "profile_ref": {
+        "agent": "A5",
+        "commit": "6f0b2962b62ffcaa6a28591a0f465bce4a3c0a72",
+        "path": "research/eu-newest/2026-12-15/A5/htcmania.json"
+      }
+    },
+    {
+      "source_id": "huuto",
+      "country": "FI",
+      "family": "huuto",
+      "reference_url": "https://www.huuto.net/",
+      "language": "fi",
+      "currency_hint": "EUR",
+      "keyword_groups": {
+        "condition": [
+          "käytetty",
+          "käyttämätön",
+          "myydään",
+          "myyty",
+          "ostetaan",
+          "rikki",
+          "testaamaton",
+          "toimiva",
+          "uusi",
+          "viallinen"
+        ],
+        "hardware": [
+          "emolevy",
+          "jäähdytys",
+          "konepaketti",
+          "kotelo",
+          "muisti",
+          "näytönohjain",
+          "pelikone",
+          "prosessori",
+          "pöytäkone",
+          "tietokonekomponentit",
+          "virtalähde"
+        ]
+      },
+      "search_references": [
+        {
+          "label": "components",
+          "url": "https://www.huuto.net/osasto/elektroniikka-ja-tietotekniikka/komponentit/1551"
+        },
+        {
+          "label": "desktop",
+          "url": "https://www.huuto.net/osasto/elektroniikka-ja-tietotekniikka/tietokoneet/poytatietokoneet/85"
+        }
+      ],
+      "newest_method": {
+        "category_combination_verified": false,
+        "observed_control": "Uusimmat",
+        "ordering": "Global newest browse route reached via native link; category default Osuvuus relevance. Category-scoped attempted URL inaccessible via web tool; not verified.",
+        "parameters": {
+          "sort": "newest"
+        },
+        "verified_global_url": "https://www.huuto.net/haku?sort=newest"
+      },
+      "research_status": "partial",
+      "method_hold": null,
+      "coverage_in_scope": true,
+      "operational_ordering_qualified": false,
+      "enabled": false,
+      "profile_ref": {
+        "agent": "A7",
+        "commit": "8708acc95e89ab52de2758906379aa384f53add1",
+        "path": "research/eu-newest/2026-12-15/A7/huuto.json"
+      }
+    },
+    {
+      "source_id": "hyperinzerce",
+      "country": "CZ",
+      "family": "hyperinzerce",
+      "reference_url": "https://www.hyperinzerce.cz/",
+      "language": "cs",
+      "currency_hint": "CZK",
+      "keyword_groups": {
+        "condition": [
+          "funkční",
+          "na díly",
+          "nefunkční",
+          "nerozbalené",
+          "netestované",
+          "nové",
+          "použité",
+          "poškozené",
+          "repasované",
+          "rozbalené"
+        ],
+        "hardware": [
+          "PC sestava",
+          "SSD",
+          "chladič",
+          "grafická karta",
+          "herní PC",
+          "komponenty",
+          "paměť",
+          "procesor",
+          "stolní počítač",
+          "zdroj",
+          "základní deska"
+        ],
+        "transaction": [
+          "dohodou",
+          "koupím",
+          "nabídka",
+          "poptávka",
+          "prodám",
+          "v textu"
+        ]
+      },
+      "search_references": [
+        {
+          "label": "components",
+          "url": "https://pocitace.hyperinzerce.cz/inzerce-pc-komponenty"
+        },
+        {
+          "label": "desktop",
+          "url": "https://pocitace.hyperinzerce.cz/pc-sestavy"
+        },
+        {
+          "label": "keyword",
+          "url": "https://pocitace.hyperinzerce.cz/Ads?query=grafick%C3%A1+karta"
+        }
+      ],
+      "newest_method": {
+        "note": "Sort and age value not captured. Topování service visible.",
+        "parameter": null,
+        "visible_age_filter": "Stáří inzerátu"
+      },
+      "research_status": "partial",
+      "method_hold": null,
+      "coverage_in_scope": true,
+      "operational_ordering_qualified": false,
+      "enabled": false,
+      "profile_ref": {
+        "agent": "A3",
+        "commit": "7b50b6a9df16234b1426f4298cbaadb49de7f686",
+        "path": "research/eu-newest/2026-12-15/A3/hyperinzerce.json"
+      }
+    },
+    {
+      "source_id": "index-oglasi",
+      "country": "HR",
+      "family": "index",
+      "reference_url": "https://www.index.hr/",
+      "language": "hr",
+      "currency_hint": "EUR",
+      "keyword_groups": {
+        "condition": [
+          "ispravno",
+          "kao nov",
+          "korišteno",
+          "neispravno",
+          "netestirano",
+          "novo",
+          "oštećeno",
+          "rabljeno",
+          "za dijelove"
+        ],
+        "hardware": [
+          "RAM",
+          "gaming računalo",
+          "grafička kartica",
+          "hladnjak",
+          "kompletni PC",
+          "kućište",
+          "matična ploča",
+          "memorija",
+          "napajanje",
+          "procesor",
+          "stolno računalo"
+        ],
+        "transaction": [
+          "dostava",
+          "kupujem",
+          "osobno preuzimanje",
+          "po dogovoru",
+          "prodajem",
+          "zamjena"
+        ]
+      },
+      "search_references": [
+        {
+          "label": "PCs and components",
+          "url": "https://www.index.hr/oglasi/informatika/pc-racunala"
+        }
+      ],
+      "newest_method": {
+        "label": "Najnoviji oglasi",
+        "parameter": null,
+        "semantics": "category section, not verified sortable listing feed",
+        "url": null
+      },
+      "research_status": "deferred",
+      "method_hold": {
+        "additional": null,
+        "reason": "Existing roster restriction: restricted_method",
+        "url": "https://www.index.hr/"
+      },
+      "coverage_in_scope": true,
+      "operational_ordering_qualified": false,
+      "enabled": false,
+      "profile_ref": {
+        "agent": "A1",
+        "commit": "94a5c5186d041561432392fe5079c4e793e4ff85",
+        "path": "research/eu-newest/2026-12-15/A1/source-profiles.json"
+      }
+    },
+    {
+      "source_id": "insomnia",
+      "country": "GR",
+      "family": "insomnia",
+      "reference_url": "https://www.insomnia.gr/",
+      "language": "el",
+      "currency_hint": [
+        "EUR"
+      ],
+      "keyword_groups": {
+        "unclassified": [
+          "SSD",
+          "αδοκίμαστο",
+          "επεξεργαστής",
+          "ζητείται",
+          "κάρτα γραφικών",
+          "καινούργιο",
+          "κουτί",
+          "μεταχειρισμένο",
+          "μητρική",
+          "μνήμη RAM",
+          "πλήρη συστήματα",
+          "πωλείται",
+          "σταθερός υπολογιστής",
+          "συζητήσιμη",
+          "σφραγισμένο",
+          "τροφοδοτικό",
+          "χαλασμένο",
+          "ψύκτρα"
+        ]
+      },
+      "search_references": [
+        {
+          "label": "broad hardware includes systems, CPU, GPU, boards, RAM, HDD/SSD, cases, PSU, cooling",
+          "url": "https://www.insomnia.gr/classifieds/category/1-hardware/"
+        },
+        {
+          "label": "complete systems",
+          "url": "https://www.insomnia.gr/classifieds/category/8-pliri-systimata/?sellersOnly=0"
+        },
+        {
+          "label": "GPU",
+          "url": "https://www.insomnia.gr/classifieds/category/11-kartes-grafikon/"
+        }
+      ],
+      "newest_method": {
+        "evidence": "default visible; explicit link extracted but open failed",
+        "label": "Νεότερες πρώτα",
+        "parameters": {
+          "sortby": "date",
+          "sortdirection": "desc"
+        },
+        "semantics": "creation-date filter separate; ordering vs bumps not proved"
+      },
+      "research_status": "partial",
+      "method_hold": null,
+      "coverage_in_scope": true,
+      "operational_ordering_qualified": false,
+      "enabled": false,
+      "profile_ref": {
+        "agent": "A9",
+        "commit": "f380644e699605e48c26d1774f21795c8bf6395f",
+        "path": "research/eu-newest/2026-12-15/A9/insomnia.json"
+      }
+    },
+    {
+      "source_id": "jofogas",
+      "country": "HU",
+      "family": "jofogas",
+      "reference_url": "https://www.jofogas.hu/",
+      "language": "hu",
+      "currency_hint": "HUF",
+      "keyword_groups": {
+        "condition": [
+          "alkatrésznek",
+          "használt",
+          "hibás",
+          "új"
+        ],
+        "hardware": [
+          "alaplap",
+          "asztali számítógép",
+          "memória",
+          "processzor",
+          "tápegység",
+          "videokártya"
+        ]
+      },
+      "search_references": [
+        {
+          "label": "desktop and accessories",
+          "url": "https://www.jofogas.hu/magyarorszag/asztali-pc-es-kiegeszitok"
+        },
+        {
+          "label": "components",
+          "url": "https://www.jofogas.hu/magyarorszag/alkatresz-kiegeszito?q=pc"
+        },
+        {
+          "label": "keyword",
+          "url": "https://www.jofogas.hu/magyarorszag?q=sz%C3%A1m%C3%ADt%C3%B3g%C3%A9p+alkatr%C3%A9sz"
+        }
+      ],
+      "newest_method": {
+        "semantics": "Ordinary rows displayed descending time after recommended results; exact sort setting unknown."
+      },
+      "research_status": "partial",
+      "method_hold": null,
+      "coverage_in_scope": true,
+      "operational_ordering_qualified": false,
+      "enabled": false,
+      "profile_ref": {
+        "agent": "A10",
+        "commit": "5dc3ef56d208ae7fcb36ebd04b137bfc9a6559a0",
+        "path": "research/eu-newest/2026-12-15/A10/jofogas.json"
+      }
+    },
+    {
+      "source_id": "kleinanzeigen",
+      "country": "DE",
+      "family": "kleinanzeigen",
+      "reference_url": "https://www.kleinanzeigen.de/",
+      "language": "de",
+      "currency_hint": "EUR",
+      "keyword_groups": {
+        "components": [
+          "Arbeitsspeicher",
+          "Aufrüstkit",
+          "CPU",
+          "Festplatte",
+          "Gehäuse",
+          "Grafikkarte",
+          "Kühler",
+          "Mainboard",
+          "Netzteil",
+          "Prozessor",
+          "RAM",
+          "SSD"
+        ],
+        "condition": [
+          "Bastler",
+          "Festpreis",
+          "OVP",
+          "VB",
+          "defekt",
+          "funktionsfähig",
+          "gebraucht",
+          "generalüberholt",
+          "neuwertig",
+          "ungetestet"
+        ],
+        "desktop": [
+          "Gaming-PC",
+          "Komplett-PC",
+          "Konvolut",
+          "Mini-PC",
+          "PC",
+          "Rechner",
+          "Workstation"
+        ],
+        "exclude_or_review": [
+          "Gesuch",
+          "Suche",
+          "Tausch",
+          "nur Gehäuse",
+          "ohne Grafikkarte",
+          "ohne SSD"
+        ]
+      },
+      "search_references": [
+        {
+          "label": "components",
+          "url": "https://www.kleinanzeigen.de/s-pc-zubehoer-software/c225"
+        },
+        {
+          "label": "pcs",
+          "url": "https://www.kleinanzeigen.de/s-pcs/c228"
+        },
+        {
+          "label": "query_example",
+          "url": "https://www.kleinanzeigen.de/s-pc-zubehoer-software/pc/k0c225"
+        }
+      ],
+      "newest_method": {
+        "observed": "Default category shows undated entries before dated entries; alternate recommended URL observed, not a newest parameter.",
+        "verified_parameter": null
+      },
+      "research_status": "partial",
+      "method_hold": {
+        "additional": null,
+        "reason": "Existing roster restriction: restricted_method",
+        "url": "https://www.kleinanzeigen.de/"
+      },
+      "coverage_in_scope": true,
+      "operational_ordering_qualified": false,
+      "enabled": false,
+      "profile_ref": {
+        "agent": "A2",
+        "commit": "41817c02c58543d8e54615b914c7faff23402884",
+        "path": "research/eu-newest/2026-12-15/A2/kleinanzeigen.json"
+      }
+    },
+    {
+      "source_id": "lajumate",
+      "country": "RO",
+      "family": "lajumate",
+      "reference_url": "https://lajumate.ro/",
+      "language": "ro",
+      "currency_hint": [
+        "RON",
+        "EUR"
+      ],
+      "keyword_groups": {
+        "unclassified": [
+          "SH",
+          "SSD",
+          "calculator",
+          "carcasă",
+          "cooler",
+          "defect",
+          "folosit",
+          "memorie RAM",
+          "negociabil",
+          "netestat",
+          "nou",
+          "placă de bază",
+          "placă video",
+          "procesor",
+          "resigilat",
+          "second hand",
+          "sigilat",
+          "sistem PC",
+          "sursă",
+          "unitate PC"
+        ]
+      },
+      "search_references": [
+        {
+          "label": "broad components/laptops/PC",
+          "url": "https://lajumate.ro/anunturi/electronice-si-electrocasnice/componente-laptop-pc"
+        },
+        {
+          "label": "complete PCs",
+          "url": "https://lajumate.ro/anunturi/electronice-si-electrocasnice/laptop-calculator-gaming/sisteme-pc-gaming"
+        },
+        {
+          "label": "supplementary keyword",
+          "url": "https://lajumate.ro/anunturi/c/gaming-pc"
+        }
+      ],
+      "newest_method": {
+        "label": "cele mai noi",
+        "parameter": null,
+        "route": "default category URL",
+        "verified": "selected label, not chronological comparison"
+      },
+      "research_status": "partial",
+      "method_hold": null,
+      "coverage_in_scope": true,
+      "operational_ordering_qualified": false,
+      "enabled": false,
+      "profile_ref": {
+        "agent": "A9",
+        "commit": "f380644e699605e48c26d1774f21795c8bf6395f",
+        "path": "research/eu-newest/2026-12-15/A9/lajumate.json"
+      }
+    },
+    {
+      "source_id": "leboncoin",
+      "country": "FR",
+      "family": "leboncoin",
+      "reference_url": "https://www.leboncoin.fr/",
+      "language": "fr",
+      "currency_hint": "EUR",
+      "keyword_groups": {
+        "unclassified": [
+          "PC gamer",
+          "SSD",
+          "alimentation",
+          "boîtier",
+          "carte graphique",
+          "carte mère",
+          "comme neuf",
+          "hors service",
+          "kit",
+          "lot",
+          "mémoire RAM",
+          "neuf",
+          "non testé",
+          "occasion",
+          "ordinateur fixe",
+          "pour pièces",
+          "processeur",
+          "reconditionné",
+          "très bon état",
+          "unité centrale",
+          "ventirad"
+        ]
+      },
+      "search_references": [
+        {
+          "label": "category/search",
+          "url": "https://www.leboncoin.fr/c/ordinateurs"
+        },
+        {
+          "label": "category/search",
+          "url": "https://www.leboncoin.fr/ck/ordinateurs/composant-informatique"
+        }
+      ],
+      "newest_method": {
+        "attempted_url": "https://www.leboncoin.fr/recherche?category=15&sort=time&order=desc",
+        "observed_label": "Plus récentes (indexed shop page only)",
+        "semantics": null,
+        "verification": "attempted URL inaccessible; query parameters are an unverified trial, not configuration",
+        "working_url": null
+      },
+      "research_status": "blocked",
+      "method_hold": {
+        "additional": null,
+        "reason": "Existing roster restriction: restricted_method",
+        "url": "https://www.leboncoin.fr/"
+      },
+      "coverage_in_scope": true,
+      "operational_ordering_qualified": false,
+      "enabled": false,
+      "profile_ref": {
+        "agent": "A6",
+        "commit": "b11390828d975caebda1c2cc5bd2ca293d9a807d",
+        "path": "research/eu-newest/2026-12-15/A6/leboncoin.json"
+      }
+    },
+    {
+      "source_id": "lento",
+      "country": "PL",
+      "family": "lento",
+      "reference_url": "https://www.lento.pl/",
+      "language": "pl",
+      "currency_hint": "PLN",
+      "keyword_groups": {
+        "unclassified": [
+          "chłodzenie",
+          "do negocjacji",
+          "dysk SSD",
+          "karta graficzna",
+          "komputer gamingowy",
+          "komputer stacjonarny",
+          "na części",
+          "nowy",
+          "obudowa",
+          "pamięć RAM",
+          "podzespoły",
+          "procesor",
+          "płyta główna",
+          "sprawny",
+          "uszkodzony",
+          "używany",
+          "zasilacz",
+          "zestaw komputerowy"
+        ]
+      },
+      "search_references": [
+        {
+          "label": "broad",
+          "url": "https://www.lento.pl/elektronika/sprzet-komputerowy.html"
+        },
+        {
+          "label": "components",
+          "url": "https://www.lento.pl/elektronika/sprzet-komputerowy/podzespoly-bazowe.html"
+        },
+        {
+          "label": "desktops",
+          "url": "https://www.lento.pl/elektronika/sprzet-komputerowy/komputery-stacjonarne.html"
+        }
+      ],
+      "newest_method": {
+        "behavior": "cached representation; original vs renewal unverified; no live repeat",
+        "observed": "Od Najnowszych selected by default; sampled displayed times descending",
+        "verified_parameter": null
+      },
+      "research_status": "partial",
+      "method_hold": null,
+      "coverage_in_scope": true,
+      "operational_ordering_qualified": false,
+      "enabled": false,
+      "profile_ref": {
+        "agent": "A4",
+        "commit": "03164a3e91ea34346e1dc86b5b51fa10f7b1388f",
+        "path": "research/eu-newest/2026-12-15/A4/lento.json"
+      }
+    },
+    {
+      "source_id": "luxmaart",
+      "country": "LU",
+      "family": "luxmaart",
+      "reference_url": "https://luxmaart.lu/en/categorie/electronique",
+      "language": "fr",
+      "currency_hint": "EUR",
+      "keyword_groups": {
+        "condition": [
+          "défectueux",
+          "neuf",
+          "non testé",
+          "occasion",
+          "pour pièces"
+        ],
+        "hardware": [
+          "PC gamer",
+          "alimentation",
+          "carte graphique",
+          "carte mère",
+          "mémoire",
+          "ordinateur fixe",
+          "processeur"
+        ]
+      },
+      "search_references": [
+        {
+          "label": "mixed electronics",
+          "url": "https://luxmaart.lu/categorie/electronique"
+        },
+        {
+          "label": "city",
+          "url": "https://luxmaart.lu/categorie/electronique/luxembourg-ville"
+        }
+      ],
+      "newest_method": null,
+      "research_status": "partial",
+      "method_hold": null,
+      "coverage_in_scope": true,
+      "operational_ordering_qualified": false,
+      "enabled": false,
+      "profile_ref": {
+        "agent": "A10",
+        "commit": "5dc3ef56d208ae7fcb36ebd04b137bfc9a6559a0",
+        "path": "research/eu-newest/2026-12-15/A10/luxmaart.json"
+      }
+    },
+    {
+      "source_id": "maltapark",
+      "country": "MT",
+      "family": "maltapark",
+      "reference_url": "https://maltapark.com/listings/category/13/",
+      "language": "en",
+      "currency_hint": "EUR",
+      "keyword_groups": {
+        "condition": [
+          "faulty",
+          "for parts",
+          "like new",
+          "new",
+          "sealed",
+          "untested",
+          "used",
+          "working"
+        ],
+        "hardware": [
+          "CPU",
+          "GPU",
+          "PSU",
+          "RAM",
+          "case",
+          "computer",
+          "cooler",
+          "desktop",
+          "gaming PC",
+          "graphics card",
+          "motherboard",
+          "power supply",
+          "processor",
+          "tower"
+        ],
+        "transaction": [
+          "collection",
+          "delivery",
+          "negotiable",
+          "sold",
+          "swap",
+          "wanted"
+        ]
+      },
+      "search_references": [
+        {
+          "label": "Computers & Office; components and desktop PCs mixed with unrelated office, services and accessories",
+          "url": "https://maltapark.com/listings/category/13/"
+        }
+      ],
+      "newest_method": {
+        "observed_parameter": "sortby=3",
+        "parameter": null,
+        "proof": "Indexed category URL; value meaning unverified. No evidence that it is newest.",
+        "semantics": null
+      },
+      "research_status": "partial",
+      "method_hold": null,
+      "coverage_in_scope": true,
+      "operational_ordering_qualified": false,
+      "enabled": false,
+      "profile_ref": {
+        "agent": "A1",
+        "commit": "94a5c5186d041561432392fe5079c4e793e4ff85",
+        "path": "research/eu-newest/2026-12-15/A1/source-profiles.json"
+      }
+    },
+    {
+      "source_id": "markt-de",
+      "country": "DE",
+      "family": "markt-de",
+      "reference_url": "https://www.markt.de/",
+      "language": "de",
+      "currency_hint": "EUR",
+      "keyword_groups": {
+        "components": [
+          "Arbeitsspeicher",
+          "Aufrüstkit",
+          "CPU",
+          "Festplatte",
+          "Gehäuse",
+          "Grafikkarte",
+          "Kühler",
+          "Mainboard",
+          "Netzteil",
+          "Prozessor",
+          "RAM",
+          "SSD"
+        ],
+        "condition": [
+          "Bastler",
+          "Festpreis",
+          "OVP",
+          "VB",
+          "defekt",
+          "funktionsfähig",
+          "gebraucht",
+          "generalüberholt",
+          "neuwertig",
+          "ungetestet"
+        ],
+        "desktop": [
+          "Gaming-PC",
+          "Komplett-PC",
+          "Konvolut",
+          "Mini-PC",
+          "PC",
+          "Rechner",
+          "Workstation"
+        ],
+        "exclude_or_review": [
+          "Gesuch",
+          "Suche",
+          "Tausch",
+          "nur Gehäuse",
+          "ohne Grafikkarte",
+          "ohne SSD"
+        ]
+      },
+      "search_references": [
+        {
+          "label": "broad",
+          "url": "https://www.markt.de/elektronik-technik/computer/pcs-hardware/"
+        },
+        {
+          "label": "components",
+          "url": "https://www.markt.de/elektronik-technik/computer/pcs-hardware/hardware/"
+        }
+      ],
+      "newest_method": {
+        "control": "Neueste Anzeigen",
+        "ordering": "Provider states default chronologically new-to-old; observed descending visible dates. Renewal vs original publication not specified.",
+        "verified_url": "https://www.markt.de/elektronik-technik/computer/pcs-hardware/"
+      },
+      "research_status": "verified_search_sort",
+      "method_hold": {
+        "reason": "Published terms explicitly prohibit automated reading/collection without written permission.",
+        "url": "https://www.markt.de/nutzungsbedingungen.htm"
+      },
+      "coverage_in_scope": true,
+      "operational_ordering_qualified": false,
+      "enabled": false,
+      "profile_ref": {
+        "agent": "A2",
+        "commit": "41817c02c58543d8e54615b914c7faff23402884",
+        "path": "research/eu-newest/2026-12-15/A2/markt-de.json"
+      }
+    },
+    {
+      "source_id": "marktplaats",
+      "country": "NL",
+      "family": "marktplaats",
+      "reference_url": "https://www.marktplaats.nl/",
+      "language": "nl-NL",
+      "currency_hint": "EUR",
+      "keyword_groups": {
+        "unclassified": [
+          "RAM geheugen",
+          "SSD",
+          "bundel",
+          "computerbehuizing",
+          "computerkoeler",
+          "computeronderdelen",
+          "defect",
+          "desktop pc",
+          "game pc",
+          "gebruikt",
+          "grafische kaart",
+          "moederbord",
+          "niet getest",
+          "niet werkend",
+          "nieuw",
+          "processor",
+          "refurbished",
+          "videokaart",
+          "voeding",
+          "voor onderdelen",
+          "werkgeheugen",
+          "zo goed als nieuw"
+        ]
+      },
+      "search_references": [
+        {
+          "label": "category/search",
+          "url": "https://www.marktplaats.nl/l/computers-en-software/"
+        },
+        {
+          "label": "category/search",
+          "url": "https://www.marktplaats.nl/l/computers-en-software/videokaarten/"
+        },
+        {
+          "label": "category/search",
+          "url": "https://www.marktplaats.nl/l/computers-en-software/desktop-pc-s/"
+        }
+      ],
+      "newest_method": {
+        "date_filter": "Aangeboden sinds",
+        "semantics": "unverified; today labels and paid promotions occur together; original publication vs bump not established",
+        "ui_label": "Sorteer op",
+        "verification": "sort select visible, values omitted by rendered text; no verified newest query parameter",
+        "working_url": null
+      },
+      "research_status": "partial",
+      "method_hold": null,
+      "coverage_in_scope": true,
+      "operational_ordering_qualified": false,
+      "enabled": false,
+      "profile_ref": {
+        "agent": "A6",
+        "commit": "b11390828d975caebda1c2cc5bd2ca293d9a807d",
+        "path": "research/eu-newest/2026-12-15/A6/marktplaats.json"
+      }
+    },
+    {
+      "source_id": "milanuncios",
+      "country": "ES",
+      "family": "milanuncios",
+      "reference_url": "https://www.milanuncios.com/",
+      "language": "es",
+      "currency_hint": "EUR",
+      "keyword_groups": {
+        "condition": [
+          "averiado",
+          "buen estado",
+          "como nuevo",
+          "no funciona",
+          "para piezas",
+          "segunda mano",
+          "sin probar"
+        ],
+        "hardware": [
+          "PC gaming",
+          "componentes",
+          "disipador",
+          "fuente de alimentación",
+          "memoria RAM",
+          "ordenador de sobremesa",
+          "placa base",
+          "procesador",
+          "tarjeta gráfica",
+          "torre"
+        ]
+      },
+      "search_references": [
+        {
+          "label": "keyword components under informática; observed result head",
+          "url": "https://www.milanuncios.com/informatica-segunda-mano/componentes-pc.htm"
+        },
+        {
+          "label": "broad components; linked and opened",
+          "url": "https://www.milanuncios.com/componentes-de-segunda-mano/"
+        },
+        {
+          "label": "computers; observed link, open failed",
+          "url": "https://www.milanuncios.com/ordenadores-de-segunda-mano/"
+        }
+      ],
+      "newest_method": {
+        "control": "Ordenar por fecha per help",
+        "observed_default": "Keyword head explicitly Ordenado por relevancia; help documents date default elsewhere.",
+        "ordering": "Promoted, new, renewed under filtered searches per help; do not infer original publication.",
+        "parameter": null
+      },
+      "research_status": "partial",
+      "method_hold": null,
+      "coverage_in_scope": true,
+      "operational_ordering_qualified": false,
+      "enabled": false,
+      "profile_ref": {
+        "agent": "A5",
+        "commit": "6f0b2962b62ffcaa6a28591a0f465bce4a3c0a72",
+        "path": "research/eu-newest/2026-12-15/A5/milanuncios.json"
+      }
+    },
+    {
+      "source_id": "njuskalo",
+      "country": "HR",
+      "family": "njuskalo",
+      "reference_url": "https://www.njuskalo.hr/",
+      "language": "hr",
+      "currency_hint": "EUR",
+      "keyword_groups": {
+        "condition": [
+          "ispravno",
+          "kao nov",
+          "korišteno",
+          "neispravno",
+          "netestirano",
+          "novo",
+          "oštećeno",
+          "rabljeno",
+          "za dijelove"
+        ],
+        "hardware": [
+          "RAM",
+          "gaming računalo",
+          "grafička kartica",
+          "hladnjak",
+          "kompletni PC",
+          "kućište",
+          "matična ploča",
+          "memorija",
+          "napajanje",
+          "procesor",
+          "stolno računalo"
+        ],
+        "transaction": [
+          "dostava",
+          "kupujem",
+          "osobno preuzimanje",
+          "po dogovoru",
+          "prodajem",
+          "zamjena"
+        ]
+      },
+      "search_references": [
+        {
+          "label": "components",
+          "url": "https://www.njuskalo.hr/pc-komponente"
+        },
+        {
+          "label": "desktop PCs",
+          "url": "https://www.njuskalo.hr/pc-racunala"
+        },
+        {
+          "label": "GPU",
+          "url": "https://www.njuskalo.hr/graficke-kartice"
+        }
+      ],
+      "newest_method": {
+        "label": "Najnoviji",
+        "parameter": null,
+        "semantics": "Default category newest label observed; promoted entries precede newer dated non-promoted entries. sort=cheap and sort=expensive are indexed; newest explicit token unknown.",
+        "url": "https://www.njuskalo.hr/graficke-kartice"
+      },
+      "research_status": "deferred",
+      "method_hold": {
+        "additional": null,
+        "reason": "Existing roster restriction: restricted_method",
+        "url": "https://www.njuskalo.hr/"
+      },
+      "coverage_in_scope": true,
+      "operational_ordering_qualified": false,
+      "enabled": false,
+      "profile_ref": {
+        "agent": "A1",
+        "commit": "94a5c5186d041561432392fe5079c4e793e4ff85",
+        "path": "research/eu-newest/2026-12-15/A1/source-profiles.json"
+      }
+    },
+    {
+      "source_id": "oglasnik",
+      "country": "HR",
+      "family": "oglasnik",
+      "reference_url": "https://www.oglasnik.hr/",
+      "language": "hr",
+      "currency_hint": "EUR",
+      "keyword_groups": {
+        "condition": [
+          "ispravno",
+          "kao nov",
+          "korišteno",
+          "neispravno",
+          "netestirano",
+          "novo",
+          "oštećeno",
+          "rabljeno",
+          "za dijelove"
+        ],
+        "hardware": [
+          "RAM",
+          "gaming računalo",
+          "grafička kartica",
+          "hladnjak",
+          "kompletni PC",
+          "kućište",
+          "matična ploča",
+          "memorija",
+          "napajanje",
+          "procesor",
+          "stolno računalo"
+        ],
+        "transaction": [
+          "dostava",
+          "kupujem",
+          "osobno preuzimanje",
+          "po dogovoru",
+          "prodajem",
+          "zamjena"
+        ]
+      },
+      "search_references": [
+        {
+          "label": "components and accessories",
+          "url": "https://oglasnik.hr/komponente-i-oprema"
+        },
+        {
+          "label": "desktop sale",
+          "url": "https://oglasnik.hr/osobna-racunala-prodaja"
+        }
+      ],
+      "newest_method": {
+        "candidate_urls": [
+          "https://oglasnik.hr/komponente-i-oprema?sort=newest",
+          "https://oglasnik.hr/osobna-racunala-prodaja?sort=newest"
+        ],
+        "label": "Sortiraj",
+        "observed_parameter": "sort=newest",
+        "proof": "Observed on another Oglasnik category, not hardware. Hardware URLs with sort=newest inaccessible in web tool.",
+        "semantics": null
+      },
+      "research_status": "partial",
+      "method_hold": null,
+      "coverage_in_scope": true,
+      "operational_ordering_qualified": false,
+      "enabled": false,
+      "profile_ref": {
+        "agent": "A1",
+        "commit": "94a5c5186d041561432392fe5079c4e793e4ff85",
+        "path": "research/eu-newest/2026-12-15/A1/source-profiles.json"
+      }
+    },
+    {
+      "source_id": "okazii",
+      "country": "RO",
+      "family": "okazii",
+      "reference_url": "https://www.okazii.ro/",
+      "language": "ro",
+      "currency_hint": [
+        "RON",
+        "EUR"
+      ],
+      "keyword_groups": {
+        "unclassified": [
+          "SH",
+          "SSD",
+          "calculator",
+          "carcasă",
+          "cooler",
+          "defect",
+          "folosit",
+          "memorie RAM",
+          "negociabil",
+          "netestat",
+          "nou",
+          "placă de bază",
+          "placă video",
+          "procesor",
+          "resigilat",
+          "second hand",
+          "sigilat",
+          "sistem PC",
+          "sursă",
+          "unitate PC"
+        ]
+      },
+      "search_references": [
+        {
+          "label": "components category hub; GPU, CPU, board, RAM, PSU, cooling, cases",
+          "url": "https://www.okazii.ro/componente-computere/"
+        },
+        {
+          "label": "GPU result list",
+          "url": "https://www.okazii.ro/componente-computere/placa-video/"
+        },
+        {
+          "label": "desktop",
+          "url": "https://www.okazii.ro/sisteme-desktop/"
+        },
+        {
+          "label": "keyword search path",
+          "url": "https://www.okazii.ro/cautare/sisteme%2Bpc.html"
+        }
+      ],
+      "newest_method": {
+        "label": "Sorteaza ... dupa",
+        "parameter": null,
+        "verified": "select present; option value unavailable"
+      },
+      "research_status": "partial",
+      "method_hold": null,
+      "coverage_in_scope": true,
+      "operational_ordering_qualified": false,
+      "enabled": false,
+      "profile_ref": {
+        "agent": "A9",
+        "commit": "f380644e699605e48c26d1774f21795c8bf6395f",
+        "path": "research/eu-newest/2026-12-15/A9/okazii.json"
+      }
+    },
+    {
+      "source_id": "okidoki",
+      "country": "EE",
+      "family": "okidoki",
+      "reference_url": "https://www.okidoki.ee/",
+      "language": [
+        "et",
+        "ru"
+      ],
+      "currency_hint": "EUR",
+      "keyword_groups": {
+        "condition": [
+          "kasutatud",
+          "töökorras",
+          "uus",
+          "varuosadeks",
+          "vigane"
+        ],
+        "hardware": [
+          "arvuti",
+          "emaplaat",
+          "jahuti",
+          "komponendid",
+          "lauaarvuti",
+          "mälu",
+          "mänguriarvuti",
+          "protsessor",
+          "toiteplokk",
+          "varuosad",
+          "videokaart"
+        ],
+        "offer": [
+          "M/V:",
+          "M:",
+          "müüa",
+          "soovin osta"
+        ]
+      },
+      "search_references": [
+        {
+          "label": "desktop",
+          "url": "https://www.okidoki.ee/buy/2502/"
+        },
+        {
+          "label": "components",
+          "url": "https://www.okidoki.ee/buy/2506/?p=4"
+        }
+      ],
+      "newest_method": {
+        "behavior": "Default Parimad pakkumised; newest option visible, not applied.",
+        "label": "Uuemad eespool",
+        "parameter": null
+      },
+      "research_status": "partial",
+      "method_hold": null,
+      "coverage_in_scope": true,
+      "operational_ordering_qualified": false,
+      "enabled": false,
+      "profile_ref": {
+        "agent": "A8",
+        "commit": "2122a529e44aa6ce7b8b7d3fc495798634395a3e",
+        "path": "research/eu-newest/2026-12-15/A8/okidoki.json"
+      }
+    },
+    {
+      "source_id": "olux",
+      "country": "LU",
+      "family": "olux",
+      "reference_url": "https://olux.lu/fr/electronique",
+      "language": "fr/en/de/pt/lb",
+      "currency_hint": "EUR",
+      "keyword_groups": {
+        "condition": [
+          "défectueux",
+          "neuf",
+          "non testé",
+          "occasion",
+          "pour pièces"
+        ],
+        "hardware": [
+          "PC gamer",
+          "alimentation",
+          "carte graphique",
+          "carte mère",
+          "mémoire",
+          "ordinateur fixe",
+          "processeur"
+        ]
+      },
+      "search_references": [
+        {
+          "label": "mixed electronics",
+          "url": "https://olux.lu/fr/electronique"
+        },
+        {
+          "label": "today across categories",
+          "url": "https://olux.lu/fr/rechercher?publishedSince=1797033600&sortBy=newest"
+        }
+      ],
+      "newest_method": {
+        "date_filter": "publishedSince",
+        "parameter": "sortBy=newest",
+        "semantics": "Native today link exposes both; electronics head defaults Plus pertinent, category+sort combination unverified."
+      },
+      "research_status": "partial",
+      "method_hold": null,
+      "coverage_in_scope": true,
+      "operational_ordering_qualified": false,
+      "enabled": false,
+      "profile_ref": {
+        "agent": "A10",
+        "commit": "5dc3ef56d208ae7fcb36ebd04b137bfc9a6559a0",
+        "path": "research/eu-newest/2026-12-15/A10/olux.json"
+      }
+    },
+    {
+      "source_id": "olx-bg",
+      "country": "BG",
+      "family": "olx",
+      "reference_url": "https://www.olx.bg/",
+      "language": "bg",
+      "currency_hint": "EUR",
+      "keyword_groups": {
+        "unclassified": [
+          "RAM памет",
+          "SSD",
+          "видеокарта",
+          "геймърски компютър",
+          "дънна платка",
+          "за части",
+          "захранване",
+          "използвано",
+          "компютърни компоненти",
+          "кутия",
+          "настолен компютър",
+          "ново",
+          "охлаждане",
+          "по договаряне",
+          "повреден",
+          "процесор"
+        ]
+      },
+      "search_references": [
+        {
+          "label": "broad",
+          "url": "https://www.olx.bg/elektronika/kompyutri/"
+        },
+        {
+          "label": "components",
+          "url": "https://www.olx.bg/elektronika/kompyutri/chasti-i-komponenti/"
+        },
+        {
+          "label": "desktops",
+          "url": "https://www.olx.bg/elektronika/kompyutri/nastolni-kompyutri/"
+        }
+      ],
+      "newest_method": {
+        "attempted_parameter": "search[order]=created_at:desc web retrieval inaccessible; not origin denial",
+        "behavior": "Initial posting and renewal/activity coexist; newest ordering unverified.",
+        "observed": "Recommended default, sort select visible; exact option values not exposed",
+        "verified_parameter": null
+      },
+      "research_status": "partial",
+      "method_hold": null,
+      "coverage_in_scope": true,
+      "operational_ordering_qualified": false,
+      "enabled": false,
+      "profile_ref": {
+        "agent": "A4",
+        "commit": "03164a3e91ea34346e1dc86b5b51fa10f7b1388f",
+        "path": "research/eu-newest/2026-12-15/A4/olx-bg.json"
+      }
+    },
+    {
+      "source_id": "olx-pl",
+      "country": "PL",
+      "family": "olx",
+      "reference_url": "https://www.olx.pl/",
+      "language": "pl",
+      "currency_hint": "PLN",
+      "keyword_groups": {
+        "unclassified": [
+          "chłodzenie",
+          "do negocjacji",
+          "dysk SSD",
+          "karta graficzna",
+          "komputer gamingowy",
+          "komputer stacjonarny",
+          "na części",
+          "nowy",
+          "obudowa",
+          "pamięć RAM",
+          "podzespoły",
+          "procesor",
+          "płyta główna",
+          "sprawny",
+          "uszkodzony",
+          "używany",
+          "zasilacz",
+          "zestaw komputerowy"
+        ]
+      },
+      "search_references": [
+        {
+          "label": "broad",
+          "url": "https://www.olx.pl/elektronika/komputery/"
+        },
+        {
+          "label": "components",
+          "url": "https://www.olx.pl/elektronika/komputery/podzespoly-i-czesci/"
+        },
+        {
+          "label": "desktops",
+          "url": "https://www.olx.pl/elektronika/komputery/komputery-stacjonarne/"
+        }
+      ],
+      "newest_method": {
+        "attempted_parameter": "search[order]=created_at:desc web retrieval inaccessible; not origin denial",
+        "behavior": "Initial posting and renewal/activity coexist; newest ordering unverified.",
+        "observed": "Recommended default, sort select visible; exact option values not exposed",
+        "verified_parameter": null
+      },
+      "research_status": "partial",
+      "method_hold": null,
+      "coverage_in_scope": true,
+      "operational_ordering_qualified": false,
+      "enabled": false,
+      "profile_ref": {
+        "agent": "A4",
+        "commit": "03164a3e91ea34346e1dc86b5b51fa10f7b1388f",
+        "path": "research/eu-newest/2026-12-15/A4/olx-pl.json"
+      }
+    },
+    {
+      "source_id": "olx-pt",
+      "country": "PT",
+      "family": "olx",
+      "reference_url": "https://www.olx.pt/",
+      "language": "pt",
+      "currency_hint": "EUR",
+      "keyword_groups": {
+        "unclassified": [
+          "PC gaming",
+          "SSD",
+          "avariado",
+          "caixa",
+          "componentes",
+          "computador",
+          "computador fixo",
+          "defeito",
+          "fonte de alimentação",
+          "memória RAM",
+          "motherboard",
+          "negociável",
+          "novo",
+          "para peças",
+          "placa gráfica",
+          "processador",
+          "refrigeração",
+          "usado"
+        ]
+      },
+      "search_references": [
+        {
+          "label": "broad",
+          "url": "https://www.olx.pt/tecnologia-e-informatica/computadores-informatica/"
+        },
+        {
+          "label": "components",
+          "url": "https://www.olx.pt/tecnologia-e-informatica/computadores-informatica/componentes-e-pecas/"
+        },
+        {
+          "label": "desktops",
+          "url": "https://www.olx.pt/tecnologia-e-informatica/computadores-informatica/computadores/"
+        }
+      ],
+      "newest_method": {
+        "attempted_parameter": null,
+        "behavior": "Initial posting and renewal/activity coexist; newest ordering unverified.",
+        "observed": "Recommended default, sort select visible; exact option values not exposed",
+        "verified_parameter": null
+      },
+      "research_status": "partial",
+      "method_hold": null,
+      "coverage_in_scope": true,
+      "operational_ordering_qualified": false,
+      "enabled": false,
+      "profile_ref": {
+        "agent": "A4",
+        "commit": "03164a3e91ea34346e1dc86b5b51fa10f7b1388f",
+        "path": "research/eu-newest/2026-12-15/A4/olx-pt.json"
+      }
+    },
+    {
+      "source_id": "olx-ro",
+      "country": "RO",
+      "family": "olx",
+      "reference_url": "https://www.olx.ro/",
+      "language": "ro",
+      "currency_hint": "RON",
+      "keyword_groups": {
+        "unclassified": [
+          "PC gaming",
+          "SSD",
+          "calculator",
+          "carcasă",
+          "componente",
+          "defect",
+          "memorie RAM",
+          "negociabil",
+          "nou",
+          "pentru piese",
+          "placă de bază",
+          "placă video",
+          "procesor",
+          "răcire",
+          "sursă",
+          "unitate PC",
+          "utilizat"
+        ]
+      },
+      "search_references": [
+        {
+          "label": "broad",
+          "url": "https://www.olx.ro/electronice-si-electrocasnice/"
+        },
+        {
+          "label": "components",
+          "url": "https://www.olx.ro/electronice-si-electrocasnice/componente-laptop-pc/"
+        },
+        {
+          "label": "desktops",
+          "url": "https://www.olx.ro/electronice-si-electrocasnice/laptop-calculator-gaming/"
+        }
+      ],
+      "newest_method": {
+        "attempted_parameter": null,
+        "behavior": "Initial posting and renewal/activity coexist; newest ordering unverified.",
+        "observed": "Recommended default, sort select visible; exact option values not exposed",
+        "verified_parameter": null
+      },
+      "research_status": "partial",
+      "method_hold": null,
+      "coverage_in_scope": true,
+      "operational_ordering_qualified": false,
+      "enabled": false,
+      "profile_ref": {
+        "agent": "A4",
+        "commit": "03164a3e91ea34346e1dc86b5b51fa10f7b1388f",
+        "path": "research/eu-newest/2026-12-15/A4/olx-ro.json"
+      }
+    },
+    {
+      "source_id": "osta-ee",
+      "country": "EE",
+      "family": "osta",
+      "reference_url": "https://www.osta.ee/",
+      "language": [
+        "et"
+      ],
+      "currency_hint": "EUR",
+      "keyword_groups": {
+        "condition": [
+          "kasutatud",
+          "töökorras",
+          "uus",
+          "varuosadeks",
+          "vigane"
+        ],
+        "hardware": [
+          "arvuti",
+          "emaplaat",
+          "jahuti",
+          "komponendid",
+          "lauaarvuti",
+          "mälu",
+          "mänguriarvuti",
+          "protsessor",
+          "toiteplokk",
+          "varuosad",
+          "videokaart"
+        ],
+        "offer": [
+          "M/V:",
+          "M:",
+          "müüa",
+          "soovin osta"
+        ]
+      },
+      "search_references": [
+        {
+          "label": "components",
+          "url": "https://www.osta.ee/kategooria/arvutid/komponendid"
+        },
+        {
+          "label": "desktop",
+          "url": "https://www.osta.ee/kategooria/arvutid/lauaarvutid"
+        }
+      ],
+      "newest_method": {
+        "behavior": "Latest-added option visible; not applied or verified. Default rows show auction end time, not publication.",
+        "label": "Aeg: viimati lisatud",
+        "parameter": null
+      },
+      "research_status": "partial",
+      "method_hold": null,
+      "coverage_in_scope": true,
+      "operational_ordering_qualified": false,
+      "enabled": false,
+      "profile_ref": {
+        "agent": "A8",
+        "commit": "2122a529e44aa6ce7b8b7d3fc495798634395a3e",
+        "path": "research/eu-newest/2026-12-15/A8/osta-ee.json"
+      }
+    },
+    {
+      "source_id": "paruvendu",
+      "country": "FR",
+      "family": "paruvendu",
+      "reference_url": "https://www.paruvendu.fr/",
+      "language": "fr",
+      "currency_hint": "EUR",
+      "keyword_groups": {
+        "unclassified": [
+          "PC gamer",
+          "SSD",
+          "alimentation",
+          "boîtier",
+          "carte graphique",
+          "carte mère",
+          "comme neuf",
+          "hors service",
+          "kit",
+          "lot",
+          "mémoire RAM",
+          "neuf",
+          "non testé",
+          "occasion",
+          "ordinateur fixe",
+          "pour pièces",
+          "processeur",
+          "reconditionné",
+          "très bon état",
+          "unité centrale",
+          "ventirad"
+        ]
+      },
+      "search_references": [
+        {
+          "label": "category/search",
+          "url": "https://www.paruvendu.fr/annonces/informatique/"
+        },
+        {
+          "label": "category/search",
+          "url": "https://www.paruvendu.fr/annonces/ordinateur-pc-fixe/"
+        }
+      ],
+      "newest_method": {
+        "semantics": null,
+        "verification": "search form has select controls but no visible newest label or option values in rendered text",
+        "working_url": null
+      },
+      "research_status": "partial",
+      "method_hold": null,
+      "coverage_in_scope": true,
+      "operational_ordering_qualified": false,
+      "enabled": false,
+      "profile_ref": {
+        "agent": "A6",
+        "commit": "b11390828d975caebda1c2cc5bd2ca293d9a807d",
+        "path": "research/eu-newest/2026-12-15/A6/paruvendu.json"
+      }
+    },
+    {
+      "source_id": "publi24",
+      "country": "RO",
+      "family": "publi24",
+      "reference_url": "https://www.publi24.ro/",
+      "language": "ro",
+      "currency_hint": [
+        "RON",
+        "EUR"
+      ],
+      "keyword_groups": {
+        "unclassified": [
+          "SH",
+          "SSD",
+          "calculator",
+          "carcasă",
+          "cooler",
+          "defect",
+          "folosit",
+          "memorie RAM",
+          "negociabil",
+          "netestat",
+          "nou",
+          "placă de bază",
+          "placă video",
+          "procesor",
+          "resigilat",
+          "second hand",
+          "sigilat",
+          "sistem PC",
+          "sursă",
+          "unitate PC"
+        ]
+      },
+      "search_references": [
+        {
+          "label": "components",
+          "url": "https://www.publi24.ro/anunturi/electronice/calculatoare/componente/"
+        },
+        {
+          "label": "computers broad",
+          "url": "https://www.publi24.ro/anunturi/electronice/calculatoare/"
+        }
+      ],
+      "newest_method": {
+        "label": "Sortează",
+        "observed": "first two visible times descend; exact select option and renewal semantics unknown",
+        "parameter": null
+      },
+      "research_status": "partial",
+      "method_hold": null,
+      "coverage_in_scope": true,
+      "operational_ordering_qualified": false,
+      "enabled": false,
+      "profile_ref": {
+        "agent": "A9",
+        "commit": "f380644e699605e48c26d1774f21795c8bf6395f",
+        "path": "research/eu-newest/2026-12-15/A9/publi24.json"
+      }
+    },
+    {
+      "source_id": "quoka",
+      "country": "DE",
+      "family": "quoka",
+      "reference_url": "https://www.quoka.de/",
+      "language": "de",
+      "currency_hint": "EUR",
+      "keyword_groups": {
+        "components": [
+          "Arbeitsspeicher",
+          "Aufrüstkit",
+          "CPU",
+          "Festplatte",
+          "Gehäuse",
+          "Grafikkarte",
+          "Kühler",
+          "Mainboard",
+          "Netzteil",
+          "Prozessor",
+          "RAM",
+          "SSD"
+        ],
+        "condition": [
+          "Bastler",
+          "Festpreis",
+          "OVP",
+          "VB",
+          "defekt",
+          "funktionsfähig",
+          "gebraucht",
+          "generalüberholt",
+          "neuwertig",
+          "ungetestet"
+        ],
+        "desktop": [
+          "Gaming-PC",
+          "Komplett-PC",
+          "Konvolut",
+          "Mini-PC",
+          "PC",
+          "Rechner",
+          "Workstation"
+        ],
+        "exclude_or_review": [
+          "Gesuch",
+          "Suche",
+          "Tausch",
+          "nur Gehäuse",
+          "ohne Grafikkarte",
+          "ohne SSD"
+        ]
+      },
+      "search_references": [
+        {
+          "label": "components",
+          "url": "https://www.quoka.de/anzeigen/elektronik/computer/"
+        },
+        {
+          "label": "pcs",
+          "url": "https://www.quoka.de/anzeigen/elektronik/computer/pcs/"
+        }
+      ],
+      "newest_method": {
+        "observed": "Sortieren nach dropdown; indexed private-PC sample descended from heute to gestern, not proof of original publication or selected sort.",
+        "verified_parameter": null
+      },
+      "research_status": "partial",
+      "method_hold": null,
+      "coverage_in_scope": true,
+      "operational_ordering_qualified": false,
+      "enabled": false,
+      "profile_ref": {
+        "agent": "A2",
+        "commit": "41817c02c58543d8e54615b914c7faff23402884",
+        "path": "research/eu-newest/2026-12-15/A2/quoka.json"
+      }
+    },
+    {
+      "source_id": "rakuten-fr",
+      "country": "FR",
+      "family": "rakuten-fr",
+      "reference_url": "https://fr.shopping.rakuten.com/",
+      "language": "fr",
+      "currency_hint": "EUR",
+      "keyword_groups": {
+        "unclassified": [
+          "PC gamer",
+          "SSD",
+          "alimentation",
+          "boîtier",
+          "carte graphique",
+          "carte mère",
+          "comme neuf",
+          "hors service",
+          "kit",
+          "lot",
+          "mémoire RAM",
+          "neuf",
+          "non testé",
+          "occasion",
+          "ordinateur fixe",
+          "pour pièces",
+          "processeur",
+          "reconditionné",
+          "très bon état",
+          "unité centrale",
+          "ventirad"
+        ]
+      },
+      "search_references": [
+        {
+          "label": "category/search",
+          "url": "https://fr.shopping.rakuten.com/nav/Informatique_composants"
+        }
+      ],
+      "newest_method": null,
+      "research_status": "unavailable",
+      "method_hold": null,
+      "coverage_in_scope": true,
+      "operational_ordering_qualified": false,
+      "enabled": false,
+      "profile_ref": {
+        "agent": "A6",
+        "commit": "b11390828d975caebda1c2cc5bd2ca293d9a807d",
+        "path": "research/eu-newest/2026-12-15/A6/rakuten-fr.json"
+      }
+    },
+    {
+      "source_id": "salomon",
+      "country": "SI",
+      "family": "salomon",
+      "reference_url": "https://www.salomon.si/",
+      "language": "sl",
+      "currency_hint": "EUR",
+      "keyword_groups": {
+        "condition": [
+          "brezhibno",
+          "kot novo",
+          "nedelujoče",
+          "netestirano",
+          "novo",
+          "okvarjeno",
+          "rabljeno",
+          "za dele"
+        ],
+        "hardware": [
+          "RAM",
+          "gaming računalnik",
+          "grafična kartica",
+          "hladilnik",
+          "matična plošča",
+          "namizni računalnik",
+          "napajalnik",
+          "ohišje",
+          "pomnilnik",
+          "procesor"
+        ],
+        "transaction": [
+          "kupim",
+          "menjam",
+          "osebni prevzem",
+          "po dogovoru",
+          "po pošti",
+          "prodam"
+        ]
+      },
+      "search_references": [],
+      "newest_method": null,
+      "research_status": "blocked",
+      "method_hold": null,
+      "coverage_in_scope": true,
+      "operational_ordering_qualified": false,
+      "enabled": false,
+      "profile_ref": {
+        "agent": "A1",
+        "commit": "94a5c5186d041561432392fe5079c4e793e4ff85",
+        "path": "research/eu-newest/2026-12-15/A1/source-profiles.json"
+      }
+    },
+    {
+      "source_id": "sbazar",
+      "country": "CZ",
+      "family": "sbazar",
+      "reference_url": "https://www.sbazar.cz/",
+      "language": "cs",
+      "currency_hint": "CZK",
+      "keyword_groups": {
+        "condition": [
+          "funkční",
+          "na díly",
+          "nefunkční",
+          "nerozbalené",
+          "netestované",
+          "nové",
+          "použité",
+          "poškozené",
+          "repasované",
+          "rozbalené"
+        ],
+        "hardware": [
+          "PC sestava",
+          "SSD",
+          "chladič",
+          "grafická karta",
+          "herní PC",
+          "komponenty",
+          "paměť",
+          "procesor",
+          "stolní počítač",
+          "zdroj",
+          "základní deska"
+        ],
+        "transaction": [
+          "dohodou",
+          "koupím",
+          "nabídka",
+          "poptávka",
+          "prodám",
+          "v textu"
+        ]
+      },
+      "search_references": [
+        {
+          "label": "computers umbrella",
+          "url": "https://www.sbazar.cz/32-pocitace"
+        },
+        {
+          "label": "components and accessories",
+          "url": "https://www.sbazar.cz/57-pc-prislusenstvi"
+        },
+        {
+          "label": "desktop",
+          "url": "https://www.sbazar.cz/68-pc-sestavy"
+        },
+        {
+          "label": "supplementary keyword",
+          "url": "https://www.sbazar.cz/hledej/2tb/30-elektro-pocitace"
+        }
+      ],
+      "newest_method": {
+        "default_label": "Nejnovější",
+        "note": "Current category head says newest; page 2 link encodes sort. Explicit /1 variant failed via web reader; use native short head URL. Ordering mixed with promotions and e-shop rows; original publication not proved.",
+        "path_segment": "nejnovejsi",
+        "verified_native_next_url": "https://www.sbazar.cz/68-pc-sestavy/cela-cr/cena-neomezena/nejnovejsi/2"
+      },
+      "research_status": "verified_search_sort",
+      "method_hold": null,
+      "coverage_in_scope": true,
+      "operational_ordering_qualified": false,
+      "enabled": false,
+      "profile_ref": {
+        "agent": "A3",
+        "commit": "7b50b6a9df16234b1426f4298cbaadb49de7f686",
+        "path": "research/eu-newest/2026-12-15/A3/sbazar.json"
+      }
+    },
+    {
+      "source_id": "shpock",
+      "country": "AT",
+      "family": "shpock",
+      "reference_url": "https://www.shpock.com/",
+      "language": "de",
+      "currency_hint": "EUR",
+      "keyword_groups": {
+        "components": [
+          "Arbeitsspeicher",
+          "Aufrüstkit",
+          "CPU",
+          "Festplatte",
+          "Gehäuse",
+          "Grafikkarte",
+          "Kühler",
+          "Mainboard",
+          "Netzteil",
+          "Prozessor",
+          "RAM",
+          "SSD"
+        ],
+        "condition": [
+          "Bastler",
+          "Festpreis",
+          "OVP",
+          "VB",
+          "defekt",
+          "funktionsfähig",
+          "gebraucht",
+          "generalüberholt",
+          "neuwertig",
+          "ungetestet"
+        ],
+        "desktop": [
+          "Gaming-PC",
+          "Komplett-PC",
+          "Konvolut",
+          "Mini-PC",
+          "PC",
+          "Rechner",
+          "Workstation"
+        ],
+        "exclude_or_review": [
+          "Gesuch",
+          "Suche",
+          "Tausch",
+          "nur Gehäuse",
+          "ohne Grafikkarte",
+          "ohne SSD"
+        ]
+      },
+      "search_references": [
+        {
+          "label": "components",
+          "url": "https://www.shpock.com/de-at/c/electronics_computers-pc-laptops_computer-components-parts/s/Gaming-Pc"
+        },
+        {
+          "label": "pcs",
+          "url": "https://www.shpock.com/de-at/c/electronics_games-consoles_gaming-desktop-pcs/s/Gaming-PC-wie-neu"
+        }
+      ],
+      "newest_method": {
+        "observed": "Aktualität and Sortieren controls visible on unrelated games category; hardware result integrity failed.",
+        "verified_parameter": null
+      },
+      "research_status": "blocked",
+      "method_hold": null,
+      "coverage_in_scope": true,
+      "operational_ordering_qualified": false,
+      "enabled": false,
+      "profile_ref": {
+        "agent": "A2",
+        "commit": "41817c02c58543d8e54615b914c7faff23402884",
+        "path": "research/eu-newest/2026-12-15/A2/shpock.json"
+      }
+    },
+    {
+      "source_id": "skelbiu",
+      "country": "LT",
+      "family": "skelbiu",
+      "reference_url": "https://www.skelbiu.lt/",
+      "language": [
+        "lt"
+      ],
+      "currency_hint": "EUR",
+      "keyword_groups": {
+        "condition": [
+          "dalimis",
+          "naudotas",
+          "naujas",
+          "neveikiantis",
+          "su defektu"
+        ],
+        "hardware": [
+          "aušintuvas",
+          "kompiuteris",
+          "kompiuterių dalys",
+          "maitinimo blokas",
+          "motininė plokštė",
+          "operatyvioji atmintis",
+          "procesorius",
+          "stacionarūs kompiuteriai",
+          "vaizdo plokštė",
+          "žaidimų kompiuteriai"
+        ],
+        "offer": [
+          "ieško",
+          "parduoda",
+          "siūlo"
+        ]
+      },
+      "search_references": [
+        {
+          "label": "components",
+          "url": "https://www.skelbiu.lt/skelbimai/kompiuterija/kompiuteriu-komponentai/stacionariems-kompiuteriams/"
+        }
+      ],
+      "newest_method": {
+        "alternative": "Atnaujinti viršuje",
+        "behavior": "Default shown as Atnaujinti viršuje (updated); distinct newest option; not tested because restricted method remains authoritative.",
+        "label": "Naujausi viršuje",
+        "parameter": null
+      },
+      "research_status": "deferred",
+      "method_hold": {
+        "additional": null,
+        "reason": "Existing roster restriction: restricted_method",
+        "url": "https://www.skelbiu.lt/"
+      },
+      "coverage_in_scope": true,
+      "operational_ordering_qualified": false,
+      "enabled": false,
+      "profile_ref": {
+        "agent": "A8",
+        "commit": "2122a529e44aa6ce7b8b7d3fc495798634395a3e",
+        "path": "research/eu-newest/2026-12-15/A8/skelbiu.json"
+      }
+    },
+    {
+      "source_id": "slo-tech",
+      "country": "SI",
+      "family": "slo-tech",
+      "reference_url": "https://slo-tech.com/",
+      "language": "sl",
+      "currency_hint": "EUR",
+      "keyword_groups": {
+        "condition": [
+          "brezhibno",
+          "kot novo",
+          "nedelujoče",
+          "netestirano",
+          "novo",
+          "okvarjeno",
+          "rabljeno",
+          "za dele"
+        ],
+        "hardware": [
+          "RAM",
+          "gaming računalnik",
+          "grafična kartica",
+          "hladilnik",
+          "matična plošča",
+          "namizni računalnik",
+          "napajalnik",
+          "ohišje",
+          "pomnilnik",
+          "procesor"
+        ],
+        "transaction": [
+          "kupim",
+          "menjam",
+          "osebni prevzem",
+          "po dogovoru",
+          "po pošti",
+          "prodam"
+        ]
+      },
+      "search_references": [
+        {
+          "label": "mixed classifieds, includes PCs/components and non-hardware",
+          "url": "https://slo-tech.com/forum/20"
+        },
+        {
+          "label": "forum search form",
+          "url": "https://slo-tech.com/script/forum/izpisioddelek.php?arhivdo=&arhivod=&avtor=&isci=&oddelekID=20&samoteme=on"
+        }
+      ],
+      "newest_method": {
+        "label": "Zadnje sporočilo",
+        "parameter": null,
+        "semantics": "last-message activity; pinned rules preceding regular topics; original creation ordering unverified",
+        "url": "https://slo-tech.com/forum/20"
+      },
+      "research_status": "partial",
+      "method_hold": null,
+      "coverage_in_scope": true,
+      "operational_ordering_qualified": false,
+      "enabled": false,
+      "profile_ref": {
+        "agent": "A1",
+        "commit": "94a5c5186d041561432392fe5079c4e793e4ff85",
+        "path": "research/eu-newest/2026-12-15/A1/source-profiles.json"
+      }
+    },
+    {
+      "source_id": "soov",
+      "country": "EE",
+      "family": "soov",
+      "reference_url": "https://www.soov.ee/",
+      "language": [
+        "et",
+        "ru"
+      ],
+      "currency_hint": "EUR",
+      "keyword_groups": {
+        "condition": [
+          "kasutatud",
+          "töökorras",
+          "uus",
+          "varuosadeks",
+          "vigane"
+        ],
+        "hardware": [
+          "arvuti",
+          "emaplaat",
+          "jahuti",
+          "komponendid",
+          "lauaarvuti",
+          "mälu",
+          "mänguriarvuti",
+          "protsessor",
+          "toiteplokk",
+          "varuosad",
+          "videokaart"
+        ],
+        "offer": [
+          "M/V:",
+          "M:",
+          "müüa",
+          "soovin osta"
+        ]
+      },
+      "search_references": [
+        {
+          "label": "desktop",
+          "url": "https://soov.ee/227-lauaarvutid/order_way-desc/order-date_added/listings.html"
+        },
+        {
+          "label": "broad_computers",
+          "url": "https://soov.ee/222-kompyuteryi/listings.html"
+        }
+      ],
+      "newest_method": {
+        "behavior": "Indexed opened explicit URL showed descending dates across leading 3 rows (8 Dec 18:20, 8 Dec 08:43, 7 Dec 09:47). No origin/poll verification; timestamp renewal semantics unknown.",
+        "parameters": {
+          "order": "date_added",
+          "order_way": "desc"
+        },
+        "sale_filter_observed": "tuup-m%C3%BC%C3%BCa on category; combined with sort not tested",
+        "url": "https://soov.ee/227-lauaarvutid/order_way-desc/order-date_added/listings.html"
+      },
+      "research_status": "verified_search_sort",
+      "method_hold": null,
+      "coverage_in_scope": true,
+      "operational_ordering_qualified": false,
+      "enabled": false,
+      "profile_ref": {
+        "agent": "A8",
+        "commit": "2122a529e44aa6ce7b8b7d3fc495798634395a3e",
+        "path": "research/eu-newest/2026-12-15/A8/soov.json"
+      }
+    },
+    {
+      "source_id": "sprzedajemy",
+      "country": "PL",
+      "family": "sprzedajemy",
+      "reference_url": "https://sprzedajemy.pl/",
+      "language": "pl",
+      "currency_hint": "PLN",
+      "keyword_groups": {
+        "unclassified": [
+          "chłodzenie",
+          "do negocjacji",
+          "dysk SSD",
+          "karta graficzna",
+          "komputer gamingowy",
+          "komputer stacjonarny",
+          "na części",
+          "nowy",
+          "obudowa",
+          "pamięć RAM",
+          "podzespoły",
+          "procesor",
+          "płyta główna",
+          "sprawny",
+          "uszkodzony",
+          "używany",
+          "zasilacz",
+          "zestaw komputerowy"
+        ]
+      },
+      "search_references": [
+        {
+          "label": "broad",
+          "url": "https://sprzedajemy.pl/elektronika/komputery-i-akcesoria"
+        },
+        {
+          "label": "components",
+          "url": "https://sprzedajemy.pl/elektronika/komputery-i-akcesoria/podzespoly-bazowe"
+        },
+        {
+          "label": "desktops",
+          "url": "https://sprzedajemy.pl/elektronika/komputery-i-akcesoria/komputery-stacjonarne"
+        }
+      ],
+      "newest_method": {
+        "behavior": "recommended ordering mixed; components sample descending displayed times but no newest control execution",
+        "observed": "Czas: najnowsze control; default Polecane",
+        "verified_parameter": null
+      },
+      "research_status": "partial",
+      "method_hold": null,
+      "coverage_in_scope": true,
+      "operational_ordering_qualified": false,
+      "enabled": false,
+      "profile_ref": {
+        "agent": "A4",
+        "commit": "03164a3e91ea34346e1dc86b5b51fa10f7b1388f",
+        "path": "research/eu-newest/2026-12-15/A4/sprzedajemy.json"
+      }
+    },
+    {
+      "source_id": "ss-com",
+      "country": "LV",
+      "family": "ss",
+      "reference_url": "https://www.ss.com/",
+      "language": [
+        "lv",
+        "ru",
+        "en"
+      ],
+      "currency_hint": "EUR",
+      "keyword_groups": {
+        "condition": [
+          "ar defektiem",
+          "jauns",
+          "labā stāvoklī",
+          "lietots",
+          "б/у",
+          "неисправный"
+        ],
+        "hardware": [
+          "barošanas bloks",
+          "dators",
+          "dzesētājs",
+          "komplektējošie",
+          "operatīvā atmiņa",
+          "pamatplate",
+          "procesors",
+          "spēļu dators",
+          "stacionārais dators",
+          "videokarte"
+        ],
+        "offer": [
+          "pārdod",
+          "pērku",
+          "ремонт"
+        ]
+      },
+      "search_references": [
+        {
+          "label": "components",
+          "url": "https://www.ss.com/lv/electronics/computers/completing-pc/"
+        },
+        {
+          "label": "desktop",
+          "url": "https://www.ss.com/lv/electronics/computers/pc/"
+        }
+      ],
+      "newest_method": {
+        "behavior": "Today sale-only route observed; date-link route opened but direction and monotonic publication order unverified. Detail timestamp may mean renewal.",
+        "control_label": "datums",
+        "date_control_url": "https://www.ss.com/lv/electronics/computers/pc/fDgSeF4S.html",
+        "recent_window_url": "https://www.ss.com/lv/electronics/computers/completing-pc/today/sell/"
+      },
+      "research_status": "partial",
+      "method_hold": null,
+      "coverage_in_scope": true,
+      "operational_ordering_qualified": false,
+      "enabled": false,
+      "profile_ref": {
+        "agent": "A8",
+        "commit": "2122a529e44aa6ce7b8b7d3fc495798634395a3e",
+        "path": "research/eu-newest/2026-12-15/A8/ss-com.json"
+      }
+    },
+    {
+      "source_id": "subito",
+      "country": "IT",
+      "family": "subito",
+      "reference_url": "https://www.subito.it/",
+      "language": "it",
+      "currency_hint": "EUR",
+      "keyword_groups": {
+        "condition": [
+          "buono",
+          "come nuovo",
+          "da riparare",
+          "guasto",
+          "non funzionante",
+          "per ricambi",
+          "usato"
+        ],
+        "hardware": [
+          "PC gaming",
+          "alimentatore",
+          "componenti PC",
+          "computer fisso",
+          "dissipatore",
+          "memoria RAM",
+          "processore",
+          "scheda madre",
+          "scheda video"
+        ]
+      },
+      "search_references": [
+        {
+          "label": "Informatica broad, desktop and components present; default relevance",
+          "url": "https://www.subito.it/annunci-italia/vendita/informatica"
+        },
+        {
+          "label": "Keyword across used categories, q parameter indexed",
+          "url": "https://www.subito.it/annunci-italia/vendita/usato/?q=componenti+pc"
+        }
+      ],
+      "newest_method": {
+        "evidence": "Indexed URL with q and displayed Dal più recente; official terms describe publication descending; broad newest URL not independently opened.",
+        "ordering": "Publication sort subject to promoted/renewed bump; help describes paid return to top.",
+        "parameter": "order=datedesc",
+        "proposed_url": "https://www.subito.it/annunci-italia/vendita/informatica/?order=datedesc"
+      },
+      "research_status": "deferred",
+      "method_hold": {
+        "additional": null,
+        "reason": "Existing roster restriction: restricted_method",
+        "url": "https://www.subito.it/"
+      },
+      "coverage_in_scope": true,
+      "operational_ordering_qualified": false,
+      "enabled": false,
+      "profile_ref": {
+        "agent": "A5",
+        "commit": "6f0b2962b62ffcaa6a28591a0f465bce4a3c0a72",
+        "path": "research/eu-newest/2026-12-15/A5/subito.json"
+      }
+    },
+    {
+      "source_id": "sweclockers",
+      "country": "SE",
+      "family": "sweclockers",
+      "reference_url": "https://www.sweclockers.com/marknad/",
+      "language": "sv",
+      "currency_hint": "SEK",
+      "keyword_groups": {
+        "condition": [
+          "begagnad",
+          "bytes",
+          "defekt",
+          "intressekoll",
+          "köpes",
+          "ny",
+          "nyskick",
+          "oanvänd",
+          "otestad",
+          "säljes"
+        ],
+        "hardware": [
+          "chassi",
+          "datorkomponenter",
+          "gamingdator",
+          "grafikkort",
+          "kylare",
+          "minne",
+          "moderkort",
+          "nätaggregat",
+          "processor",
+          "speldator",
+          "stationär dator"
+        ]
+      },
+      "search_references": [
+        {
+          "label": "components",
+          "url": "https://www.sweclockers.com/marknad/kategori/komponenter"
+        },
+        {
+          "label": "desktop",
+          "url": "https://www.sweclockers.com/marknad/kategori/stationara-datorer"
+        },
+        {
+          "label": "GPU",
+          "url": "https://www.sweclockers.com/marknad/kategori/grafikkort"
+        },
+        {
+          "label": "all sales",
+          "url": "https://www.sweclockers.com/marknad/typ/saljes"
+        }
+      ],
+      "newest_method": {
+        "evidence": "Indexed date-sort URL; ascending reverse example indexed; dated rows observed, but not live response or strict chronology. Sale-only page 2 indexed.",
+        "ordering": "Displayed date; original publication vs renewal unknown; mixed default head may contain out-of-order date.",
+        "parameters": {
+          "o": "desc",
+          "s": "date"
+        }
+      },
+      "research_status": "partial",
+      "method_hold": null,
+      "coverage_in_scope": true,
+      "operational_ordering_qualified": false,
+      "enabled": false,
+      "profile_ref": {
+        "agent": "A7",
+        "commit": "8708acc95e89ab52de2758906379aa384f53add1",
+        "path": "research/eu-newest/2026-12-15/A7/sweclockers.json"
+      }
+    },
+    {
+      "source_id": "techbbs",
+      "country": "FI",
+      "family": "techbbs",
+      "reference_url": "https://bbs.io-tech.fi/",
+      "language": "fi",
+      "currency_hint": "EUR",
+      "keyword_groups": {
+        "condition": [
+          "käytetty",
+          "käyttämätön",
+          "myydään",
+          "myyty",
+          "ostetaan",
+          "rikki",
+          "testaamaton",
+          "toimiva",
+          "uusi",
+          "viallinen"
+        ],
+        "hardware": [
+          "emolevy",
+          "jäähdytys",
+          "konepaketti",
+          "kotelo",
+          "muisti",
+          "näytönohjain",
+          "pelikone",
+          "prosessori",
+          "pöytäkone",
+          "tietokonekomponentit",
+          "virtalähde"
+        ]
+      },
+      "search_references": [
+        {
+          "label": "GPU",
+          "url": "https://bbs.io-tech.fi/forums/naytonohjaimet.74/"
+        },
+        {
+          "label": "CPU motherboard RAM",
+          "url": "https://bbs.io-tech.fi/forums/prosessorit-emolevyt-ja-muistit.73/"
+        },
+        {
+          "label": "desktop",
+          "url": "https://bbs.io-tech.fi/forums/konepaketit-ja-valmistietokoneet.29/"
+        },
+        {
+          "label": "parent",
+          "url": "https://bbs.io-tech.fi/forums/myydaan-ja-ostetaan.80/"
+        }
+      ],
+      "newest_method": {
+        "ordering": "Native aggregate filter explicitly reads Lajittele: Ensimmäinen viesti Laskeva; prefix Myydään. Default individual board activity order differs: first post and last reply independently visible. Individual combined URL not verified; indexed page-2 date sort exists.",
+        "parameters": {
+          "direction": "desc",
+          "order": "post_date",
+          "prefix_id": "1"
+        },
+        "scope_note": "Aggregate sample includes unrelated boards; do not adopt aggregate nodes as hardware-only configuration."
+      },
+      "research_status": "partial",
+      "method_hold": null,
+      "coverage_in_scope": true,
+      "operational_ordering_qualified": false,
+      "enabled": false,
+      "profile_ref": {
+        "agent": "A7",
+        "commit": "8708acc95e89ab52de2758906379aa384f53add1",
+        "path": "research/eu-newest/2026-12-15/A7/techbbs.json"
+      }
+    },
+    {
+      "source_id": "toms-hardware-it",
+      "country": "IT",
+      "family": "toms-hardware-it",
+      "reference_url": "https://forum.tomshw.it/",
+      "language": "it",
+      "currency_hint": "EUR",
+      "keyword_groups": {
+        "condition": [
+          "guasto",
+          "non testato",
+          "nuovo",
+          "per ricambi",
+          "usato"
+        ],
+        "hardware": [
+          "PC completo",
+          "RAM",
+          "alimentatore",
+          "processore",
+          "scheda madre",
+          "scheda video"
+        ]
+      },
+      "search_references": [
+        {
+          "label": "components and PCs sales",
+          "url": "https://forum.tomshw.it/forums/componenti-hardware.28/"
+        },
+        {
+          "label": "parent sales",
+          "url": "https://forum.tomshw.it/forums/vendo.124/"
+        }
+      ],
+      "newest_method": {
+        "semantics": "Activity ordering observed: older creation dates ahead of newer topics; bump allowed every 24h. Original post sort unknown."
+      },
+      "research_status": "partial",
+      "method_hold": null,
+      "coverage_in_scope": true,
+      "operational_ordering_qualified": false,
+      "enabled": false,
+      "profile_ref": {
+        "agent": "A10",
+        "commit": "5dc3ef56d208ae7fcb36ebd04b137bfc9a6559a0",
+        "path": "research/eu-newest/2026-12-15/A10/toms-hardware-it.json"
+      }
+    },
+    {
+      "source_id": "tori",
+      "country": "FI",
+      "family": "tori",
+      "reference_url": "https://www.tori.fi/",
+      "language": "fi",
+      "currency_hint": "EUR",
+      "keyword_groups": {
+        "condition": [
+          "käytetty",
+          "käyttämätön",
+          "myydään",
+          "myyty",
+          "ostetaan",
+          "rikki",
+          "testaamaton",
+          "toimiva",
+          "uusi",
+          "viallinen"
+        ],
+        "hardware": [
+          "emolevy",
+          "jäähdytys",
+          "konepaketti",
+          "kotelo",
+          "muisti",
+          "näytönohjain",
+          "pelikone",
+          "prosessori",
+          "pöytäkone",
+          "tietokonekomponentit",
+          "virtalähde"
+        ]
+      },
+      "search_references": [
+        {
+          "label": "components",
+          "url": "https://www.tori.fi/recommerce/forsale/search?product_category=2.93.3215.8368"
+        },
+        {
+          "label": "desktop",
+          "url": "https://www.tori.fi/recommerce/forsale/search?product_category=2.93.3215.44"
+        },
+        {
+          "label": "keyword",
+          "url": "https://www.tori.fi/recommerce/forsale/search?q=n%C3%A4yt%C3%B6nohjain"
+        },
+        {
+          "label": "parent",
+          "url": "https://www.tori.fi/recommerce/forsale/search?sub_category=1.93.3215"
+        }
+      ],
+      "newest_method": {
+        "observed_control": "Lajittele",
+        "ordering": null,
+        "publication_filter": "Julkaistu",
+        "sort_parameter": null
+      },
+      "research_status": "partial",
+      "method_hold": null,
+      "coverage_in_scope": true,
+      "operational_ordering_qualified": false,
+      "enabled": false,
+      "profile_ref": {
+        "agent": "A7",
+        "commit": "8708acc95e89ab52de2758906379aa384f53add1",
+        "path": "research/eu-newest/2026-12-15/A7/tori.json"
+      }
+    },
+    {
+      "source_id": "tradera",
+      "country": "SE",
+      "family": "tradera",
+      "reference_url": "https://www.tradera.com/",
+      "language": "sv",
+      "currency_hint": "SEK",
+      "keyword_groups": {
+        "condition": [
+          "begagnad",
+          "bytes",
+          "defekt",
+          "intressekoll",
+          "köpes",
+          "ny",
+          "nyskick",
+          "oanvänd",
+          "otestad",
+          "säljes"
+        ],
+        "hardware": [
+          "chassi",
+          "datorkomponenter",
+          "gamingdator",
+          "grafikkort",
+          "kylare",
+          "minne",
+          "moderkort",
+          "nätaggregat",
+          "processor",
+          "speldator",
+          "stationär dator"
+        ]
+      },
+      "search_references": [
+        {
+          "label": "components",
+          "url": "https://www.tradera.com/category/302612"
+        }
+      ],
+      "newest_method": {
+        "observed_control": "Senast inlagda",
+        "ordering": "Native category page shows latest-added label; detail has Publicerad date matching first item's time, but no multi-row chronology test.",
+        "sort_parameter": null
+      },
+      "research_status": "deferred",
+      "method_hold": {
+        "additional": null,
+        "reason": "Existing roster restriction: owner_deferred",
+        "url": "https://www.tradera.com/"
+      },
+      "coverage_in_scope": true,
+      "operational_ordering_qualified": false,
+      "enabled": false,
+      "profile_ref": {
+        "agent": "A7",
+        "commit": "8708acc95e89ab52de2758906379aa384f53add1",
+        "path": "research/eu-newest/2026-12-15/A7/tradera.json"
+      }
+    },
+    {
+      "source_id": "tweakers",
+      "country": "NL",
+      "family": "tweakers",
+      "reference_url": "https://tweakers.net/",
+      "language": "nl-NL, nl-BE",
+      "currency_hint": "EUR",
+      "keyword_groups": {
+        "unclassified": [
+          "RAM geheugen",
+          "SSD",
+          "bundel",
+          "computerbehuizing",
+          "computerkoeler",
+          "computeronderdelen",
+          "defect",
+          "desktop pc",
+          "game pc",
+          "gebruikt",
+          "grafische kaart",
+          "moederbord",
+          "niet getest",
+          "niet werkend",
+          "nieuw",
+          "processor",
+          "refurbished",
+          "videokaart",
+          "voeding",
+          "voor onderdelen",
+          "werkgeheugen",
+          "zo goed als nieuw"
+        ]
+      },
+      "search_references": [
+        {
+          "label": "category/search",
+          "url": "https://tweakers.net/pcs/aanbod/"
+        },
+        {
+          "label": "category/search",
+          "url": "https://tweakers.net/basiscomponenten/aanbod/"
+        },
+        {
+          "label": "category/search",
+          "url": "https://tweakers.net/componenten-en-randapparatuur/aanbod/"
+        }
+      ],
+      "newest_method": {
+        "semantics": "visible default date order, initial ordinary sample ages nondecreasing (minutes, hours); original publication vs relisting/renewal untested",
+        "ui_label": "Datum (nieuw - oud)",
+        "verification": "rendered selected control and chronological visible head; no separate query param required for observed default; not recurring polling verification",
+        "working_url": "https://tweakers.net/pcs/aanbod/"
+      },
+      "research_status": "verified_search_sort",
+      "method_hold": {
+        "additional": null,
+        "reason": "Existing roster restriction: restricted_method",
+        "url": "https://tweakers.net/"
+      },
+      "coverage_in_scope": true,
+      "operational_ordering_qualified": false,
+      "enabled": false,
+      "profile_ref": {
+        "agent": "A6",
+        "commit": "b11390828d975caebda1c2cc5bd2ca293d9a807d",
+        "path": "research/eu-newest/2026-12-15/A6/tweakers.json"
+      }
+    },
+    {
+      "source_id": "vatera",
+      "country": "HU",
+      "family": "vatera",
+      "reference_url": "https://www.vatera.hu/",
+      "language": "hu",
+      "currency_hint": "HUF",
+      "keyword_groups": {
+        "condition": [
+          "alkatrésznek",
+          "használt",
+          "hibás",
+          "új"
+        ],
+        "hardware": [
+          "alaplap",
+          "asztali számítógép",
+          "memória",
+          "processzor",
+          "tápegység",
+          "videokártya"
+        ]
+      },
+      "search_references": [],
+      "newest_method": null,
+      "research_status": "blocked",
+      "method_hold": null,
+      "coverage_in_scope": true,
+      "operational_ordering_qualified": false,
+      "enabled": false,
+      "profile_ref": {
+        "agent": "A10",
+        "commit": "5dc3ef56d208ae7fcb36ebd04b137bfc9a6559a0",
+        "path": "research/eu-newest/2026-12-15/A10/vatera.json"
+      }
+    },
+    {
+      "source_id": "vavato",
+      "country": "BE",
+      "family": "vavato",
+      "reference_url": "https://www.vavato.com/",
+      "language": "fr,nl,en",
+      "currency_hint": "EUR",
+      "keyword_groups": {
+        "unclassified": [
+          "PC gamer",
+          "RAM geheugen",
+          "SSD",
+          "alimentation",
+          "auction",
+          "boîtier",
+          "bundel",
+          "carte graphique",
+          "carte mère",
+          "comme neuf",
+          "computer parts",
+          "computerbehuizing",
+          "computerkoeler",
+          "computeronderdelen",
+          "current bid",
+          "defect",
+          "desktop",
+          "desktop pc",
+          "game pc",
+          "gebruikt",
+          "grafische kaart",
+          "hors service",
+          "kit",
+          "lot",
+          "moederbord",
+          "mémoire RAM",
+          "neuf",
+          "niet getest",
+          "niet werkend",
+          "nieuw",
+          "non testé",
+          "occasion",
+          "ordinateur fixe",
+          "pour pièces",
+          "processeur",
+          "processor",
+          "reconditionné",
+          "refurbished",
+          "reserve",
+          "très bon état",
+          "unité centrale",
+          "ventirad",
+          "videokaart",
+          "voeding",
+          "voor onderdelen",
+          "werkgeheugen",
+          "zo goed als nieuw"
+        ]
+      },
+      "search_references": [
+        {
+          "label": "category/search",
+          "url": "https://www.vavato.com/fr/c/electronique/ordinateurs-et-tablettes/ordinateurs-de-type-tour/5ee71235-d1fa-42d8-8757-ad63387bf2e7"
+        },
+        {
+          "label": "category/search",
+          "url": "https://www.vavato.com/fr/c/electronique/ordinateurs-et-tablettes/537a1666-bb71-4692-9a91-f122dd98ab11?page=12"
+        }
+      ],
+      "newest_method": {
+        "observed_sort_labels": [
+          "Recommandé",
+          "Prix le plus bas",
+          "Prix le plus élevé",
+          "Date de clôture (plus tôt)",
+          "Date de clôture (plus tard)"
+        ],
+        "semantics": "closing-time order, not creation; no publication sort exposed in inspected category",
+        "verification": "rendered sort menu",
+        "working_url": null
+      },
+      "research_status": "partial",
+      "method_hold": null,
+      "coverage_in_scope": true,
+      "operational_ordering_qualified": false,
+      "enabled": false,
+      "profile_ref": {
+        "agent": "A6",
+        "commit": "b11390828d975caebda1c2cc5bd2ca293d9a807d",
+        "path": "research/eu-newest/2026-12-15/A6/vavato.json"
+      }
+    },
+    {
+      "source_id": "vendora",
+      "country": "GR",
+      "family": "vendora",
+      "reference_url": "https://vendora.gr/",
+      "language": "el (multilingual)",
+      "currency_hint": [
+        "EUR"
+      ],
+      "keyword_groups": {
+        "unclassified": [
+          "SSD",
+          "αδοκίμαστο",
+          "επεξεργαστής",
+          "ζητείται",
+          "κάρτα γραφικών",
+          "καινούργιο",
+          "κουτί",
+          "μεταχειρισμένο",
+          "μητρική",
+          "μνήμη RAM",
+          "πλήρη συστήματα",
+          "πωλείται",
+          "σταθερός υπολογιστής",
+          "συζητήσιμη",
+          "σφραγισμένο",
+          "τροφοδοτικό",
+          "χαλασμένο",
+          "ψύκτρα"
+        ]
+      },
+      "search_references": [
+        {
+          "label": "computer category hub, components/storage/desktops links",
+          "url": "https://vendora.gr/categories/7vwxzr/ipologistes-tablets-periferiaka.html"
+        },
+        {
+          "label": "components & accessories",
+          "url": "https://vendora.gr/browse/qrzg1v/ipologistes-tablets-ektipotes-periferiaka-exartimata-axesouar.html"
+        }
+      ],
+      "newest_method": {
+        "evidence": "actual link, direct open failed; relevance default",
+        "label": "Νεότερες",
+        "parameters": {
+          "category": "qrzg1v",
+          "sort": "recent"
+        }
+      },
+      "research_status": "partial",
+      "method_hold": null,
+      "coverage_in_scope": true,
+      "operational_ordering_qualified": false,
+      "enabled": false,
+      "profile_ref": {
+        "agent": "A9",
+        "commit": "f380644e699605e48c26d1774f21795c8bf6395f",
+        "path": "research/eu-newest/2026-12-15/A9/vendora.json"
+      }
+    },
+    {
+      "source_id": "vinted",
+      "country": "EU",
+      "family": "vinted",
+      "reference_url": "https://www.vinted.si/",
+      "language": "sl/en multilingual listing text",
+      "currency_hint": [
+        "EUR display",
+        "native original unknown"
+      ],
+      "keyword_groups": {
+        "unclassified": [
+          "calculator",
+          "dobro",
+          "gaming PC",
+          "grafična kartica",
+          "graphics card",
+          "hladilnik",
+          "komputer",
+          "matična plošča",
+          "namizni računalnik",
+          "napajalnik",
+          "nepreizkušeno",
+          "novo",
+          "ohišje",
+          "pomnilnik",
+          "poškodovano",
+          "procesor",
+          "rabljeno",
+          "zelo dobro"
+        ]
+      },
+      "search_references": [
+        {
+          "label": "desktop category 3581, AMD subset; misplaced component ads observed",
+          "url": "https://www.vinted.si/catalog/3581-namizni-racunalniki/brand/536855-amd"
+        },
+        {
+          "label": "Electronics catalogue menu",
+          "url": "https://www.vinted.si/"
+        }
+      ],
+      "newest_method": {
+        "label": "Sort by",
+        "parameter": null,
+        "verified": "control visible; options not exposed"
+      },
+      "research_status": "partial",
+      "method_hold": null,
+      "coverage_in_scope": true,
+      "operational_ordering_qualified": false,
+      "enabled": false,
+      "profile_ref": {
+        "agent": "A9",
+        "commit": "f380644e699605e48c26d1774f21795c8bf6395f",
+        "path": "research/eu-newest/2026-12-15/A9/vinted.json"
+      }
+    },
+    {
+      "source_id": "wallapop-es",
+      "country": "ES",
+      "family": "wallapop",
+      "reference_url": "https://es.wallapop.com/",
+      "language": "es",
+      "currency_hint": "EUR",
+      "keyword_groups": {
+        "condition": [
+          "averiado",
+          "buen estado",
+          "como nuevo",
+          "no funciona",
+          "para piezas",
+          "segunda mano",
+          "sin probar"
+        ],
+        "hardware": [
+          "PC gaming",
+          "componentes",
+          "disipador",
+          "fuente de alimentación",
+          "memoria RAM",
+          "ordenador de sobremesa",
+          "placa base",
+          "procesador",
+          "tarjeta gráfica",
+          "torre"
+        ]
+      },
+      "search_references": [
+        {
+          "label": "Informática landing",
+          "url": "https://es.wallapop.com/electronica"
+        },
+        {
+          "label": "components keyword landing",
+          "url": "https://es.wallapop.com/electronica/componentes-pc"
+        },
+        {
+          "label": "desktops keyword landing",
+          "url": "https://es.wallapop.com/electronica/ordenador-sobremesa"
+        }
+      ],
+      "newest_method": {
+        "control": "Novedades",
+        "default": "Relevance documented for search.",
+        "ordering": "Unknown actual result order; SEO novelty section is not a qualified newest search.",
+        "parameter": null,
+        "source": "Official ES help documents Novedades and publication-date filter; SEO landing has localized novelty heading."
+      },
+      "research_status": "partial",
+      "method_hold": null,
+      "coverage_in_scope": true,
+      "operational_ordering_qualified": false,
+      "enabled": false,
+      "profile_ref": {
+        "agent": "A5",
+        "commit": "6f0b2962b62ffcaa6a28591a0f465bce4a3c0a72",
+        "path": "research/eu-newest/2026-12-15/A5/wallapop-es.json"
+      }
+    },
+    {
+      "source_id": "wallapop-it",
+      "country": "IT",
+      "family": "wallapop",
+      "reference_url": "https://it.wallapop.com/",
+      "language": "it",
+      "currency_hint": "EUR",
+      "keyword_groups": {
+        "condition": [
+          "buono",
+          "come nuovo",
+          "da riparare",
+          "guasto",
+          "non funzionante",
+          "per ricambi",
+          "usato"
+        ],
+        "hardware": [
+          "PC gaming",
+          "alimentatore",
+          "componenti PC",
+          "computer fisso",
+          "dissipatore",
+          "memoria RAM",
+          "processore",
+          "scheda madre",
+          "scheda video"
+        ]
+      },
+      "search_references": [
+        {
+          "label": "componenti PC",
+          "url": "https://it.wallapop.com/informatica-e-elettronica/componenti-pc"
+        },
+        {
+          "label": "computers; desktop subset not isolated",
+          "url": "https://it.wallapop.com/informatica-e-elettronica/computer"
+        }
+      ],
+      "newest_method": {
+        "control": "Novità (SEO heading)",
+        "default": "Relevance documented for search.",
+        "ordering": "Unknown actual result order; SEO novelty section is not a qualified newest search.",
+        "parameter": null,
+        "source": "Official ES help documents Novedades and publication-date filter; SEO landing has localized novelty heading."
+      },
+      "research_status": "partial",
+      "method_hold": null,
+      "coverage_in_scope": true,
+      "operational_ordering_qualified": false,
+      "enabled": false,
+      "profile_ref": {
+        "agent": "A5",
+        "commit": "6f0b2962b62ffcaa6a28591a0f465bce4a3c0a72",
+        "path": "research/eu-newest/2026-12-15/A5/wallapop-it.json"
+      }
+    },
+    {
+      "source_id": "wallapop-pt",
+      "country": "PT",
+      "family": "wallapop",
+      "reference_url": "https://pt.wallapop.com/",
+      "language": "pt",
+      "currency_hint": "EUR",
+      "keyword_groups": {
+        "condition": [
+          "avariado",
+          "bom estado",
+          "como novo",
+          "não funciona",
+          "não testado",
+          "para peças",
+          "usado"
+        ],
+        "hardware": [
+          "componentes",
+          "computador de secretária",
+          "computador desktop",
+          "dissipador",
+          "fonte de alimentação",
+          "memória RAM",
+          "motherboard",
+          "placa gráfica",
+          "processador",
+          "torre"
+        ]
+      },
+      "search_references": [
+        {
+          "label": "computing landing",
+          "url": "https://pt.wallapop.com/informatica-e-eletronicos"
+        },
+        {
+          "label": "components; exact category/subcategory values observed in detail link; results not rendered",
+          "url": "https://pt.wallapop.com/search?category_id=24200&source=item_detail&subcategory_ids=10304"
+        },
+        {
+          "label": "desktop keyword link observed on homepage; results not rendered",
+          "url": "https://pt.wallapop.com/search?keywords=computador+desktop&source=seo_section"
+        }
+      ],
+      "newest_method": {
+        "control": "Novidades (SEO heading)",
+        "default": "Relevance documented for search.",
+        "ordering": "Unknown actual result order; SEO novelty section is not a qualified newest search.",
+        "parameter": null,
+        "source": "Official ES help documents Novedades and publication-date filter; SEO landing has localized novelty heading."
+      },
+      "research_status": "partial",
+      "method_hold": null,
+      "coverage_in_scope": true,
+      "operational_ordering_qualified": false,
+      "enabled": false,
+      "profile_ref": {
+        "agent": "A5",
+        "commit": "6f0b2962b62ffcaa6a28591a0f465bce4a3c0a72",
+        "path": "research/eu-newest/2026-12-15/A5/wallapop-pt.json"
+      }
+    },
+    {
+      "source_id": "willhaben",
+      "country": "AT",
+      "family": "willhaben",
+      "reference_url": "https://www.willhaben.at/",
+      "language": "de",
+      "currency_hint": "EUR",
+      "keyword_groups": {
+        "components": [
+          "Arbeitsspeicher",
+          "Aufrüstkit",
+          "CPU",
+          "Festplatte",
+          "Gehäuse",
+          "Grafikkarte",
+          "Kühler",
+          "Mainboard",
+          "Netzteil",
+          "Prozessor",
+          "RAM",
+          "SSD"
+        ],
+        "condition": [
+          "Bastler",
+          "Festpreis",
+          "OVP",
+          "VB",
+          "defekt",
+          "funktionsfähig",
+          "gebraucht",
+          "generalüberholt",
+          "neuwertig",
+          "ungetestet"
+        ],
+        "desktop": [
+          "Gaming-PC",
+          "Komplett-PC",
+          "Konvolut",
+          "Mini-PC",
+          "PC",
+          "Rechner",
+          "Workstation"
+        ],
+        "exclude_or_review": [
+          "Gesuch",
+          "Suche",
+          "Tausch",
+          "nur Gehäuse",
+          "ohne Grafikkarte",
+          "ohne SSD"
+        ]
+      },
+      "search_references": [
+        {
+          "label": "components",
+          "url": "https://www.willhaben.at/iad/kaufen-und-verkaufen/marktplatz/pc-komponenten-5878"
+        },
+        {
+          "label": "pcs",
+          "url": "https://www.willhaben.at/iad/kaufen-und-verkaufen/marktplatz/computer-tablets/pcs-5833?areaId=5"
+        }
+      ],
+      "newest_method": {
+        "observed": "Sortierung select; default visible ordinary rows descending by displayed HH:mm. Exact sort option and publication/renewal semantics unknown.",
+        "verified_parameter": null
+      },
+      "research_status": "partial",
+      "method_hold": {
+        "additional": null,
+        "reason": "Existing roster restriction: restricted_method",
+        "url": "https://www.willhaben.at/"
+      },
+      "coverage_in_scope": true,
+      "operational_ordering_qualified": false,
+      "enabled": false,
+      "profile_ref": {
+        "agent": "A2",
+        "commit": "41817c02c58543d8e54615b914c7faff23402884",
+        "path": "research/eu-newest/2026-12-15/A2/willhaben.json"
+      }
+    },
+    {
+      "source_id": "zoll-auktion",
+      "country": "DE",
+      "family": "zoll",
+      "reference_url": "https://www.zoll-auktion.de/",
+      "language": "de",
+      "currency_hint": "EUR",
+      "keyword_groups": {
+        "components": [
+          "Arbeitsspeicher",
+          "Aufrüstkit",
+          "CPU",
+          "Festplatte",
+          "Gehäuse",
+          "Grafikkarte",
+          "Kühler",
+          "Mainboard",
+          "Netzteil",
+          "Prozessor",
+          "RAM",
+          "SSD"
+        ],
+        "condition": [
+          "Bastler",
+          "Festpreis",
+          "OVP",
+          "VB",
+          "defekt",
+          "funktionsfähig",
+          "gebraucht",
+          "generalüberholt",
+          "neuwertig",
+          "ungetestet"
+        ],
+        "desktop": [
+          "Gaming-PC",
+          "Komplett-PC",
+          "Konvolut",
+          "Mini-PC",
+          "PC",
+          "Rechner",
+          "Workstation"
+        ],
+        "exclude_or_review": [
+          "Gesuch",
+          "Suche",
+          "Tausch",
+          "nur Gehäuse",
+          "ohne Grafikkarte",
+          "ohne SSD"
+        ]
+      },
+      "search_references": [
+        {
+          "label": "entry",
+          "url": "https://www.zoll-auktion.de/auktion/"
+        }
+      ],
+      "newest_method": {
+        "observed": "Homepage groups Top-Auktionen and category carousels; remaining duration shown; do not treat as newest.",
+        "verified_parameter": null
+      },
+      "research_status": "partial",
+      "method_hold": {
+        "additional": null,
+        "reason": "Existing roster restriction: restricted_method",
+        "url": "https://www.zoll-auktion.de/"
+      },
+      "coverage_in_scope": true,
+      "operational_ordering_qualified": false,
+      "enabled": false,
+      "profile_ref": {
+        "agent": "A2",
+        "commit": "41817c02c58543d8e54615b914c7faff23402884",
+        "path": "research/eu-newest/2026-12-15/A2/zoll-auktion.json"
+      }
+    },
+    {
+      "source_id": "zwame",
+      "country": "PT",
+      "family": "zwame",
+      "reference_url": "https://forum.zwame.pt/",
+      "language": "pt",
+      "currency_hint": "EUR",
+      "keyword_groups": {
+        "condition": [
+          "avariado",
+          "bom estado",
+          "como novo",
+          "não funciona",
+          "não testado",
+          "para peças",
+          "usado"
+        ],
+        "hardware": [
+          "componentes",
+          "computador de secretária",
+          "computador desktop",
+          "dissipador",
+          "fonte de alimentação",
+          "memória RAM",
+          "motherboard",
+          "placa gráfica",
+          "processador",
+          "torre"
+        ]
+      },
+      "search_references": [],
+      "newest_method": null,
+      "research_status": "blocked",
+      "method_hold": null,
+      "coverage_in_scope": true,
+      "operational_ordering_qualified": false,
+      "enabled": false,
+      "profile_ref": {
+        "agent": "A5",
+        "commit": "6f0b2962b62ffcaa6a28591a0f465bce4a3c0a72",
+        "path": "research/eu-newest/2026-12-15/A5/zwame.json"
+      }
+    }
+  ]
+}
