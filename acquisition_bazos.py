@@ -318,7 +318,7 @@ def detail_page(body,route,url,expected,stamp,proof):
     # Do not bind a price to a different or unresolved title.
     structure_ok=bool(title and len(parser.price_cells)==1)
     return dict(listing_key=ident["key"],retrieved_utc=stamp,proof=proof,
-        title=title,description=description,price=price,currency=CURRENCY[route["source"][-2:"]],
+        title=title,description=description,price=price,currency=CURRENCY[route["source"][-2:]],
         detail_structure_observed=structure_ok,title_matches_summary=title_match,
         price_status=price_status,price_confirmed=structure_ok and title_match and price_status=="matches_summary",
         requires_reconciliation=not structure_ok or not title_match or price_status=="differs_from_summary",
