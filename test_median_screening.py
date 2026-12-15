@@ -175,3 +175,38 @@ class MedianScreening(unittest.TestCase):
         self.assertEqual(d["decision"],"defer",d)
         self.assertEqual(d["match_group"][0],"exact")
         self.assertEqual(d["selected"]["country"],"AT")
+
+    def test_partial_pc_priority_same_country_never_defer(self):
+        v=market(paid=[("cpu-at","AT",180,CPU),("gpu-at","AT",260,GPU),
+                       ("cpu-si","SI",100,CPU),("gpu-de","DE",320,GPU)])
+        row=observation(title="Gaming PC AMD Ryzen 5 5600X RTX 3060 Ti 8GB",
+                        category_hint="desktop",price="400")
+        idx=advance(di.initialize(),row)
+        d=detail(run(idx,v))
+        self.assertEqual(d["decision"],"priority",d)
+        self.assertEqual(d["selected_partial_country"],"AT")
+        self.assertEqual(d["partial_pc_context"][0]["partial_subtotal_eur"],"440")
+        self.assertTrue(d["partial_pc_context"][0]["whole_system_value_unknown"])
+        self.assertEqual(d["gross_difference_eur"],"40")
+        # No mixing CPU from AT and GPU from DE to invent a EUR500 subtotal.
+        expensive=advance(di.initialize(),observation(title=row["material"]["title"],category_hint="desktop",price="490"))
+        result=run(expensive,v)
+        self.assertEqual(detail(result)["decision"],"review")
+        self.assertEqual(result["detail_queue"],[KEY])
+
+    def test_pc_unknown_variant_and_optional_parts_not_counted(self):
+        v=market(paid=[("gpu","AT",260,GPU)])
+        for title in ("Gaming PC RTX 3060 Ti optional", "Gaming PC without RTX 3060 Ti", "Gaming PC RTX 3060 Ti / RTX 3070"):
+            with self.subTest(title=title):
+                d=detail(run(advance(di.initialize(),observation(title=title,category_hint="desktop",price="100")),v))
+                self.assertEqual(d["decision"],"review",d)
+
+    def test_cached_review_price_mismatch_not_skipped(self):
+        v=market(paid=[("a","SI",100,CPU)])
+        idx=advance(di.initialize(),observation())
+        ov=dict(material_revision=idx["records"][KEY]["material_revision"],proof="fixture",facts=dict(
+            status="active",status_proof="fixture",observed_utc=CUT,offer_type="hardware",
+            offer_proof="fixture",origin="SI",kind="component",evidence="fixture",ask_eur="80"))
+        d=detail(run(idx,v,reviews={KEY:ov}))
+        self.assertEqual(d["decision"],"review",d)
+        self.assertEqual(d["reason"],"reviewed_ask_conflicts")

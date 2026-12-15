@@ -14,3 +14,50 @@ jobs:
         with:
           persist-credentials: false
       - run: python3 --version && python3 -m unittest -v
+      - name: Measure category-index scaling with 100000 synthetic ads
+        run: |
+          python3 - <<'PY'
+          import json, resource, time, gc
+          import discovery_index as di
+          from test_median_screening import observation, advance
+          n=100000
+          t=time.perf_counter()
+          rows=[observation(url=f"https://www.bolha.com/cpu/fixture-oglas-{i+10000000}",price=str(80+i%300)) for i in range(n)]
+          idx=advance(di.initialize(),*rows)
+          del rows
+          gc.collect()
+          elapsed=time.perf_counter()-t
+          assert len(idx["records"])==n
+          di.verify(idx)
+          size=len(json.dumps(idx,ensure_ascii=False,separators=(",",":")).encode())
+          print("INDEX_SCALE "+json.dumps(dict(records=n,seconds=round(elapsed,3),compact_bytes=size,
+              rss_kib=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,
+              note="synthetic category metadata only; not marketplace coverage")))
+          PY
+      - name: Measure median screen and persisted reuse at 20000 synthetic ads
+        run: |
+          python3 - <<'PY'
+          import json, resource, time
+          import discovery_index as di
+          from test_median_screening import observation, advance, run, market, CPU
+          n=20000
+          rows=[observation(url=f"https://www.bolha.com/cpu/fixture-oglas-{i+20000000}",
+                price=str(60+i%201)) for i in range(n)]
+          idx=advance(di.initialize(),*rows)
+          v=market(paid=[("si1","SI",90,CPU),("de1","DE",150,CPU),("de2","DE",200,CPU),("de3","DE",250,CPU)])
+          t=time.perf_counter()
+          report=run(idx,v)
+          elapsed=time.perf_counter()-t
+          assert report["counts"]["failed"]==0 and report["counts"]["pending"]==n
+          assert report["counts"]["detail_deferred"]==sum(int(r["material"]["price"])>=200 for r in rows)
+          assert not report["acknowledgements"]
+          size=len(json.dumps(report,ensure_ascii=False,separators=(",",":")).encode())
+          t=time.perf_counter()
+          repeat=run(idx,v,report)
+          retry=time.perf_counter()-t
+          assert repeat["counts"]["work_reused"]==n and repeat["deferred_detail"]==report["deferred_detail"]
+          print("SCREEN_SCALE "+json.dumps(dict(records=n,seconds=round(elapsed,3),retry_seconds=round(retry,3),
+              compact_report_bytes=size,counts=report["counts"],repeat_counts=repeat["counts"],
+              rss_kib=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,
+              note="synthetic single-model offers; not observed market deferral rate")))
+          PY

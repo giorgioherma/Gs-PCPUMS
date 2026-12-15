@@ -142,6 +142,31 @@ class SaleMedianIndex:
         return markets
 
 
+
+def _pc_partial_medians(recognized, market, excluded):
+    """Same-country partial CPU/GPU subtotal, never a whole-PC valuation."""
+    recog = recognized.get("recognition", {})
+    hints = {h["type"] for h in recognized.get("condition_hints", [])}
+    if "used_claimed" not in hints or hints & {"new_claimed", "new_open", "new_sealed", "refurbished", "faulty", "untested"}:
+        return []
+    by_country = defaultdict(list)
+    for kind in ("cpu", "gpu"):
+        model = _single_model(dict(model_claims=[c for c in recog.get("model_claims", []) if c["kind"] == kind],
+                                   warnings=[w for w in recog.get("warnings", []) if w["kind"] == kind]))
+        if model is None:
+            continue
+        group = ("model", *model, "used_working")
+        for r in market.sale_medians.medians(group, excluded):
+            by_country[r["country"]].append(dict(r, match_group=list(group)))
+    result = []
+    for country, units in sorted(by_country.items()):
+        total = sum((Decimal(u["median_eur"]) for u in units), Decimal(0))
+        result.append(dict(country=country, partial_subtotal_eur=str(total),
+                           units=units, included_and_working_unverified=True,
+                           whole_system_value_unknown=True))
+    return sorted(result, key=lambda r: (-Decimal(r["partial_subtotal_eur"]), r["country"]))
+
+
 def median_detail_screen(record, recognized, facts, overlay, market):
     """Category-summary prioritization with durable revision-bound skip identity.
 
@@ -182,19 +207,36 @@ def median_detail_screen(record, recognized, facts, overlay, market):
         return finish(reason="ambiguous_ask")
     base["ask_eur"] = str(ask)
 
-    # A category label is not proof of standalone inclusion. Guard generic
-    # systems, bundle/quantity/optional signals, ambiguous parts and variants.
+    if facts and facts.get("ask_eur") is not None:
+        try:
+            if amount(facts["ask_eur"]) != ask:
+                return finish(reason="reviewed_ask_conflicts")
+        except (ValueError, ArithmeticError):
+            return finish(reason="ambiguous_reviewed_ask")
+
+    # Category labels are hints, not proof of standalone inclusion.
     category = value("category_hint")
     reviewed = bool(facts and facts.get("kind") == "component")
-    if facts and facts.get("kind") in {"desktop", "bundle"}:
-        return finish(reason="multiple_strategy_offer")
+    summary = " ".join(str(value(f) or "") for f in ("title", "description", "specs", "terms"))
+    if re.search(r"(?i)(?:\s\+\s|\b(?:lot|kit|bundle|komplet|paket|set|wahlweise|optional|izbira|zamjena|menjava|swap|trade|kupim|kupujem|wanted|suche|konvolut)\b|\b\d+\s*(?:kos(?:ov)?|komada|pcs|pieces|stück)\b|\b[2-9]\d*\s*[x×]\s*(?:RTX|GTX|RX|Ryzen|CPU|GPU|Intel|AMD)\b)", summary):
+        return finish(reason="alternative_bundle_quantity_or_wanted_signal")
+    excluded = market.excluded(dict(listing=record["key"], source=record["source"],
+                                   listing_id=record["listing_id"]))
+    pc_hint = (category in ("desktop", "desktops") or
+               bool(facts and facts.get("kind") in {"desktop", "bundle"}) or
+               any(h["type"] == "desktop" for h in recognized.get("offer_hints", [])))
+    if pc_hint:
+        contexts = _pc_partial_medians(recognized, market, excluded)
+        if contexts and Decimal(contexts[0]["partial_subtotal_eur"]) > ask:
+            return finish(decision="priority", reason="partial_same_country_cpu_gpu_medians_above_ask",
+                          partial_pc_context=contexts, selected_partial_country=contexts[0]["country"],
+                          gross_difference_eur=str(Decimal(contexts[0]["partial_subtotal_eur"]) - ask),
+                          historical_screen_only=True)
+        return finish(reason="multiple_strategy_offer", partial_pc_context=contexts)
     if category not in ("cpu", "gpu") and not reviewed:
         return finish(reason="unknown_or_multiple_strategy_offer")
     if recognized.get("offer_hints") or recognized.get("multi_component_review"):
         return finish(reason="multiple_strategy_offer")
-    summary = " ".join(str(value(f) or "") for f in ("title", "description", "specs", "terms"))
-    if re.search(r"(?i)(?:\s\+\s|\b(?:lot|kit|bundle|komplet|paket|set|wahlweise|optional|izbira|zamjena|menjava|swap|trade|kupim|kupujem|wanted|suche|konvolut)\b|\b\d+\s*(?:kos(?:ov)?|komada|pcs|pieces|stück)\b|\b[2-9]\d*\s*[x×]\s*(?:RTX|GTX|RX|Ryzen|CPU|GPU|Intel|AMD)\b)", summary):
-        return finish(reason="alternative_bundle_quantity_or_wanted_signal")
     recognition = recognized.get("recognition", {})
     model = _single_model(recognition)
     if recognition.get("model_claims") and model is None:
@@ -210,6 +252,9 @@ def median_detail_screen(record, recognized, facts, overlay, market):
     condition = None
     if key(unit) is not None:
         condition = unit["condition"]
+        if ((condition == "used_working" and hints & {"new_claimed", "new_open", "new_sealed", "refurbished"})
+                or (condition in {"new_sealed", "new_open"} and "used_claimed" in hints)):
+            return finish(reason="condition_conflict")
         if condition != "used_working":
             # Other reviewed conditions can be screened against their own
             # exact cohort; do not silently use the working-used bracket.
@@ -227,8 +272,6 @@ def median_detail_screen(record, recognized, facts, overlay, market):
             return finish(reason="condition_not_comparable")
     if group is None:
         return finish(reason="no_comparable_model_or_cohort")
-    excluded = market.excluded(dict(listing=record["key"], source=record["source"],
-                                   listing_id=record["listing_id"]))
     markets = market.sale_medians.medians(group, excluded)
     # An explicit exact match remains the primary bracket. A separately
     # identified chip/model group is a discovery-only fallback if none exists.
