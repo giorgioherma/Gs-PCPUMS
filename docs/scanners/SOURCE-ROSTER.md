@@ -67,3 +67,24 @@ This roster is the recurring core target set, not a whitelist. Scanner B additio
 
 
 Core roster initializes broad scoped discovery; subsequent hourly searches focus on new/unseen listings. New domains or source families may be added when discovered. Record provider ID extraction and observed ordering semantics per source; source-specific IDs are not necessarily chronological or globally unique. New source has independent initial checkpoint; no assumption of complete coverage. Individual public research remains eligible without awaiting recurring adapter integration.
+
+
+## Source access and collection isolation — 2026-12-15
+
+Operational states based on WP05/WP06 second-cycle immutable source receipts and Agent 1 live run. These are method-specific, not blanket statements that all public research is prohibited. Recheck a specific status only on material evidence of changed access or an authorized route.
+
+| Provider | Bulk method status | Required action |
+| --- | --- | --- |
+| Bazos CZ | Native category access verified; GPU row count mismatch, not anti-bot | Continue qualified collection under source rules; preserve valid rows; resume gaps slowly |
+| Bazos SK | Official RSS tested; native category traversal in current run not yet verified | Apply same conservative runtime checks; do not claim live category success before receipt |
+| Bolha, Njuskalo, Index Oglasi | Explicit copying/reuse restrictions reported | Disable systematic retention pending documented authorized route; ordinary permitted research separate |
+| Kleinanzeigen, willhaben, Subito, Leboncoin, Adverts.ie, Skelbiu.lt | Explicit automated access restrictions reported | Disable automated method until authorized; no workaround |
+| HardverApro, Zoll-Auktion | Explicit database/content-reuse restrictions reported | Do not enable systematic retention without authorized route |
+| Tweakers | Feed inaccessible in research runtime; screen-scraping/reuse restrictions | Investigate authorized feed and retention scope only |
+| Facebook Marketplace | Prior login/access block | Stop affected automated access; no circumvention |
+| Vinted, Wallapop, Allegro Lokalnie | Native bulk access unresolved | Qualify specific permitted method before enabling |
+| OLX PL | Partner API not established for market-wide access | No market-wide collection claim; authorized route required |
+| Slo-Tech, Bug.hr | DNS/runtime failure, rendered page limits, raw native method unverified | Runner may test permitted minimal facts after applicable rules/robots check; no protected post copying |
+| eBay | Official Feed Beta limited-release access unverified | Investigate approved feed eligibility; no credentials/registration without owner action as required |
+
+Source receipts: private WP05 7c96205cd23f0e1a27287ef7bebe7cd079a9899f; WP06 e15fd8aa2d6b4c42c4d9593061b3947f402a7520. Bazos actual run 49468433734. Current Bazos source-specific use/retention conditions remain binding; actual HTTP success is not proof of unlimited permission. Other source profiles not listed here retain earlier documented state.
