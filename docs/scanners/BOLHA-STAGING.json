@@ -1,0 +1,117 @@
+{
+  "key": "bolha",
+  "country": "SI",
+  "family": "bolha",
+  "priority": 1,
+  "enabled": false,
+  "method": "native_category",
+  "status": "restricted_method",
+  "qualification": "SOURCE-ROSTER.md 2026-12-15: copying, reuse or automated-access restriction; authorized route required",
+  "official_home": "https://www.bolha.com/",
+  "item_hosts": [
+    "www.bolha.com",
+    "bolha.com"
+  ],
+  "engine_source": "bolha",
+  "scope_hints": [
+    {
+      "category": "gpu",
+      "url": "https://www.bolha.com/graficne-kartice"
+    },
+    {
+      "category": "cpu",
+      "url": "https://www.bolha.com/procesorji"
+    },
+    {
+      "category": "desktop",
+      "url": "https://www.bolha.com/namizni-racunalniki"
+    },
+    {
+      "category": "motherboard",
+      "url": "https://www.bolha.com/osnovne-plosce"
+    },
+    {
+      "category": "ram",
+      "url": "https://www.bolha.com/pomnilniki"
+    },
+    {
+      "category": "psu",
+      "url": "https://www.bolha.com/napajalniki-ohisja-napajalniki"
+    },
+    {
+      "category": "case",
+      "url": "https://www.bolha.com/ohisja"
+    },
+    {
+      "category": "cooler",
+      "url": "https://www.bolha.com/hlajenje"
+    },
+    {
+      "category": "storage",
+      "url": "https://www.bolha.com/trdi-diski"
+    },
+    {
+      "category": "misc-components",
+      "url": "https://www.bolha.com/komponente-ostalo"
+    }
+  ],
+  "source_receipt": "7c96205cd23f0e1a27287ef7bebe7cd079a9899f",
+  "route": null,
+  "verification_required": true,
+  "schema": "bolha-staging-configuration-proposal-v1",
+  "qualified": false,
+  "supplemental_scope_hints": [
+    {
+      "category": "storage-mixed",
+      "url": "https://www.bolha.com/shranjevanje-podatkov",
+      "note": "Parent overlaps hard disks, which include SSD; shared identity deduplication required."
+    },
+    {
+      "category": "mining-rig",
+      "url": "https://www.bolha.com/mining-rig",
+      "note": "Potential multi-GPU and component bundles; current navigation confirmed, result representation older."
+    },
+    {
+      "category": "misc-computing",
+      "url": "https://www.bolha.com/ostalo-racunalnistvo",
+      "note": "Generic hardware discovery; review relevance after discovery."
+    }
+  ],
+  "validation": {
+    "date": "2026-12-15",
+    "purpose": "Configuration review only; not executable runtime input or live qualification.",
+    "prior_spec": "https://github.com/giorgioherma/Gs-PCPUMS-Data/blob/dev/agent5-local-discovery/scans/2026/12/15/051135Z-agent5-local-bulk/collector-spec.json",
+    "category_tree": "https://www.bolha.com/racunalnistvo",
+    "identity": "Reuse discovery_index.identity; bolha.com and www.bolha.com share namespace; -oglas-(\\d+)/?$ path suffix.",
+    "sort_label": "Najnovejši",
+    "order_qualified": false,
+    "pagination": "Native numbered controls and Naslednja observed; exact href or authorized feed cursor unverified. No guessed pagination.",
+    "row_scope": "Native result cards only; exact DOM selectors unverified; exclude recommendations and navigation.",
+    "fields": [
+      "source ID",
+      "canonical URL",
+      "title",
+      "category",
+      "explicit EUR asking amount or null",
+      "displayed date (semantics unqualified)",
+      "raw condition",
+      "promotion when observed"
+    ],
+    "rules": [
+      "No title keyword or price cutoff at acquisition; keep generic PCs, expensive, ambiguous and unpriced rows.",
+      "Parse only explicit dedicated price field; preserve null for negotiable/multiple/ambiguous amounts; no model-digit inference.",
+      "Deduplicate source+ID across categories/promotions; no chronological ID assumption or early stop on first known ID.",
+      "Keep observed asks distinct from confirmed paid; no sale inference from disappearance.",
+      "No personal data, copied images or descriptions; no bulk collection without authorized route.",
+      "Do not use disallowed robots paths or circumvent access controls.",
+      "No complete checkpoint until actual row scope, pagination, ordering and coverage verified."
+    ],
+    "robots": "https://www.bolha.com/robots.txt",
+    "terms": "https://www.bolha.com/info/disclaimer",
+    "blockers": [
+      "Clause 168 restricts copying/use absent prior written permission; authorized route not verified.",
+      "No native HTML fixture or exact next href; no end-to-end accuracy measurement."
+    ],
+    "live_collection_performed": false
+  }
+}
