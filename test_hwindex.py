@@ -130,3 +130,22 @@ class HWIndexTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 prepare_market(root,"request.json",["evidence.txt"],"c"*40,"b"*40,
                                hwindex_path="preise.json",hwindex_observed_utc=CUT)
+
+
+    def test_external_only_cannot_erase_existing_independent_series(self):
+        from market_ledger import stage
+        from scanners import market as build
+        from test_median_screening import CPU
+        p = provider(entry("legacy","Xeon X5650","Prozessoren"))
+        with_local = market(paid=[("local","SI",100,CPU)])
+        old = stage(with_local,"a"*40,"b"*40,{"fixture":"f"*64})
+        external_only = snapshot(p)
+        with self.assertRaises(ValueError):
+            stage(external_only,"c"*40,"b"*40,{"fixture":"f"*64},
+                  previous=old,expected_previous_revision=old["manifest"]["revision"],
+                  correction_proof="fixture")
+        old_external = stage(external_only,"a"*40,"b"*40,{"fixture":"f"*64})
+        with self.assertRaises(ValueError):
+            stage(with_local,"c"*40,"b"*40,{"fixture":"f"*64},
+                  previous=old_external,expected_previous_revision=old_external["manifest"]["revision"],
+                  correction_proof="fixture")

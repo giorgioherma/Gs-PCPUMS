@@ -256,6 +256,11 @@ def render(snapshot, archive_commit, engine_commit):
     return "\n".join(lines)
 
 
+def has_hwindex_values(snapshot):
+    return any(r["median_30_tage"] is not None or r["median_gesamt"] is not None
+               for r in snapshot.get("hwindex", {}).get("rows", []))
+
+
 def verify_bundle(bundle, root=None):
     if set(bundle) != {"snapshot", "manifest", "report"}:
         raise ValueError("Invalid ledger bundle")
@@ -279,7 +284,7 @@ def verify_bundle(bundle, root=None):
             m["report_sha256"] != sha(bundle["report"].encode("utf-8")) or
             m["price_series"] != price_series(s)):
         raise ValueError("Ledger projection does not reproduce")
-    if not m["price_series"]:
+    if not m["price_series"] and not has_hwindex_values(s):
         raise ValueError("Empty price refresh cannot replace last valid ledger")
     return m
 
@@ -292,8 +297,13 @@ def stage(snapshot, source_commit, engine_commit, hashes, previous=None,
     old = verify_bundle(previous) if previous is not None else None
     if expected_previous_revision != (old["revision"] if old else None):
         raise ValueError("Previous ledger revision changed")
-    if not current:
+    if not current and (not has_hwindex_values(snapshot) or (old and old["price_series"])):
         raise ValueError("Empty price refresh cannot replace last valid ledger")
+    if previous is not None and has_hwindex_values(previous["snapshot"]):
+        before = previous["snapshot"]["hwindex"]
+        after = snapshot.get("hwindex")
+        if not has_hwindex_values(snapshot) or after["source_date"] < before["source_date"]:
+            raise ValueError("HWIndex refresh missing or regressive; retain prior valid provider data")
     if (old and snapshot["revision"] == old["snapshot_revision"] and
             source_commit == old["source_commit"] and engine_commit == old["engine_commit"] and
             hashes == old["source_files"] and not reviewed_losses and correction_proof is None):
