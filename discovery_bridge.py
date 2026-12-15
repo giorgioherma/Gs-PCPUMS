@@ -35,7 +35,7 @@ def implementation_revision():
     # This is content identity, not a second valuation revision.
     root = Path(__file__).resolve().parent
     modules = ("discovery_bridge.py", "discovery_index.py", "discovery.py",
-               "recognition.py", "triage.py", "scanners.py", "exits.py",
+               "recognition.py", "triage.py", "scanners.py", "hwindex.py", "exits.py",
                "approximate_sales.py", "sold_prices.py", "supporting_values.py",
                "resale.py", "resale_report.py", "evidence.py", "lifecycle.py",
                "tracking.py", "risk.py", "partout.py", "fx_rates.py")
@@ -395,6 +395,12 @@ def _work(record, document, market, index_revision, catalog_revision, prior=None
         status_as_of_age_seconds=age, evaluated_at=document["cutoff"],
         valuation_revision=market.revision, valuation_age_seconds=market.age,
         valuation_freshness_established=market.fresh, state="pending"))
+    if detail.get("hwindex_priority") and row["status"] not in TERMINAL | {"fetch_failed", "review_required"}:
+        result["hwindex_alert"] = dict(listing_key=key, url=record["url"],
+            ask_eur=detail["ask_eur"], material_revision=record["material_revision"],
+            availability=("reviewed_active" if row["status"] == "active" and row["offer_type"] == "hardware" else "needs_live_verification"),
+            context=detail.get("hwindex_context") or detail.get("hwindex_pc_context"),
+            condition_and_net_profit_require_review=True)
     # Explicit human completion is necessary, never sufficient by itself. A
     # completed economic review may use paid or clearly labelled provisional net.
     final = None
@@ -476,12 +482,28 @@ def run(index, snapshot, document, previous=None):
                   detail_priority=sum(results.get(k, {}).get("detail_screen", {}).get("decision") == "priority" for k in detail_queue))
     counts.update(total_records=len(index["records"]), pending=len(pending),
                   staged_final=len(acks), reviewed_opportunities=sum(r.get("opportunity") is not None for r in results.values()))
-    return di.seal(dict(schema=SCHEMA, base_revision=index["revision"],
+    report = dict(schema=SCHEMA, base_revision=index["revision"],
         valuation_revision=market.revision, valuation_cutoff=snapshot["cutoff"] if snapshot else None,
         cutoff=document["cutoff"], request_revision=di.digest(document), catalog_revision=catalog_revision,
         implementation_revision=pipeline,
         counts=counts, results=results, acknowledgements=acks, skipped_final=skipped,
-        needs_revaluation=revaluation, pending=pending, deferred_detail=deferred, detail_queue=detail_queue))
+        needs_revaluation=revaluation, pending=pending, deferred_detail=deferred, detail_queue=detail_queue)
+    if market.hwindex is not None:
+        leads = []
+        comparable_previous = previous is not None and previous.get("implementation_revision") == pipeline
+        for k, result in sorted(results.items()):
+            alert = result.get("hwindex_alert")
+            if not alert:
+                continue
+            prior = old.get(k, {}).get("hwindex_alert") or {}
+            if (prior.get("material_revision") == alert["material_revision"] and
+                    prior.get("availability") == alert["availability"]):
+                continue
+            event = ("first_evaluation" if not comparable_previous else "newly_seen" if k not in old else
+                     "material_or_signal_changed")
+            leads.append(dict(alert, event=event))
+        report["hwindex_leads"] = leads
+    return di.seal(report)
 
 
 def apply(index, snapshot, document, report):

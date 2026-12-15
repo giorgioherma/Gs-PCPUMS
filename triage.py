@@ -14,6 +14,7 @@ from discovery_index import digest
 from recognition import recognize_fields
 from approximate_sales import reference_index as approximate_index
 from fx_rates import verify_table, quote as fx_quote
+from hwindex import model_index as hwindex_model_index, signal as hwindex_signal
 
 TERMINAL = {'expired', 'withdrawn', 'sold_unknown', 'verified_sale'}
 STATES = TERMINAL | {'active', 'unresolved', 'fetch_failed', 'review_required'}
@@ -190,6 +191,9 @@ def median_detail_screen(record, recognized, facts, overlay, market):
                 valuation_revision=market.revision, decision="review",
                 reason="unknown_or_incomplete_summary")
     def finish(**changes):
+        if base.get('hwindex_priority') and changes.get('decision') != 'priority':
+            changes.update(decision='priority', reason='hwindex_bargain_candidate',
+                           historical_screen_only=True)
         result = dict(base, **changes)
         return dict(result, screen_id=digest(result))
 
@@ -245,6 +249,24 @@ def median_detail_screen(record, recognized, facts, overlay, market):
                bool(facts and facts.get("kind") in {"desktop", "bundle"}) or
                any(h["type"] == "desktop" for h in recognized.get("offer_hints", [])))
     if pc_hint:
+        # External German aggregate is a discovery signal, not system or net value.
+        recog = recognized.get('recognition', {})
+        hints = {h['type'] for h in recognized.get('condition_hints', [])}
+        if not hints & {'faulty', 'untested'} and not recog.get('warnings'):
+            signals = []
+            for kind in ('cpu', 'gpu'):
+                model = _single_model(dict(model_claims=[c for c in recog.get('model_claims', []) if c['kind'] == kind], warnings=[]))
+                ext = market.hwindex_for(model, ask)
+                if ext:
+                    signals.append(dict(ext, component_kind=kind, inclusion_and_condition_unverified=True))
+            if signals:
+                recent = [s for s in signals if s['median_basis'] == '30_day']
+                subtotal = sum((Decimal(s['median_eur']) for s in recent), Decimal(0))
+                base['hwindex_pc_context'] = dict(units=signals, recent_partial_subtotal_eur=str(subtotal),
+                    whole_system_value_unknown=True, net_profit_unknown=True)
+                # Preserve hidden flagship leads when GPU alone covers the ask,
+                # or a matched CPU+GPU partial subtotal exceeds it.
+                base['hwindex_priority'] = any(s['component_kind'] == 'gpu' and Decimal(s['median_eur']) > ask for s in recent) or (len(recent) == 2 and subtotal > ask)
         contexts = _pc_partial_medians(recognized, market, excluded)
         if contexts and Decimal(contexts[0]["partial_subtotal_eur"]) > ask:
             return finish(decision="priority", reason="partial_same_country_cpu_gpu_medians_above_ask",
@@ -294,6 +316,11 @@ def median_detail_screen(record, recognized, facts, overlay, market):
             return finish(reason="condition_not_comparable")
     if group is None:
         return finish(reason="no_comparable_model_or_cohort")
+    if model is not None and condition == 'used_working':
+        ext = market.hwindex_for(model, ask)
+        if ext:
+            base['hwindex_context'] = ext
+            base['hwindex_priority'] = ext['target_hit']
     markets = market.sale_medians.medians(group, excluded)
     # An explicit exact match remains the primary bracket. A separately
     # identified chip/model group is a discovery-only fallback if none exists.
@@ -315,6 +342,8 @@ class MarketContext:
     def __init__(self, snapshot, document):
         self.revision = self.age = None
         self.sale_medians = SaleMedianIndex({})
+        self.hwindex = None
+        self.hwindex_models = {}
         self.fresh = False
         self.index, self.estimates, self.aliases, self.observations = {}, {}, {}, {}
         self.approximate_rows, self.approximate, self._filtered_approximate = [], {}, {}
@@ -332,6 +361,9 @@ class MarketContext:
         from scanners import verify
         body = verify(snapshot)
         self.sale_medians = SaleMedianIndex(body)
+        self.hwindex = body.get('hwindex')
+        if self.hwindex is not None:
+            self.hwindex_models = hwindex_model_index(self.hwindex, _sku_model)
         self.revision = snapshot['revision']
         if document.get('valuation_revision') != self.revision:
             raise ValueError('Requested valuation revision differs')
@@ -348,6 +380,10 @@ class MarketContext:
             self.observations.setdefault(r['item_id'], []).append(r['observed_utc'])
         for e in body.get('resale_estimates', []):
             self.estimates.setdefault((key(e), e['country']), []).append(e)
+
+    def hwindex_for(self, model, ask):
+        r = self.hwindex_models.get(model)
+        return hwindex_signal(self.hwindex, r, ask, self.cutoff.isoformat().replace('+00:00', 'Z')) if r else None
 
     def excluded(self, row):
         ids = {row['listing']}

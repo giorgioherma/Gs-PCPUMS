@@ -185,6 +185,9 @@ def market(document):
         if group_rows:
             result['supporting_group_rows'] = group_rows
         result['supporting_references'] = build_groups(rows, references, annotations, group_rows, start, cutoff)
+    if 'hwindex' in document:
+        from hwindex import validate as validate_hwindex
+        result['hwindex'] = validate_hwindex(document['hwindex'], document['cutoff'])
     return dict(result, revision=digest(result))
 
 
@@ -192,6 +195,9 @@ def verify(snapshot):
     body = {k: v for k, v in snapshot.items() if k != 'revision'}
     if body.get('schema') != SCHEMA or snapshot.get('revision') != digest(body):
         raise ValueError('Invalid valuation revision')
+    if 'hwindex' in body:
+        from hwindex import validate as validate_hwindex
+        validate_hwindex(body['hwindex'], body['cutoff'])
     if body['references'] != index_rows(body['valuation_rows'], body['ordinary_rows'],
                                        date.fromisoformat(body['start']), utc(body['cutoff']).date()):
         raise ValueError('Valuation references do not reproduce')
