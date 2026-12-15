@@ -1,5 +1,7 @@
 # System boundaries
 
+Bolha staging-only tooling is described in [BOLHA-RUNNER.md](scanners/BOLHA-RUNNER.md). It reuses Bug.hr's acquisition journal/transport and the existing `newest_overlap`, hybrid manifest and incremental lookup contracts. The production worker has no new dependency. Live execution is disabled; source access, native selectors and ordering remain unverified. No workflow, schedule or publication change is included.
+
 The initial executable is an offline evidence audit using Python standard library and CSV. No runtime stack is committed for future integrations.
 
 - Source adapters will capture timestamped observations, source IDs, listing history and access provenance. Store the minimum necessary public facts.

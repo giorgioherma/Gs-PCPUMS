@@ -246,3 +246,7 @@ Production CI 49466313306 GREEN: private publication f2defaf4ceff3c618d13af0ebaf
 
 
 
+# Bolha runner preparation — 2026-12-15
+
+Prepared the optional repository runner on `staging/bolha-acquisition` using Bug.hr `7e2dc3a` transport/journal rules, with a disabled Bolha profile and native-row extraction contract. Static verification only; synthetic tests reserved for later execution. No runner, live request, collection, workflow or schedule launched. Access/selector qualification remains pending. See [BOLHA-RUNNER.md](scanners/BOLHA-RUNNER.md).
+

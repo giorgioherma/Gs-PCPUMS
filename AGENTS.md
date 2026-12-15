@@ -179,4 +179,6 @@ Owner decision, 2026-12-15: enumerate all accessible relevant category-level lis
 
 Qualify marketplace collection methods once and reuse them, rechecking on material behavior change or failure. Initial discovery is bulk enumeration of accessible relevant listings, not individual manual validation: automatically parse/deduplicate compact rows and preserve unknown fields. Detailed verification is reserved for valuation evidence, materially ambiguous or promising candidates and actionable claims. Record actual pagination and coverage, respect source restrictions, and never represent synthetic fixtures, displayed totals or search excerpts as collected inventory. See current execution plan in CURRENT-TASK.md.
 
+Bolha staging runner preparation follows [BOLHA-RUNNER.md](docs/scanners/BOLHA-RUNNER.md): reuse the Bug.hr transport cadence and existing shared journal/index/planner. The current owner scope is repository preparation only, with no execution. Retain the disabled live profile and recorded source-specific access/extraction blockers; do not interpret source intent as runner activation.
+
 

@@ -1,0 +1,83 @@
+{
+  "source": "bolha",
+  "host": "www.bolha.com",
+  "live_enabled": false,
+  "access_review_proof": null,
+  "interval_seconds": 15,
+  "categories": [
+    {
+      "category": "gpu",
+      "url": "https://www.bolha.com/graficne-kartice"
+    },
+    {
+      "category": "cpu",
+      "url": "https://www.bolha.com/procesorji"
+    },
+    {
+      "category": "desktop",
+      "url": "https://www.bolha.com/namizni-racunalniki"
+    },
+    {
+      "category": "motherboard",
+      "url": "https://www.bolha.com/osnovne-plosce"
+    },
+    {
+      "category": "ram",
+      "url": "https://www.bolha.com/pomnilniki"
+    },
+    {
+      "category": "psu",
+      "url": "https://www.bolha.com/napajalniki-ohisja-napajalniki"
+    },
+    {
+      "category": "case",
+      "url": "https://www.bolha.com/ohisja"
+    },
+    {
+      "category": "cooler",
+      "url": "https://www.bolha.com/hlajenje"
+    },
+    {
+      "category": "storage",
+      "url": "https://www.bolha.com/trdi-diski"
+    },
+    {
+      "category": "misc-components",
+      "url": "https://www.bolha.com/komponente-ostalo"
+    },
+    {
+      "category": "storage-mixed",
+      "url": "https://www.bolha.com/shranjevanje-podatkov",
+      "note": "Parent overlaps hard disks, which include SSD; shared identity deduplication required."
+    },
+    {
+      "category": "mining-rig",
+      "url": "https://www.bolha.com/mining-rig",
+      "note": "Potential multi-GPU and component bundles; current navigation confirmed, result representation older."
+    },
+    {
+      "category": "misc-computing",
+      "url": "https://www.bolha.com/ostalo-racunalnistvo",
+      "note": "Generic hardware discovery; review relevance after discovery."
+    }
+  ],
+  "ordering": {
+    "mode": "newest_overlap",
+    "qualified": false,
+    "proof": "Bolha native row selectors, pagination, promotions and newest-first ordering are unverified; no live collection in runner preparation."
+  },
+  "pagination_query_keys": [],
+  "extraction": {
+    "review_proof": null,
+    "container_css": null,
+    "row_css": null,
+    "link_css": null,
+    "title_css": null,
+    "price_css": null,
+    "next_css": null,
+    "terminal_css": null,
+    "total_css": null
+  },
+  "source_terms_record": "docs/scanners/BOLHA-STAGING.json#execution_receipt",
+  "reference_commit": "7e2dc3a"
+}

@@ -136,5 +136,16 @@
     "tests_run": false,
     "blocker": "Published terms prohibit copying/use of site content, including user data, without prior written operator permission. No such permission or licensed collection route is recorded.",
     "resume_requirement": "Document operator permission or a licensed route covering intended collection and retention; then implement native-row extraction and pagination."
+  },
+  "runner": {
+    "status": "prepared_not_run",
+    "entrypoint": "python -m acquisition.crawl",
+    "profile": "acquisition/bolha.json",
+    "documentation": "docs/scanners/BOLHA-RUNNER.md",
+    "reference_branch": "staging/bug-hr-acquisition",
+    "reference_commit": "7e2dc3a",
+    "live_enabled": false,
+    "execution_performed": false,
+    "note": "The existing enabled field is source intent, not execution permission. Profile preflight retains the recorded source-terms and extraction blockers."
   }
 }

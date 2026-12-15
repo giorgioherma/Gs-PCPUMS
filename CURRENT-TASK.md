@@ -1,4 +1,8 @@
 
+# ACTIVE BOLHA SCOPE — runner preparation only (2026-12-15)
+
+Current owner instruction for `staging/bolha-acquisition`: prepare repository runner edits using `staging/bug-hr-acquisition` cadence/rules; do not run. This supersedes historical execution dispatches below for this task. Prepared `acquisition/core.py` unchanged from Bug.hr `7e2dc3a`, its transport adapted in `acquisition/crawl.py`, and Bolha profile/native-row adapter. Preserve one request / minimum 15 seconds, robots, backoff/Retry-After, private resumable receipts and shared index/planner; no new schedule or publication. Preparation complete: Python AST/JSON parsing, profile/category consistency, exact reference core reuse, transport settings and whitespace checks passed. Retain disabled live profile, source-terms blocker and unverified selectors. Synthetic tests are prepared for later execution. See [runner handoff](docs/scanners/BOLHA-RUNNER.md). No runner, test suite, collection or live check executed in this preparation.
+
 # ACTIVE UPDATE — careful multi-day baseline and source separation (2026-12-15)
 
 Owner accepts several days for the initial acquisition baseline. Apply the following policy to all agents, superseding speed-oriented collection and fatal-on-count-mismatch behavior. See docs/scanners/SOURCE-ROSTER.md for method-specific restricted, unresolved and technical-failure groups.
