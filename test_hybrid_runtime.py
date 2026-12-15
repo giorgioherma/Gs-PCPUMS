@@ -74,3 +74,8 @@ class RuntimeTests(unittest.TestCase):
         self.assertEqual(out["pointer"]["previous_pointer_revision"],self.pointer["revision"])
         self.assertEqual(json.loads((self.root/POINTER).read_text()),self.pointer)
         self.assertEqual(json.loads((self.root/HISTORY).read_text()),self.run["history"])
+
+    def test_legacy_coordinator_cannot_publish_after_pointer_exists(self):
+        from operational_run import prepare_scan
+        with self.assertRaisesRegex(ValueError,"hybrid pointer"):
+            prepare_scan(self.root,"missing.json",["missing-proof.json"],A,B)

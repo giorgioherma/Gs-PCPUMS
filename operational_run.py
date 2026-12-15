@@ -179,6 +179,9 @@ def load_previous(root, path, index, history):
 
 def prepare_scan(root, request_path, evidence_paths, source_commit, engine_commit,
                  previous_path=None, ledger_path="ledger/current/markets"):
+    pointer = root / "opportunities/hybrid-pointer.json"
+    if pointer.exists() or pointer.is_symlink():
+        raise ValueError("Published hybrid pointer is authoritative; use hybrid_runtime.stage")
     request, hashes = load_reviewed(root, request_path, evidence_paths)
     index = read_json(file_path(root, "opportunities/discovery-index.json"))
     history = read_json(file_path(root, "opportunities/history.json"))
