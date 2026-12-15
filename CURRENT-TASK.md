@@ -1,3 +1,9 @@
+# CURRENT EXECUTION — production worker verified (2026-12-15)
+
+Agent 1: production CI 49464327649 GREEN; main has 259 identities / 229 market observations / 33 provisional references, no confirmed payments or qualified live checkpoints. Daily FX tests 241/241 GREEN; verify first live cache and scheduled consumption next. Keep existing schedules, actual cutoff/source chronology and alert rules. Agent 2: continue from latest accepted handoff 568f579840fc076a93b2f3a521777ef75ac6f42c. Acquire useful price-bearing public evidence and lifecycle observations; no blanket permission prerequisite or repeated capability audits. Respect actual source-specific restrictions; no optional API registration required. No financial actions.
+
+---
+
 # ACTIVE UPDATE — public research proceeds normally
 
 
@@ -522,3 +528,10 @@ Verified runtime worker CI 49463544994: 239/239 tests, forced expired access-tok
 5. Inspect exact triggered run and publication receipt; if pending, record queued status, not completed execution. After completion verify run success, main head, pointer/ledger revisions and source files. If main moved or job failed, preserve last valid state and reconcile from newest main; do not force or overwrite. A pending queue does not block research or plausible lead alerts. Actual schedule output must distinguish independent research from worker execution. No new schedules, no automatic seller contact or financial commitments.
 
 Temporary legacy mirrors are deliberately retained for transition; retiring them requires pointer-only preparation and verified scheduler consumption. Current storage worker still downloads current referenced objects and writes mirrors; not a claim of scalable incremental cloud IO. Source-specific commercial permissions, exhaustive acquisition, representative valuation and profitability remain unresolved.
+
+
+## Production verification and daily FX rollout (2026-12-15)
+
+Production CI 49464327649 GREEN, private main e16cf7ae229efdb31e7142e618d78b1f04798e74: 259 discovery identities, 229 market observations, 33 provisional sold-associated asks, zero confirmed payments, zero qualified live checkpoints. 249 recognition results reused, 10 rerun, all 259 screening decisions rerun for changed valuation; 0 failures, 4 deferred, 255 detail queue, 0 reviewed opportunities. Cloud pointer ef3b43812ca9703b34c7f40da65526f8c6e1421ca93c1a7f8399ecbd3757e9a3, 384 objects / 404244 compressed bytes. Current ledger 9b356a0b9b57d32f14e85c6a5a24db1ea3d519d247eba3cceebca2a51336ab4f, snapshot d9a78f810c99e3fe9c09fed3b56a36d7997ad8de9456366031d5b5eba4d4cb73. Opportunity evaluation used previous 29-reference snapshot; next evaluation uses latest 33. Guarded publication succeeded. Existing two automation prompts read back with production queue contract, schedules unchanged; actual scheduled execution not yet verified.
+
+Daily FX cache engine 8f9498782799df9b0934bed3d763d4016292a9c7 passed 241/241 tests in CI 49464715001. Private queue workflow df27cd45b74f21049a2ef97f8dbe68c035a0a9aa now invokes it once per successful UTC cache day, stores dated table under ledger/fx/YYYY-MM-DD.json, binds selected table file and revision to the operational request. Preserve prior valid reference on network failure, record refresh failure, never use a table retrieved after evaluation cutoff or move cutoff to fit it. A newly fetched rate may only become usable on the next evaluation. Existing explicitly reviewed FX tables remain supported. No new schedule, no per-listing FX request. Actual production cache execution pending at this checkpoint. Public listing research proceeds without blanket permission gating, while respecting source-specific restrictions. Focus remaining engineering on actual scheduled consumption, verifying FX and economical incremental coverage. Keep temporary mirrors until safe retirement.
