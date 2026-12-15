@@ -35,3 +35,29 @@ class FXTests(unittest.TestCase):
     def test_xml_duplicate_and_entities(self):
         with self.assertRaises(ValueError): parse_ecb(b"<!DOCTYPE x>"+XML,STAMP)
         with self.assertRaises(ValueError): parse_ecb(XML.replace(b'currency="SEK"',b'currency="CZK"'),STAMP)
+
+    def test_summary_fx_reopens_deferred_without_mutating_native_price(self):
+        import discovery_bridge as bridge
+        import discovery_index as di
+        from test_median_screening import market, advance, observation, detail, CPU, KEY
+        from test_scanners import CUT
+        v=market(paid=[("si","SI",120,CPU)])
+        idx=advance(di.initialize(),observation(currency="CZK",price="2500"))
+        t=parse_ecb(XML,STAMP)
+        req=dict(cutoff=STAMP,valuation_revision=v["revision"],reviews={},compact_deferred_cache=True,fx_table=t)
+        first=bridge.run(idx,v,req)
+        self.assertEqual(detail(first)["decision"],"priority",detail(first))
+        self.assertEqual(detail(first)["fx_conversion"]["ask_eur"],"100.00")
+        self.assertEqual(bridge.run(idx,v,req,first)["counts"]["work_reused"],1)
+        low=parse_ecb(XML.replace(b'rate="25"',b'rate="20"'),STAMP)
+        second=bridge.run(idx,v,dict(req,fx_table=low),first)
+        self.assertEqual(detail(second)["decision"],"defer",detail(second))
+        self.assertEqual(second["counts"]["work_run"],1)
+        self.assertTrue(second["results"][KEY]["compact_deferred"])
+        third=bridge.run(idx,v,req,second)
+        self.assertEqual(detail(third)["decision"],"priority")
+        self.assertEqual(idx["records"][KEY]["fields"]["price"]["value"],"2500")
+        self.assertEqual(idx["records"][KEY]["fields"]["currency"]["value"],"CZK")
+        self.assertFalse(third["acknowledgements"])
+        missing=dict(req); missing.pop("fx_table")
+        self.assertEqual(detail(bridge.run(idx,v,missing,third))["reason"],"no_supported_eur_ask")

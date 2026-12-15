@@ -38,7 +38,7 @@ def implementation_revision():
                "recognition.py", "triage.py", "scanners.py", "exits.py",
                "approximate_sales.py", "sold_prices.py", "supporting_values.py",
                "resale.py", "resale_report.py", "evidence.py", "lifecycle.py",
-               "tracking.py", "risk.py", "partout.py")
+               "tracking.py", "risk.py", "partout.py", "fx_rates.py")
     return di.digest({name: hashlib.sha256((root / name).read_bytes()).hexdigest()
                       for name in modules})
 
