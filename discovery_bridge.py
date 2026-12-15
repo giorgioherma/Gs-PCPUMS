@@ -16,7 +16,7 @@ from discovery import review as recognize
 from recognition import load_catalog
 from resale import EU, cohort
 from scanners import opportunity
-from triage import MarketContext, screen, proof, amount, TERMINAL, STATES, OFFER_TYPES
+from triage import MarketContext, screen, median_detail_screen, proof, amount, TERMINAL, STATES, OFFER_TYPES
 from tracking import utc
 
 SCHEMA = "discovery-bridge-v1"
@@ -38,7 +38,7 @@ def implementation_revision():
                "recognition.py", "triage.py", "scanners.py", "exits.py",
                "approximate_sales.py", "sold_prices.py", "supporting_values.py",
                "resale.py", "resale_report.py", "evidence.py", "lifecycle.py",
-               "tracking.py", "risk.py")
+               "tracking.py", "risk.py", "partout.py")
     return di.digest({name: hashlib.sha256((root / name).read_bytes()).hexdigest()
                       for name in modules})
 
@@ -330,7 +330,8 @@ def _work(record, document, market, index_revision, catalog_revision, prior=None
     # Cache only successful work at identical material, review, valuation and
     # freshness class. Original result cutoff/age remain visible on cache hits.
     work_revision = di.digest([rev, overlay, market.revision, market.fresh,
-                              document.get("max_valuation_age_seconds"), max_age, row["status"]])
+                              document.get("max_valuation_age_seconds"), max_age, row["status"],
+                              key in market.disputed_aliases])
     if (prior and prior.get("work_revision") == work_revision and prior.get("state") != "failed"
             and not prior.get("acknowledgement")):
         return copy.deepcopy(prior), reused, True
@@ -340,6 +341,7 @@ def _work(record, document, market, index_revision, catalog_revision, prior=None
     elif not market.fresh:
         gaps.append("valuation freshness unestablished or stale")
     decision = screen(row, market)
+    detail = median_detail_screen(record, recognition, facts, overlay, market)
     evaluation = (_candidate(record, overlay, row, facts, rinput, market, index_revision)
                   if overlay is not None and decision["decision"] not in {"archive", "exclude"} else None)
     if evaluation is not None and not completed_routes(evaluation["candidates"][0]):
@@ -348,7 +350,7 @@ def _work(record, document, market, index_revision, catalog_revision, prior=None
         recognition_revision=rev, recognition_input=rinput, recognition=recognition,
         image_gaps=image_gaps, work_revision=work_revision, reviewed_facts=facts,
         material_conflicts={k: copy.deepcopy(f) for k, f in record["fields"].items() if f["alternatives"]},
-        decision=decision, opportunity=evaluation, gaps=sorted(set(gaps)),
+        decision=decision, detail_screen=detail, opportunity=evaluation, gaps=sorted(set(gaps)),
         status_as_of_age_seconds=age, evaluated_at=document["cutoff"],
         valuation_revision=market.revision, valuation_age_seconds=market.age,
         valuation_freshness_established=market.fresh, state="pending"))
@@ -425,6 +427,12 @@ def run(index, snapshot, document, previous=None):
             counts["failed"] += 1
         results[key] = result
     pending = sorted(set(revaluation) | {k for k,r in results.items() if r["state"] not in di.FINAL})
+    deferred = [k for k in pending if results.get(k, {}).get("detail_screen", {}).get("decision") == "defer"]
+    deferred_set = set(deferred)
+    detail_queue = sorted((k for k in pending if k not in deferred_set),
+                          key=lambda k: (results.get(k, {}).get("detail_screen", {}).get("decision") != "priority", k))
+    counts.update(detail_deferred=len(deferred), detail_queue=len(detail_queue),
+                  detail_priority=sum(results.get(k, {}).get("detail_screen", {}).get("decision") == "priority" for k in detail_queue))
     counts.update(total_records=len(index["records"]), pending=len(pending),
                   staged_final=len(acks), reviewed_opportunities=sum(r.get("opportunity") is not None for r in results.values()))
     return di.seal(dict(schema=SCHEMA, base_revision=index["revision"],
@@ -432,7 +440,7 @@ def run(index, snapshot, document, previous=None):
         cutoff=document["cutoff"], request_revision=di.digest(document), catalog_revision=catalog_revision,
         implementation_revision=pipeline,
         counts=counts, results=results, acknowledgements=acks, skipped_final=skipped,
-        needs_revaluation=revaluation, pending=pending))
+        needs_revaluation=revaluation, pending=pending, deferred_detail=deferred, detail_queue=detail_queue))
 
 
 def apply(index, snapshot, document, report):

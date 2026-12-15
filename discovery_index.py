@@ -28,7 +28,7 @@ PATTERNS = (
     (r"(?:www\.)?allegrolokalnie\.pl", "allegro-lokalnie", None),
 )
 MATERIAL = {"title", "price", "currency", "description", "specs", "condition",
-            "availability", "configuration", "terms", "image_revision"}
+            "availability", "configuration", "terms", "image_revision", "category_hint"}
 FINAL = {"evaluated", "excluded", "archived"}
 
 

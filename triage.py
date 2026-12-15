@@ -1,11 +1,17 @@
 """Conservative discovery triage using the pinned Scanner A market snapshot."""
 import argparse
 import json
+import re
+from collections import defaultdict
+from functools import lru_cache
+from statistics import median
 from datetime import datetime
 from decimal import Decimal, InvalidOperation
 from pathlib import Path
 
 from resale import EU, cohort
+from discovery_index import digest
+from recognition import recognize_fields
 from approximate_sales import reference_index as approximate_index
 
 TERMINAL = {'expired', 'withdrawn', 'sold_unknown', 'verified_sale'}
@@ -43,9 +49,207 @@ def key(unit):
         return None
 
 
+# The fast screen is a review-scheduling hint, not a resale forecast or final
+# rejection. Keep country and price evidence types separate.
+MEDIAN_SCREEN_POLICY = "highest-country-sale-median-v1"
+
+
+def _single_model(recognition):
+    claims = recognition.get("model_claims", [])
+    if not claims or recognition.get("warnings"):
+        return None
+    models = set()
+    for c in claims:
+        if (c.get("status") != "catalog_candidate" or c.get("context_warning")
+                or c.get("mobile_context") or len(c.get("compatible_ids", [])) != 1):
+            return None
+        identity = c["compatible_ids"][0]
+        capacity = None
+        if c["kind"] == "gpu":
+            capacity = c.get("vram_claim_gb")
+            if capacity is None:
+                options = next((r.get("vram_options_gb", []) for r in c["candidates"]
+                                if r["id"] == identity), [])
+                if len(options) != 1:
+                    return None
+                capacity = options[0]
+        models.add((c["kind"], identity, capacity))
+    return next(iter(models)) if len(models) == 1 else None
+
+
+@lru_cache(maxsize=4096)
+def _sku_model(sku):
+    return _single_model(recognize_fields([("admitted sku", sku)]))
+
+
+class SaleMedianIndex:
+    """Derived from admitted price evidence; broad chip groups are screen-only."""
+    def __init__(self, body):
+        self.groups = defaultdict(lambda: defaultdict(lambda: {"paid": {}, "approximate": {}}))
+        self.members = defaultdict(set)
+        self.cached = {}
+        # Respect the exact verified paid membership, including window/relist rules.
+        paid = {i for ref in body.get("references", []) for c in ref["by_country"].values()
+                for i in c.get("paid", {}).get("ids", [])}
+        for row in body.get("valuation_rows", []):
+            if row.get("status") == "verified_sale" and row["item_id"] in paid:
+                self._add(row, row["item_id"], row["paid_eur"], "paid", 1)
+        for row in body.get("approximate_sales", {}).get("rows", []):
+            self._add(row, row["item"], row["ask_eur"], "approximate", row["weight"])
+
+    def _add(self, row, item, price, price_type, weight):
+        k = key(row)
+        if k is None or row["origin"] not in EU:
+            return
+        value = (amount(price), weight)
+        if value[0] <= 0:
+            return
+        groups = [("exact", *k)]
+        model = _sku_model(row["sku"]) if row["kind"] == "component" else None
+        if model is not None:
+            groups.append(("model", *model, row["condition"]))
+        for group in groups:
+            samples = self.groups[group][row["origin"]][price_type]
+            if samples.setdefault(item, value) != value:
+                raise ValueError("Conflicting median sample identity")
+            self.members[group].add(item)
+
+    def medians(self, group, excluded=()):
+        overlap = frozenset(excluded) & self.members.get(group, set())
+        if not overlap and group in self.cached:
+            return self.cached[group]
+        markets = []
+        for country, samples in sorted(self.groups.get(group, {}).items()):
+            # A real payment takes precedence over provisional evidence in
+            # that country. Never mix payments with sale-associated asks.
+            paid = {i: p for i, p in samples["paid"].items() if i not in overlap}
+            approx = {i: p for i, p in samples["approximate"].items()
+                      if i not in overlap and i not in paid}
+            sample = paid or approx
+            if not sample:
+                continue
+            values = [price for price, weight in sample.values() for _ in range(weight)]
+            markets.append(dict(country=country, median_eur=str(median(values)),
+                                n=len(sample), paid_n=len(paid), approximate_n=len(approx),
+                                price_type="verified_paid" if paid else "sale_associated_ask_weighted",
+                                provisional=not paid or len(sample) == 1,
+                                sample_revision=digest({i: [str(p), w] for i, (p, w) in sample.items()})))
+        # Break equal-price ties by paid evidence, sample size, then country.
+        markets.sort(key=lambda r: (-Decimal(r["median_eur"]), r["price_type"] != "verified_paid",
+                                    -r["n"], r["country"]))
+        if not overlap and group in self.groups:
+            self.cached[group] = markets
+        return markets
+
+
+def median_detail_screen(record, recognized, facts, overlay, market):
+    """Category-summary prioritization with durable revision-bound skip identity.
+
+    Only clear standalone CPU/GPU summaries or explicitly reviewed single units
+    can be deferred by this rule. A generic PC, bundle, ambiguous variant or
+    missing evidence remains reviewable. The old economic review is independent.
+    """
+    base = dict(policy=MEDIAN_SCREEN_POLICY, listing_key=record["key"],
+                source=record["source"], listing_id=record["listing_id"],
+                material_revision=record["material_revision"],
+                valuation_revision=market.revision, decision="review",
+                reason="unknown_or_incomplete_summary")
+    def finish(**changes):
+        result = dict(base, **changes)
+        return dict(result, screen_id=digest(result))
+
+    fields = record["fields"]
+    def value(name):
+        return fields.get(name, {}).get("value")
+
+    if record["listing_id"] is None or any(f["alternatives"] for f in fields.values()):
+        return finish(reason="identity_or_material_conflict")
+    if record["key"] in getattr(market, "disputed_aliases", set()):
+        return finish(reason="crosspost_requires_review")
+    if overlay and (overlay.get("candidate") or overlay.get("completion_proof")):
+        return finish(reason="explicit_detailed_route_review")
+    if facts and (facts.get("status") != "active" or facts.get("offer_type") != "hardware"):
+        return finish(reason="offer_or_availability_unresolved")
+    if market.revision is None:
+        return finish(reason="no_valuation")
+    if value("currency") != "EUR" or value("price") is None:
+        return finish(reason="no_supported_eur_ask")
+    try:
+        ask = amount(value("price"))
+    except (ValueError, ArithmeticError):
+        return finish(reason="ambiguous_ask")
+    if ask <= 0:
+        return finish(reason="ambiguous_ask")
+    base["ask_eur"] = str(ask)
+
+    # A category label is not proof of standalone inclusion. Guard generic
+    # systems, bundle/quantity/optional signals, ambiguous parts and variants.
+    category = value("category_hint")
+    reviewed = bool(facts and facts.get("kind") == "component")
+    if facts and facts.get("kind") in {"desktop", "bundle"}:
+        return finish(reason="multiple_strategy_offer")
+    if category not in ("cpu", "gpu") and not reviewed:
+        return finish(reason="unknown_or_multiple_strategy_offer")
+    if recognized.get("offer_hints") or recognized.get("multi_component_review"):
+        return finish(reason="multiple_strategy_offer")
+    summary = " ".join(str(value(f) or "") for f in ("title", "description", "specs", "terms"))
+    if re.search(r"(?i)(?:\s\+\s|\b(?:lot|kit|bundle|komplet|paket|set|wahlweise|optional|izbira|zamjena|menjava|swap|trade|kupim|kupujem|wanted|suche|konvolut)\b|\b\d+\s*(?:kos(?:ov)?|komada|pcs|pieces|stück)\b|\b[2-9]\d*\s*[x×]\s*(?:RTX|GTX|RX|Ryzen|CPU|GPU|Intel|AMD)\b)", summary):
+        return finish(reason="alternative_bundle_quantity_or_wanted_signal")
+    recognition = recognized.get("recognition", {})
+    model = _single_model(recognition)
+    if recognition.get("model_claims") and model is None:
+        return finish(reason="model_or_variant_uncertain")
+    if category in ("cpu", "gpu") and (model is None or model[0] != category):
+        return finish(reason="category_model_uncertain")
+    hints = {h["type"] for h in recognized.get("condition_hints", [])}
+    if hints & {"faulty", "untested"}:
+        return finish(reason="condition_requires_review")
+    exact = facts.get("match") if reviewed and proof(facts.get("match_proof")) else None
+    unit = dict(exact, kind="component") if exact else {}
+    group = None
+    condition = None
+    if key(unit) is not None:
+        condition = unit["condition"]
+        if condition != "used_working":
+            # Other reviewed conditions can be screened against their own
+            # exact cohort; do not silently use the working-used bracket.
+            if condition == "faulty":
+                return finish(reason="condition_requires_review")
+        group = ("exact", *key(unit))
+        if model and _sku_model(unit["sku"]) != model:
+            return finish(reason="reviewed_model_conflict")
+    elif model is not None:
+        if "used_claimed" in hints and not hints & {"new_claimed", "new_open", "new_sealed", "refurbished"}:
+            condition = "used_working"
+            base["condition_context"] = "used category or seller claim; working condition unverified"
+            group = ("model", *model, condition)
+        else:
+            return finish(reason="condition_not_comparable")
+    if group is None:
+        return finish(reason="no_comparable_model_or_cohort")
+    excluded = market.excluded(dict(listing=record["key"], source=record["source"],
+                                   listing_id=record["listing_id"]))
+    markets = market.sale_medians.medians(group, excluded)
+    # An explicit exact match remains the primary bracket. A separately
+    # identified chip/model group is a discovery-only fallback if none exists.
+    if not markets and group[0] == "exact" and model is not None:
+        group = ("model", *model, condition)
+        markets = market.sale_medians.medians(group, excluded)
+    if not markets:
+        return finish(reason="no_admitted_sale_median", match_group=list(group))
+    selected = markets[0]
+    spread = Decimal(selected["median_eur"]) - ask
+    return finish(decision="priority" if spread > 0 else "defer",
+                  reason="ask_below_highest_country_median" if spread > 0 else "ask_at_or_above_highest_country_median",
+                  match_group=list(group), selected=selected, country_medians=markets,
+                  gross_difference_eur=str(spread),
+                  historical_screen_only=True, recheck_on_material_or_valuation_change=True)
+
+
 class MarketContext:
     def __init__(self, snapshot, document):
         self.revision = self.age = None
+        self.sale_medians = SaleMedianIndex({})
         self.fresh = False
         self.index, self.estimates, self.aliases, self.observations = {}, {}, {}, {}
         self.approximate_rows, self.approximate, self._filtered_approximate = [], {}, {}
@@ -59,6 +263,7 @@ class MarketContext:
             return
         from scanners import verify
         body = verify(snapshot)
+        self.sale_medians = SaleMedianIndex(body)
         self.revision = snapshot['revision']
         if document.get('valuation_revision') != self.revision:
             raise ValueError('Requested valuation revision differs')
