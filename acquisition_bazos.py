@@ -47,14 +47,13 @@ class Page(html.parser.HTMLParser):
     def handle_starttag(self,tag,attrs):
         a=dict(attrs);classes=set(a.get("class","").split())
         if tag=="div" and "inzeraty" in classes and self.card is None:
-            self.card={"href":None,"title":[],"price":[]}
+            self.card={"href":None,"title":[],"price":[],"title_rank":0,"title_conflict":False}
         if tag=="a":
-            self.anchor={"href":a.get("href",""),"text":[],"is_title":False}
+            self.anchor={"href":a.get("href",""),"text":[],"title_rank":0}
             if self.card is not None and any("inzeratynadpis" in cl or t=="h2" for t,cl in self.stack):
                 href=a.get("href","")
-                if re.search(r"/inzerat/\d+/[^/]+",href) and self.card["href"] is None:
-                    self.card["href"]=href
-                    self.anchor["is_title"]=True
+                if re.search(r"/inzerat/\d+/[^/]+",href):
+                    self.anchor["title_rank"]=2 if any(t=="h2" for t,_ in self.stack) else 1
         if tag not in {"area","base","br","col","embed","hr","img","input","link","meta","param","source","track","wbr"}:
             self.stack.append((tag,classes))
     def handle_startendtag(self,tag,attrs):
@@ -65,11 +64,17 @@ class Page(html.parser.HTMLParser):
         self.words.append(data)
         if self.anchor is not None:self.anchor["text"].append(data)
         if self.card is not None:
-            if self.anchor is not None and self.anchor["is_title"]:self.card["title"].append(data)
             if any("inzeratycena" in cl for _,cl in self.stack):self.card["price"].append(data)
     def handle_endtag(self,tag):
         if tag=="a" and self.anchor is not None:
-            self.links.append((self.anchor["href"],clean(" ".join(self.anchor["text"]))))
+            title=clean(" ".join(self.anchor["text"]))
+            self.links.append((self.anchor["href"],title))
+            rank=self.anchor["title_rank"]
+            if self.card is not None and rank and title:
+                if rank>self.card["title_rank"]:
+                    self.card.update(href=self.anchor["href"],title=[title],title_rank=rank,title_conflict=False)
+                elif rank==self.card["title_rank"] and (self.card["href"]!=self.anchor["href"] or self.card["title"]!=[title]):
+                    self.card["title_conflict"]=True
             self.anchor=None
         for i in range(len(self.stack)-1,-1,-1):
             if self.stack[i][0]==tag:
@@ -86,7 +91,7 @@ def parse(body,url,cc,cat,stamp,ref):
         u=urllib.parse.urlsplit(link)
         m=re.fullmatch(r"/inzerat/(\d+)/[^/]+",u.path)
         title=redact(clean(" ".join(card["title"])))
-        if not m or u.hostname!=host or u.query or not title:
+        if not m or u.hostname!=host or u.query or not title or card["title_conflict"]:
             bad+=1;continue
         material={"title":title,"category_hint":cat,"currency":CURRENCY[cc]}
         price=clean(" ".join(card["price"]))

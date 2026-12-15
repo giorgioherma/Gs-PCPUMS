@@ -153,3 +153,12 @@ class BazosProspective(unittest.TestCase):
         both,shape=bazos.feed_page(feed,route,CUT,"fixture",conflicting)
         self.assertEqual(shape["price_conflicts"],1)
         self.assertNotIn("price",both["observations"][0]["material"])
+
+
+    def test_title_anchor_selection_ignores_empty_photo_link(self):
+        route=bazos.routes("bazos-sk","gpu")
+        html='<div>Zobrazeno 1-1 inzerátů z 100</div><div class="inzeraty"><div class="inzeratynadpis"><a href="/inzerat/123/gpu.php"><img src="photo.jpg"></a><h2><a href="/inzerat/123/gpu.php">GTX 1070 8GB</a></h2> - [15.12. 2026] Description RTX 3080</div><div class="inzeratycena">110 €</div></div><a href="/graficka/40/">Další</a>'
+        p,shape=bazos.head_page(html,route,CUT,"fixture")
+        self.assertEqual(shape["parsed"],1)
+        self.assertEqual(p["observations"][0]["material"]["title"],"GTX 1070 8GB")
+        self.assertEqual(p["observations"][0]["material"]["price"],"110")
