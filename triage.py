@@ -218,7 +218,7 @@ def median_detail_screen(record, recognized, facts, overlay, market):
     category = value("category_hint")
     reviewed = bool(facts and facts.get("kind") == "component")
     summary = " ".join(str(value(f) or "") for f in ("title", "description", "specs", "terms"))
-    if re.search(r"(?i)(?:\s\+\s|\b(?:lot|kit|bundle|komplet|paket|set|wahlweise|optional|izbira|zamjena|menjava|swap|trade|kupim|kupujem|wanted|suche|konvolut)\b|\b\d+\s*(?:kos(?:ov)?|komada|pcs|pieces|stück)\b|\b[2-9]\d*\s*[x×]\s*(?:RTX|GTX|RX|Ryzen|CPU|GPU|Intel|AMD)\b)", summary):
+    if re.search(r"(?i)(?:\s\+\s|\b(?:lot|kit|bundle|komplet|paket|set|wahlweise|optional|izbira|zamjena|menjava|swap|trade|kupim|kupujem|wanted|suche|konvolut)\b|\b\d+\s*(?:kos(?:ov)?|komada|pcs|pieces|stück)\b|\b(?:(?:[2-9]|[1-9]\d)\s*|\d+\s+)[x×]\s*(?:RTX|GTX|RX|Ryzen|CPU|GPU|Intel|AMD)\b)", summary):
         return finish(reason="alternative_bundle_quantity_or_wanted_signal")
     excluded = market.excluded(dict(listing=record["key"], source=record["source"],
                                    listing_id=record["listing_id"]))
