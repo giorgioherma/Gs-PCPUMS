@@ -13,6 +13,7 @@ from resale import EU, cohort, valuation_condition
 from discovery_index import digest
 from recognition import recognize_fields
 from approximate_sales import reference_index as approximate_index
+from fx_rates import verify_table, quote as fx_quote
 
 TERMINAL = {'expired', 'withdrawn', 'sold_unknown', 'verified_sale'}
 STATES = TERMINAL | {'active', 'unresolved', 'fetch_failed', 'review_required'}
@@ -206,12 +207,21 @@ def median_detail_screen(record, recognized, facts, overlay, market):
         return finish(reason="offer_or_availability_unresolved")
     if market.revision is None:
         return finish(reason="no_valuation")
-    if value("currency") != "EUR" or value("price") is None:
+    currency, native = value("currency"), value("price")
+    if not currency or native is None:
         return finish(reason="no_supported_eur_ask")
     try:
-        ask = amount(value("price"))
+        if currency == "EUR":
+            ask = amount(native)
+        elif getattr(market, "fx_table", None) is not None:
+            normalized = fx_quote(native,currency,market.fx_table,
+                                  market.cutoff.isoformat().replace("+00:00","Z"),verified=True)
+            ask = amount(normalized["ask_eur"])
+            base["fx_conversion"] = normalized
+        else:
+            return finish(reason="no_supported_eur_ask")
     except (ValueError, ArithmeticError):
-        return finish(reason="ambiguous_ask")
+        return finish(reason="ambiguous_or_unsupported_ask" if currency != "EUR" else "ambiguous_ask")
     if ask <= 0:
         return finish(reason="ambiguous_ask")
     base["ask_eur"] = str(ask)
@@ -309,6 +319,9 @@ class MarketContext:
         self.index, self.estimates, self.aliases, self.observations = {}, {}, {}, {}
         self.approximate_rows, self.approximate, self._filtered_approximate = [], {}, {}
         self.cutoff = stamp(document['cutoff'])
+        self.fx_table = document.get('fx_table')
+        if self.fx_table is not None:
+            verify_table(self.fx_table,document['cutoff'])
         limit = document.get('max_valuation_age_seconds')
         if limit is not None and (type(limit) is not int or limit < 0):
             raise ValueError('Invalid explicit freshness limit')
