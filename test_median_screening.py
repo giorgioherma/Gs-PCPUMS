@@ -72,12 +72,14 @@ class MedianScreening(unittest.TestCase):
         self.assertEqual(Decimal(si["median_eur"]),Decimal(130))
         self.assertEqual(si["n"],4)
         index = SaleMedianIndex(v)
-        self.assertEqual(condition_group(CPU),condition_group(opened))
-        self.assertEqual(condition_group(CPU),condition_group(refurbished))
-        self.assertEqual(condition_group(CPU),condition_group(boxed_used))
-        self.assertNotEqual(condition_group(CPU),condition_group(sealed))
-        self.assertEqual(Decimal(index.medians(condition_group(sealed))[0]["median_eur"]),Decimal(450))
-        self.assertIsNone(condition_group(faulty))
+        def group(match):
+            return condition_group(dict(match, kind="component"))
+        self.assertEqual(group(CPU),group(opened))
+        self.assertEqual(group(CPU),group(refurbished))
+        self.assertEqual(group(CPU),group(boxed_used))
+        self.assertNotEqual(group(CPU),group(sealed))
+        self.assertEqual(Decimal(index.medians(group(sealed))[0]["median_eur"]),Decimal(450))
+        self.assertIsNone(group(faulty))
         self.assertTrue(any(r["condition"]=="faulty" for r in v["valuation_rows"]))
 
     def test_no_used_median_from_sealed_or_faulty_sales(self):
