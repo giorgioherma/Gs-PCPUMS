@@ -1,6 +1,10 @@
 # Bug.hr acquisition staging handoff
 
-**PARK for production/source qualification.** Optional Scrapy tooling, shared
+**PARK for production/source qualification.**
+
+## Live scope correction (pending verification)
+
+Network access subsequently succeeded. A three-page pilot was quarantined: the independently checked page contained 30 correct board links and 80 unrelated sidebar links. The parser now positively scopes extraction to `#maincontent .f_tablica table` and its `tr td > a[href]` descendants; missing board markup remains partial. The parser version changed to `bug-hr-board-rows-v2`, requiring a fresh journal at the native entry. Old quarantined evidence and its cursor must not be resumed or imported. Regression cases use synthetic data only. Fresh live precision/recall, price coverage, ordering and terminal behavior remain unverified. No source enablement or production change. Optional Scrapy tooling, shared
 checkpoint integration and synthetic regression cases are implemented. Actual
 extraction accuracy, price coverage, pagination and permitted retention remain
 unverified. This is not a completed marketplace integration.

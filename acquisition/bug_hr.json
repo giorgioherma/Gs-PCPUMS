@@ -7,7 +7,7 @@
   "ordering": {
     "mode": "newest_overlap",
     "qualified": false,
-    "proof": "Public index probe at private dev/agent1-remaining-baseline:ops/remaining-forum-probe.json verified topic URL pattern and native navigation only. Activity sort is not qualified new-listing order. Live extraction, retention and terminal-page behavior remain unverified."
+    "proof": "Public category probe and one live structural comparison verified topic URL pattern, native navigation, and main board table ancestry. Activity sort is not qualified new-listing order. Corrected extraction, retention and terminal-page behavior require live verification."
   },
   "terminal_css": null,
   "total_css": null,

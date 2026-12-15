@@ -7,7 +7,7 @@ from unittest.mock import Mock, patch
 
 import discovery_index as di
 from acquisition.core import Journal, plan, retry_after
-from acquisition.bug_hr import checked_url, extract, scope
+from acquisition.bug_hr import checked_url, config, extract, scope
 import test_incremental_lookup as existing_fixtures
 from test_median_screening import run, CUT, LATER
 import hybrid_storage as hs
@@ -57,6 +57,40 @@ class BugExtractionTests(unittest.TestCase):
     def response(self, body):
         return HtmlResponse(PROFILE["entry"], body=body.encode(), encoding="utf-8")
 
+    @staticmethod
+    def board(body):
+        return '<div id="maincontent"><div class="f_tablica"><table><tr><td>' + body + '</td></tr></table></div></div>'
+
+    def test_live_structure_regression_excludes_sidebar_and_preserves_board(self):
+        # Synthetic reproduction of the independently observed 30 + 80 link shape.
+        board_rows = [f'<a href="/forum/topic/x/{i}.aspx">Board {i}</a>' for i in range(1000, 1030)]
+        side_rows = [f'<li><a href="/forum/topic/x/{i}.aspx">Sidebar {i}</a></li>' for i in range(2000, 2080)]
+        body = self.board('</td></tr><tr><td>'.join(board_rows))
+        body += '<div id="ctl00_oRightMenu"><ul id="activetopicsholder">' + ''.join(side_rows) + '</ul></div>'
+        body += '<a rel="next" href="?sort=act&amp;page=2">Next</a>'
+        page = extract(self.response(body), PROFILE, CUT, "synthetic live structure reproduction")
+        self.assertEqual([r["listing_id"] for r in page["observations"]], [str(i) for i in range(1000, 1030)])
+        self.assertEqual([r["material"]["title"] for r in page["observations"]], [f"Board {i}" for i in range(1000, 1030)])
+        self.assertEqual(page["status"], "complete")
+        self.assertTrue(page["extraction"]["board_present"])
+        self.assertEqual(page["extraction"]["topic_occurrences"], 30)
+
+    def test_missing_board_never_uses_sidebar_or_terminal(self):
+        body = '<div id="ctl00_oRightMenu"><a href="/forum/topic/x/2000.aspx">Sidebar</a></div><div class="terminal"></div>'
+        page = extract(self.response(body), dict(PROFILE, terminal_css=".terminal"), CUT, "synthetic missing board")
+        self.assertEqual(page["observations"], [])
+        self.assertEqual(page["status"], "partial")
+        self.assertFalse(page["exhausted"])
+        self.assertFalse(page["extraction"]["board_present"])
+
+    def test_parser_revision_rejects_old_journal(self):
+        with tempfile.TemporaryDirectory() as temp:
+            path = Path(temp) / "journal.json"
+            old = dict(config(PROFILE), adapter_version="bug-hr-topic-links-v1")
+            Journal(path, scope(PROFILE), old, "manifest")
+            with self.assertRaisesRegex(ValueError, "Stale"):
+                Journal(path, scope(PROFILE), config(PROFILE), "manifest")
+
     def test_fixture_values_total_mismatch_and_identity_replay(self):
         expected = json.loads((ROOT / "fixtures/acquisition/bug-board.expected.json").read_text())
         profile = dict(PROFILE, total_css=".total::text")
@@ -81,7 +115,7 @@ class BugExtractionTests(unittest.TestCase):
         valid = '<a href="/forum/topic/x/123.aspx">Synthetic unknown-price PC</a>'
         for trailer in ("", '<a href="/forum/topic/y/124.aspx"></a>',
                         '<a rel="next" href="https://other.invalid/">Next</a>'):
-            page = extract(self.response(valid + trailer), PROFILE, CUT, "synthetic")
+            page = extract(self.response(self.board(valid + trailer)), PROFILE, CUT, "synthetic")
             self.assertEqual(len(page["observations"]), 1)
             self.assertEqual(page["status"], "partial")
             self.assertFalse(page["exhausted"])
@@ -131,7 +165,7 @@ class BugExtractionTests(unittest.TestCase):
             journal = Journal(Path(temp) / "journal.json", scope(PROFILE), PROFILE["ordering"], "manifest")
             planner = Mock(return_value={"batch": {"status": "partial"}})
             spider = CategorySpider(PROFILE, journal, planner, Path(temp) / "output.json", 3, Path(temp) / "clock.json")
-            body = '<a href="/forum/topic/x/123.aspx">Synthetic PC</a>'
+            body = self.board('<a href="/forum/topic/x/123.aspx">Synthetic PC</a>')
             self.assertEqual(list(spider.parse(self.response(body), None)), [])
             restored = Journal(journal.path, scope(PROFILE), PROFILE["ordering"], "manifest")
             self.assertEqual(len(restored.state["pages"][0]["observations"]), 1)

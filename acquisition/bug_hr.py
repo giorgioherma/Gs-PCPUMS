@@ -1,7 +1,8 @@
 """Conservative public topic-link extraction; no detail requests or price inference.
 
 The observed URL pattern is verified by the earlier public category probe.
-Real markup/recall is still UNVERIFIED; synthetic fixtures are not source data.
+The live structural comparison identified board rows versus unrelated sidebar links.
+Corrected scope still needs a fresh live pilot; synthetic fixtures are not source data.
 """
 import re
 from urllib.parse import urljoin, urlsplit, urlunsplit, parse_qs
@@ -11,7 +12,7 @@ import discovery_index as di
 
 def config(profile):
     return dict(profile["ordering"], extraction_config_revision=di.digest(profile),
-                adapter_version="bug-hr-topic-links-v1")
+                adapter_version="bug-hr-board-rows-v2")
 
 
 def scope(profile):
@@ -48,7 +49,9 @@ def extract(response, profile, retrieved, evidence, cursor=None):
     Those fields remain unknown. Shared triage later determines offer status.
     """
     observations, rejected = [], 0
-    for anchor in response.css("a[href]"):
+    # Positive board containment: sidebar/activity links share the topic URL pattern.
+    board = response.css("#maincontent .f_tablica table")
+    for anchor in board.css("tr td > a[href]"):
         url = urlsplit(urljoin(response.url, anchor.attrib["href"]))
         if url.hostname != profile["host"]:
             continue
@@ -79,8 +82,8 @@ def extract(response, profile, retrieved, evidence, cursor=None):
             if url not in next_links:
                 next_links.append(url)
     next_url = next_links[0] if len(next_links) == 1 and not invalid_next else None
-    terminal = bool(profile.get("terminal_css") and response.css(profile["terminal_css"]))
-    gap = (rejected > 0 or invalid_next or len(next_links) > 1 or
+    terminal = bool(board and profile.get("terminal_css") and response.css(profile["terminal_css"]))
+    gap = (not board or rejected > 0 or invalid_next or len(next_links) > 1 or
            (not next_url and not terminal) or (terminal and bool(next_url)) or
            (not observations and not terminal))
     # Displayed totals are context only. Never delete valid rows on mismatch.
@@ -92,5 +95,5 @@ def extract(response, profile, retrieved, evidence, cursor=None):
         # Promotion flags are not yet qualified. Never invent anchors from them.
         promoted_keys=[], extraction=dict(topic_occurrences=len(observations),
             unique_identities=len(set(keys)), duplicates=len(keys)-len(set(keys)),
-            rejected=rejected, displayed_total=total, numeric_prices=0,
+            rejected=rejected, board_present=bool(board), displayed_total=total, numeric_prices=0,
             ordering_qualified=profile["ordering"]["qualified"]))
