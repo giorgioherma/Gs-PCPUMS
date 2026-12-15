@@ -93,7 +93,7 @@ class MedianScreening(unittest.TestCase):
     def test_unresolved_offers_and_ambiguous_models_never_deferred(self):
         v=market(paid=[("si","SI",100,CPU)])
         for kw in (dict(title="Gaming PC AMD Ryzen 5 5600X",category_hint="desktop"),
-                   dict(title="Ryzen 5 5600X + ASUS B550"),dict(title="Ryzen 5 5600X 2 kos"),
+                   dict(title="Ryzen 5 5600X + ASUS B550"),dict(title="Ryzen 5 5600X 2 kos"),dict(title="10x Ryzen 5 5600X"),
                    dict(title="Ryzen 5 5600X or 5600G"),dict(title="Kupim Ryzen 5 5600X"),
                    dict(condition="novo"),dict(condition="unknown"),dict(condition="faulty"),
                    dict(category_hint="mixed"),dict(currency="CZK"),dict(price="0"),
