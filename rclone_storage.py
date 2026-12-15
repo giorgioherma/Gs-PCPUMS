@@ -142,5 +142,23 @@ class RcloneStorage:
         verify_files(restored,expected)
         return {"objects":len(expected),"bytes":sum(expected.values())}
 
+    def download(self, restored, pointers):
+        """Recover using only sealed pointers, not the original local object cache."""
+        restored = Path(restored).resolve()
+        expected = descriptors(pointers)
+        if restored.exists() and any(restored.iterdir()):
+            raise ValueError("Restore directory must be empty")
+        restored.mkdir(parents=True,exist_ok=True)
+        store = self._private_store()
+        self._verify_remote(store,expected)
+        import tempfile
+        with tempfile.TemporaryDirectory() as temp:
+            names=Path(temp)/"objects.txt"
+            names.write_text("".join(h+"\n" for h in sorted(expected)),encoding="ascii")
+            self._run("copy",self.remote,restored,"--immutable","--files-from-raw",names,
+                      "--checksum","--transfers","4","--checkers","4","--retries","2","--low-level-retries","3")
+        verify_files(restored,expected)
+        return {"objects":len(expected),"bytes":sum(expected.values())}
+
     def restore(self, pointer, history, directory):
         return restore_run(pointer,history,DirectoryObjects(directory).get)

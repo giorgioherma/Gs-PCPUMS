@@ -324,6 +324,13 @@ def _compact_deferred(result, enabled, overlay, image):
     return result
 
 
+def _fx_lease(record, market):
+    currency = record["fields"].get("currency",{}).get("value")
+    if currency not in (None,"EUR") and market.fx_table is not None:
+        return [market.fx_table["revision"]]
+    return []
+
+
 def _work(record, document, market, index_revision, catalog_revision, prior=None):
     key = record["key"]
     overlay = document.get("reviews", {}).get(key)
@@ -342,7 +349,7 @@ def _work(record, document, market, index_revision, catalog_revision, prior=None
                 row["status"] = "review_required"
             rev = di.digest([key, record["material_revision"], None, catalog_revision])
             work = di.digest([rev, None, market.revision, market.fresh,
-                              document.get("max_valuation_age_seconds"), max_age, row["status"], disputed])
+                              document.get("max_valuation_age_seconds"), max_age, row["status"], disputed, *_fx_lease(record,market)])
             if (prior.get("work_revision") == work and prior.get("recognition_revision") == rev
                     and prior.get("material_revision") == record["material_revision"]
                     and prior.get("state") == "pending"
@@ -365,7 +372,7 @@ def _work(record, document, market, index_revision, catalog_revision, prior=None
     # freshness class. Original result cutoff/age remain visible on cache hits.
     work_revision = di.digest([rev, overlay, market.revision, market.fresh,
                               document.get("max_valuation_age_seconds"), max_age, row["status"],
-                              key in market.disputed_aliases])
+                              key in market.disputed_aliases, *_fx_lease(record,market)])
     if (prior and prior.get("work_revision") == work_revision and prior.get("state") != "failed"
             and not prior.get("acknowledgement")):
         return _compact_deferred(copy.deepcopy(prior), compact, overlay, image), reused, True
