@@ -1,0 +1,10 @@
+{
+  "synthetic": true,
+  "listing_ids": ["990000001", "990000002", "990000001"],
+  "titles": ["Synthetic RTX 3070", "Synthetic unspecified bundle", "Synthetic RTX 3070"],
+  "next_cursor": "https://forum.bug.hr/forum/board/prodaja-komponente/141.aspx?sort=act&page=2",
+  "unique_identities": 2,
+  "duplicates": 1,
+  "displayed_total": "999",
+  "numeric_prices": 0
+}

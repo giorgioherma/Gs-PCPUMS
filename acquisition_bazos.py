@@ -6,14 +6,13 @@ from datetime import timezone
 from email.utils import parsedate_to_datetime
 import discovery_index as di
 from eu_sources import profile
+from acquisition_text import redact_title
 
 CATEGORIES = {"gpu":"graficka", "cpu":"procesor", "ram":"pamet", "desktop":"pc",
               "motherboard":"motherboard","storage":"hdd","cooling":"chladic","case_psu":"case"}
 CURRENCY = {"cz":"CZK","sk":"EUR"}
 def clean(s): return " ".join(s.split())
-def redact(s):
-    s=re.sub(r"[\w.+-]+@[\w.-]+\.[A-Za-z]{2,}", "[redacted]", s)
-    return re.sub(r"(?<!\d)(?:\+\d{1,3}[\s-]*)?(?:\d[\s-]*){9,}(?!\d)","[redacted]",s)
+def redact(s): return redact_title(s)
 class Page(html.parser.HTMLParser):
     def __init__(self):
         super().__init__(convert_charrefs=True)
