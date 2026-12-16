@@ -1,5 +1,5 @@
 {
-  "schema": "hourly-coverage-work-packages-v1",
+  "schema": "hourly-coverage-work-packages-v2",
   "snapshot_date": "2026-12-16",
   "engine_base": "9e91e041a8faa7aef09e9c9151e96ae17546f785",
   "source_count": 91,
@@ -34,7 +34,10 @@
       "agent": "H01",
       "branch": "dev/hourly-p1-h01",
       "sources": [
-        "bolha"
+        "bolha",
+        "njuskalo",
+        "index-oglasi",
+        "hardverapro"
       ]
     },
     {
@@ -43,7 +46,11 @@
       "agent": "H02",
       "branch": "dev/hourly-p1-h02",
       "sources": [
-        "ebay"
+        "ebay",
+        "kleinanzeigen",
+        "markt-de",
+        "zoll-auktion",
+        "willhaben"
       ]
     },
     {
@@ -52,7 +59,10 @@
       "agent": "H03",
       "branch": "dev/hourly-p1-h03",
       "sources": [
-        "vinted"
+        "vinted",
+        "adverts-ie",
+        "tweakers",
+        "leboncoin"
       ]
     },
     {
@@ -63,7 +73,8 @@
       "sources": [
         "wallapop-es",
         "wallapop-it",
-        "wallapop-pt"
+        "wallapop-pt",
+        "subito"
       ]
     },
     {
@@ -72,18 +83,9 @@
       "agent": "H05",
       "branch": "dev/hourly-p1-h05",
       "sources": [
-        "facebook-marketplace"
-      ]
-    },
-    {
-      "id": "P1-H06",
-      "phase": 1,
-      "agent": "H06",
-      "branch": "dev/hourly-p1-h06",
-      "sources": [
-        "ss-com",
-        "bazos-cz",
-        "bazos-sk"
+        "facebook-marketplace",
+        "car-gr",
+        "skelbiu"
       ]
     },
     {
@@ -92,75 +94,6 @@
       "agent": "H01",
       "branch": "dev/hourly-p2-h01",
       "sources": [
-        "2dehands",
-        "2ememain",
-        "marktplaats",
-        "vavato",
-        "olux",
-        "paruvendu"
-      ]
-    },
-    {
-      "id": "P2-H02",
-      "phase": 2,
-      "agent": "H02",
-      "branch": "dev/hourly-p2-h02",
-      "sources": [
-        "allegro-lokalnie",
-        "hyperinzerce",
-        "lento",
-        "olx-pl",
-        "sprzedajemy",
-        "bazar-sk"
-      ]
-    },
-    {
-      "id": "P2-H03",
-      "phase": 2,
-      "agent": "H03",
-      "branch": "dev/hourly-p2-h03",
-      "sources": [
-        "blocket",
-        "dba",
-        "guloggratis",
-        "huuto",
-        "tori"
-      ]
-    },
-    {
-      "id": "P2-H04",
-      "phase": 2,
-      "agent": "H04",
-      "branch": "dev/hourly-p2-h04",
-      "sources": [
-        "oglasnik",
-        "bazar-bg",
-        "olx-bg",
-        "lajumate",
-        "okazii",
-        "olx-ro",
-        "vendora"
-      ]
-    },
-    {
-      "id": "P2-H05",
-      "phase": 2,
-      "agent": "H05",
-      "branch": "dev/hourly-p2-h05",
-      "sources": [
-        "custojusto",
-        "donedeal",
-        "hardwarehalle",
-        "hood",
-        "olx-pt"
-      ]
-    },
-    {
-      "id": "P3-H01",
-      "phase": 3,
-      "agent": "H01",
-      "branch": "dev/hourly-p3-h01",
-      "sources": [
         "bakeca",
         "luxmaart",
         "bazar-lu",
@@ -168,10 +101,10 @@
       ]
     },
     {
-      "id": "P3-H02",
-      "phase": 3,
+      "id": "P2-H02",
+      "phase": 2,
       "agent": "H02",
-      "branch": "dev/hourly-p3-h02",
+      "branch": "dev/hourly-p2-h02",
       "sources": [
         "allegro",
         "annonce",
@@ -181,10 +114,10 @@
       ]
     },
     {
-      "id": "P3-H03",
-      "phase": 3,
+      "id": "P2-H03",
+      "phase": 2,
       "agent": "H03",
-      "branch": "dev/hourly-p3-h03",
+      "branch": "dev/hourly-p2-h03",
       "sources": [
         "andele-mandele",
         "alio",
@@ -194,10 +127,10 @@
       ]
     },
     {
-      "id": "P3-H04",
-      "phase": 3,
+      "id": "P2-H04",
+      "phase": 2,
       "agent": "H04",
-      "branch": "dev/hourly-p3-h04",
+      "branch": "dev/hourly-p2-h04",
       "sources": [
         "salomon",
         "aukcije-hr",
@@ -209,10 +142,10 @@
       ]
     },
     {
-      "id": "P3-H05",
-      "phase": 3,
+      "id": "P2-H05",
+      "phase": 2,
       "agent": "H05",
-      "branch": "dev/hourly-p3-h05",
+      "branch": "dev/hourly-p2-h05",
       "sources": [
         "quoka",
         "shpock",
@@ -220,56 +153,83 @@
       ]
     },
     {
-      "id": "P4-H01",
-      "phase": 4,
+      "id": "P3-H01",
+      "phase": 3,
       "agent": "H01",
-      "branch": "dev/hourly-p4-h01",
+      "branch": "dev/hourly-p3-h01",
       "sources": [
-        "leboncoin",
-        "tweakers",
-        "adverts-ie"
+        "2dehands",
+        "2ememain",
+        "marktplaats",
+        "vavato",
+        "olux",
+        "paruvendu"
       ]
     },
     {
-      "id": "P4-H02",
-      "phase": 4,
+      "id": "P3-H02",
+      "phase": 3,
       "agent": "H02",
-      "branch": "dev/hourly-p4-h02",
+      "branch": "dev/hourly-p3-h02",
       "sources": [
-        "kleinanzeigen",
-        "markt-de",
-        "zoll-auktion",
-        "willhaben"
+        "allegro-lokalnie",
+        "hyperinzerce",
+        "lento",
+        "olx-pl",
+        "sprzedajemy",
+        "bazar-sk"
       ]
     },
     {
-      "id": "P4-H03",
-      "phase": 4,
+      "id": "P3-H03",
+      "phase": 3,
       "agent": "H03",
-      "branch": "dev/hourly-p4-h03",
+      "branch": "dev/hourly-p3-h03",
       "sources": [
-        "skelbiu",
-        "hardverapro"
+        "blocket",
+        "dba",
+        "guloggratis",
+        "huuto",
+        "tori"
       ]
     },
     {
-      "id": "P4-H04",
-      "phase": 4,
+      "id": "P3-H04",
+      "phase": 3,
       "agent": "H04",
-      "branch": "dev/hourly-p4-h04",
+      "branch": "dev/hourly-p3-h04",
       "sources": [
-        "car-gr",
-        "index-oglasi",
-        "njuskalo"
+        "oglasnik",
+        "bazar-bg",
+        "olx-bg",
+        "lajumate",
+        "okazii",
+        "olx-ro",
+        "vendora"
       ]
     },
     {
-      "id": "P4-H05",
-      "phase": 4,
+      "id": "P3-H05",
+      "phase": 3,
       "agent": "H05",
-      "branch": "dev/hourly-p4-h05",
+      "branch": "dev/hourly-p3-h05",
       "sources": [
-        "subito"
+        "custojusto",
+        "donedeal",
+        "hardwarehalle",
+        "hood",
+        "olx-pt"
+      ]
+    },
+    {
+      "id": "P3-H06",
+      "phase": 3,
+      "agent": "H06",
+      "branch": "dev/hourly-p3-h06",
+      "sources": [
+        "ss-com",
+        "bazos-cz",
+        "bazos-sk"
       ]
     }
   ],
@@ -278,191 +238,229 @@
       "source_id": "2dehands",
       "country": "BE",
       "state": "registered",
-      "package": "P2-H01",
+      "package": "P3-H01",
       "priority": false,
       "current_evidence": "Pinned baseline partial evidence; not newly verified",
-      "next_action": "Test existing fixed-price extraction and shared Belgian namespace; don't change cross-hour comparison/dedup.",
-      "live_hourly_verified": false
+      "next_action": "Reuse registered 2dehands head reader. Confirm existing extraction fixtures and common output; fix only demonstrated reader defects, not transport, chronological classification or downstream logic. No live request or hourly test.",
+      "live_hourly_verified": false,
+      "later_transport_action": "Test existing fixed-price extraction and shared Belgian namespace; don't change cross-hour comparison/dedup.",
+      "parser_stage": "registered_reader_review"
     },
     {
       "source_id": "2ememain",
       "country": "BE",
       "state": "registered",
-      "package": "P2-H01",
+      "package": "P3-H01",
       "priority": false,
       "current_evidence": "Pinned baseline partial evidence; not newly verified",
-      "next_action": "Same shared Belgian parser; verify French storefront separately, preserve native ID/price gate.",
-      "live_hourly_verified": false
+      "next_action": "Reuse registered 2ememain head reader. Confirm existing extraction fixtures and common output; fix only demonstrated reader defects, not transport, chronological classification or downstream logic. No live request or hourly test.",
+      "live_hourly_verified": false,
+      "later_transport_action": "Same shared Belgian parser; verify French storefront separately, preserve native ID/price gate.",
+      "parser_stage": "registered_reader_review"
     },
     {
       "source_id": "adverts-ie",
       "country": "IE",
       "state": "missing",
-      "package": "P4-H01",
+      "package": "P1-H03",
       "priority": false,
       "current_evidence": "Existing roster restriction: restricted_method",
-      "next_action": "Find supported native listing notification/feed or direct route. Obtain one actual listing-bearing sample, map exact card fields and implement reader, then verify repeated hourly delivery; do not bypass historical restriction.",
-      "live_hourly_verified": false
+      "next_action": "Inspect prior research/branches for adverts-ie. Reuse any available reader or real saved listing sample; if none exists, identify exact category and request one normal listing-bearing capture through coordinator. Implement source-local parser offline, test exact title/link/ask and missing/ambiguous fields. No source requests or scheduling in this stage.",
+      "live_hourly_verified": false,
+      "later_transport_action": "Find supported native listing notification/feed or direct route. Obtain one actual listing-bearing sample, map exact card fields and implement reader, then verify repeated hourly delivery; do not bypass historical restriction.",
+      "parser_stage": "priority_or_missing"
     },
     {
       "source_id": "alio",
       "country": "LT",
       "state": "offline",
-      "package": "P3-H03",
+      "package": "P2-H03",
       "priority": false,
       "current_evidence": "Saved-page reader in acquisition_browser_catalogs.py. Historical route audit: robots HTTP 403.",
-      "next_action": "Reuse saved-page reader; investigate supported native alerts/feed or explicitly documented direct route; do not retry previously denied route without new material evidence.",
-      "live_hourly_verified": false
+      "next_action": "Reuse the existing alio saved-page reader; run fixture regression and available owner sample, verify bounded native card extraction, price/currency and unknown fields. Align output with the common reader contract only if necessary. No new transport or live test.",
+      "live_hourly_verified": false,
+      "later_transport_action": "Reuse saved-page reader; investigate supported native alerts/feed or explicitly documented direct route; do not retry previously denied route without new material evidence.",
+      "parser_stage": "offline_reader_review"
     },
     {
       "source_id": "allegro",
       "country": "PL",
       "state": "offline",
-      "package": "P3-H02",
+      "package": "P2-H02",
       "priority": false,
       "current_evidence": "Saved-page reader in acquisition_browser_remaining.py. Historical route audit: Category transport timeout.",
-      "next_action": "Saved sample 71 representative offers, no fixed-price mode verified. Earlier content timeout; owner Windows 403. Retain offline mapping; investigate supported alert/feed, no alternate network retries.",
-      "live_hourly_verified": false
+      "next_action": "Reuse the existing allegro saved-page reader; run fixture regression and available owner sample, verify bounded native card extraction, price/currency and unknown fields. Align output with the common reader contract only if necessary. No new transport or live test.",
+      "live_hourly_verified": false,
+      "later_transport_action": "Saved sample 71 representative offers, no fixed-price mode verified. Earlier content timeout; owner Windows 403. Retain offline mapping; investigate supported alert/feed, no alternate network retries.",
+      "parser_stage": "offline_reader_review"
     },
     {
       "source_id": "allegro-lokalnie",
       "country": "PL",
       "state": "registered",
-      "package": "P2-H02",
+      "package": "P3-H02",
       "priority": false,
       "current_evidence": "60 URL-only IDs/47 asks; detail UUID persistence unknown",
-      "next_action": "60 URL-bound offers; check one head/repeat; retain URL-only IDs until actual native UUID binding. No price inference from bids.",
-      "live_hourly_verified": false
+      "next_action": "Reuse registered allegro-lokalnie head reader. Confirm existing extraction fixtures and common output; fix only demonstrated reader defects, not transport, chronological classification or downstream logic. No live request or hourly test.",
+      "live_hourly_verified": false,
+      "later_transport_action": "60 URL-bound offers; check one head/repeat; retain URL-only IDs until actual native UUID binding. No price inference from bids.",
+      "parser_stage": "registered_reader_review"
     },
     {
       "source_id": "andele-mandele",
       "country": "LV",
       "state": "offline",
-      "package": "P3-H03",
+      "package": "P2-H03",
       "priority": false,
       "current_evidence": "Rendered sample 44 active/price-bearing of 48 catalog cards; 37 featured excluded.",
-      "next_action": "Latest rendered 48 catalog cards, 44 active priced; 4 inactive excluded; 37 featured excluded. Confirm live supported rendered delivery or native alerts; slug hint is not exact title.",
-      "live_hourly_verified": false
+      "next_action": "Reuse the existing andele-mandele saved-page reader; run fixture regression and available owner sample, verify bounded native card extraction, price/currency and unknown fields. Align output with the common reader contract only if necessary. No new transport or live test.",
+      "live_hourly_verified": false,
+      "later_transport_action": "Latest rendered 48 catalog cards, 44 active priced; 4 inactive excluded; 37 featured excluded. Confirm live supported rendered delivery or native alerts; slug hint is not exact title.",
+      "parser_stage": "offline_reader_review"
     },
     {
       "source_id": "annonce",
       "country": "CZ",
       "state": "offline",
-      "package": "P3-H02",
+      "package": "P2-H02",
       "priority": false,
       "current_evidence": "Saved-page reader in acquisition_browser_catalogs.py. Historical route audit: robots HTTP 403.",
-      "next_action": "Reuse saved-page reader; investigate supported native alerts/feed or explicitly documented direct route; do not retry previously denied route without new material evidence.",
-      "live_hourly_verified": false
+      "next_action": "Reuse the existing annonce saved-page reader; run fixture regression and available owner sample, verify bounded native card extraction, price/currency and unknown fields. Align output with the common reader contract only if necessary. No new transport or live test.",
+      "live_hourly_verified": false,
+      "later_transport_action": "Reuse saved-page reader; investigate supported native alerts/feed or explicitly documented direct route; do not retry previously denied route without new material evidence.",
+      "parser_stage": "offline_reader_review"
     },
     {
       "source_id": "aukcije-hr",
       "country": "HR",
       "state": "offline",
-      "package": "P3-H04",
+      "package": "P2-H04",
       "priority": false,
       "current_evidence": "Saved-page reader in acquisition_browser_remaining.py. Historical route audit: content HTTP 403.",
-      "next_action": "Reuse saved-page reader; investigate supported native alerts/feed or explicitly documented direct route; do not retry previously denied route without new material evidence.",
-      "live_hourly_verified": false
+      "next_action": "Reuse the existing aukcije-hr saved-page reader; run fixture regression and available owner sample, verify bounded native card extraction, price/currency and unknown fields. Align output with the common reader contract only if necessary. No new transport or live test.",
+      "live_hourly_verified": false,
+      "later_transport_action": "Reuse saved-page reader; investigate supported native alerts/feed or explicitly documented direct route; do not retry previously denied route without new material evidence.",
+      "parser_stage": "offline_reader_review"
     },
     {
       "source_id": "aukro-cz",
       "country": "CZ",
       "state": "offline",
-      "package": "P3-H02",
+      "package": "P2-H02",
       "priority": false,
       "current_evidence": "Saved-page reader in acquisition_browser_remaining.py. Historical route audit: robots HTTP 403.",
-      "next_action": "Reuse saved-page reader; investigate supported native alerts/feed or explicitly documented direct route; do not retry previously denied route without new material evidence.",
-      "live_hourly_verified": false
+      "next_action": "Reuse the existing aukro-cz saved-page reader; run fixture regression and available owner sample, verify bounded native card extraction, price/currency and unknown fields. Align output with the common reader contract only if necessary. No new transport or live test.",
+      "live_hourly_verified": false,
+      "later_transport_action": "Reuse saved-page reader; investigate supported native alerts/feed or explicitly documented direct route; do not retry previously denied route without new material evidence.",
+      "parser_stage": "offline_reader_review"
     },
     {
       "source_id": "aukro-sk",
       "country": "SK",
       "state": "offline",
-      "package": "P3-H02",
+      "package": "P2-H02",
       "priority": false,
       "current_evidence": "Saved-page reader in acquisition_browser_remaining.py. Historical route audit: HTTP 403; stage uncertain.",
-      "next_action": "Reuse saved-page reader; investigate supported native alerts/feed or explicitly documented direct route; do not retry previously denied route without new material evidence.",
-      "live_hourly_verified": false
+      "next_action": "Reuse the existing aukro-sk saved-page reader; run fixture regression and available owner sample, verify bounded native card extraction, price/currency and unknown fields. Align output with the common reader contract only if necessary. No new transport or live test.",
+      "live_hourly_verified": false,
+      "later_transport_action": "Reuse saved-page reader; investigate supported native alerts/feed or explicitly documented direct route; do not retry previously denied route without new material evidence.",
+      "parser_stage": "offline_reader_review"
     },
     {
       "source_id": "bakeca",
       "country": "IT",
       "state": "offline",
-      "package": "P3-H01",
+      "package": "P2-H01",
       "priority": false,
       "current_evidence": "Saved 25 IDs/25 asks; native ID verified.",
-      "next_action": "Latest 25 IDs/25 asks and native data-id/URL binding; prior direct 403. Alternative supported delivery required.",
-      "live_hourly_verified": false
+      "next_action": "Reuse the existing bakeca saved-page reader; run fixture regression and available owner sample, verify bounded native card extraction, price/currency and unknown fields. Align output with the common reader contract only if necessary. No new transport or live test.",
+      "live_hourly_verified": false,
+      "later_transport_action": "Latest 25 IDs/25 asks and native data-id/URL binding; prior direct 403. Alternative supported delivery required.",
+      "parser_stage": "offline_reader_review"
     },
     {
       "source_id": "bazar-bg",
       "country": "BG",
       "state": "registered",
-      "package": "P2-H04",
+      "package": "P3-H04",
       "priority": false,
       "current_evidence": "Pinned baseline partial evidence; not newly verified",
-      "next_action": "Run existing current-head adapter once on Windows then repeat at the next hour; check retained URL/title/price and receipt; isolate any verified defect.",
-      "live_hourly_verified": false
+      "next_action": "Reuse registered bazar-bg head reader. Confirm existing extraction fixtures and common output; fix only demonstrated reader defects, not transport, chronological classification or downstream logic. No live request or hourly test.",
+      "live_hourly_verified": false,
+      "later_transport_action": "Run existing current-head adapter once on Windows then repeat at the next hour; check retained URL/title/price and receipt; isolate any verified defect.",
+      "parser_stage": "registered_reader_review"
     },
     {
       "source_id": "bazar-lu",
       "country": "LU",
       "state": "offline",
-      "package": "P3-H01",
+      "package": "P2-H01",
       "priority": false,
       "current_evidence": "Saved-page reader in acquisition_browser_heads.py. Historical route audit: two strict UTF-8 decode failures, not denial.",
-      "next_action": "Saved 20 IDs/11 fixed asks; historical two UTF-8 decode failures. Establish actual charset using headers/owner sample before one permitted local head; no guess-based retry.",
-      "live_hourly_verified": false
+      "next_action": "Reuse the existing bazar-lu saved-page reader; run fixture regression and available owner sample, verify bounded native card extraction, price/currency and unknown fields. Align output with the common reader contract only if necessary. No new transport or live test.",
+      "live_hourly_verified": false,
+      "later_transport_action": "Saved 20 IDs/11 fixed asks; historical two UTF-8 decode failures. Establish actual charset using headers/owner sample before one permitted local head; no guess-based retry.",
+      "parser_stage": "offline_reader_review"
     },
     {
       "source_id": "bazar-sk",
       "country": "SK",
       "state": "registered",
-      "package": "P2-H02",
+      "package": "P3-H02",
       "priority": false,
       "current_evidence": "Registered local diagnostic, 32 component + 32 desktop saved IDs; repeat local transport unverified.",
-      "next_action": "Existing Bazar.sk parser has component/desktop scope and 32 each on saved pages. Windows only; verify one approved local scope per cycle, preserve prior transport reset history.",
-      "live_hourly_verified": false
+      "next_action": "Reuse registered bazar-sk head reader. Confirm existing extraction fixtures and common output; fix only demonstrated reader defects, not transport, chronological classification or downstream logic. No live request or hourly test.",
+      "live_hourly_verified": false,
+      "later_transport_action": "Existing Bazar.sk parser has component/desktop scope and 32 each on saved pages. Windows only; verify one approved local scope per cycle, preserve prior transport reset history.",
+      "parser_stage": "registered_reader_review"
     },
     {
       "source_id": "bazaraki",
       "country": "CY",
       "state": "offline",
-      "package": "P3-H04",
+      "package": "P2-H04",
       "priority": false,
       "current_evidence": "Saved-page reader in acquisition_browser_remaining.py. Historical route audit: HTTP 403 robots; no content request.",
-      "next_action": "Reuse saved-page reader; investigate supported native alerts/feed or explicitly documented direct route; do not retry previously denied route without new material evidence.",
-      "live_hourly_verified": false
+      "next_action": "Reuse the existing bazaraki saved-page reader; run fixture regression and available owner sample, verify bounded native card extraction, price/currency and unknown fields. Align output with the common reader contract only if necessary. No new transport or live test.",
+      "live_hourly_verified": false,
+      "later_transport_action": "Reuse saved-page reader; investigate supported native alerts/feed or explicitly documented direct route; do not retry previously denied route without new material evidence.",
+      "parser_stage": "offline_reader_review"
     },
     {
       "source_id": "bazos-cz",
       "country": "CZ",
       "state": "registered",
-      "package": "P1-H06",
+      "package": "P3-H06",
       "priority": false,
       "current_evidence": "Pinned baseline partial evidence; not newly verified",
-      "next_action": "Reuse RSS reader; run current feed and repeat hourly; check missing prices/description extraction from feed without bulk detail traversal.",
-      "live_hourly_verified": false
+      "next_action": "Reuse registered bazos-cz head reader. Confirm existing extraction fixtures and common output; fix only demonstrated reader defects, not transport, chronological classification or downstream logic. No live request or hourly test.",
+      "live_hourly_verified": false,
+      "later_transport_action": "Reuse RSS reader; run current feed and repeat hourly; check missing prices/description extraction from feed without bulk detail traversal.",
+      "parser_stage": "registered_reader_review"
     },
     {
       "source_id": "bazos-sk",
       "country": "SK",
       "state": "registered",
-      "package": "P1-H06",
+      "package": "P3-H06",
       "priority": false,
       "current_evidence": "Pinned baseline partial evidence; not newly verified",
-      "next_action": "Reuse RSS reader; verify one local hourly feed read and repeat; respect previous intermittent connection errors.",
-      "live_hourly_verified": false
+      "next_action": "Reuse registered bazos-sk head reader. Confirm existing extraction fixtures and common output; fix only demonstrated reader defects, not transport, chronological classification or downstream logic. No live request or hourly test.",
+      "live_hourly_verified": false,
+      "later_transport_action": "Reuse RSS reader; verify one local hourly feed read and repeat; respect previous intermittent connection errors.",
+      "parser_stage": "registered_reader_review"
     },
     {
       "source_id": "blocket",
       "country": "SE",
       "state": "registered",
-      "package": "P2-H03",
+      "package": "P3-H03",
       "priority": false,
       "current_evidence": "52 IDs/51 corroborated prices with unapplied patch",
-      "next_action": "Current adapter has price-admission guard; verify visible/structured fields on local head.",
-      "live_hourly_verified": false
+      "next_action": "Reuse registered blocket head reader. Confirm existing extraction fixtures and common output; fix only demonstrated reader defects, not transport, chronological classification or downstream logic. No live request or hourly test.",
+      "live_hourly_verified": false,
+      "later_transport_action": "Current adapter has price-admission guard; verify visible/structured fields on local head.",
+      "parser_stage": "registered_reader_review"
     },
     {
       "source_id": "bolha",
@@ -471,48 +469,58 @@
       "package": "P1-H01",
       "priority": true,
       "current_evidence": "Isolated branch has 24-card AMD sample reader and disabled runner; not in staging dispatch.",
-      "next_action": "Reuse staging/bolha-acquisition (a7bc0dbc): actual AMD sample 24 cards, prepared runner and detail reader, live disabled. Salvage selectors and native URLs into the single hourly worker; assess native saved-search intake or another supported direct route; do not merge legacy baseline crawler.",
-      "live_hourly_verified": false
+      "next_action": "Port and verify the source-specific parser from staging/bolha-acquisition and its already reviewed 24-card AMD category sample; reuse known exact selectors, adapt the head-only normalized output. Do not copy the baseline crawler.",
+      "live_hourly_verified": false,
+      "later_transport_action": "After reader integration, qualify the direct or native notification channel using the existing source gates; do not run the legacy baseline crawler.",
+      "parser_stage": "priority_or_missing"
     },
     {
       "source_id": "car-gr",
       "country": "GR",
       "state": "missing",
-      "package": "P4-H04",
+      "package": "P1-H05",
       "priority": false,
       "current_evidence": "Published terms section 8 prohibit systematic/automated collection absent prior specific written permission.",
-      "next_action": "Prior explicit section 8 restriction. Find official native alert/approved route and only then map delivered item data.",
-      "live_hourly_verified": false
+      "next_action": "Inspect prior research/branches for car-gr. Reuse any available reader or real saved listing sample; if none exists, identify exact category and request one normal listing-bearing capture through coordinator. Implement source-local parser offline, test exact title/link/ask and missing/ambiguous fields. No source requests or scheduling in this stage.",
+      "live_hourly_verified": false,
+      "later_transport_action": "Prior explicit section 8 restriction. Find official native alert/approved route and only then map delivered item data.",
+      "parser_stage": "priority_or_missing"
     },
     {
       "source_id": "custojusto",
       "country": "PT",
       "state": "registered",
-      "package": "P2-H05",
+      "package": "P3-H05",
       "priority": false,
       "current_evidence": "40/40 prices agree",
-      "next_action": "Run existing current-head adapter once on Windows then repeat at the next hour; check retained URL/title/price and receipt; isolate any verified defect.",
-      "live_hourly_verified": false
+      "next_action": "Reuse registered custojusto head reader. Confirm existing extraction fixtures and common output; fix only demonstrated reader defects, not transport, chronological classification or downstream logic. No live request or hourly test.",
+      "live_hourly_verified": false,
+      "later_transport_action": "Run existing current-head adapter once on Windows then repeat at the next hour; check retained URL/title/price and receipt; isolate any verified defect.",
+      "parser_stage": "registered_reader_review"
     },
     {
       "source_id": "dba",
       "country": "DK",
       "state": "registered",
-      "package": "P2-H03",
+      "package": "P3-H03",
       "priority": false,
       "current_evidence": "53/53 corroborated with unapplied patch",
-      "next_action": "Current adapter has price-admission guard; verify visible/structured fields on local head.",
-      "live_hourly_verified": false
+      "next_action": "Reuse registered dba head reader. Confirm existing extraction fixtures and common output; fix only demonstrated reader defects, not transport, chronological classification or downstream logic. No live request or hourly test.",
+      "live_hourly_verified": false,
+      "later_transport_action": "Current adapter has price-admission guard; verify visible/structured fields on local head.",
+      "parser_stage": "registered_reader_review"
     },
     {
       "source_id": "donedeal",
       "country": "IE",
       "state": "registered",
-      "package": "P2-H05",
+      "package": "P3-H05",
       "priority": false,
       "current_evidence": "32 unique IDs, 33/33 price comparisons",
-      "next_action": "Run existing current-head adapter once on Windows then repeat at the next hour; check retained URL/title/price and receipt; isolate any verified defect.",
-      "live_hourly_verified": false
+      "next_action": "Reuse registered donedeal head reader. Confirm existing extraction fixtures and common output; fix only demonstrated reader defects, not transport, chronological classification or downstream logic. No live request or hourly test.",
+      "live_hourly_verified": false,
+      "later_transport_action": "Run existing current-head adapter once on Windows then repeat at the next hour; check retained URL/title/price and receipt; isolate any verified defect.",
+      "parser_stage": "registered_reader_review"
     },
     {
       "source_id": "ebay",
@@ -521,8 +529,10 @@
       "package": "P1-H02",
       "priority": true,
       "current_evidence": "Offline 33 identities / unverified fixed purchase mode; optional Browse API implemented but owner does not want setup.",
-      "next_action": "Reuse offline DE browser reader (33 IDs, price withheld for unverified purchase mode); check supported direct newest route or eBay saved-search delivery. Keep optional existing Browse API code inactive unless owner later chooses it. Do not request credentials now.",
-      "live_hourly_verified": false
+      "next_action": "Reuse existing 33-ID eBay browser reader; verify native item link/title, observed price field and distinction from bids or unverified fixed mode. No API credentials, authentication or live fetch.",
+      "live_hourly_verified": false,
+      "later_transport_action": "Reuse offline DE browser reader (33 IDs, price withheld for unverified purchase mode); check supported direct newest route or eBay saved-search delivery. Keep optional existing Browse API code inactive unless owner later chooses it. Do not request credentials now.",
+      "parser_stage": "priority_or_missing"
     },
     {
       "source_id": "facebook-marketplace",
@@ -531,448 +541,538 @@
       "package": "P1-H05",
       "priority": true,
       "current_evidence": "Existing roster restriction: access_denied",
-      "next_action": "No staging reader; prior access denial. Verify account-native saved-search/marketplace notifications or official supported channel, then map actual delivered item URLs/title/price and test hourly intake. No login/challenge bypass.",
-      "live_hourly_verified": false
+      "next_action": "No staging parser. Obtain a listing-bearing normal public Marketplace page or owner-provided rendered capture, or a genuine native notification sample if public input is not available. Implement exact listing card ID/link/title/visible ask extraction offline; do not infer missing data.",
+      "live_hourly_verified": false,
+      "later_transport_action": "No staging reader; prior access denial. Verify account-native saved-search/marketplace notifications or official supported channel, then map actual delivered item URLs/title/price and test hourly intake. No login/challenge bypass.",
+      "parser_stage": "priority_or_missing"
     },
     {
       "source_id": "guloggratis",
       "country": "DK",
       "state": "registered",
-      "package": "P2-H03",
+      "package": "P3-H03",
       "priority": false,
       "current_evidence": "59 IDs/30 prices",
-      "next_action": "Run existing current-head adapter once on Windows then repeat at the next hour; check retained URL/title/price and receipt; isolate any verified defect.",
-      "live_hourly_verified": false
+      "next_action": "Reuse registered guloggratis head reader. Confirm existing extraction fixtures and common output; fix only demonstrated reader defects, not transport, chronological classification or downstream logic. No live request or hourly test.",
+      "live_hourly_verified": false,
+      "later_transport_action": "Run existing current-head adapter once on Windows then repeat at the next hour; check retained URL/title/price and receipt; isolate any verified defect.",
+      "parser_stage": "registered_reader_review"
     },
     {
       "source_id": "hardverapro",
       "country": "HU",
       "state": "missing",
-      "package": "P4-H03",
+      "package": "P1-H01",
       "priority": false,
       "current_evidence": "Existing roster restriction: restricted_method",
-      "next_action": "Find supported native listing notification/feed or direct route. Obtain one actual listing-bearing sample, map exact card fields and implement reader, then verify repeated hourly delivery; do not bypass historical restriction.",
-      "live_hourly_verified": false
+      "next_action": "Inspect prior research/branches for hardverapro. Reuse any available reader or real saved listing sample; if none exists, identify exact category and request one normal listing-bearing capture through coordinator. Implement source-local parser offline, test exact title/link/ask and missing/ambiguous fields. No source requests or scheduling in this stage.",
+      "live_hourly_verified": false,
+      "later_transport_action": "Find supported native listing notification/feed or direct route. Obtain one actual listing-bearing sample, map exact card fields and implement reader, then verify repeated hourly delivery; do not bypass historical restriction.",
+      "parser_stage": "priority_or_missing"
     },
     {
       "source_id": "hardwarehalle",
       "country": "AT",
       "state": "registered",
-      "package": "P2-H05",
+      "package": "P3-H05",
       "priority": false,
       "current_evidence": "Registered local diagnostic; latest saved Firefox sample 60/60 price-bound; not live qualified.",
-      "next_action": "Latest browser sample 60/60 priced; previous two binding failures superseded offline. Windows-only registered diagnostic; test one existing route then repeat if successful.",
-      "live_hourly_verified": false
+      "next_action": "Reuse registered hardwarehalle head reader. Confirm existing extraction fixtures and common output; fix only demonstrated reader defects, not transport, chronological classification or downstream logic. No live request or hourly test.",
+      "live_hourly_verified": false,
+      "later_transport_action": "Latest browser sample 60/60 priced; previous two binding failures superseded offline. Windows-only registered diagnostic; test one existing route then repeat if successful.",
+      "parser_stage": "registered_reader_review"
     },
     {
       "source_id": "hood",
       "country": "DE",
       "state": "registered",
-      "package": "P2-H05",
+      "package": "P3-H05",
       "priority": false,
       "current_evidence": "40/47 IDs; sale type unverified, price withheld",
-      "next_action": "Verify native offers; leave ambiguous sale modes unpriced.",
-      "live_hourly_verified": false
+      "next_action": "Reuse registered hood head reader. Confirm existing extraction fixtures and common output; fix only demonstrated reader defects, not transport, chronological classification or downstream logic. No live request or hourly test.",
+      "live_hourly_verified": false,
+      "later_transport_action": "Verify native offers; leave ambiguous sale modes unpriced.",
+      "parser_stage": "registered_reader_review"
     },
     {
       "source_id": "huuto",
       "country": "FI",
       "state": "registered",
-      "package": "P2-H03",
+      "package": "P3-H03",
       "priority": false,
       "current_evidence": "24 IDs, no verified prices",
-      "next_action": "Verify listing identities; withhold bids/unverified purchase prices.",
-      "live_hourly_verified": false
+      "next_action": "Reuse registered huuto head reader. Confirm existing extraction fixtures and common output; fix only demonstrated reader defects, not transport, chronological classification or downstream logic. No live request or hourly test.",
+      "live_hourly_verified": false,
+      "later_transport_action": "Verify listing identities; withhold bids/unverified purchase prices.",
+      "parser_stage": "registered_reader_review"
     },
     {
       "source_id": "hyperinzerce",
       "country": "CZ",
       "state": "registered",
-      "package": "P2-H02",
+      "package": "P3-H02",
       "priority": false,
       "current_evidence": "20 IDs/17 prices",
-      "next_action": "Run existing current-head adapter once on Windows then repeat at the next hour; check retained URL/title/price and receipt; isolate any verified defect.",
-      "live_hourly_verified": false
+      "next_action": "Reuse registered hyperinzerce head reader. Confirm existing extraction fixtures and common output; fix only demonstrated reader defects, not transport, chronological classification or downstream logic. No live request or hourly test.",
+      "live_hourly_verified": false,
+      "later_transport_action": "Run existing current-head adapter once on Windows then repeat at the next hour; check retained URL/title/price and receipt; isolate any verified defect.",
+      "parser_stage": "registered_reader_review"
     },
     {
       "source_id": "index-oglasi",
       "country": "HR",
       "state": "missing",
-      "package": "P4-H04",
+      "package": "P1-H01",
       "priority": false,
       "current_evidence": "Existing roster restriction: restricted_method",
-      "next_action": "Find supported native listing notification/feed or direct route. Obtain one actual listing-bearing sample, map exact card fields and implement reader, then verify repeated hourly delivery; do not bypass historical restriction.",
-      "live_hourly_verified": false
+      "next_action": "Inspect prior research/branches for index-oglasi. Reuse any available reader or real saved listing sample; if none exists, identify exact category and request one normal listing-bearing capture through coordinator. Implement source-local parser offline, test exact title/link/ask and missing/ambiguous fields. No source requests or scheduling in this stage.",
+      "live_hourly_verified": false,
+      "later_transport_action": "Find supported native listing notification/feed or direct route. Obtain one actual listing-bearing sample, map exact card fields and implement reader, then verify repeated hourly delivery; do not bypass historical restriction.",
+      "parser_stage": "priority_or_missing"
     },
     {
       "source_id": "insomnia",
       "country": "GR",
       "state": "offline",
-      "package": "P3-H04",
+      "package": "P2-H04",
       "priority": false,
       "current_evidence": "Saved-page reader in acquisition_browser_remaining.py. Historical route audit: HTTP 403 content; no retry.",
-      "next_action": "Reuse saved-page reader; investigate supported native alerts/feed or explicitly documented direct route; do not retry previously denied route without new material evidence.",
-      "live_hourly_verified": false
+      "next_action": "Reuse the existing insomnia saved-page reader; run fixture regression and available owner sample, verify bounded native card extraction, price/currency and unknown fields. Align output with the common reader contract only if necessary. No new transport or live test.",
+      "live_hourly_verified": false,
+      "later_transport_action": "Reuse saved-page reader; investigate supported native alerts/feed or explicitly documented direct route; do not retry previously denied route without new material evidence.",
+      "parser_stage": "offline_reader_review"
     },
     {
       "source_id": "jofogas",
       "country": "HU",
       "state": "offline",
-      "package": "P3-H04",
+      "package": "P2-H04",
       "priority": false,
       "current_evidence": "Saved-page reader in acquisition_browser_remaining.py. Historical route audit: HTTP 403 at category.",
-      "next_action": "Reuse saved-page reader; investigate supported native alerts/feed or explicitly documented direct route; do not retry previously denied route without new material evidence.",
-      "live_hourly_verified": false
+      "next_action": "Reuse the existing jofogas saved-page reader; run fixture regression and available owner sample, verify bounded native card extraction, price/currency and unknown fields. Align output with the common reader contract only if necessary. No new transport or live test.",
+      "live_hourly_verified": false,
+      "later_transport_action": "Reuse saved-page reader; investigate supported native alerts/feed or explicitly documented direct route; do not retry previously denied route without new material evidence.",
+      "parser_stage": "offline_reader_review"
     },
     {
       "source_id": "kleinanzeigen",
       "country": "DE",
       "state": "missing",
-      "package": "P4-H02",
+      "package": "P1-H02",
       "priority": false,
       "current_evidence": "Existing roster restriction: restricted_method",
-      "next_action": "Find supported native listing notification/feed or direct route. Obtain one actual listing-bearing sample, map exact card fields and implement reader, then verify repeated hourly delivery; do not bypass historical restriction.",
-      "live_hourly_verified": false
+      "next_action": "Inspect prior research/branches for kleinanzeigen. Reuse any available reader or real saved listing sample; if none exists, identify exact category and request one normal listing-bearing capture through coordinator. Implement source-local parser offline, test exact title/link/ask and missing/ambiguous fields. No source requests or scheduling in this stage.",
+      "live_hourly_verified": false,
+      "later_transport_action": "Find supported native listing notification/feed or direct route. Obtain one actual listing-bearing sample, map exact card fields and implement reader, then verify repeated hourly delivery; do not bypass historical restriction.",
+      "parser_stage": "priority_or_missing"
     },
     {
       "source_id": "lajumate",
       "country": "RO",
       "state": "registered",
-      "package": "P2-H04",
+      "package": "P3-H04",
       "priority": false,
       "current_evidence": "32/32 IDs/prices; visible/hydrated agreement, 4 premium, actual chronological repeat unqualified",
-      "next_action": "Run existing current-head adapter once on Windows then repeat at the next hour; check retained URL/title/price and receipt; isolate any verified defect.",
-      "live_hourly_verified": false
+      "next_action": "Reuse registered lajumate head reader. Confirm existing extraction fixtures and common output; fix only demonstrated reader defects, not transport, chronological classification or downstream logic. No live request or hourly test.",
+      "live_hourly_verified": false,
+      "later_transport_action": "Run existing current-head adapter once on Windows then repeat at the next hour; check retained URL/title/price and receipt; isolate any verified defect.",
+      "parser_stage": "registered_reader_review"
     },
     {
       "source_id": "leboncoin",
       "country": "FR",
       "state": "missing",
-      "package": "P4-H01",
+      "package": "P1-H03",
       "priority": false,
       "current_evidence": "Existing roster restriction: restricted_method",
-      "next_action": "Find supported native listing notification/feed or direct route. Obtain one actual listing-bearing sample, map exact card fields and implement reader, then verify repeated hourly delivery; do not bypass historical restriction.",
-      "live_hourly_verified": false
+      "next_action": "Inspect prior research/branches for leboncoin. Reuse any available reader or real saved listing sample; if none exists, identify exact category and request one normal listing-bearing capture through coordinator. Implement source-local parser offline, test exact title/link/ask and missing/ambiguous fields. No source requests or scheduling in this stage.",
+      "live_hourly_verified": false,
+      "later_transport_action": "Find supported native listing notification/feed or direct route. Obtain one actual listing-bearing sample, map exact card fields and implement reader, then verify repeated hourly delivery; do not bypass historical restriction.",
+      "parser_stage": "priority_or_missing"
     },
     {
       "source_id": "lento",
       "country": "PL",
       "state": "registered",
-      "package": "P2-H02",
+      "package": "P3-H02",
       "priority": false,
       "current_evidence": "35 IDs, 34 PLN prices; city namespace/desktop redirect unresolved",
-      "next_action": "Verify existing host-local scopes and actual category page; no invented cross-city IDs.",
-      "live_hourly_verified": false
+      "next_action": "Reuse registered lento head reader. Confirm existing extraction fixtures and common output; fix only demonstrated reader defects, not transport, chronological classification or downstream logic. No live request or hourly test.",
+      "live_hourly_verified": false,
+      "later_transport_action": "Verify existing host-local scopes and actual category page; no invented cross-city IDs.",
+      "parser_stage": "registered_reader_review"
     },
     {
       "source_id": "luxmaart",
       "country": "LU",
       "state": "offline",
-      "package": "P3-H01",
+      "package": "P2-H01",
       "priority": false,
       "current_evidence": "Rendered 30 identities/30 asks; URL-only.",
-      "next_action": "Latest rendered 30 URL-bound IDs/prices; previous raw shell empty. Find supported rendered delivery or alerts, preserve URL-only identity; don't infer ID token.",
-      "live_hourly_verified": false
+      "next_action": "Reuse the existing luxmaart saved-page reader; run fixture regression and available owner sample, verify bounded native card extraction, price/currency and unknown fields. Align output with the common reader contract only if necessary. No new transport or live test.",
+      "live_hourly_verified": false,
+      "later_transport_action": "Latest rendered 30 URL-bound IDs/prices; previous raw shell empty. Find supported rendered delivery or alerts, preserve URL-only identity; don't infer ID token.",
+      "parser_stage": "offline_reader_review"
     },
     {
       "source_id": "maltapark",
       "country": "MT",
       "state": "offline",
-      "package": "P3-H01",
+      "package": "P2-H01",
       "priority": false,
       "current_evidence": "Saved-page reader in acquisition_browser_heads.py. Historical route audit: robots validation ValueError, no content request.",
-      "next_action": "Saved 52 IDs/50 asks; robots validation error. Investigate documented/native delivery before live request.",
-      "live_hourly_verified": false
+      "next_action": "Reuse the existing maltapark saved-page reader; run fixture regression and available owner sample, verify bounded native card extraction, price/currency and unknown fields. Align output with the common reader contract only if necessary. No new transport or live test.",
+      "live_hourly_verified": false,
+      "later_transport_action": "Saved 52 IDs/50 asks; robots validation error. Investigate documented/native delivery before live request.",
+      "parser_stage": "offline_reader_review"
     },
     {
       "source_id": "markt-de",
       "country": "DE",
       "state": "missing",
-      "package": "P4-H02",
+      "package": "P1-H02",
       "priority": false,
       "current_evidence": "Published terms explicitly prohibit automated reading/collection without written permission.",
-      "next_action": "Prior explicit automated-access restriction. Find native alerts or supported route; do not retry raw.",
-      "live_hourly_verified": false
+      "next_action": "Inspect prior research/branches for markt-de. Reuse any available reader or real saved listing sample; if none exists, identify exact category and request one normal listing-bearing capture through coordinator. Implement source-local parser offline, test exact title/link/ask and missing/ambiguous fields. No source requests or scheduling in this stage.",
+      "live_hourly_verified": false,
+      "later_transport_action": "Prior explicit automated-access restriction. Find native alerts or supported route; do not retry raw.",
+      "parser_stage": "priority_or_missing"
     },
     {
       "source_id": "marktplaats",
       "country": "NL",
       "state": "registered",
-      "package": "P2-H01",
+      "package": "P3-H01",
       "priority": false,
       "current_evidence": "Pinned baseline partial evidence; not newly verified",
-      "next_action": "Benelux parser; verify fixed asks (not bid amounts) on Dutch scope.",
-      "live_hourly_verified": false
+      "next_action": "Reuse registered marktplaats head reader. Confirm existing extraction fixtures and common output; fix only demonstrated reader defects, not transport, chronological classification or downstream logic. No live request or hourly test.",
+      "live_hourly_verified": false,
+      "later_transport_action": "Benelux parser; verify fixed asks (not bid amounts) on Dutch scope.",
+      "parser_stage": "registered_reader_review"
     },
     {
       "source_id": "milanuncios",
       "country": "ES",
       "state": "offline",
-      "package": "P3-H05",
+      "package": "P2-H05",
       "priority": false,
       "current_evidence": "Saved-page reader in acquisition_browser_catalogs.py. Historical route audit: Official conditions prohibit automatic access for copying content without prior written consent; native saved-search alerts remain an alternative..",
-      "next_action": "Saved reader 4 IDs/3 asks; terms restrict automated copying. Native saved-search alert format/delivery qualification.",
-      "live_hourly_verified": false
+      "next_action": "Reuse the existing milanuncios saved-page reader; run fixture regression and available owner sample, verify bounded native card extraction, price/currency and unknown fields. Align output with the common reader contract only if necessary. No new transport or live test.",
+      "live_hourly_verified": false,
+      "later_transport_action": "Saved reader 4 IDs/3 asks; terms restrict automated copying. Native saved-search alert format/delivery qualification.",
+      "parser_stage": "offline_reader_review"
     },
     {
       "source_id": "njuskalo",
       "country": "HR",
       "state": "missing",
-      "package": "P4-H04",
+      "package": "P1-H01",
       "priority": false,
       "current_evidence": "Existing roster restriction: restricted_method",
-      "next_action": "Find supported native listing notification/feed or direct route. Obtain one actual listing-bearing sample, map exact card fields and implement reader, then verify repeated hourly delivery; do not bypass historical restriction.",
-      "live_hourly_verified": false
+      "next_action": "Inspect prior research/branches for njuskalo. Reuse any available reader or real saved listing sample; if none exists, identify exact category and request one normal listing-bearing capture through coordinator. Implement source-local parser offline, test exact title/link/ask and missing/ambiguous fields. No source requests or scheduling in this stage.",
+      "live_hourly_verified": false,
+      "later_transport_action": "Find supported native listing notification/feed or direct route. Obtain one actual listing-bearing sample, map exact card fields and implement reader, then verify repeated hourly delivery; do not bypass historical restriction.",
+      "parser_stage": "priority_or_missing"
     },
     {
       "source_id": "oglasnik",
       "country": "HR",
       "state": "registered",
-      "package": "P2-H04",
+      "package": "P3-H04",
       "priority": false,
       "current_evidence": "100 hidden SSR prices suppressed; B01 hidden descendants fix, stale-price reconciliation pending",
-      "next_action": "Existing SSR cards were hidden; verify current visible fields and price admission on one head, withhold uncorroborated prices.",
-      "live_hourly_verified": false
+      "next_action": "Reuse registered oglasnik head reader. Confirm existing extraction fixtures and common output; fix only demonstrated reader defects, not transport, chronological classification or downstream logic. No live request or hourly test.",
+      "live_hourly_verified": false,
+      "later_transport_action": "Existing SSR cards were hidden; verify current visible fields and price admission on one head, withhold uncorroborated prices.",
+      "parser_stage": "registered_reader_review"
     },
     {
       "source_id": "okazii",
       "country": "RO",
       "state": "registered",
-      "package": "P2-H04",
+      "package": "P3-H04",
       "priority": false,
       "current_evidence": "36/37 ordinary cards, no fixed asks admitted; carousel excluded, fixed/auction mapping unresolved",
-      "next_action": "Existing 36/37 ordinary cards; preserve auction-versus-fixed gate, exclude unrelated carousel.",
-      "live_hourly_verified": false
+      "next_action": "Reuse registered okazii head reader. Confirm existing extraction fixtures and common output; fix only demonstrated reader defects, not transport, chronological classification or downstream logic. No live request or hourly test.",
+      "live_hourly_verified": false,
+      "later_transport_action": "Existing 36/37 ordinary cards; preserve auction-versus-fixed gate, exclude unrelated carousel.",
+      "parser_stage": "registered_reader_review"
     },
     {
       "source_id": "okidoki",
       "country": "EE",
       "state": "offline",
-      "package": "P3-H03",
+      "package": "P2-H03",
       "priority": false,
       "current_evidence": "Saved-page reader in acquisition_browser_catalogs.py. Historical route audit: HTTP 403 at category.",
-      "next_action": "Saved reader 50 IDs/49 asks; new saved category capture supplied. Prior content 403; reuse reader and qualify supported delivery.",
-      "live_hourly_verified": false
+      "next_action": "Reuse the existing okidoki saved-page reader; run fixture regression and available owner sample, verify bounded native card extraction, price/currency and unknown fields. Align output with the common reader contract only if necessary. No new transport or live test.",
+      "live_hourly_verified": false,
+      "later_transport_action": "Saved reader 50 IDs/49 asks; new saved category capture supplied. Prior content 403; reuse reader and qualify supported delivery.",
+      "parser_stage": "offline_reader_review"
     },
     {
       "source_id": "olux",
       "country": "LU",
       "state": "registered",
-      "package": "P2-H01",
+      "package": "P3-H01",
       "priority": false,
       "current_evidence": "19 IDs/prices, responsive duplicates; visibility unresolved",
-      "next_action": "Check actual visible pricing in responsive catalog; one current head only.",
-      "live_hourly_verified": false
+      "next_action": "Reuse registered olux head reader. Confirm existing extraction fixtures and common output; fix only demonstrated reader defects, not transport, chronological classification or downstream logic. No live request or hourly test.",
+      "live_hourly_verified": false,
+      "later_transport_action": "Check actual visible pricing in responsive catalog; one current head only.",
+      "parser_stage": "registered_reader_review"
     },
     {
       "source_id": "olx-bg",
       "country": "BG",
       "state": "registered",
-      "package": "P2-H04",
+      "package": "P3-H04",
       "priority": false,
       "current_evidence": "Pinned baseline partial evidence; not newly verified",
-      "next_action": "Run existing current-head adapter once on Windows then repeat at the next hour; check retained URL/title/price and receipt; isolate any verified defect.",
-      "live_hourly_verified": false
+      "next_action": "Reuse registered olx-bg head reader. Confirm existing extraction fixtures and common output; fix only demonstrated reader defects, not transport, chronological classification or downstream logic. No live request or hourly test.",
+      "live_hourly_verified": false,
+      "later_transport_action": "Run existing current-head adapter once on Windows then repeat at the next hour; check retained URL/title/price and receipt; isolate any verified defect.",
+      "parser_stage": "registered_reader_review"
     },
     {
       "source_id": "olx-pl",
       "country": "PL",
       "state": "registered",
-      "package": "P2-H02",
+      "package": "P3-H02",
       "priority": false,
       "current_evidence": "Pinned baseline partial evidence; not newly verified",
-      "next_action": "Run existing current-head adapter once on Windows then repeat at the next hour; check retained URL/title/price and receipt; isolate any verified defect.",
-      "live_hourly_verified": false
+      "next_action": "Reuse registered olx-pl head reader. Confirm existing extraction fixtures and common output; fix only demonstrated reader defects, not transport, chronological classification or downstream logic. No live request or hourly test.",
+      "live_hourly_verified": false,
+      "later_transport_action": "Run existing current-head adapter once on Windows then repeat at the next hour; check retained URL/title/price and receipt; isolate any verified defect.",
+      "parser_stage": "registered_reader_review"
     },
     {
       "source_id": "olx-pt",
       "country": "PT",
       "state": "registered",
-      "package": "P2-H05",
+      "package": "P3-H05",
       "priority": false,
       "current_evidence": "52 IDs/51 prices; actual newest sort selected, repeat unqualified",
-      "next_action": "Run existing current-head adapter once on Windows then repeat at the next hour; check retained URL/title/price and receipt; isolate any verified defect.",
-      "live_hourly_verified": false
+      "next_action": "Reuse registered olx-pt head reader. Confirm existing extraction fixtures and common output; fix only demonstrated reader defects, not transport, chronological classification or downstream logic. No live request or hourly test.",
+      "live_hourly_verified": false,
+      "later_transport_action": "Run existing current-head adapter once on Windows then repeat at the next hour; check retained URL/title/price and receipt; isolate any verified defect.",
+      "parser_stage": "registered_reader_review"
     },
     {
       "source_id": "olx-ro",
       "country": "RO",
       "state": "registered",
-      "package": "P2-H04",
+      "package": "P3-H04",
       "priority": false,
       "current_evidence": "Pinned baseline partial evidence; not newly verified",
-      "next_action": "Run existing current-head adapter once on Windows then repeat at the next hour; check retained URL/title/price and receipt; isolate any verified defect.",
-      "live_hourly_verified": false
+      "next_action": "Reuse registered olx-ro head reader. Confirm existing extraction fixtures and common output; fix only demonstrated reader defects, not transport, chronological classification or downstream logic. No live request or hourly test.",
+      "live_hourly_verified": false,
+      "later_transport_action": "Run existing current-head adapter once on Windows then repeat at the next hour; check retained URL/title/price and receipt; isolate any verified defect.",
+      "parser_stage": "registered_reader_review"
     },
     {
       "source_id": "osta-ee",
       "country": "EE",
       "state": "offline",
-      "package": "P3-H03",
+      "package": "P2-H03",
       "priority": false,
       "current_evidence": "Saved-page reader in acquisition_browser_remaining.py. Historical route audit: robots HTTP 403.",
-      "next_action": "Reuse saved-page reader; investigate supported native alerts/feed or explicitly documented direct route; do not retry previously denied route without new material evidence.",
-      "live_hourly_verified": false
+      "next_action": "Reuse the existing osta-ee saved-page reader; run fixture regression and available owner sample, verify bounded native card extraction, price/currency and unknown fields. Align output with the common reader contract only if necessary. No new transport or live test.",
+      "live_hourly_verified": false,
+      "later_transport_action": "Reuse saved-page reader; investigate supported native alerts/feed or explicitly documented direct route; do not retry previously denied route without new material evidence.",
+      "parser_stage": "offline_reader_review"
     },
     {
       "source_id": "paruvendu",
       "country": "FR",
       "state": "registered",
-      "package": "P2-H01",
+      "package": "P3-H01",
       "priority": false,
       "current_evidence": "27/30 cards, 26 priced",
-      "next_action": "Run existing current-head adapter once on Windows then repeat at the next hour; check retained URL/title/price and receipt; isolate any verified defect.",
-      "live_hourly_verified": false
+      "next_action": "Reuse registered paruvendu head reader. Confirm existing extraction fixtures and common output; fix only demonstrated reader defects, not transport, chronological classification or downstream logic. No live request or hourly test.",
+      "live_hourly_verified": false,
+      "later_transport_action": "Run existing current-head adapter once on Windows then repeat at the next hour; check retained URL/title/price and receipt; isolate any verified defect.",
+      "parser_stage": "registered_reader_review"
     },
     {
       "source_id": "publi24",
       "country": "RO",
       "state": "offline",
-      "package": "P3-H04",
+      "package": "P2-H04",
       "priority": false,
       "current_evidence": "Saved-page reader in acquisition_browser_catalogs.py. Historical route audit: HTTP 403 at category.",
-      "next_action": "Reuse saved-page reader; investigate supported native alerts/feed or explicitly documented direct route; do not retry previously denied route without new material evidence.",
-      "live_hourly_verified": false
+      "next_action": "Reuse the existing publi24 saved-page reader; run fixture regression and available owner sample, verify bounded native card extraction, price/currency and unknown fields. Align output with the common reader contract only if necessary. No new transport or live test.",
+      "live_hourly_verified": false,
+      "later_transport_action": "Reuse saved-page reader; investigate supported native alerts/feed or explicitly documented direct route; do not retry previously denied route without new material evidence.",
+      "parser_stage": "offline_reader_review"
     },
     {
       "source_id": "quoka",
       "country": "DE",
       "state": "offline",
-      "package": "P3-H05",
+      "package": "P2-H05",
       "priority": false,
       "current_evidence": "Saved-page reader in acquisition_browser_catalogs.py. Historical route audit: content HTTP 403.",
-      "next_action": "Saved reader 20 IDs/19 asks; current broad electronics capture also supplied. Prior direct content 403; supported delivery and correct computer scope required.",
-      "live_hourly_verified": false
+      "next_action": "Reuse the existing quoka saved-page reader; run fixture regression and available owner sample, verify bounded native card extraction, price/currency and unknown fields. Align output with the common reader contract only if necessary. No new transport or live test.",
+      "live_hourly_verified": false,
+      "later_transport_action": "Saved reader 20 IDs/19 asks; current broad electronics capture also supplied. Prior direct content 403; supported delivery and correct computer scope required.",
+      "parser_stage": "offline_reader_review"
     },
     {
       "source_id": "salomon",
       "country": "SI",
       "state": "offline",
-      "package": "P3-H04",
+      "package": "P2-H04",
       "priority": false,
       "current_evidence": "Saved successor sample 25 IDs/24 asks.",
-      "next_action": "Latest saved 25 IDs/24 asks on Svet24 successor. Verify actual supported successor route, native labels, and repeated delivery.",
-      "live_hourly_verified": false
+      "next_action": "Reuse the existing salomon saved-page reader; run fixture regression and available owner sample, verify bounded native card extraction, price/currency and unknown fields. Align output with the common reader contract only if necessary. No new transport or live test.",
+      "live_hourly_verified": false,
+      "later_transport_action": "Latest saved 25 IDs/24 asks on Svet24 successor. Verify actual supported successor route, native labels, and repeated delivery.",
+      "parser_stage": "offline_reader_review"
     },
     {
       "source_id": "sbazar",
       "country": "CZ",
       "state": "offline",
-      "package": "P3-H02",
+      "package": "P2-H02",
       "priority": false,
       "current_evidence": "Saved-page reader in acquisition_browser_remaining.py. Historical route audit: Previously denied route; no retry absent new permitted evidence.",
-      "next_action": "Saved 46 IDs/46 prices; prior denied route; identify new supported delivery, no speculative retry.",
-      "live_hourly_verified": false
+      "next_action": "Reuse the existing sbazar saved-page reader; run fixture regression and available owner sample, verify bounded native card extraction, price/currency and unknown fields. Align output with the common reader contract only if necessary. No new transport or live test.",
+      "live_hourly_verified": false,
+      "later_transport_action": "Saved 46 IDs/46 prices; prior denied route; identify new supported delivery, no speculative retry.",
+      "parser_stage": "offline_reader_review"
     },
     {
       "source_id": "shpock",
       "country": "AT",
       "state": "offline",
-      "package": "P3-H05",
+      "package": "P2-H05",
       "priority": false,
       "current_evidence": "Saved-page reader in acquisition_browser_catalogs.py. Historical route audit: Official Austrian terms prohibit automated extraction and commercial use absent authorization; browser parser remains offline-only..",
-      "next_action": "Saved reader 3 IDs/2 asks; explicit terms restriction. Verify supported notifications or documented route.",
-      "live_hourly_verified": false
+      "next_action": "Reuse the existing shpock saved-page reader; run fixture regression and available owner sample, verify bounded native card extraction, price/currency and unknown fields. Align output with the common reader contract only if necessary. No new transport or live test.",
+      "live_hourly_verified": false,
+      "later_transport_action": "Saved reader 3 IDs/2 asks; explicit terms restriction. Verify supported notifications or documented route.",
+      "parser_stage": "offline_reader_review"
     },
     {
       "source_id": "skelbiu",
       "country": "LT",
       "state": "missing",
-      "package": "P4-H03",
+      "package": "P1-H05",
       "priority": false,
       "current_evidence": "Existing roster restriction: restricted_method",
-      "next_action": "Find supported native listing notification/feed or direct route. Obtain one actual listing-bearing sample, map exact card fields and implement reader, then verify repeated hourly delivery; do not bypass historical restriction.",
-      "live_hourly_verified": false
+      "next_action": "Inspect prior research/branches for skelbiu. Reuse any available reader or real saved listing sample; if none exists, identify exact category and request one normal listing-bearing capture through coordinator. Implement source-local parser offline, test exact title/link/ask and missing/ambiguous fields. No source requests or scheduling in this stage.",
+      "live_hourly_verified": false,
+      "later_transport_action": "Find supported native listing notification/feed or direct route. Obtain one actual listing-bearing sample, map exact card fields and implement reader, then verify repeated hourly delivery; do not bypass historical restriction.",
+      "parser_stage": "priority_or_missing"
     },
     {
       "source_id": "soov",
       "country": "EE",
       "state": "offline",
-      "package": "P3-H03",
+      "package": "P2-H03",
       "priority": false,
       "current_evidence": "Saved-page reader in acquisition_browser_heads.py. Historical route audit: Official user terms prohibit automated access/systematic collection without prior written consent; browser parser remains offline-only..",
-      "next_action": "Saved reader 48 sale IDs/46 asks; prior official terms restriction; keep offline and assess supported notification delivery.",
-      "live_hourly_verified": false
+      "next_action": "Reuse the existing soov saved-page reader; run fixture regression and available owner sample, verify bounded native card extraction, price/currency and unknown fields. Align output with the common reader contract only if necessary. No new transport or live test.",
+      "live_hourly_verified": false,
+      "later_transport_action": "Saved reader 48 sale IDs/46 asks; prior official terms restriction; keep offline and assess supported notification delivery.",
+      "parser_stage": "offline_reader_review"
     },
     {
       "source_id": "sprzedajemy",
       "country": "PL",
       "state": "registered",
-      "package": "P2-H02",
+      "package": "P3-H02",
       "priority": false,
       "current_evidence": "30/30 priced IDs",
-      "next_action": "Run existing current-head adapter once on Windows then repeat at the next hour; check retained URL/title/price and receipt; isolate any verified defect.",
-      "live_hourly_verified": false
+      "next_action": "Reuse registered sprzedajemy head reader. Confirm existing extraction fixtures and common output; fix only demonstrated reader defects, not transport, chronological classification or downstream logic. No live request or hourly test.",
+      "live_hourly_verified": false,
+      "later_transport_action": "Run existing current-head adapter once on Windows then repeat at the next hour; check retained URL/title/price and receipt; isolate any verified defect.",
+      "parser_stage": "registered_reader_review"
     },
     {
       "source_id": "ss-com",
       "country": "LV",
       "state": "registered",
-      "package": "P1-H06",
+      "package": "P3-H06",
       "priority": false,
       "current_evidence": "Owner Windows 32→38 head check; simplified recurring worker unverified.",
-      "next_action": "Owner Windows two-head delta already verified, 32→38 with six unseen. Run simplified worker twice hourly; keep URL identity and include repeats; no need to prove publication chronology.",
-      "live_hourly_verified": false
+      "next_action": "Reuse registered ss-com head reader. Confirm existing extraction fixtures and common output; fix only demonstrated reader defects, not transport, chronological classification or downstream logic. No live request or hourly test.",
+      "live_hourly_verified": false,
+      "later_transport_action": "Owner Windows two-head delta already verified, 32→38 with six unseen. Run simplified worker twice hourly; keep URL identity and include repeats; no need to prove publication chronology.",
+      "parser_stage": "registered_reader_review"
     },
     {
       "source_id": "subito",
       "country": "IT",
       "state": "missing",
-      "package": "P4-H05",
+      "package": "P1-H04",
       "priority": false,
       "current_evidence": "Existing roster restriction: restricted_method",
-      "next_action": "Find supported native listing notification/feed or direct route. Obtain one actual listing-bearing sample, map exact card fields and implement reader, then verify repeated hourly delivery; do not bypass historical restriction.",
-      "live_hourly_verified": false
+      "next_action": "Inspect prior research/branches for subito. Reuse any available reader or real saved listing sample; if none exists, identify exact category and request one normal listing-bearing capture through coordinator. Implement source-local parser offline, test exact title/link/ask and missing/ambiguous fields. No source requests or scheduling in this stage.",
+      "live_hourly_verified": false,
+      "later_transport_action": "Find supported native listing notification/feed or direct route. Obtain one actual listing-bearing sample, map exact card fields and implement reader, then verify repeated hourly delivery; do not bypass historical restriction.",
+      "parser_stage": "priority_or_missing"
     },
     {
       "source_id": "tori",
       "country": "FI",
       "state": "registered",
-      "package": "P2-H03",
+      "package": "P3-H03",
       "priority": false,
       "current_evidence": "52/52 corroborated with unapplied patch",
-      "next_action": "Current adapter has price-admission guard; verify visible/structured fields on local head.",
-      "live_hourly_verified": false
+      "next_action": "Reuse registered tori head reader. Confirm existing extraction fixtures and common output; fix only demonstrated reader defects, not transport, chronological classification or downstream logic. No live request or hourly test.",
+      "live_hourly_verified": false,
+      "later_transport_action": "Current adapter has price-admission guard; verify visible/structured fields on local head.",
+      "parser_stage": "registered_reader_review"
     },
     {
       "source_id": "tweakers",
       "country": "NL",
       "state": "missing",
-      "package": "P4-H01",
+      "package": "P1-H03",
       "priority": false,
       "current_evidence": "Existing roster restriction: restricted_method",
-      "next_action": "Find supported native listing notification/feed or direct route. Obtain one actual listing-bearing sample, map exact card fields and implement reader, then verify repeated hourly delivery; do not bypass historical restriction.",
-      "live_hourly_verified": false
+      "next_action": "Inspect prior research/branches for tweakers. Reuse any available reader or real saved listing sample; if none exists, identify exact category and request one normal listing-bearing capture through coordinator. Implement source-local parser offline, test exact title/link/ask and missing/ambiguous fields. No source requests or scheduling in this stage.",
+      "live_hourly_verified": false,
+      "later_transport_action": "Find supported native listing notification/feed or direct route. Obtain one actual listing-bearing sample, map exact card fields and implement reader, then verify repeated hourly delivery; do not bypass historical restriction.",
+      "parser_stage": "priority_or_missing"
     },
     {
       "source_id": "vatera",
       "country": "HU",
       "state": "offline",
-      "package": "P3-H04",
+      "package": "P2-H04",
       "priority": false,
       "current_evidence": "Saved 50 IDs/10 fixed asks.",
-      "next_action": "Latest 50 IDs/10 fixed asks; separate auctions, use verified saved route; investigate actual access approach.",
-      "live_hourly_verified": false
+      "next_action": "Reuse the existing vatera saved-page reader; run fixture regression and available owner sample, verify bounded native card extraction, price/currency and unknown fields. Align output with the common reader contract only if necessary. No new transport or live test.",
+      "live_hourly_verified": false,
+      "later_transport_action": "Latest 50 IDs/10 fixed asks; separate auctions, use verified saved route; investigate actual access approach.",
+      "parser_stage": "offline_reader_review"
     },
     {
       "source_id": "vavato",
       "country": "BE",
       "state": "registered",
-      "package": "P2-H01",
+      "package": "P3-H01",
       "priority": false,
       "current_evidence": "24 lot IDs; bids excluded",
-      "next_action": "24 lot IDs observed; retain auction leads without treating bids as fixed asking prices.",
-      "live_hourly_verified": false
+      "next_action": "Reuse registered vavato head reader. Confirm existing extraction fixtures and common output; fix only demonstrated reader defects, not transport, chronological classification or downstream logic. No live request or hourly test.",
+      "live_hourly_verified": false,
+      "later_transport_action": "24 lot IDs observed; retain auction leads without treating bids as fixed asking prices.",
+      "parser_stage": "registered_reader_review"
     },
     {
       "source_id": "vendora",
       "country": "GR",
       "state": "registered",
-      "package": "P2-H04",
+      "package": "P3-H04",
       "priority": false,
       "current_evidence": "36 IDs/20 corroborated prices; 16 unpriced, boost and ordering unqualified",
-      "next_action": "Run existing current-head adapter once on Windows then repeat at the next hour; check retained URL/title/price and receipt; isolate any verified defect.",
-      "live_hourly_verified": false
+      "next_action": "Reuse registered vendora head reader. Confirm existing extraction fixtures and common output; fix only demonstrated reader defects, not transport, chronological classification or downstream logic. No live request or hourly test.",
+      "live_hourly_verified": false,
+      "later_transport_action": "Run existing current-head adapter once on Windows then repeat at the next hour; check retained URL/title/price and receipt; isolate any verified defect.",
+      "parser_stage": "registered_reader_review"
     },
     {
       "source_id": "vinted",
@@ -981,8 +1081,10 @@
       "package": "P1-H03",
       "priority": true,
       "current_evidence": "96 saved catalog IDs/prices; no recurring intake.",
-      "next_action": "Existing browser reader verified 96 IDs/asks. Confirm electronics/desktop scope without AMD-only filtering, and native saved-search notification transport; verify actual delivery with one sample and two hourly polls. Prior restriction remains.",
-      "live_hourly_verified": false
+      "next_action": "Reuse the existing saved Vinted catalog reader (96 IDs/prices); check relevant desktop/parts scope and sample coverage, title/link/price binding, and missing fields. No live transport work.",
+      "live_hourly_verified": false,
+      "later_transport_action": "Existing browser reader verified 96 IDs/asks. Confirm electronics/desktop scope without AMD-only filtering, and native saved-search notification transport; verify actual delivery with one sample and two hourly polls. Prior restriction remains.",
+      "parser_stage": "priority_or_missing"
     },
     {
       "source_id": "wallapop-es",
@@ -991,8 +1093,10 @@
       "package": "P1-H04",
       "priority": true,
       "current_evidence": "80 saved IDs/asks; new closest-sort raw shell has 20 placeholders; previous robots 403.",
-      "next_action": "Existing reader 80 IDs/asks; latest closest-sort capture has 20 skeleton cards, zero listing links. Verify loaded newest-search head or native alerts; retain locale and verify actual item URL. Prior robots 403, no retry without new supported route.",
-      "live_hourly_verified": false
+      "next_action": "Reuse 80-ID saved reader and new owner capture. New closest-sort HTML contains placeholders only: if necessary request the loaded newest-result DOM in the later consolidated capture batch. No need to rework existing reader merely for chronology.",
+      "live_hourly_verified": false,
+      "later_transport_action": "Existing reader 80 IDs/asks; latest closest-sort capture has 20 skeleton cards, zero listing links. Verify loaded newest-search head or native alerts; retain locale and verify actual item URL. Prior robots 403, no retry without new supported route.",
+      "parser_stage": "priority_or_missing"
     },
     {
       "source_id": "wallapop-it",
@@ -1001,8 +1105,10 @@
       "package": "P1-H04",
       "priority": true,
       "current_evidence": "80 saved IDs/asks; previous robots 403.",
-      "next_action": "Existing reader 80 IDs/asks; reuse ES family mapping, verify newest UI and native alerts for IT scope; previous robots 403.",
-      "live_hourly_verified": false
+      "next_action": "Reuse the shared Wallapop reader and verified 80-ID saved Italian cards; test locale-specific title, link and price formatting.",
+      "live_hourly_verified": false,
+      "later_transport_action": "Existing reader 80 IDs/asks; reuse ES family mapping, verify newest UI and native alerts for IT scope; previous robots 403.",
+      "parser_stage": "priority_or_missing"
     },
     {
       "source_id": "wallapop-pt",
@@ -1011,28 +1117,119 @@
       "package": "P1-H04",
       "priority": true,
       "current_evidence": "80 saved IDs/77 asks; previous robots 403.",
-      "next_action": "Existing reader 80 IDs/77 prices; reuse ES family mapping, verify PT newest UI and alert delivery; prior robots 403.",
-      "live_hourly_verified": false
+      "next_action": "Reuse the shared Wallapop reader and saved 80-ID Portuguese cards, including 3 unknown prices; verify price formatting and missing values.",
+      "live_hourly_verified": false,
+      "later_transport_action": "Existing reader 80 IDs/77 prices; reuse ES family mapping, verify PT newest UI and alert delivery; prior robots 403.",
+      "parser_stage": "priority_or_missing"
     },
     {
       "source_id": "willhaben",
       "country": "AT",
       "state": "missing",
-      "package": "P4-H02",
+      "package": "P1-H02",
       "priority": false,
       "current_evidence": "Existing roster restriction: restricted_method",
-      "next_action": "Find supported native listing notification/feed or direct route. Obtain one actual listing-bearing sample, map exact card fields and implement reader, then verify repeated hourly delivery; do not bypass historical restriction.",
-      "live_hourly_verified": false
+      "next_action": "Inspect prior research/branches for willhaben. Reuse any available reader or real saved listing sample; if none exists, identify exact category and request one normal listing-bearing capture through coordinator. Implement source-local parser offline, test exact title/link/ask and missing/ambiguous fields. No source requests or scheduling in this stage.",
+      "live_hourly_verified": false,
+      "later_transport_action": "Find supported native listing notification/feed or direct route. Obtain one actual listing-bearing sample, map exact card fields and implement reader, then verify repeated hourly delivery; do not bypass historical restriction.",
+      "parser_stage": "priority_or_missing"
     },
     {
       "source_id": "zoll-auktion",
       "country": "DE",
       "state": "missing",
-      "package": "P4-H02",
+      "package": "P1-H02",
       "priority": false,
       "current_evidence": "Existing roster restriction: restricted_method",
-      "next_action": "Find official sale/auction alert or supported route, verify actual listing fields; never treat bid as fixed ask.",
-      "live_hourly_verified": false
+      "next_action": "Inspect prior research/branches for zoll-auktion. Reuse any available reader or real saved listing sample; if none exists, identify exact category and request one normal listing-bearing capture through coordinator. Implement source-local parser offline, test exact title/link/ask and missing/ambiguous fields. No source requests or scheduling in this stage.",
+      "live_hourly_verified": false,
+      "later_transport_action": "Find official sale/auction alert or supported route, verify actual listing fields; never treat bid as fixed ask.",
+      "parser_stage": "priority_or_missing"
     }
-  ]
+  ],
+  "execution_order": "parser_first_then_combined_live",
+  "active_scope": "offline parser work only; no live tests or scheduling until reader handoff",
+  "combined_validation": {
+    "phase": 4,
+    "owner": "coordinator",
+    "live_test_only_after_parser_handoffs": true,
+    "sources": [
+      "bolha",
+      "njuskalo",
+      "index-oglasi",
+      "hardverapro",
+      "ebay",
+      "kleinanzeigen",
+      "markt-de",
+      "zoll-auktion",
+      "willhaben",
+      "vinted",
+      "adverts-ie",
+      "tweakers",
+      "leboncoin",
+      "wallapop-es",
+      "wallapop-it",
+      "wallapop-pt",
+      "subito",
+      "facebook-marketplace",
+      "car-gr",
+      "skelbiu",
+      "bakeca",
+      "luxmaart",
+      "bazar-lu",
+      "maltapark",
+      "allegro",
+      "annonce",
+      "aukro-cz",
+      "aukro-sk",
+      "sbazar",
+      "andele-mandele",
+      "alio",
+      "okidoki",
+      "osta-ee",
+      "soov",
+      "salomon",
+      "aukcije-hr",
+      "insomnia",
+      "bazaraki",
+      "jofogas",
+      "vatera",
+      "publi24",
+      "quoka",
+      "shpock",
+      "milanuncios",
+      "2dehands",
+      "2ememain",
+      "marktplaats",
+      "vavato",
+      "olux",
+      "paruvendu",
+      "allegro-lokalnie",
+      "hyperinzerce",
+      "lento",
+      "olx-pl",
+      "sprzedajemy",
+      "bazar-sk",
+      "blocket",
+      "dba",
+      "guloggratis",
+      "huuto",
+      "tori",
+      "oglasnik",
+      "bazar-bg",
+      "olx-bg",
+      "lajumate",
+      "okazii",
+      "olx-ro",
+      "vendora",
+      "custojusto",
+      "donedeal",
+      "hardwarehalle",
+      "hood",
+      "olx-pt",
+      "ss-com",
+      "bazos-cz",
+      "bazos-sk"
+    ]
+  }
 }
