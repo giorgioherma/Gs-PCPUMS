@@ -90,16 +90,18 @@ def extract(body,r,stamp,proof):
                 cents=info.get("priceCents")
                 if vp is not None and type(cents) is int and Decimal(cents)/100==vp:
                     price_agreements+=1;stat["cent_agreement"]+=1
-                    # Price type semantics must be established before allowing
-                    # a structured amount to enter economic screening.
+                    # Verified live: MIN_BID also displays a numeric amount.
+                    # Only explicit FIXED plus independent visible-cent match is admitted.
+                    if typ=="FIXED":material.update(price=str(vp),currency="EUR")
                 elif vp is not None:price_conflicts+=1
         promotion_unknown+=1
         rows.append(dict(url=url,listing_id=ident,identity_proof="native vipUrl + itemId + visible desktop title",
             retrieved_utc=stamp,observed_utc=None,evidence=proof+"#"+ident,material=material))
-    # No claim of full category coverage, date/promotion semantics or price type yet.
+    # No claim of full category coverage or date/promotion semantics.
     return dict(scope=r["scope"],request_cursor=None,next_cursor=None,exhausted=False,status="partial",
         proof=proof,observations=rows,promoted_keys=[]),dict(array_rows=len(items),native_structured=len(structured),
         visible_native=len(visible),matched_titles=title_matches,parsed=len(rows),unbound_structured=unbound,
         visible_only=len(set(visible)-set(structured)),non_native=non_native,rejected=bad,
         duplicate_ids=len(duplicates),visible_conflicts=len(visible_conflicts),price_agreements=price_agreements,
-        price_conflicts=price_conflicts,price_types=types,promotion_unknown=promotion_unknown,ordering_qualified=False)
+        price_conflicts=price_conflicts,price_types=types,priced=sum("price" in row["material"] for row in rows),
+        promotion_unknown=promotion_unknown,ordering_qualified=False)

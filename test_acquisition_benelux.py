@@ -24,7 +24,8 @@ class Benelux(unittest.TestCase):
             self.assertEqual(s["parsed"],1)
             self.assertEqual(s["price_agreements"],1)
             row=p["observations"][0]
-            self.assertNotIn("price",row["material"])
+            self.assertEqual(row["material"]["price"],"350.00")
+            self.assertEqual(row["material"]["currency"],"EUR")
             self.assertIsNone(row["observed_utc"])
             keys.append(di.identity(row["url"],row["listing_id"],row["identity_proof"])["key"])
         self.assertEqual(len(set(keys)),3)
@@ -45,3 +46,13 @@ class Benelux(unittest.TestCase):
         self.assertIsNone(a.price("€ 0,00"))
         self.assertIsNone(a.price("€ 3.50,00"))
         self.assertEqual(str(a.price("€ 1.234,50")),"1234.50")
+
+    def test_numeric_bid_not_fixed_asking_price(self):
+        r=a.route("2dehands")
+        item,card=self.fixture(r)
+        for typ in ("MIN_BID","FAST_BID","SEE_DESCRIPTION","UNVERIFIED"):
+            item["priceInfo"]["priceType"]=typ
+            p,s=a.extract(self.head([item],[card]),r,CUT,"fixture")
+            self.assertNotIn("price",p["observations"][0]["material"])
+            self.assertEqual(s["price_agreements"],1)
+            self.assertEqual(s["priced"],0)
