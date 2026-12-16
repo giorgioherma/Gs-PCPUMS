@@ -28,7 +28,26 @@ class Benelux(unittest.TestCase):
             self.assertEqual(row["material"]["currency"],"EUR")
             self.assertIsNone(row["observed_utc"])
             keys.append(di.identity(row["url"],row["listing_id"],row["identity_proof"])["key"])
-        self.assertEqual(len(set(keys)),3)
+        self.assertEqual(len(set(keys)),2)
+        self.assertEqual(keys[1],keys[2])
+        self.assertNotEqual(keys[0],keys[1])
+    def test_belgian_scope_replay(self):
+        state=di.initialize()
+        scopes=[]
+        for source in ("2dehands","2ememain"):
+            r=a.route(source)
+            item,card=self.fixture(r)
+            p,s=a.extract(self.head([item],[card]),r,CUT,"fixture")
+            scopes.append(di.scope_key(p["scope"]))
+            result=di.advance(state,dict(base_revision=state["revision"],cutoff=CUT,
+                scope=p["scope"],status="partial",proof="fixture",observations=p["observations"]))
+            state=result["index"]
+        self.assertEqual(len(state["records"]),1)
+        self.assertEqual(result["counts"]["unchanged"],1)
+        self.assertNotEqual(scopes[0],scopes[1])
+        self.assertEqual(di.identity("https://www.2ememain.be/other?x=1")["source"],"www.2ememain.be")
+        with self.assertRaises(ValueError):
+            di.identity("https://www.2dehands.be/v/cat/sub/m123-test","m999","fixture")
     def test_missing_dom_and_conflicting_title(self):
         r=a.route("marktplaats")
         item,card=self.fixture(r,shown="GTX 1070")

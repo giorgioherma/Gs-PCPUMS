@@ -52,6 +52,10 @@ def identity(url, supplied=None, proof=None):
     # Do not strip arbitrary query params on unknown providers; they may be IDs.
     canonical = urlunsplit((u.scheme.lower(), u.netloc.lower(), u.path, u.query, ""))
     source, found = host, None
+    # Only the positively observed Belgian native paths share this namespace.
+    if re.fullmatch(r"(?:www\\.)?(?:2dehands|2ememain)\\.be", host):
+        m = re.fullmatch(r"/v/[^/]+/[^/]+/(m\\d+)-[^/]+/?",u.path)
+        if m:source,found="2dehands",m[1]
     for domain, family, pattern in PATTERNS:
         if re.fullmatch(domain, host):
             source = family
@@ -182,6 +186,64 @@ def observe(record, row, cutoff):
     record["material_revision"] = material_revision(record)
 
 
+def legacy_belgian_records(records):
+    """Report only positively matched old Belgian host-keyed identities."""
+    out={}
+    for key,record in records.items():
+        if not re.fullmatch(r"(?:www\.)?(?:2dehands|2ememain)\.be",record["source"]):
+            continue
+        i=identity(record["url"],record["listing_id"],"archived identity migration")
+        if i["source"]=="2dehands":
+            out[key]=i
+    return out
+
+
+def reconcile_belgian(state, expected_revision, proof):
+    """Pure candidate migration; caller retains immutable original state and publishes
+    only via existing guarded index/manifest machinery. Never merge NL storefronts.
+    Any conflicting material remains reviewable; old evaluations cannot be reused.
+    """
+    if state["revision"]!=expected_revision:
+        raise ValueError("Stale Belgian migration revision")
+    text(proof)
+    body=verify(state)
+    records=body["records"]
+    aliases=legacy_belgian_records(records)
+    groups={}
+    for old,i in aliases.items():
+        groups.setdefault(i["key"],[]).append(old)
+    for key,oldkeys in groups.items():
+        oldkeys=sorted(oldkeys)
+        allkeys=oldkeys+([key] if key in records else [])
+        originals=[records[k] for k in allkeys]
+        winner=max(originals,key=lambda r:(utc(r["last_retrieved_utc"]) if r["last_retrieved_utc"] else utc("1970-01-01T00:00:00Z"),r["url"]))
+        i=identity(winner["url"],winner["listing_id"],proof)
+        if i["key"]!=key:raise ValueError("Conflicting Belgian identity")
+        merged=new_record(i)
+        merged["evidence"]=sorted({proof}|{e for row in originals for e in row["evidence"]})
+        merged["previous_identity_keys"]=sorted(set(oldkeys)|{k for row in originals for k in row.get("previous_identity_keys",[])})
+        merged["alias_urls"]=sorted({row["url"] for row in originals}|{u for row in originals for u in row.get("alias_urls",[])})
+        for name,fn in (("first_retrieved_utc",min),("last_retrieved_utc",max)):
+            vals=[row[name] for row in originals if row[name] is not None]
+            merged[name]=fn(vals,key=utc) if vals else None
+        for field in sorted({f for row in originals for f in row["fields"]}):
+            entries=[row["fields"][field] for row in originals if field in row["fields"]]
+            primary=winner["fields"].get(field,entries[0])["value"]
+            alternatives={digest(v):v for entry in entries for v in [entry["value"],*entry["alternatives"]] if v!=primary}
+            times=[entry["observed_utc"] for entry in entries if entry["observed_utc"]]
+            merged["fields"][field]=dict(value=copy.deepcopy(primary),alternatives=[copy.deepcopy(alternatives[k]) for k in sorted(alternatives)],observed_utc=None if alternatives or not times else max(times,key=utc))
+        merged["material_revision"]=material_revision(merged)
+        for old in allkeys:del records[old]
+        records[key]=merged
+    # The old host scopes remain historical; never inherit a cursor into the
+    # newly shared scope. If it already exists, invalidate its boundary.
+    if aliases:
+        for checkpoint in body["scopes"].values():
+            if checkpoint["scope"]["source"]=="2dehands":
+                checkpoint["last_complete"]=None
+    return dict(index=seal(body),rekeyed=len(aliases),canonical_groups=len(groups))
+
+
 def advance(state, batch):
     """Pure staged update; caller publishes with expected previous revision."""
     body = verify(state)
@@ -197,6 +259,8 @@ def advance(state, batch):
         raise ValueError("Invalid traversal status")
     text(batch["proof"])
     recs = body["records"]
+    if scope["source"]=="2dehands" and legacy_belgian_records(recs):
+        raise ValueError("Reconcile legacy Belgian identities before shared scope collection")
     by_url = {}
     for r in recs.values():
         if r["listing_id"] is not None:

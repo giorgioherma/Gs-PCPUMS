@@ -13,7 +13,8 @@ def route(source,category="gpu"):
     if p["method_hold"]:raise ValueError("Restricted route")
     url=p["search_references"][1 if category=="gpu" else 2]["url"]
     host=urlsplit(url).hostname
-    return dict(source_id=source,entry=url,host=host,scope=dict(source=host,query=url,category=category,
+    namespace="2dehands" if source in ("2dehands","2ememain") else host
+    return dict(source_id=source,entry=url,host=host,scope=dict(source=namespace,query=url,category=category,
         filters={},sort="native head; newest unqualified"),config=dict(mode="newest_overlap",start_from_head=True,
         qualified=False,proof="Public category head, responsive card/structured identity binding; no newest query proof"))
 
