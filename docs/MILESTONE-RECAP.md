@@ -1,5 +1,7 @@
 # Milestones
 
+Latest focused verification: 19/19 tests passed using the real fetched dependencies (no stubs), including all 13 prior browser-remaining tests, four new recovery regressions, and two scope tests. All three raw owner snapshots reproduced unchanged aggregate results; executable marketplace diagnostic intersection independently counted 32. Full repository CI and live Windows hourly operation remain unverified.
+
 ## Marketplace-only scope and recovery hardening — 2026-12-16
 
 Staging recovery identity/price patch `ace136dfa336da4f89dce88fd3e88487bb9319f5` and regression `06055bb938feccf47dbeb7e210e8ce32d8f25d5c`; locally verified 4 focused tests plus three actual saved pages (100 identities, 59 numeric asks). Scope implementation `d9131b7fd694666e1d2b3349428431edc351141d` and tests `69f3a812229539082535e7c632d01375ba67ae9b`: 2 focused tests passed. 76 marketplace targets, 12 forum skips, 3 owner-deferred. 32 disabled diagnostic IDs, 27 offline-only, 17 without parser. No raw listing content committed; no live fetch or scheduling, full integrated CI pending. No new valuation references.
