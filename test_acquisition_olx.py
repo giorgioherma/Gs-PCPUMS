@@ -72,3 +72,17 @@ class OLXHeads(unittest.TestCase):
         page,shape=olx.extract("<main>"+foreign+"</main>",r,CUT,"synthetic")
         self.assertFalse(page["observations"])
         self.assertEqual(shape["rejected"],1)
+
+    def test_detail_identity_and_title_price_gate(self):
+        r=olx.route("olx-pl","desktops")
+        page,_=olx.extract("<main>"+self.card(r,"200 zł")+"</main>",r,CUT,"fixture")
+        row=page["observations"][0]
+        body=f'<html><head><link rel="canonical" href="{row["url"]}"></head><body><h2 data-testid="offer_title">RTX 3090</h2><div data-testid="ad-price-container">200 zł</div><div data-testid="ad_description">working</div></body></html>'
+        d=olx.detail_page(body,r,row,CUT,"detail")
+        self.assertTrue(d["price_confirmed"])
+        self.assertTrue(d["title_matches_summary"])
+        self.assertEqual(d["description"],"working")
+        self.assertFalse(d["condition_verified"])
+        self.assertFalse(olx.detail_page(body.replace("RTX 3090","GTX 1070"),r,row,CUT,"detail")["price_confirmed"])
+        self.assertFalse(olx.detail_page(body.replace("200 zł","250 zł"),r,row,CUT,"detail")["price_confirmed"])
+        with self.assertRaises(ValueError):olx.detail_page(body.replace("IDAb12","IDOther"),r,row,CUT,"detail")

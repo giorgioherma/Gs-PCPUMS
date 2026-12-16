@@ -133,3 +133,27 @@ def extract(body,r,stamp,proof):
                 card_rows=len(cards),parsed=len(result),duplicate_cards=duplicates,conflicting_ids=len(conflicts),
                 rejected=bad,price_fields=price_fields,date_fields=date_fields,priced=sum("price" in row["material"] for row in result),
                 promoted=len(promotion_keys),selected_sort=selected_sort,ordering_qualified=False)
+
+
+def detail_page(body,r,row,stamp,proof):
+    """Bound a detail price/title/description to the canonical native ID."""
+    from lxml import html
+    dom=html.fromstring(body)
+    expected=di.identity(row["url"],row["listing_id"],row["identity_proof"])
+    canonical=dom.xpath('//link[@rel="canonical"]/@href')
+    if len(canonical)!=1:raise ValueError("Missing unique detail canonical")
+    url,ident,_=_url(canonical[0],r)
+    if ident!=row["listing_id"] or di.identity(url,ident,row["identity_proof"])["key"]!=expected["key"]:
+        raise ValueError("Detail identity mismatch")
+    if di.utc(stamp)<di.utc(row["retrieved_utc"]):raise ValueError("Detail predates card")
+    title=redact_title(_text(_field(dom,"offer_title")))
+    title_match=bool(title and title.casefold()==row["material"]["title"].casefold())
+    ask=price(_text(_field(dom,"ad-price-container")),r["source_id"])
+    prior=row["material"]
+    confirmed=bool(title_match and ask and "price" in prior and
+        Decimal(ask[0])==Decimal(prior["price"]) and ask[1]==prior.get("currency"))
+    desc=redact_title(_text(_field(dom,"ad_description")))[:8000]
+    return dict(listing_key=expected["key"],retrieved_utc=stamp,proof=proof,title_matches_summary=title_match,
+        price_confirmed=confirmed,price_status="matches_summary" if confirmed else ("unknown" if not ask else "requires_reconciliation"),
+        description=desc or None,requires_reconciliation=not confirmed,
+        condition_verified=False,availability_verified=False)
