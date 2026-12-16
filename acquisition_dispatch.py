@@ -44,8 +44,10 @@ _register("acquisition_c09_heads","lajumate okazii vendora")
 def sources():
     return tuple(sorted(_ADAPTERS))
 
-def prepare(source):
+def prepare(source, scope_kind=None):
     """Only the existing adapter's default tested scope; no arbitrary URLs."""
+    if scope_kind is not None and (source != "bazar-sk" or scope_kind != "desktop"):
+        raise ValueError("Unsupported explicit alternate scope")
     if source not in _ADAPTERS:
         raise ValueError("No live-tested partial adapter")
     p=profile(source)
@@ -57,7 +59,7 @@ def prepare(source):
         route=module.routes(source,"gpu")
         entry,scope,config=route["feed"],route["feed_scope"],route["feed_config"]
     else:
-        route=(module.route() if mode in ("single","multi") else
+        route=(module.route("desktop") if scope_kind=="desktop" else module.route() if mode in ("single","multi") else
                module.route(source,newest=True) if mode=="olx" else module.route(source))
         entry=route["entry"]
         if source=="bug-hr":
@@ -71,13 +73,15 @@ def prepare(source):
     di.scope_key(scope)
     if config["qualified"] is not False:
         raise ValueError("Unexpected qualification")
-    return dict(source=source,entry=entry,scope=scope,config=config,
+    plan=dict(source=source,entry=entry,scope=scope,config=config,
                 input_kind="rss" if mode=="rss" else "html",
                 enabled=False,route=route)
+    if scope_kind is not None:plan["scope_kind"]=scope_kind
+    return plan
 
 def parse(plan,body,stamp,proof):
     """Normalize one supplied response; never certify a traversal boundary."""
-    if plan!=prepare(plan["source"]):
+    if plan!=prepare(plan["source"],plan.get("scope_kind")):
         raise ValueError("Diagnostic plan does not match pinned route")
     di.utc(stamp)
     di.text(proof)
@@ -116,5 +120,7 @@ def parse(plan,body,stamp,proof):
             raise ValueError("Unbound promotion flag")
         # A shape-complete response is not a chronology-qualified traversal.
         page.update(status="partial",next_cursor=None,exhausted=False)
-    return dict(source=source,pages=pages,stats=stats,ordering_qualified=False,
+    out=dict(source=source,pages=pages,stats=stats,ordering_qualified=False,
                 enabled=False,parsed=len(seen))
+    if "scope_kind" in plan:out["scope_kind"]=plan["scope_kind"]
+    return out

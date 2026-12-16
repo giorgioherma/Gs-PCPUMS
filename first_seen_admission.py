@@ -23,7 +23,7 @@ def stage(index, parsed, cutoff):
     source = parsed.get("source")
     if source not in dispatch.sources():
         raise ValueError("Unregistered source")
-    plan = dispatch.prepare(source)
+    plan = dispatch.prepare(source, parsed.get("scope_kind"))
     pages = parsed.get("pages")
     if not isinstance(pages, list) or not pages:
         raise ValueError("No current-head observations")

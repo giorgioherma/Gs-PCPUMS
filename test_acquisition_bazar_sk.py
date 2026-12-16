@@ -28,3 +28,30 @@ class BazarSk(unittest.TestCase):
         self.assertEqual(a.fixed_price("1 200,50 €"),"1200.50")
         for value in ("1 €","0 €","100","100 € dohodou","100-200 €","100 € 20 €"):
             self.assertIsNone(a.fixed_price(value))
+
+    def test_desktop_scope_and_shared_identity_replay(self):
+        plan=d.prepare("bazar-sk","desktop")
+        self.assertEqual(plan["scope"]["category"],"desktop")
+        self.assertEqual(plan["entry"],"https://pocitace.bazar.sk/pc-zostavy/predaj/")
+        body=("<main>"+card(title="Gaming PC RTX 3090")+card("12345679",title="Gaming PC RTX 4070")+"</main>").encode()
+        parsed=d.parse(plan,body,STAMP,"synthetic desktop")
+        self.assertEqual(parsed["scope_kind"],"desktop")
+        base=f.stage(di.initialize(),parse(card()),STAMP)["candidate_index"]
+        out=f.stage(base,parsed,STAMP)
+        self.assertEqual(out["screening_count"],1)
+        self.assertEqual(len(out["candidate_index"]["records"]),2)
+        self.assertEqual(len(out["candidate_index"]["scopes"]),2)
+        self.assertEqual(f.stage(out["candidate_index"],parsed,STAMP)["screening_count"],0)
+        del parsed["scope_kind"]
+        with self.assertRaises(ValueError):f.stage(base,parsed,STAMP)
+    def test_only_pinned_alternate_scope(self):
+        for source,scope in (("hardwarehalle","desktop"),("bazar-sk","other")):
+            with self.assertRaises(ValueError):d.prepare(source,scope)
+    def test_new_routes_windows_only_before_fetch(self):
+        import acquisition_head_probe as probe
+        from unittest import mock
+        from pathlib import Path
+        with mock.patch.object(probe.sys,"platform","linux"), mock.patch.object(probe,"_fetch",side_effect=AssertionError("network")):
+            for source,scope in (("hardwarehalle",None),("bazar-sk",None),("bazar-sk","desktop")):
+                with self.assertRaises(probe.ProbeFailure) as caught:probe.execute(source,Path("unused"),scope_kind=scope)
+                self.assertEqual(caught.exception.kind,"windows_local_only")

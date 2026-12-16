@@ -8,20 +8,22 @@ from eu_sources import profile
 
 HOST="pocitace.bazar.sk"
 
-def route():
+def route(category="components"):
+    if category not in ("components","desktop"):raise ValueError("Unsupported Bazar.sk scope")
     p=profile("bazar-sk")
     if p["method_hold"]:raise ValueError("Restricted route")
-    entry=next(x["url"] for x in p["search_references"] if x["label"]=="components sale")
-    if entry!="https://pocitace.bazar.sk/pc-komponenty/predaj/":raise ValueError("Changed route")
+    entry=next(x["url"] for x in p["search_references"] if x["label"]==("components sale" if category=="components" else "desktop sale"))
+    expected="https://pocitace.bazar.sk/"+("pc-komponenty" if category=="components" else "pc-zostavy")+"/predaj/"
+    if entry!=expected:raise ValueError("Changed route")
     return dict(source_id="bazar-sk",entry=entry,host=HOST,
-        scope=dict(source=HOST,query=entry,category="misc-components",filters={},sort="native head; ordering unqualified"),
+        scope=dict(source=HOST,query=entry,category="misc-components" if category=="components" else "desktop",filters={},sort="native head; ordering unqualified"),
         config=dict(mode="newest_overlap",start_from_head=True,qualified=False,
                     proof="Windows-local card shapes 2026-12-16; native detail ID previously matched displayed number"))
 
 def native(href,r):
     u=urlsplit(urljoin(r["entry"],href or ""))
     m=re.fullmatch(r"/([0-9]+)-[^/]+/",u.path)
-    if u.scheme!="https" or u.netloc!=HOST or not m:raise ValueError("Not native ad")
+    if u.scheme!="https" or u.netloc!=HOST or not m or u.query:raise ValueError("Not native ad")
     return urlunsplit((u.scheme,u.netloc,u.path,u.query,"")),m[1]
 
 def fixed_price(raw):

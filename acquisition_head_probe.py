@@ -10,6 +10,7 @@ import argparse
 import hashlib
 import json
 import os
+import sys
 from datetime import datetime, timezone
 from pathlib import Path
 import tempfile
@@ -395,14 +396,17 @@ def _write_atomic(path, value):
             tmp.unlink()
 
 
-def execute(source, state_dir, include_candidates=False, identity_audit=False):
+def execute(source, state_dir, include_candidates=False, identity_audit=False, scope_kind=None):
     import acquisition_dispatch as dispatch
-    plan = dispatch.prepare(source)  # Reject held/disabled/unregistered sources before HTTP.
+    plan = dispatch.prepare(source, scope_kind)  # Reject held/disabled/unregistered sources before HTTP.
+    if source in ("bazar-sk", "hardwarehalle") and sys.platform != "win32":
+        raise ProbeFailure("preflight", "windows_local_only")
+    state_key = source + ("-" + scope_kind if scope_kind else "")
     if identity_audit:
         import source_identity_audit as identity_evidence
         if source not in identity_evidence.SOURCES:
             raise ValueError("Unsupported identity audit source")
-    state_file = state_dir / (source + ".json")
+    state_file = state_dir / (state_key + ".json")
     old = json.loads(state_file.read_text(encoding="utf-8")) if state_file.exists() else None
     if old is not None and (old.get("schema") != SCHEMA or old.get("source") != source or
                             old.get("scope_sha256") != _digest(plan["scope"]) or
@@ -429,7 +433,8 @@ def execute(source, state_dir, include_candidates=False, identity_audit=False):
     review = candidate_previews(old, new, parsed) if include_candidates else None
     # Never commit raw source text or seller-identifying fields.
     _write_atomic(state_file, new)
-    _write_atomic(state_dir / "receipts" / (source + "-" + stamp.replace(":", "") + ".json"), audit)
+    _write_atomic(state_dir / "receipts" / (state_key + "-" + stamp.replace(":", "") + ".json"), audit)
+    if scope_kind is not None:audit["scope_kind"]=scope_kind
     return dict(audit, **review) if review is not None else audit
 
 
@@ -439,11 +444,12 @@ def main(argv=None):
     p.add_argument("--state-dir", type=Path, default=Path.home() / ".pcpums-head-diagnostics")
     p.add_argument("--show-candidates", action="store_true",
                    help="Print ALL first-sighting direct links and observed asks locally; never retain them")
+    p.add_argument("--scope", choices=("desktop",), help="Explicit alternate Bazar.sk desktop scope")
     p.add_argument("--identity-audit", action="store_true",
                    help="Collect aggregate identity bindings from the same head; no extra requests")
     args = p.parse_args(argv)
     try:
-        print(json.dumps(execute(args.source, args.state_dir, include_candidates=args.show_candidates, identity_audit=args.identity_audit),
+        print(json.dumps(execute(args.source, args.state_dir, include_candidates=args.show_candidates, identity_audit=args.identity_audit, scope_kind=args.scope),
                          ensure_ascii=False, sort_keys=True))
     except ProbeFailure as ex:
         print(json.dumps({"source": args.source, "stage": ex.stage, "error": ex.kind,
