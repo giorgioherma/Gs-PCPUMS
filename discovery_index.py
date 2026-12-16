@@ -53,8 +53,8 @@ def identity(url, supplied=None, proof=None):
     canonical = urlunsplit((u.scheme.lower(), u.netloc.lower(), u.path, u.query, ""))
     source, found = host, None
     # Only the positively observed Belgian native paths share this namespace.
-    if re.fullmatch(r"(?:www\\.)?(?:2dehands|2ememain)\\.be", host):
-        m = re.fullmatch(r"/v/[^/]+/[^/]+/(m\\d+)-[^/]+/?",u.path)
+    if re.fullmatch(r"(?:www\.)?(?:2dehands|2ememain)\.be", host):
+        m = re.fullmatch(r"/v/[^/]+/[^/]+/(m\d+)-[^/]+/?",u.path)
         if m:source,found="2dehands",m[1]
     for domain, family, pattern in PATTERNS:
         if re.fullmatch(domain, host):
