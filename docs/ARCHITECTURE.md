@@ -1,5 +1,9 @@
 # System boundaries
 
+## Grouped diagnostics boundary
+
+`acquisition_head_batch.py` is a thin explicit, finite batch orchestrator over the existing one-shot local head probe, not a second independent collector. Preflight requires one to six distinct registered partial source IDs, each from a distinct origin and with a disabled/unqualified adapter. The default CLI only lists/preflights; an explicit `--run` performs serial one-head source tests. Individual network and parser policy is delegated unchanged to `acquisition_head_probe.execute`. All observed results remain local, no production index cursor or listing material is forwarded, per-source failures are classified without retries and later observations are still required for chronology qualification. Full contract: `docs/scanners/WINDOWS-GROUP-DIAGNOSTICS.md`.
+
 ## Local current-head diagnostics
 
 `acquisition_head_probe.py` is a disposable, read-only diagnostics client of the existing disabled `acquisition_dispatch` source plans. It is not a second collector, authoritative index, price reference or scheduler. One invocation checks the source's robot policy and requests at most one current head, recording only hashed public identity/material signatures and aggregate receipt. Existing per-source route/identity validation stays in the adapters; the probe does not create its own marketplace selectors. A later manual invocation compares the preceding snapshot, preserving ambiguity about original publication, missing head rows, promotion and prices. Operational qualification requires source-specific evidence, followed by existing newest_overlap/index integration. Failure preserves the previous diagnostic head; no production pointer is modified. See `docs/scanners/WINDOWS-HEAD-QUALIFICATION.md`.

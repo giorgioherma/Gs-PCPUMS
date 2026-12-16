@@ -478,3 +478,7 @@ The new one-shot source diagnostic ran against SS.com's current sale head from G
 ### Owner Windows SS.com two-head observation (2026-12-16)
 
 Local current-head snapshots reported by the owner at `14:22:26Z` and `14:23:29Z` contained 32 identities each, with 32 shared and the previous nonpromoted overlap anchor reached. No new or missing IDs, material changes, comparable known-price changes, event-timestamp changes or changes of common unpromoted order were observed. This is a genuine two-invocation, 63-second *diagnostic* replay, not an observed sale, newly published listing, comprehensive current inventory or validated chronological feed. The local checkout revision and per-row price coverage were not supplied. The separate cloud observation (9 at 08:05:15Z) is temporally noncomparable. Evidence: private `research/eu-newest/2026-12-16/integration/windows-head/README.md`, commit `52e0c95eede2bd81126463e58b7a4432b25da4c5`.
+
+### Source-cohort diagnostic architecture (2026-12-16)
+
+A deterministic six-source maximum, explicitly selected qualification harness now supports dry-run source preflight, serial one-head tests and source-level failure classification. 381/381 offline regressions passed in private Actions run 49820667444. **No group live marketplace observations were added**, so prior source-coverage and valuation evidence must not be revised from this engineering change. The 34 dispatcher candidates remain unqualified; other roster entries have separate access or implementation status. See `docs/scanners/WINDOWS-GROUP-DIAGNOSTICS.md`.
