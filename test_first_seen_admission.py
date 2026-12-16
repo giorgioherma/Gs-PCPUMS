@@ -77,7 +77,7 @@ class AdmissionTests(unittest.TestCase):
         self.assertEqual(out["price_unknown_count"], 1)
 
 
-    def test_ss_head_to_existing_hwindex_filter_and_repeat(self):
+    def test_ss_url_only_first_sightings_reach_review_and_repeat(self):
         # Synthetic HTML, no network or market claim. Use the actual dispatcher,
         # discovery index and unchanged commercial filter, not a screening mock.
         from test_hwindex import CUT, entry, provider, snapshot
@@ -109,12 +109,57 @@ class AdmissionTests(unittest.TestCase):
         report = run(second["candidate_index"], valuation, previous=initial, at=later)
         self.assertEqual(report["counts"]["failed"], 0, report)
         cheap, unknown = (di.identity(A + code + ".html")["key"] for code in ("abcdf", "abcdg"))
-        self.assertEqual(report["results"][cheap]["detail_screen"]["decision"], "priority")
-        self.assertTrue(report["results"][unknown]["detail_screen"]["price_lookup_required"])
+        for key in (cheap, unknown):
+            self.assertIn(key, report["detail_queue"])
+            self.assertEqual(report["results"][key]["detail_screen"]["reason"], "identity_or_material_conflict")
+            self.assertIn("unresolved stable identity", report["results"][key]["gaps"])
+        self.assertFalse(report["hwindex_leads"])
+        replay = admission.stage(second["candidate_index"], head(later, *rows), later)
+        self.assertEqual(replay["screening_count"], 0)
+        self.assertFalse(run(replay["candidate_index"], valuation, previous=report,
+                             at=later)["hwindex_leads"])
+
+
+    def test_native_id_promoted_pc_reaches_hwindex_and_replay(self):
+        import json
+        from test_hwindex import CUT, entry, provider, snapshot
+        from test_median_screening import run
+        later = "2026-12-14T17:00:00Z"
+        valuation = snapshot(provider(entry("gpu-x", "RTX 3090", "Grafikkarten")))
+        plan = dispatch.prepare("donedeal")
+
+        def card(ident, price):
+            url = f"/pc-for-sale/rtx/{ident}"
+            title = "Gaming PC RTX 3090"
+            row = dict(id=ident, relativeUrl=url, title=title,
+                       priceInfo=dict(priceInEuro=price, priceOnRequest=False))
+            body = (f'<article><h3 class="SearchCard-styled__Title-sc-f3d589c7-6">'
+                    f'<a class="SearchCard-styled__StretchedLink-sc-f3d589c7-5" href="{url}">{title}</a></h3>'
+                    f'<div class="Price-styled__Price-sc-a8cc31d3-3">€{price}</div></article>')
+            return row, body
+
+        def head(at, ordinary, promoted):
+            rows = dict(ads=[r for r, _ in ordinary], spotlights=[r for r, _ in promoted])
+            body = ('<main><script id="__NEXT_DATA__" type="application/json">'
+                    + json.dumps(dict(props=dict(pageProps=rows))) + '</script>'
+                    + "".join(b for _, b in ordinary + promoted) + '</main>')
+            return dispatch.parse(plan, body.encode(), at, "synthetic HTML fixture")
+
+        old, cheap = card(123, 900), card(124, 180)
+        first = admission.stage(self.base, head(CUT, [old], []), CUT)
+        initial = run(first["candidate_index"], valuation, at=CUT)
+        self.assertFalse(initial["hwindex_leads"])
+        second = admission.stage(first["candidate_index"], head(later, [old], [cheap]), later)
+        self.assertEqual(second["screening_count"], 1)
+        self.assertEqual(second["promoted_screening_keys"], second["screening_keys"])
+        report = run(second["candidate_index"], valuation, previous=initial, at=later)
+        self.assertEqual(report["counts"]["failed"], 0, report)
+        key = second["screening_keys"][0]
+        self.assertEqual(report["results"][key]["detail_screen"]["decision"], "priority", report["results"][key])
         self.assertEqual(len(report["hwindex_leads"]), 1, report)
         self.assertEqual(report["hwindex_leads"][0]["availability"], "needs_live_verification")
         self.assertEqual(report["hwindex_leads"][0]["event"], "newly_seen")
-        replay = admission.stage(second["candidate_index"], head(later, *rows), later)
+        replay = admission.stage(second["candidate_index"], head(later, [old], [cheap]), later)
         self.assertEqual(replay["screening_count"], 0)
         self.assertFalse(run(replay["candidate_index"], valuation, previous=report,
                              at=later)["hwindex_leads"])
