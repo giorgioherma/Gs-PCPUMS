@@ -342,6 +342,14 @@ def median_detail_screen(record, recognized, facts, overlay, market):
                           gross_difference_eur=str(Decimal(contexts[0]["partial_subtotal_eur"]) - ask),
                           historical_screen_only=True)
         return finish(reason="multiple_strategy_offer", partial_pc_context=contexts)
+    if category in ("mixed","misc-components","components") and not reviewed:
+        # Broad component category: a unique model can schedule verification,
+        # but mixed-part hints or unknown offers remain reviewable.
+        single = _single_model(recognition)
+        component_kinds = {h["type"] for h in recognized.get("component_hints",[])}
+        if single and component_kinds <= {single[0]} and not recognized.get("multi_component_review"):
+            category = single[0]
+            base["category_inferred_from_unambiguous_model"]=True
     if category not in ("cpu", "gpu") and not reviewed:
         return finish(reason="unknown_or_multiple_strategy_offer")
     if recognized.get("offer_hints") or recognized.get("multi_component_review"):
