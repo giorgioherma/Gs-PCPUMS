@@ -1,5 +1,10 @@
 # System boundaries
 
+## Rendered browser category verification — 2026-12-16
+
+Owner provided both loaded catalog DOM captures, resolving the earlier empty-shell/spotlight-only parser gap. New offline-only `acquisition_browser_rendered.py` parses Luxmaart 30 distinct URL identities and 30 displayed asking prices; numeric path suffix is not independently verified as native ID. Andele Mandele actual catalog has 48 cards: 44 active and priced, 4 explicitly inactive withheld (37 featured carousel cards excluded). Native card IDs match direct paths; titles are URL-slug hints only, never exact visible titles or verified hardware identities. Currency EUR, no inferred condition or country. Code `ecc639fb953265c1f8efb16ee6ffafca1cfbb5aa`, tests `be38664c0551e43bd9061b028cf7828ce71d3d8f`, 22/22 focused tests passed with actual imports and both real captures reproduced. Revised marketplace-only target count remains 76: 32 disabled diagnostic adapters, 29 offline-only parsers, 15 without parsers. No marketplace requests, recurring transport, source enablement, raw HTML publication or valuation admission. No further owner capture needed for these two.
+
+
 ## Marketplace-only recurring scope — 2026-12-16
 
 `acquisition_hourly_scope.py` selects 76 marketplace/classified targets, excludes 12 general forum-topic streams and 3 owner-deferred entries, and exposes the 3600-second intended interval. The frozen research roster and dispatcher are unchanged; diagnostic transport stays separate. The scope module is not a running schedule or valuation producer. First-sighting inputs feed only opportunity detection, independent of resale-reference production. Recovery parsers verify native IDs rather than relying on mutable slugs, and corroborate fixed-price purchase amounts.
