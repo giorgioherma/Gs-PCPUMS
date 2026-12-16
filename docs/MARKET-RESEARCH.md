@@ -520,3 +520,7 @@ git pull --ff-only
 ````
 
 Next decision: compare returned stage/status/structural counts with the prior cloud receipt. Qualify usable parsers only after real local evidence; preserve the other deferred states. No further cloud marketplace requests for this comparison.
+
+## Owner exclusion and browser evidence — 2026-12-16
+
+ALO.bg excluded from active scanning by owner after cloud and local transport failures and unsuccessful manual homepage/category access. Retain historical roster identity with owner_deferred status and method_hold; remove live qualification route. This is not a finding of worldwide outage. Other sources unchanged. Owner supplied browser HTML for Allegro, MaltaPark, Hinnavaatlus, SOOV and Bazar.lu; analyze offline only. Browser accessibility does not supersede prior automated access denial or unresolved policy checks. Do not retain raw HTML in public repository.

@@ -21,7 +21,6 @@ SCHEMA = "pcpums-local-route-qualification-v1"
 ROUTES = {
     "allegro": ("https://allegro.pl/kategoria/podzespoly-komputerowe-4226", "content", "TimeoutError", "2026-12-16T02:12:57Z"),
     "bazar-sk": ("https://pocitace.bazar.sk/pc-komponenty/predaj/", "unknown", "ConnectionResetError", "2026-12-16T00:36:39Z"),
-    "alo-bg": ("https://www.alo.bg/obiavi/komputri-ofis-tehnika/komputarni-komponenti/", "robots", "URLError", "2026-12-16T07:29:42Z"),
     "maltapark": ("https://maltapark.com/listings/category/13/", "robots", "ValueError", "2026-12-16T04:46:32Z"),
     "hinnavaatlus": ("https://foorum.hinnavaatlus.ee/viewforum.php?f=3", "robots", "ValueError", "2026-12-16T04:48:05Z"),
 }
@@ -70,9 +69,6 @@ def structure(source, entry, body):
             m = re.fullmatch(r"/oferta/[^/]+-([0-9]+)/?", u.path)
             q = parse_qs(u.query).get("offerId", [])
             token = m[1] if m else q[0] if u.path.startswith("/produkt/") and len(q)==1 and q[0].isdigit() else None
-        elif source == "alo-bg":
-            m = re.fullmatch(r"/[^/]+-([0-9]+)", u.path)
-            token = m[1] if m else None
         elif source == "hinnavaatlus":
             q = parse_qs(u.query).get("t", [])
             token = q[0] if u.path == "/viewtopic.php" and len(q)==1 and q[0].isdigit() else None
@@ -80,7 +76,7 @@ def structure(source, entry, body):
             candidates.add(token)
     extra = bazar_structure(dom, entry) if source == "bazar-sk" else {}
     return dict(**extra, same_origin_link_count=same_origin, numeric_path_link_count=numeric_path_links,
-                candidate_token_count=len(candidates), candidate_pattern_available=source in {"allegro","alo-bg","hinnavaatlus","bazar-sk"},
+                candidate_token_count=len(candidates), candidate_pattern_available=source in {"allegro","hinnavaatlus","bazar-sk"},
                 parser_qualified=False, listing_identity_verified=False)
 
 

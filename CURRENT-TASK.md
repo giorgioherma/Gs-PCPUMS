@@ -1,5 +1,10 @@
 # ACTIVE COORDINATION — operational qualification (2026-12-16)
 
+## Owner exclusion and browser evidence — 2026-12-16
+
+ALO.bg excluded from active scanning by owner after cloud and local transport failures and unsuccessful manual homepage/category access. Retain historical roster identity with owner_deferred status and method_hold; remove live qualification route. This is not a finding of worldwide outage. Other sources unchanged. Owner supplied browser HTML for Allegro, MaltaPark, Hinnavaatlus, SOOV and Bazar.lu; analyze offline only. Browser accessibility does not supersede prior automated access denial or unresolved policy checks. Do not retain raw HTML in public repository.
+
+
 ## Windows-local recovery qualification — 2026-12-16
 
 Owner requested a direct comparison of inconclusive GitHub-hosted retrieval with the Windows runtime. The five pinned routes in `local_route_qualification.py` are Allegro (content timeout), Bazar.sk (connection reset, stage unknown), ALO.bg (robots transport failure), MaltaPark and Hinnavaatlus (robots validation errors). Prior evidence comes from the private 91-source recovery audit at `4ed20b04352e4deb6d35893592d7574b3f894fe4`. These are a subset of the 27 deferred sources, not newly qualified sources. Explicit denials, challenges and method holds are excluded; Bazar.lu encoding and SOOV redirect remain separate issues. No attempt to circumvent an access restriction is authorized.

@@ -453,7 +453,10 @@
         "semantics": "Date filter visible; sort choices default/price/type, chronological parameter unknown."
       },
       "research_status": "partial",
-      "method_hold": null,
+      "method_hold": {
+        "reason": "Owner removed source from active scanning 2026-12-16: automated transport and normal browser homepage/category access failed.",
+        "url": "https://www.alo.bg/"
+      },
       "coverage_in_scope": true,
       "operational_ordering_qualified": false,
       "enabled": false,

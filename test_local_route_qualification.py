@@ -10,13 +10,13 @@ class LocalRouteTests(unittest.TestCase):
     def test_exact_pins_and_dry_run(self):
         with patch.object(p,"_fetch",side_effect=AssertionError("network")) as fetch:
             report=q.audit(list(q.ROUTES))
-            self.assertEqual(len(report["results"]),5)
+            self.assertEqual(len(report["results"]),4)
             self.assertTrue(all(r["status"]=="ready_to_test" for r in report["results"]))
             fetch.assert_not_called()
 
     def test_denied_held_and_unknown_routes_fail_preflight(self):
         with patch.object(p,"_fetch",side_effect=AssertionError("network")):
-            for source in ("kleinanzeigen","bolha","okidoki","aukro-sk","unknown"):
+            for source in ("kleinanzeigen","bolha","okidoki","aukro-sk","alo-bg","unknown"):
                 with self.assertRaises(ValueError):
                     q.audit(["allegro",source],run=True)
             with self.assertRaises(ValueError):
@@ -35,11 +35,11 @@ class LocalRouteTests(unittest.TestCase):
         body=b'<html><a href="/oferta/fixture-987654321">RTX 3090</a></html>'
         def fetch(plan,strict_policy=False):
             self.assertTrue(strict_policy)
-            if plan["source"]=="alo-bg":
+            if plan["source"]=="maltapark":
                 raise p.ProbeFailure("robots","http_error",403)
             return body
         with patch.object(p,"_fetch",side_effect=fetch) as f:
-            report=q.audit(["alo-bg","allegro"],run=True,sleeper=lambda t:None)
+            report=q.audit(["maltapark","allegro"],run=True,sleeper=lambda t:None)
         self.assertEqual(f.call_count,2)
         self.assertEqual(report["results"][0]["http_status"],403)
         self.assertEqual(report["results"][1]["candidate_token_count"],1)
