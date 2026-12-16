@@ -192,6 +192,8 @@ def median_detail_screen(record, recognized, facts, overlay, market):
                 valuation_revision=market.revision, decision="review",
                 reason="unknown_or_incomplete_summary")
     def finish(**changes):
+        if base.get("category_inferred_from_unambiguous_model") and changes.get("decision")=="defer":
+            changes.update(decision="review",reason="inferred_category_not_safe_to_defer")
         if base.get('hwindex_priority') and changes.get('decision') != 'priority':
             changes.update(decision='priority', reason='hwindex_bargain_candidate',
                            historical_screen_only=True)
