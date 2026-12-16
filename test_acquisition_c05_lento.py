@@ -53,3 +53,14 @@ class Lento(unittest.TestCase):
         self.assertEqual(s["rejected"],1);self.assertEqual(s["parsed"],0)
         pages,s=self.parse(self.card().replace('</div></div>','<span class="price-list-item">400 zł</span></div></div>'))
         self.assertEqual(s["priced"],0)
+
+    def test_repeated_price_renditions(self):
+        same=self.card().replace('</span></div></div>','</span><span class="price-list-item">1200,50 zł</span></div></div>')
+        pages,s=self.parse(same)
+        self.assertEqual(s["price_node_counts"],{"2":1})
+        self.assertEqual(s["duplicate_price_agreements"],1)
+        self.assertEqual(pages[0]["observations"][0]["material"]["price"],"1200.50")
+        for value in ("999 zł","do negocjacji","0 zł"):
+            _,s=self.parse(same.replace("1200,50 zł",value))
+            self.assertEqual(s["duplicate_price_conflicts"],1)
+            self.assertEqual(s["priced"],0)
