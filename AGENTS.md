@@ -1,5 +1,10 @@
 # European Used PC Hardware Scanner
 
+## Owner clarification — hourly acquisition stage only
+
+The immediate hourly scanner emits every parsed current-head observation, including repeated/boosted/old offers; no inter-hour deduplication or publication-time gate in this stage. Existing integrity and access gates remain. Downstream first-sighting/evaluation policies remain separate and are not part of this milestone. See CURRENT-TASK.md for execution details.
+
+
 ## Owner clarification — marketplace-only hourly acquisition (2026-12-16)
 
 The expanded 91-ID acquisition roster is an opportunity-discovery input, not a valuation-reference roster. Recurring scans target first-seen public marketplace/classified advertisements hourly, without original-publication or promotion gating. Skip general forum-topic streams and retain dedicated marketplace/classified catalogs. Preserve earlier market evidence and independent valuation inputs; do not admit acquisition asks as valuation references. Keep historical IDs, parsers and access gates unchanged. Use `acquisition_hourly_scope.py` for target selection; scope inclusion never implies live qualification.
