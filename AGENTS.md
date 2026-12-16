@@ -1,5 +1,10 @@
 # European Used PC Hardware Scanner
 
+## Owner clarification — direct-first hourly discovery (2026-12-16)
+
+Follow [hourly discovery contract](docs/scanners/HOURLY-DISCOVERY.md) for the current milestone. Read recent marketplace heads hourly where supported, keep boosted/repeated listings, avoid historical crawling and inter-hour deduplication. No required API registration, paid services or new valuation work; use existing measurements read-only for comparison once successful scans are verified. Preserve source access and integrity gates; native notification/RSS and optional API are alternate channels. Existing eBay API code is retained but owner does not want credentials setup as the initial path. Direct eBay transport is not yet qualified. No change to scheduling or source activation in this documentation commit.
+
+
 ## Owner clarification — hourly acquisition stage only
 
 The immediate hourly scanner emits every parsed current-head observation, including repeated/boosted/old offers; no inter-hour deduplication or publication-time gate in this stage. Existing integrity and access gates remain. Downstream first-sighting/evaluation policies remain separate and are not part of this milestone. See CURRENT-TASK.md for execution details.
