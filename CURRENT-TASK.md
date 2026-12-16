@@ -1,6 +1,8 @@
 # ACTIVE COORDINATION — operational qualification (2026-12-16)
 
-2026-12-16 · Exact Bazar.sk desktop scope regression passed 433/433 at 205a9637176ba109e2bd0f251194177b081b23ee, private run 49873499804. Follow-up patch explicitly includes scope_kind in the persisted alternate-scope diagnostic receipt and verifies separate state filenames with a mocked local transport. No real network request or production activation. Raw saved-source sample parser runs: 32 component and 32 desktop IDs, 25 and 31 non-placeholder asks respectively. Final follow-up regression pending.
+Final verification: engine `250751ebf4db335bed622f877df462bd38143f69` passed **434/434** tests in [private offline CI 49873806142](https://github.com/giorgioherma/Gs-PCPUMS-Data/actions/runs/49873806142). 36 disabled diagnostic source IDs; one new HardwareHalle diagnostic registration, Bazar.sk explicit desktop scope, 15 other browser-verified parsers offline-only. No live marketplace collection, production activation or schedule modification. Remaining browser parser backlog and authorized access qualification are not complete.
+
+2026-12-16 · Exact Bazar.sk desktop scope regression passed 433/433 at 205a9637176ba109e2bd0f251194177b081b23ee, private run 49873499804. Follow-up patch explicitly includes scope_kind in the persisted alternate-scope diagnostic receipt and verifies separate state filenames with a mocked local transport. No real network request or production activation. Raw saved-source sample parser runs: 32 component and 32 desktop IDs, 25 and 31 non-placeholder asks respectively. Final follow-up regression passed; see verified result below.
 
 ## Verified browser batches and Bazar.sk desktop scope — 2026-12-16
 
