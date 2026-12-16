@@ -44,7 +44,7 @@ def fixed_price(value,source):
 def extract(body,r,stamp,proof):
     from lxml import html
     dom=html.fromstring(body);source=r["source_id"];cfg=SOURCES[source]
-    cards=cls(dom,cfg["container"])
+    cards=dom.xpath('descendant-or-self::*[contains(concat(" ",normalize-space(@class)," "),$token)]',token=" "+cfg["container"]+" ")
     rows={};conflicts=set();promoted=set();bad=0;duplicates=0;dates=0;price_fields=0;unknown_shapes={}
     for card in cards:
         try:
