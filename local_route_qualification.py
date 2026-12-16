@@ -17,12 +17,11 @@ import acquisition_head_probe as probe
 from eu_sources import profile
 
 SCHEMA = "pcpums-local-route-qualification-v1"
-# Exact previously attempted routes; no HTTP 403, challenge or method-hold cases.
+# Remaining eligible transport diagnostic only. Allegro subsequently returned
+# HTTP 403 on Windows; MaltaPark/Hinnavaatlus policy checks remain unresolved.
+# Owner-saved source files support offline analysis, not a new access grant.
 ROUTES = {
-    "allegro": ("https://allegro.pl/kategoria/podzespoly-komputerowe-4226", "content", "TimeoutError", "2026-12-16T02:12:57Z"),
     "bazar-sk": ("https://pocitace.bazar.sk/pc-komponenty/predaj/", "unknown", "ConnectionResetError", "2026-12-16T00:36:39Z"),
-    "maltapark": ("https://maltapark.com/listings/category/13/", "robots", "ValueError", "2026-12-16T04:46:32Z"),
-    "hinnavaatlus": ("https://foorum.hinnavaatlus.ee/viewforum.php?f=3", "robots", "ValueError", "2026-12-16T04:48:05Z"),
 }
 
 
@@ -126,6 +125,8 @@ def bazar_structure(dom, entry):
 
 def audit(sources, run=False, sleeper=time.sleep):
     plans = prepare(sources)
+    if run and sys.platform != "win32":
+        raise ValueError("Live route qualification is Windows-local only")
     out = dict(schema=SCHEMA, mode="one_shot" if run else "dry_run",
                production_enabled=False, results=[])
     if not run:
