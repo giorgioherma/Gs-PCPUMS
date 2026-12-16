@@ -466,3 +466,7 @@ acquisition_dispatch.py normalizes one supplied response for 34 live-tested part
 
 Next: validate actual subsequent permitted polls, promotion semantics, chronology, persistent replay, price/identity integrity, and coverage gaps before enabling any source. Then classify cloud/local access failures using the approved diagnostic policy and Windows runner; no alternate-network retries of confirmed denials, no paid services or production/schedule changes. Country audit counts remain unchanged (34 partial, 27 deferred, 17 hold, 10 route review, 1 parser blocked, 1 unavailable, 1 fixture-only).
 
+
+## Windows head-diagnostic evidence boundary (2026-12-16)
+
+A deterministic comparison protocol now exists for separate Windows-local current-head polls of the existing 34 partial sources. No Windows-local head fetch or actual new-arrival observation has yet been confirmed by the new tool. A missing head identity is not a sale; a newly seen identity is not a proved new publication. Price absence after a prior known value is an unresolved current ask and must not silently perpetuate the historical price in screening. Browser-access versus GitHub-run differences require equal pinned routes and separate robots, transport, challenge, content and parser status; ordinary browser availability is not authorization for automation. No external market valuation, demand or profitable opportunity is inferred from this implementation. See `docs/scanners/WINDOWS-HEAD-QUALIFICATION.md`.

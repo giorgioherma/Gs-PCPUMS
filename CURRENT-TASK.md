@@ -2,6 +2,10 @@
 
 Agent 1 is the sole integration lead. This dispatch supersedes all earlier agent assignments and bulk acquisition instructions below for this wave; historical sections are retained as evidence, not executable orders. Owner launches agents explicitly. Continue the approved HWIndex-first, newest-listing buyer-side discovery architecture, not a bulk census or redesign.
 
+## Windows single-head diagnostic checkpoint — 2026-12-16
+
+Staging [b6200ff1c5cea5c1283b9bb5a009f87bf176accf](https://github.com/giorgioherma/Gs-PCPUMS/commit/b6200ff1c5cea5c1283b9bb5a009f87bf176accf) adds `acquisition_head_probe.py`: a one-shot, source-pinned, robots-aware, read-only Windows/local diagnostic against the 34 existing partial routes. It stores only hashed head identity/material and a minimal aggregate comparison receipt, never raw page data, sellers or contact fields. It compares genuine subsequent invocations, separates unknown/missing ask from changed ask and new sighting from publication. Redirects/retries are disabled, same-origin requests paced, prior valid state retained on failures. Exact private CI [49749402101](https://github.com/giorgioherma/Gs-PCPUMS-Data/actions/runs/49749402101) verified **370/370 offline tests**; no fresh live HTTP or Windows execution demonstrated. See [Windows head qualification protocol](docs/scanners/WINDOWS-HEAD-QUALIFICATION.md). Source activation, scanner scheduling and publication remain disabled; no production/main changes. Next gather first actual one-shot trial receipts on a permitted head and a later independent recheck, then compare environment-specific failures and source chronology. Owner participation needed only to execute a local Windows trial when prepared.
+
 ## Scanner integrity and offline dispatch checkpoint — 2026-12-16
 
 Staging code a17994b1de8dd343892ec4d990ba7b315ba04a7d, offline CI [49746134255](https://github.com/giorgioherma/Gs-PCPUMS-Data/actions/runs/49746134255), job 153246108199: 360/360 passing tests (3.205s). Earlier price guard CI 49745651908 passed 354/354; Belgian first test run 49745952617 failed on incorrectly escaped native patterns, corrected and verified by final run.
