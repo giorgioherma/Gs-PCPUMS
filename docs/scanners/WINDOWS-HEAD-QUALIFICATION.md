@@ -37,3 +37,13 @@ Candidate URLs, truncated/redacted titles, and parser-observed asks appear **onl
 Compare exactly the **same source, route, query and category**, with actual UTC run times, declared user agent, environment, retrieval/robots stage, status and parsed coverage. Browser visibility is context, not proof of permission to automate. A GitHub-run failure and Windows success can indicate environment-dependent access, but must never trigger evasion of a confirmed source denial. Treat HTTP 403, transport reset, unexpected redirect, encoding, robot validation and parser mismatch as separate categories. No collector is automatically enabled by these receipts.
 
 Implementation: `acquisition_head_probe.py`; test contract: `test_acquisition_head_probe.py`. Further Windows runtime, secure app packaging and owner-defined schedules are separate milestones.
+
+## Local source identity evidence
+
+The owner uses Windows-local marketplace retrieval; GitHub is for code and offline regressions. Suspected cloud-environment blocking is not proof of permission or a universal diagnosis. Respect existing source restrictions. On eligible, previously accessible sources, the optional `--identity-audit` inspects the same response, adds no marketplace requests, and reports aggregate identity-binding counts only. Example from the repository root:
+
+```powershell
+.\.venv\Scripts\python.exe acquisition_head_batch.py --sources ss-com,allegro-lokalnie,sweclockers --identity-audit --run
+```
+
+Omit any source with a confirmed access denial or unresolved restriction. Preserve the existing local state directory. No native identity is promoted by this diagnostic; no production activation or schedules.
