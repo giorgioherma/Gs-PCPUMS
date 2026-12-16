@@ -153,6 +153,75 @@ def compare(previous, current):
     }
 
 
+
+MAX_CANDIDATE_PREVIEWS = 25
+
+
+def candidate_previews(previous, current, parsed, limit=MAX_CANDIDATE_PREVIEWS):
+    """Opt-in direct links for first sightings in this response; never persisted.
+
+    Review candidates are not verified fresh publication or profitable deals.
+    Reject mismatched scope, timestamps and identity order before showing links.
+    """
+    import discovery_index as di
+    from acquisition_text import redact_title
+
+    compare(previous, current)
+    if type(limit) is not int or not 1 <= limit <= MAX_CANDIDATE_PREVIEWS:
+        raise ValueError("Invalid candidate limit")
+    old_keys = set(previous["items"])
+    current_order = current["ordered_identity_sha256"]
+    first_anchor = next(
+        (i for i, key in enumerate(current_order)
+         if key in old_keys and not current["items"][key]["promoted"]), None
+    )
+    rows = [row for page in parsed["pages"] for row in page["observations"]]
+    if len(rows) != len(current_order):
+        raise ValueError("Parsed row count differs from checked snapshot")
+    selected = []
+    skipped_promoted = 0
+    total = 0
+    for position, row in enumerate(rows):
+        canonical = di.identity(row["url"], row.get("listing_id"), row.get("identity_proof"))["key"]
+        key = _digest([current["source"], canonical])
+        if key != current_order[position]:
+            raise ValueError("Candidate row order/identity differs from snapshot")
+        if key in old_keys:
+            continue
+        if current["items"][key]["promoted"]:
+            skipped_promoted += 1
+            continue
+        total += 1
+        if len(selected) >= limit:
+            continue
+        material = row["material"]
+        if first_anchor is None:
+            relation = "prior_anchor_missing"
+        elif position < first_anchor:
+            relation = "first_seen_before_anchor"
+        else:
+            relation = "first_seen_after_anchor_or_reordered"
+        price = material.get("price") if current["items"][key]["price_known"] else None
+        currency = material.get("currency") if price is not None else None
+        selected.append({
+            "url": row["url"],
+            "title": redact_title(material["title"])[:180],
+            "ask": price,
+            "currency": currency,
+            "ask_status": "parser_observed_ask" if price is not None else "unverified",
+            "identity_relation": relation,
+            "original_publication_verified": False,
+            "availability_verified": False,
+        })
+    return {
+        "candidate_preview_total": total,
+        "candidate_preview_promoted_excluded": skipped_promoted,
+        "candidate_preview_truncated": total > limit,
+        "candidate_previews": selected,
+        "candidate_previews_persisted": False,
+    }
+
+
 def _download(opener, url, stage, accept):
     req = request.Request(url, headers={
         "User-Agent": USER_AGENT, "Accept": accept, "Accept-Encoding": "identity",
@@ -222,7 +291,7 @@ def _write_atomic(path, value):
             tmp.unlink()
 
 
-def execute(source, state_dir):
+def execute(source, state_dir, include_candidates=False):
     import acquisition_dispatch as dispatch
     plan = dispatch.prepare(source)  # Reject held/disabled/unregistered sources before HTTP.
     state_file = state_dir / (source + ".json")
@@ -243,19 +312,29 @@ def execute(source, state_dir):
         "publication_verified": False, "sale_or_exit_inferred": False,
         "next_action": "run again later; initial sighting is not new publication",
     }
+    # Candidate links are transient stdout only. Neither state nor receipt
+    # gains titles, URLs or ask amounts when preview is requested.
+    review = (candidate_previews(old, new, parsed) if old is not None else {
+        "candidate_preview_total": 0, "candidate_preview_promoted_excluded": 0,
+        "candidate_preview_truncated": False, "candidate_previews": [],
+        "candidate_previews_persisted": False,
+    }) if include_candidates else None
     # Never commit raw source text or seller-identifying fields.
     _write_atomic(state_file, new)
     _write_atomic(state_dir / "receipts" / (source + "-" + stamp.replace(":", "") + ".json"), audit)
-    return audit
+    return dict(audit, **review) if review is not None else audit
 
 
 def main(argv=None):
     p = argparse.ArgumentParser(description="One current-head diagnostic; no automation or publication")
     p.add_argument("--source", required=True, help="One of the 34 disabled partial-source adapters")
     p.add_argument("--state-dir", type=Path, default=Path.home() / ".pcpums-head-diagnostics")
+    p.add_argument("--show-candidates", action="store_true",
+                   help="Print first-sighting direct links and observed asks locally; never retain them")
     args = p.parse_args(argv)
     try:
-        print(json.dumps(execute(args.source, args.state_dir), ensure_ascii=False, sort_keys=True))
+        print(json.dumps(execute(args.source, args.state_dir, include_candidates=args.show_candidates),
+                         ensure_ascii=False, sort_keys=True))
     except ProbeFailure as ex:
         print(json.dumps({"source": args.source, "stage": ex.stage, "error": ex.kind,
                           "http_status": ex.status, "state_unchanged": True}, sort_keys=True))

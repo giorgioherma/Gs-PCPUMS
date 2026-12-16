@@ -16,6 +16,20 @@ A successful first run saves hashed source/identity/material fingerprints, order
 
 The script preserves last-good state when a request fails, a previous file is corrupt, a route changes, or a parser returns no rows. JSON receipts are aggregate-only. The tool is an investigation aid, not source activation. Source-specific actual publication/renewal behavior, stable overlap after a distinct later run, newest sort, body visibility and accepted price semantics must still be independently verified before a production checkpoint can advance.
 
+## Optional direct-link preview for manual buyer review
+
+After an initial successful head has been saved, run the **same pinned source and state directory** with `--show-candidates` on a later manual invocation:
+
+```powershell
+.\.venv\Scripts\python.exe acquisition_head_probe.py --source ss-com --show-candidates
+```
+
+This still makes one gated current-head request and one robots check, not a bulk traversal, extra detail fetch or background job. The flag additionally prints up to 25 previously unseen, **non-promoted** first-sighting candidate direct links, redacted/truncated titles and any parser-observed asks **in local stdout only**. The aggregate output includes total, promoted-excluded count and an explicit truncation indicator. Every candidate distinguishes first sighting **before** the earlier anchor, an out-of-boundary/reordered row **after** it, or a head with **no** prior anchor. Prices are only unverified asks unless the existing source adapter separately establishes their extraction; there is no resale assessment or original-publication/availability claim.
+
+The candidate links, titles and ask figures are **not written** to the JSON head snapshot, diagnostic receipt, GitHub archive or production index. The normal invocation and grouped diagnostics remain aggregate-only. Do not copy direct-link stdout into a shared issue or public commit; review it locally. The initial head deliberately prints no candidate links; there is no qualified prior boundary. A previously completed comparison cannot be reconstructed into links from saved hashes and aggregate receipts: the six identities reported in the 15:39:39 UTC owner SS.com receipt cannot be recovered from those files alone. Later runs may detect additional newcomers, but will not re-emit unchanged earlier first sightings.
+
+This 25-link output limit protects local logs; it is **not** a market exclusion or financial threshold. Every displayed direct URL remains subject to manual confirmation of condition, availability, publication/renewal, shipping and actual economic feasibility. No schedule or source is enabled by the flag.
+
 ## Local/cloud comparison protocol
 
 Compare exactly the **same source, route, query and category**, with actual UTC run times, declared user agent, environment, retrieval/robots stage, status and parsed coverage. Browser visibility is context, not proof of permission to automate. A GitHub-run failure and Windows success can indicate environment-dependent access, but must never trigger evasion of a confirmed source denial. Treat HTTP 403, transport reset, unexpected redirect, encoding, robot validation and parser mismatch as separate categories. No collector is automatically enabled by these receipts.

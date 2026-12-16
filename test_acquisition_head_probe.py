@@ -159,6 +159,91 @@ class HeadProbeTests(unittest.TestCase):
         self.assertEqual(fetch.call_count, 2)
         sleep.assert_called_once()
 
+    def test_owner_32_to_38_positive_head_delta_shows_six_only_when_requested(self):
+        old_ids = tuple("ab" + chr(97 + i // 26) + chr(97 + i % 26) + "e" for i in range(32))
+        new_ids = tuple("ac" + chr(97 + i) + "de" for i in range(6))
+        first = self.snap(T0, old_ids)
+        later = self.snap(T1, new_ids + old_ids, prices={new_ids[0]: "195"})
+        delta = probe.compare(first, later)
+        self.assertEqual((delta["previous_count"], delta["current_count"]), (32, 38))
+        self.assertEqual((delta["unseen_identity_count"], delta["missing_from_head_count"]), (6, 0))
+        self.assertEqual((delta["unseen_before_anchor"], delta["unseen_after_anchor"]), (6, 0))
+        self.assertTrue(delta["prior_nonpromoted_anchor_seen"])
+        self.assertFalse(delta["shared_nonpromoted_order_changed"])
+        self.assertFalse(delta["publication_verified"])
+        previews = probe.candidate_previews(first, later, self.parsed(
+            T1, new_ids + old_ids, prices={new_ids[0]: "195"}))
+        self.assertEqual(previews["candidate_preview_total"], 6)
+        self.assertEqual(len(previews["candidate_previews"]), 6)
+        self.assertFalse(previews["candidate_previews_persisted"])
+        for candidate in previews["candidate_previews"]:
+            self.assertEqual(candidate["identity_relation"], "first_seen_before_anchor")
+            self.assertFalse(candidate["original_publication_verified"])
+            self.assertFalse(candidate["availability_verified"])
+            self.assertTrue(candidate["url"].startswith("https://www.ss.com/"))
+        self.assertEqual(previews["candidate_previews"][0]["ask"], "195")
+        self.assertEqual(previews["candidate_previews"][0]["currency"], "EUR")
+        self.assertIsNone(previews["candidate_previews"][1]["ask"])
+
+    def test_candidate_previews_exclude_promoted_and_label_late_rows(self):
+        old = self.snap(T0, ("abcde", "abcdf"))
+        newer = self.snap(T1, ("abcdg", "abcde", "abcdf", "abcdh"),
+                          promos=("abcdg",))
+        output = probe.candidate_previews(
+            old, newer, self.parsed(T1, ("abcdg", "abcde", "abcdf", "abcdh"),
+                                    promos=("abcdg",)))
+        self.assertEqual(output["candidate_preview_total"], 1)
+        self.assertEqual(output["candidate_preview_promoted_excluded"], 1)
+        self.assertEqual(output["candidate_previews"][0]["identity_relation"],
+                         "first_seen_after_anchor_or_reordered")
+        no_old_anchor = self.snap(T1, ("abcdg",))
+        output = probe.candidate_previews(
+            old, no_old_anchor, self.parsed(T1, ("abcdg",)))
+        self.assertEqual(output["candidate_previews"][0]["identity_relation"],
+                         "prior_anchor_missing")
+
+    def test_preview_identity_mismatch_fails_and_caps_output(self):
+        old = self.snap(T0, ("abcde",))
+        fresh = tuple("ad" + chr(97 + i) + "de" for i in range(26))
+        newer = self.snap(T1, fresh + ("abcde",))
+        result = probe.candidate_previews(
+            old, newer, self.parsed(T1, fresh + ("abcde",)))
+        self.assertEqual(result["candidate_preview_total"], 26)
+        self.assertEqual(len(result["candidate_previews"]), probe.MAX_CANDIDATE_PREVIEWS)
+        self.assertTrue(result["candidate_preview_truncated"])
+        with self.assertRaises(ValueError):
+            probe.candidate_previews(old, newer, self.parsed(T1, ("abcde",) + fresh))
+        with self.assertRaises(ValueError):
+            probe.candidate_previews(old, newer, self.parsed(T1, fresh + ("abcde",)), limit=0)
+
+    def test_opt_in_stdout_links_never_stored_in_state_or_receipt(self):
+        from datetime import datetime
+        class FakeClock(datetime):
+            times = [datetime.fromisoformat(T0.replace("Z", "+00:00")),
+                     datetime.fromisoformat(T1.replace("Z", "+00:00"))]
+            @classmethod
+            def now(cls, tz=None):
+                return cls.times.pop(0)
+        with tempfile.TemporaryDirectory() as td:
+            state = Path(td)
+            ids = [("abcde",), ("abcdg", "abcde")]
+            def parse_mock(plan, body, stamp, proof):
+                return self.parsed(stamp, ids.pop(0), prices={"abcdg": "180"})
+            with mock.patch.object(probe, "datetime", FakeClock), \
+                 mock.patch.object(probe, "_fetch", return_value=b"synthetic response"), \
+                 mock.patch.object(dispatch, "parse", side_effect=parse_mock):
+                first = probe.execute("ss-com", state, include_candidates=True)
+                latest = probe.execute("ss-com", state, include_candidates=True)
+            self.assertTrue(first["initial_head_only"])
+            self.assertEqual(first["candidate_preview_total"], 0)
+            self.assertEqual(latest["candidate_preview_total"], 1)
+            self.assertEqual(latest["candidate_previews"][0]["ask"], "180")
+            for path in state.rglob("*.json"):
+                content = path.read_text(encoding="utf-8")
+                self.assertNotIn("www.ss.com/msg/", content)
+                self.assertNotIn("GPU abcdg", content)
+                self.assertNotIn("candidate_previews", content)
+
     def test_no_redirect_follow(self):
         h = probe._NoRedirect()
         self.assertIsNone(h.redirect_request(None, None, 301, "Moved", {}, "https://example.test/"))
