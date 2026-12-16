@@ -55,3 +55,21 @@ class BazarSk(unittest.TestCase):
             for source,scope in (("hardwarehalle",None),("bazar-sk",None),("bazar-sk","desktop")):
                 with self.assertRaises(probe.ProbeFailure) as caught:probe.execute(source,Path("unused"),scope_kind=scope)
                 self.assertEqual(caught.exception.kind,"windows_local_only")
+
+    def test_desktop_and_component_state_are_separate(self):
+        import acquisition_head_probe as probe
+        from unittest import mock
+        import tempfile,json
+        from pathlib import Path
+        body=("<main>"+card(title="Gaming PC RTX 3090")+"</main>").encode()
+        with tempfile.TemporaryDirectory() as td, mock.patch.object(probe.sys,"platform","win32"), mock.patch.object(probe,"_fetch",return_value=body) as fetch:
+            state=Path(td)
+            first=probe.execute("bazar-sk",state)
+            second=probe.execute("bazar-sk",state,scope_kind="desktop")
+            self.assertTrue(first["initial_head_only"])
+            self.assertTrue(second["initial_head_only"])
+            self.assertEqual(fetch.call_count,2)
+            self.assertTrue(all(call.kwargs["strict_policy"] for call in fetch.call_args_list))
+            self.assertNotEqual(json.loads((state/"bazar-sk.json").read_text())["scope_sha256"],json.loads((state/"bazar-sk-desktop.json").read_text())["scope_sha256"])
+            receipt=next((state/"receipts").glob("bazar-sk-desktop-*.json"))
+            self.assertEqual(json.loads(receipt.read_text())["scope_kind"],"desktop")

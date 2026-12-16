@@ -432,9 +432,9 @@ def execute(source, state_dir, include_candidates=False, identity_audit=False, s
     # gains titles, URLs or ask amounts when preview is requested.
     review = candidate_previews(old, new, parsed) if include_candidates else None
     # Never commit raw source text or seller-identifying fields.
+    if scope_kind is not None:audit["scope_kind"]=scope_kind
     _write_atomic(state_file, new)
     _write_atomic(state_dir / "receipts" / (state_key + "-" + stamp.replace(":", "") + ".json"), audit)
-    if scope_kind is not None:audit["scope_kind"]=scope_kind
     return dict(audit, **review) if review is not None else audit
 
 
