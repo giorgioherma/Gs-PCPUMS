@@ -62,3 +62,14 @@ class LocalRouteTests(unittest.TestCase):
         with patch.object(q.sys,"platform","linux"), patch.object(p,"_fetch",side_effect=AssertionError("network")):
             with self.assertRaises(SystemExit):
                 q.main(["--sources","allegro","--run"])
+
+    def test_bazar_card_shapes_are_aggregate_only(self):
+        entry=q.prepare(["bazar-sk"])[0]["entry"]
+        raw=b'<main><article class="card"><h2><a class="title" href="/987654321-fixture/">RTX 3090</a></h2><span class="price">200 EUR</span></article><article class="card"><h2><a class="title" href="/987654322-other/">GPU</a></h2><span class="price">300 EUR</span></article><a href="/category/123/">navigation</a></main>'
+        out=q.structure("bazar-sk",entry,raw)
+        self.assertEqual(out["candidate_token_count"],2)
+        self.assertEqual(out["candidate_card_shapes"][0]["unique_ids"],2)
+        self.assertEqual(out["candidate_card_shapes"][0]["field_shapes"]["span.price"],2)
+        self.assertFalse(out["parser_qualified"])
+        self.assertNotIn("987654321",json.dumps(out))
+        self.assertNotIn("RTX 3090",json.dumps(out))

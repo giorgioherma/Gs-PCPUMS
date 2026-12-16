@@ -63,7 +63,10 @@ def structure(source, entry, body):
         same_origin += 1
         numeric_path_links += int(bool(re.search(r"[0-9]+", u.path)))
         token = None
-        if source == "allegro":
+        if source == "bazar-sk":
+            m = re.fullmatch(r"/([0-9]+)-[^/]+/", u.path)
+            token = m[1] if m else None
+        elif source == "allegro":
             m = re.fullmatch(r"/oferta/[^/]+-([0-9]+)/?", u.path)
             q = parse_qs(u.query).get("offerId", [])
             token = m[1] if m else q[0] if u.path.startswith("/produkt/") and len(q)==1 and q[0].isdigit() else None
@@ -75,9 +78,54 @@ def structure(source, entry, body):
             token = q[0] if u.path == "/viewtopic.php" and len(q)==1 and q[0].isdigit() else None
         if token:
             candidates.add(token)
-    return dict(same_origin_link_count=same_origin, numeric_path_link_count=numeric_path_links,
-                candidate_token_count=len(candidates), candidate_pattern_available=source in {"allegro","alo-bg","hinnavaatlus"},
+    extra = bazar_structure(dom, entry) if source == "bazar-sk" else {}
+    return dict(**extra, same_origin_link_count=same_origin, numeric_path_link_count=numeric_path_links,
+                candidate_token_count=len(candidates), candidate_pattern_available=source in {"allegro","alo-bg","hinnavaatlus","bazar-sk"},
                 parser_qualified=False, listing_identity_verified=False)
+
+
+
+def bazar_structure(dom, entry):
+    """Report repeated candidate card shapes, not individual offers or seller data."""
+    def token(a):
+        u = urlsplit(urljoin(entry, a.get("href", "")))
+        m = re.fullmatch(r"/([0-9]+)-[^/]+/", u.path)
+        return m[1] if u.scheme == "https" and u.netloc == urlsplit(entry).netloc and m else None
+    def signature(n):
+        classes = sorted(c for c in n.get("class", "").split()
+                         if re.fullmatch(r"[a-zA-Z_-][a-zA-Z0-9_-]{0,60}", c)
+                         and not re.search(r"[0-9]{3,}", c))
+        return n.tag + ("." + ".".join(classes) if classes else "")
+    links = Counter()
+    ancestors = {}
+    fields = {}
+    seen = set()
+    for a in dom.xpath("//a[@href]"):
+        ident = token(a)
+        if not ident:
+            continue
+        links[signature(a)] += 1
+        for parent in list(a.iterancestors())[:6]:
+            if parent.tag not in ("div", "article", "li", "section", "tr"):
+                continue
+            ids = {x for child in parent.xpath(".//a[@href]") if (x := token(child))}
+            if ids != {ident}:
+                continue
+            sig = signature(parent)
+            key = (ident, sig)
+            if key in seen:
+                continue
+            seen.add(key)
+            ancestors.setdefault(sig, set()).add(ident)
+            stats = fields.setdefault(sig, Counter())
+            for child in parent.xpath(".//*"):
+                cls = child.get("class", "")
+                if child.tag in ("h2","h3","h4") or re.search(r"price|cena|title|name|nadpis|top|date|datum", cls, re.I):
+                    stats[signature(child)] += 1
+    ranked = sorted(ancestors, key=lambda x: (-len(ancestors[x]), x))[:12]
+    return dict(candidate_link_shapes=dict(links.most_common(12)),
+                candidate_card_shapes=[dict(shape=s, unique_ids=len(ancestors[s]),
+                                            field_shapes=dict(fields[s].most_common(15))) for s in ranked])
 
 
 def audit(sources, run=False, sleeper=time.sleep):
