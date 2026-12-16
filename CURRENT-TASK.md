@@ -2,6 +2,10 @@
 
 Agent 1 is the sole integration lead. This dispatch supersedes all earlier agent assignments and bulk acquisition instructions below for this wave; historical sections are retained as evidence, not executable orders. Owner launches agents explicitly. Continue the approved HWIndex-first, newest-listing buyer-side discovery architecture, not a bulk census or redesign.
 
+## SS.com native-source semantics check — 2026-12-16
+
+[Official SS.com help](https://www.ss.com/lv/feedback/7.html) states ads can be deleted, edited and republished; consequently the six local first sightings cannot be certified as six originally new physical-item offers. [Official API page](https://www.ss.com/lv/api/) documents a website iframe/embed category tool, not a confirmed read API or licensed market feed. Verified source distinctions and remaining acceptance checks are in [SS.com head chronology research](docs/scanners/SS-COM-HEAD-SEMANTICS.md). No source activation or native chronological qualification, and no new live source request for this documentation.
+
 ## Positive SS.com Windows delta and transient candidate review — 2026-12-16
 
 Owner-supplied second later Windows output from the unchanged SS.com one-shot head: prior `2026-12-16T14:23:29Z` (32 IDs), current `2026-12-16T15:39:39Z` (38 IDs), elapsed **1h 16m 10s**, six first-seen IDs all **before** the recovered old nonpromoted anchor; none after; zero missing, material/price changes, promoted entries or common-order changes. The owner supplied aggregate JSON, not the underlying URLs or local engine revision. Actual Windows incremental identity detection now has a positive observed delta. Do not equate any first sighting with originally published today, new sale, deal or qualified sort. The precise six cannot be recreated from hashed last-head state/aggregate receipts. [Private dated receipt](https://github.com/giorgioherma/Gs-PCPUMS-Data/blob/ccbe76d1cf1184225bd9c1903caf2a14f4e4f681/research/eu-newest/2026-12-16/integration/windows-head/README.md).
