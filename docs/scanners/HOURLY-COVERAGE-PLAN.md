@@ -1,5 +1,10 @@
 # European hourly marketplace coverage — parser-first execution plan
 
+## Supersession rule — current parser-first operation (owner direction, 2026-12-16)
+
+The project has materially shifted to marketplace-only hourly acquisition. Earlier directions, assignments, unfinished work, branch handoffs and baseline/valuation/lifecycle plans are historical reference, not outstanding obligations. The current governing task is the parser-first coverage plan and its v2 source packages: reuse useful existing readers/evidence, implement missing source-local readers, and defer all combined live testing until assembly. Do not finish legacy tasks merely because their checklists or old instructions remain incomplete. No historical crawling, original-post age gates, inter-hour deduplication, new valuation research, inventory/ranking/alert redesign, mandatory API registration, or production scheduling in the parser construction stage. Preserve permanent safety, access, data-integrity and evidence rules; reuse only compatible old work. In case of conflict, follow this owner clarification and the current coverage plan, not old execution sections. Stop and report a genuine current-task dependency only if necessary; do not expand work to close old milestones.
+
+
 Owner update 2026-12-16: **implement the marketplace readers first, then test all assembled connections together.** This supersedes the earlier sequence that required two individual live hourly cycles before the other parsers were built.
 
 Audited engine baseline: `9e91e041a8faa7aef09e9c9151e96ae17546f785`. Source-to-agent assignments and deferred transport actions are in [hourly_coverage_work_packages.json](../../data/hourly_coverage_work_packages.json). Read AGENTS.md, CURRENT-TASK.md and [HOURLY-DISCOVERY.md](HOURLY-DISCOVERY.md) first.
