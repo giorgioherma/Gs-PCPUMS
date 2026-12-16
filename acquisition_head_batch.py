@@ -59,9 +59,13 @@ def preflight(requested):
     return plans
 
 
-def audit(requested, state_dir, run=False, sleeper=time.sleep):
+def audit(requested, state_dir, run=False, sleeper=time.sleep, identity_audit=False):
     """One deterministic serial pass; failed sources do not abort others."""
     plans = preflight(requested)
+    if identity_audit:
+        from source_identity_audit import SOURCES
+        if any(s not in SOURCES for s in requested):
+            raise ValueError("Unsupported identity audit source")
     output = {"schema": SCHEMA, "mode": "one_shot" if run else "dry_run",
               "requested_count": len(plans), "attempted_count": 0,
               "successful_count": 0, "failed_count": 0,
@@ -77,7 +81,7 @@ def audit(requested, state_dir, run=False, sleeper=time.sleep):
         source = plan["source"]
         output["attempted_count"] += 1
         try:
-            receipt = probe.execute(source, state_dir)
+            receipt = probe.execute(source, state_dir, identity_audit=True) if identity_audit else probe.execute(source, state_dir)
             # Do not export any unfiltered source content or state.
             result = {"source": source, "status": "compared" if not receipt.get("initial_head_only") else "initial",
                       "retrieved_utc": receipt["current_utc"],
@@ -88,6 +92,8 @@ def audit(requested, state_dir, run=False, sleeper=time.sleep):
                       "changed_material": receipt.get("material_changed_count"),
                       "changed_prices": receipt.get("price_changed_count"),
                       "ordering_qualified": False, "publication_verified": False}
+            if identity_audit:
+                result["identity_audit"] = receipt["identity_audit"]
             output["successful_count"] += 1
         except probe.ProbeFailure as ex:
             result = {"source": source, "status": "failed", "stage": ex.stage,
@@ -110,6 +116,7 @@ def main(argv=None):
     group.add_argument("--sources", help="Comma-separated source IDs (maximum six)")
     cli.add_argument("--run", action="store_true", help="Make one strictly gated head request per selected source")
     cli.add_argument("--state-dir", type=Path, default=Path.home() / ".pcpums-head-diagnostics")
+    cli.add_argument("--identity-audit", action="store_true", help="Aggregate native-ID evidence from existing heads")
     args = cli.parse_args(argv)
     if args.list:
         if args.run:
@@ -119,7 +126,7 @@ def main(argv=None):
                          ensure_ascii=False, sort_keys=True))
         return 0
     try:
-        result = audit(names(args.sources), args.state_dir, run=args.run)
+        result = audit(names(args.sources), args.state_dir, run=args.run, identity_audit=args.identity_audit)
     except (ValueError, TypeError) as ex:
         # Fail before any network access; never print potentially sensitive argument values.
         print(json.dumps({"schema": SCHEMA, "status": "preflight_failed",

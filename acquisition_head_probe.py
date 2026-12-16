@@ -386,9 +386,13 @@ def _write_atomic(path, value):
             tmp.unlink()
 
 
-def execute(source, state_dir, include_candidates=False):
+def execute(source, state_dir, include_candidates=False, identity_audit=False):
     import acquisition_dispatch as dispatch
     plan = dispatch.prepare(source)  # Reject held/disabled/unregistered sources before HTTP.
+    if identity_audit:
+        import source_identity_audit as identity_evidence
+        if source not in identity_evidence.SOURCES:
+            raise ValueError("Unsupported identity audit source")
     state_file = state_dir / (source + ".json")
     old = json.loads(state_file.read_text(encoding="utf-8")) if state_file.exists() else None
     if old is not None and (old.get("schema") != SCHEMA or old.get("source") != source or
@@ -409,6 +413,8 @@ def execute(source, state_dir, include_candidates=False):
         "unseen_identity_count": len(new["items"]),
         "next_action": _candidate_completion(),
     }
+    if identity_audit:
+        audit["identity_audit"] = identity_evidence.inspect(plan, parsed, body)
     # Candidate links are transient stdout only. Neither state nor receipt
     # gains titles, URLs or ask amounts when preview is requested.
     review = candidate_previews(old, new, parsed) if include_candidates else None
@@ -424,9 +430,11 @@ def main(argv=None):
     p.add_argument("--state-dir", type=Path, default=Path.home() / ".pcpums-head-diagnostics")
     p.add_argument("--show-candidates", action="store_true",
                    help="Print ALL first-sighting direct links and observed asks locally; never retain them")
+    p.add_argument("--identity-audit", action="store_true",
+                   help="Collect aggregate identity bindings from the same head; no extra requests")
     args = p.parse_args(argv)
     try:
-        print(json.dumps(execute(args.source, args.state_dir, include_candidates=args.show_candidates),
+        print(json.dumps(execute(args.source, args.state_dir, include_candidates=args.show_candidates, identity_audit=args.identity_audit),
                          ensure_ascii=False, sort_keys=True))
     except ProbeFailure as ex:
         print(json.dumps({"source": args.source, "stage": ex.stage, "error": ex.kind,
