@@ -7,7 +7,9 @@ class Hourly(unittest.TestCase):
     def test_priority_status_no_network(self):
         with patch.object(s.transport,"_fetch") as fetch:
             self.assertEqual(s.plan_status("bolha"),"access_method_pending")
-            self.assertEqual(s.plan_status("ebay"),"api_credentials_required")
+            self.assertEqual(s.plan_status("ebay"),"transport_pending")
+            self.assertEqual(s.plan_status("ebay", ebay_api=True),"api_credentials_required")
+            self.assertEqual(s.scan("ebay",None)["status"],"transport_pending")
             self.assertEqual(s.plan_status("facebook-marketplace"),"access_method_pending")
             self.assertEqual(s.plan_status("wallapop-es"),"transport_pending")
             self.assertEqual(s.plan_status("ss-com"),"registered_head")

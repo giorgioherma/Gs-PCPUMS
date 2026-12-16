@@ -1,5 +1,10 @@
 # Milestones
 
+## Current parser integration checkpoint — 2026-12-16
+
+Current [hourly integration checkpoint](scanners/HOURLY-INTEGRATION-STATUS.md): 62/76 reader paths assembled; Bolha ported offline; 28/33 saved captures parsed; 471 local regression tests passed (463 baseline). 14 evidence gaps and all future transport/recurrence checks remain outstanding. No production, live marketplace or scheduling changes.
+
+
 ## Active coverage execution plan — 2026-12-16
 
 Use [hourly coverage plan](scanners/HOURLY-COVERAGE-PLAN.md) and [agent work packages](../data/hourly_coverage_work_packages.json). The plan supersedes historical acquisition assignments for this milestone. Audit: 76 target storefront IDs (32 registered heads, 29 offline readers, 15 missing staging readers including Bolha's existing isolated prepared branch); 12 forum streams excluded, 3 owner-deferred, 0 verified recurring jobs. All 76 source IDs are assigned exactly once and have specific next actions. Phase 0 shared-worker preflight; P1 10 IDs (Bolha/eBay/Vinted/Wallapop three locales/Facebook + SS.com/Bazoš CZ/SK pilot, H01–H06); P2 29 remaining registered heads; P3 24 remaining offline readers; P4 13 remaining staging gaps; P5 coordinated validation/scheduling and comparison with unchanged measurements. Agents H01–H06 are planned assignments, not launched; Agent 1 coordinates shared integration and owner Windows evidence. Plan commit `4b80345c0d209dc424dc21951e62c036e161c16c`, JSON `80ec89ac2f9d9c4cc768ef1092d3abcacff0811b`; validated exact runtime roster, registered intersection, unique partition and action completeness. No marketplace requests, code activation, schedules or valuation changes occurred in this planning step. Pin current staging before each phase and use isolated agent branches.

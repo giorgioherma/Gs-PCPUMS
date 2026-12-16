@@ -1,5 +1,10 @@
 # European Used PC Hardware Scanner
 
+## Current parser integration checkpoint — 2026-12-16
+
+Use the current [hourly integration checkpoint](docs/scanners/HOURLY-INTEGRATION-STATUS.md) to distinguish implemented readers from verified recurring transports. Execution progress lives in CURRENT-TASK.md; the permanent access and evidence rules remain unchanged.
+
+
 ## Supersession rule — current parser-first operation (owner direction, 2026-12-16)
 
 The project has materially shifted to marketplace-only hourly acquisition. Earlier directions, assignments, unfinished work, branch handoffs and baseline/valuation/lifecycle plans are historical reference, not outstanding obligations. The current governing task is the parser-first coverage plan and its v2 source packages: reuse useful existing readers/evidence, implement missing source-local readers, and defer all combined live testing until assembly. Do not finish legacy tasks merely because their checklists or old instructions remain incomplete. No historical crawling, original-post age gates, inter-hour deduplication, new valuation research, inventory/ranking/alert redesign, mandatory API registration, or production scheduling in the parser construction stage. Preserve permanent safety, access, data-integrity and evidence rules; reuse only compatible old work. In case of conflict, follow this owner clarification and the current coverage plan, not old execution sections. Stop and report a genuine current-task dependency only if necessary; do not expand work to close old milestones.

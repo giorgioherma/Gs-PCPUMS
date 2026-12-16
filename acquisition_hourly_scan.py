@@ -18,6 +18,7 @@ import acquisition_dispatch as dispatch
 import acquisition_head_probe as transport
 import acquisition_hourly_scope as scope
 import acquisition_ebay_browse as ebay
+from acquisition_hourly_readers import observations
 from eu_sources import profile
 
 PRIORITY = ("bolha", "ebay", "vinted", "wallapop-es", "wallapop-it",
@@ -30,14 +31,14 @@ def stamp():
     return datetime.now(timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z")
 
 
-def plan_status(source):
+def plan_status(source, ebay_api=False):
     if source not in scope.marketplace_ids():
         return "outside_marketplace_scope"
     p = profile(source)
     if p["method_hold"]:
         return "access_method_pending"
     if source == "ebay":
-        return "api_credentials_required"
+        return "api_credentials_required" if ebay_api else "transport_pending"
     if source in scope.diagnostic_candidates():
         return "registered_head"
     return "transport_pending"
@@ -112,16 +113,8 @@ class EbayClient:
         return ebay.extract(body,route,stamp(),"hourly:sha256:"+sha)
 
 
-def observations(pages):
-    """Emit every current-head observation; never consult a seen set."""
-    return [dict(url=r["url"],listing_id=r.get("listing_id"),
-                 title=r["material"].get("title"),price=r["material"].get("price"),
-                 currency=r["material"].get("currency"))
-            for p in pages for r in p["observations"]]
-
-
 def scan(source, client):
-    kind = plan_status(source)
+    kind = plan_status(source, ebay_api=client is not None)
     if kind == "api_credentials_required":
         reports=[]
         for i, category in enumerate(ebay.CATEGORIES):
@@ -181,6 +174,7 @@ def main(argv=None):
     p.add_argument("--sources",default=",".join(PRIORITY))
     p.add_argument("--run",action="store_true",help="Explicit local execution")
     p.add_argument("--repeat",action="store_true",help="Repeat every hour in this Windows process")
+    p.add_argument("--ebay-api",action="store_true",help="Explicit optional official eBay Browse API fallback")
     args=p.parse_args(argv)
     sources=tuple(x.strip() for x in args.sources.split(",") if x.strip())
     if not sources or len(set(sources))!=len(sources) or any(x not in scope.marketplace_ids() for x in sources):
@@ -188,11 +182,11 @@ def main(argv=None):
     if args.repeat and not args.run:
         p.error("--repeat requires --run")
     if not args.run:
-        print(json.dumps({s:plan_status(s) for s in sources},sort_keys=True))
+        print(json.dumps({s:plan_status(s, ebay_api=args.ebay_api) for s in sources},sort_keys=True))
         return 0
     if sys.platform!="win32":
         p.error("Live hourly execution is Windows-local only")
-    client=EbayClient()
+    client=EbayClient() if args.ebay_api and "ebay" in sources else None
     paused=set()
     successful=False
     try:
@@ -201,7 +195,7 @@ def main(argv=None):
             for receipt in cycle(sources,client,paused):
                 successful = successful or bool(receipt.get("listings"))
                 print(json.dumps(receipt,ensure_ascii=True,sort_keys=True),flush=True)
-            if not args.repeat or all(x in paused or plan_status(x) not in ("registered_head","api_credentials_required") for x in sources):
+            if not args.repeat or all(x in paused or plan_status(x, ebay_api=client is not None) not in ("registered_head","api_credentials_required") for x in sources):
                 break
             time.sleep(max(0,scope.POLL_INTERVAL_SECONDS-(time.monotonic()-start)))
     except KeyboardInterrupt:
