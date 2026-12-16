@@ -4196,7 +4196,10 @@
       ],
       "newest_method": null,
       "research_status": "unavailable",
-      "method_hold": null,
+      "method_hold": {
+        "reason": "Owner confirmed closure notification 2026-12-16; excluded from active scanning.",
+        "url": "https://fr.shopping.rakuten.com/"
+      },
       "coverage_in_scope": true,
       "operational_ordering_qualified": false,
       "enabled": false,
