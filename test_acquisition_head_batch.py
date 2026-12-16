@@ -13,7 +13,7 @@ import acquisition_head_probe as probe
 class BatchTests(unittest.TestCase):
     def test_registered_source_roster_without_requests(self):
         with mock.patch.object(probe, "execute", side_effect=AssertionError("network")):
-            self.assertEqual(len(dispatch.sources()), 34)
+            self.assertEqual(len(dispatch.sources()), 35)
             self.assertEqual(batch.main(["--list"]), 0)
 
     def test_dry_run_does_not_execute(self):

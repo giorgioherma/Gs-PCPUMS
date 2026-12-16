@@ -5,7 +5,7 @@ STAMP="2026-12-16T00:00:00Z"
 
 class DispatchTests(unittest.TestCase):
     def test_all_partial_routes_unqualified(self):
-        self.assertEqual(len(d.sources()),34)
+        self.assertEqual(len(d.sources()),35)
         for source in d.sources():
             with self.subTest(source=source):
                 p=d.prepare(source)

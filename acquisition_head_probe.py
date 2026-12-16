@@ -408,7 +408,7 @@ def execute(source, state_dir, include_candidates=False, identity_audit=False):
                             old.get("scope_sha256") != _digest(plan["scope"]) or
                             old.get("route_sha256") != _digest([plan["entry"], plan["config"]])):
         raise ValueError("Stale or incompatible prior head; reconcile before fetching")
-    body = _fetch(plan)
+    body = _fetch(plan, strict_policy=True) if source == "bazar-sk" else _fetch(plan)
     stamp = datetime.now(timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z")
     sha = hashlib.sha256(body).hexdigest()
     parsed = dispatch.parse(plan, body, stamp, "local-head:sha256:" + sha)
@@ -435,7 +435,7 @@ def execute(source, state_dir, include_candidates=False, identity_audit=False):
 
 def main(argv=None):
     p = argparse.ArgumentParser(description="One current-head diagnostic; no automation or publication")
-    p.add_argument("--source", required=True, help="One of the 34 disabled partial-source adapters")
+    p.add_argument("--source", required=True, help="One of the disabled partial-source adapters")
     p.add_argument("--state-dir", type=Path, default=Path.home() / ".pcpums-head-diagnostics")
     p.add_argument("--show-candidates", action="store_true",
                    help="Print ALL first-sighting direct links and observed asks locally; never retain them")
