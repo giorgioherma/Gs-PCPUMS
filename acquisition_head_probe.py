@@ -138,7 +138,7 @@ def _candidate_relation(previous, anchor_pos, position):
     if previous is None:
         return "initial_head_first_sighting"
     if anchor_pos is None:
-        return "prior_head_anchor_missing"
+        return "prior_anchor_missing"
     return "first_seen_before_anchor" if position < anchor_pos else "first_seen_after_anchor_or_reordered"
 
 
