@@ -1,0 +1,271 @@
+"""One-shot, read-only local head diagnostic for live-tested partial sources.
+
+Windows Task Scheduler may invoke this executable in the future only after
+separate approval/qualification. The script itself is not a scanner, scheduler,
+source activation, publication, or evidence of original listing publication.
+It retains only hashed public identity/material fingerprints and aggregate
+receipts, never HTML, titles, seller data, photos, or live valuation records.
+"""
+import argparse
+import hashlib
+import json
+import os
+from datetime import datetime, timezone
+from pathlib import Path
+import tempfile
+import time
+from urllib import error, parse, request, robotparser
+
+SCHEMA = "pcpums-head-diagnostic-v1"
+USER_AGENT = "Gs-PCPUMS-BuyerResearch/0.1 (+https://github.com/giorgioherma/Gs-PCPUMS)"
+MAX_BODY_BYTES = 8_000_000
+MIN_ORIGIN_INTERVAL = 15
+
+
+class ProbeFailure(Exception):
+    def __init__(self, stage, kind, status=None):
+        super().__init__(kind)
+        self.stage, self.kind, self.status = stage, kind, status
+
+
+class _NoRedirect(request.HTTPRedirectHandler):
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        return None
+
+
+def _digest(obj):
+    canonical = json.dumps(obj, sort_keys=True, ensure_ascii=False,
+                           separators=(",", ":"), allow_nan=False).encode("utf-8")
+    return hashlib.sha256(canonical).hexdigest()
+
+
+def _utc(value):
+    if not isinstance(value, str) or not value.endswith("Z"):
+        raise ValueError("UTC timestamp with Z required")
+    date = datetime.fromisoformat(value.replace("Z", "+00:00"))
+    if date.utcoffset().total_seconds() != 0:
+        raise ValueError("Non-UTC timestamp")
+    return date
+
+
+def snapshot(plan, parsed, stamp, body_sha):
+    """Store identity order and fingerprint evidence, not source content."""
+    import discovery_index as di
+    if not isinstance(plan, dict) or not isinstance(parsed, dict):
+        raise ValueError("Bad source response")
+    if parsed.get("source") != plan.get("source") or parsed.get("enabled") is not False:
+        raise ValueError("Unexpected source or enabled scan")
+    if parsed.get("ordering_qualified") is not False or plan.get("enabled") is not False:
+        raise ValueError("Head is not a partial diagnostic")
+    _utc(stamp)
+    if not isinstance(body_sha, str) or len(body_sha) != 64 or any(c not in "0123456789abcdef" for c in body_sha):
+        raise ValueError("Malformed body SHA256")
+    pages = parsed.get("pages")
+    if not isinstance(pages, list) or not pages:
+        raise ValueError("No parsed head pages")
+    order, items, promo = [], {}, set()
+    for page in pages:
+        if page.get("status") != "partial" or page.get("exhausted") is not False:
+            raise ValueError("Unexpected qualified page status")
+        promo.update(page.get("promoted_keys", []))
+        for row in page.get("observations", []):
+            canonical = di.identity(row["url"], row.get("listing_id"), row.get("identity_proof"))["key"]
+            key = _digest([plan["source"], canonical])
+            if key in items or row.get("retrieved_utc") != stamp:
+                raise ValueError("Duplicated or stale row")
+            material = row.get("material")
+            if not isinstance(material, dict) or not isinstance(material.get("title"), str):
+                raise ValueError("Missing normalized material")
+            has_price = material.get("price") is not None and material.get("currency") is not None
+            items[key] = {
+                "material_sha256": _digest(material),
+                "price_sha256": _digest([material["price"], material["currency"]]) if has_price else None,
+                "price_known": has_price,
+                "feed_event_utc": row.get("feed_event_utc"),
+                "promoted": canonical in promo,
+            }
+            order.append(key)
+    if not order:
+        raise ValueError("Zero parsed rows cannot overwrite last-good head")
+    return {
+        "schema": SCHEMA,
+        "source": plan["source"],
+        "scope_sha256": _digest(plan["scope"]),
+        "route_sha256": _digest([plan["entry"], plan["config"]]),
+        "retrieved_utc": stamp,
+        "body_sha256": body_sha,
+        "ordered_identity_sha256": order,
+        "items": items,
+        "coverage": "partial_unqualified",
+    }
+
+
+def compare(previous, current):
+    """Evidence for change and reorder; never infer posts, sales or exits."""
+    for state in (previous, current):
+        if state.get("schema") != SCHEMA or state.get("coverage") != "partial_unqualified":
+            raise ValueError("Incompatible diagnostic version")
+        order, items = state["ordered_identity_sha256"], state["items"]
+        if not isinstance(order, list) or not isinstance(items, dict) or len(set(order)) != len(order) or set(order) != set(items):
+            raise ValueError("Corrupt or inconsistent diagnostic state")
+    if any(previous[k] != current[k] for k in ("source", "scope_sha256", "route_sha256")):
+        raise ValueError("Source/config changed; reconciliation required")
+    if _utc(current["retrieved_utc"]) <= _utc(previous["retrieved_utc"]):
+        raise ValueError("Non-increasing retrieval timestamps")
+    old, new = previous["items"], current["items"]
+    common = set(old) & set(new)
+    anchor = next((k for k in current["ordered_identity_sha256"] if k in old and not new[k]["promoted"]), None)
+    anchor_pos = current["ordered_identity_sha256"].index(anchor) if anchor else None
+    unseen_ahead = unseen_behind = 0
+    for pos, k in enumerate(current["ordered_identity_sha256"]):
+        if k not in old:
+            if anchor_pos is None or pos < anchor_pos:
+                unseen_ahead += 1
+            else:
+                unseen_behind += 1
+    common_unpromoted = {x for x in common if not old[x]["promoted"] and not new[x]["promoted"]}
+    old_order = [x for x in previous["ordered_identity_sha256"] if x in common_unpromoted]
+    new_order = [x for x in current["ordered_identity_sha256"] if x in common_unpromoted]
+    return {
+        "schema": "pcpums-head-compare-v1",
+        "source": current["source"],
+        "previous_utc": previous["retrieved_utc"],
+        "current_utc": current["retrieved_utc"],
+        "previous_count": len(old), "current_count": len(new),
+        "unseen_identity_count": len(set(new) - set(old)),
+        "missing_from_head_count": len(set(old) - set(new)),
+        "material_changed_count": sum(old[k]["material_sha256"] != new[k]["material_sha256"] for k in common),
+        "price_changed_count": sum(old[k]["price_known"] and new[k]["price_known"] and old[k]["price_sha256"] != new[k]["price_sha256"] for k in common),
+        "price_became_unverified_count": sum(old[k]["price_known"] and not new[k]["price_known"] for k in common),
+        "price_became_verified_count": sum(not old[k]["price_known"] and new[k]["price_known"] for k in common),
+        "event_timestamp_changed_count": sum(old[k]["feed_event_utc"] != new[k]["feed_event_utc"] for k in common),
+        "promoted_in_current_count": sum(x["promoted"] for x in new.values()),
+        "promotion_state_changed_count": sum(old[k]["promoted"] != new[k]["promoted"] for k in common),
+        "shared_nonpromoted_order_changed": old_order != new_order,
+        "prior_nonpromoted_anchor_seen": anchor is not None,
+        "unseen_before_anchor": unseen_ahead,
+        "unseen_after_anchor": unseen_behind,
+        "late_or_reordered_candidates": unseen_behind > 0,
+        "ordering_qualified": False,
+        "publication_verified": False,
+        "sale_or_exit_inferred": False,
+        "next_action": "manual source-specific chronological/promotion qualification; no checkpoint advance",
+    }
+
+
+def _download(opener, url, stage, accept):
+    req = request.Request(url, headers={
+        "User-Agent": USER_AGENT, "Accept": accept, "Accept-Encoding": "identity",
+    })
+    try:
+        with opener.open(req, timeout=12) as res:
+            if res.status != 200:
+                raise ProbeFailure(stage, "unexpected_http_status", res.status)
+            if res.headers.get("Content-Encoding", "identity").lower() != "identity":
+                raise ProbeFailure(stage, "unsupported_content_encoding")
+            body = res.read(MAX_BODY_BYTES + 1)
+            mime = res.headers.get_content_type()
+            if not body or len(body) > MAX_BODY_BYTES:
+                raise ProbeFailure(stage, "empty_or_oversized_response")
+            return body, mime
+    except error.HTTPError as ex:
+        raise ProbeFailure(stage, "http_error", ex.code) from ex
+    except (error.URLError, TimeoutError, OSError) as ex:
+        raise ProbeFailure(stage, "transport_error") from ex
+
+
+def _fetch(plan):
+    """Exactly one robots and one category request; no redirects or retries."""
+    entry = plan["entry"]
+    u = parse.urlsplit(entry)
+    robots_url = parse.urlunsplit((u.scheme, u.netloc, "/robots.txt", "", ""))
+    opener = request.build_opener(_NoRedirect)
+    try:
+        body, mime = _download(opener, robots_url, "robots", "text/plain")
+        if mime not in ("text/plain", "application/octet-stream"):
+            raise ProbeFailure("robots", "unexpected_content_type")
+        rules = robotparser.RobotFileParser()
+        try:
+            rules.parse(body.decode("utf-8-sig").splitlines())
+        except UnicodeError as ex:
+            raise ProbeFailure("robots", "invalid_encoding") from ex
+        if not rules.can_fetch(USER_AGENT, entry):
+            raise ProbeFailure("robots", "source_disallows_this_route")
+        delay = rules.crawl_delay(USER_AGENT)
+    except ProbeFailure as ex:
+        if ex.stage != "robots" or ex.status != 404:
+            raise
+        delay = None  # Standard no-robots-file case; still pace the origin.
+    time.sleep(max(MIN_ORIGIN_INTERVAL, delay if isinstance(delay, (int, float)) and delay >= 0 else 0))
+    kind = plan["input_kind"]
+    accept = "application/rss+xml, application/xml, text/xml" if kind == "rss" else "text/html"
+    body, mime = _download(opener, entry, "head", accept)
+    allowed = ("application/rss+xml", "application/xml", "text/xml") if kind == "rss" else ("text/html",)
+    if mime not in allowed:
+        raise ProbeFailure("head", "unexpected_content_type")
+    return body
+
+
+def _write_atomic(path, value):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    payload = (json.dumps(value, ensure_ascii=False, indent=2, sort_keys=True) + "\n").encode("utf-8")
+    tmp = None
+    try:
+        with tempfile.NamedTemporaryFile(mode="wb", dir=path.parent, delete=False) as handle:
+            tmp = Path(handle.name)
+            handle.write(payload)
+            handle.flush()
+            os.fsync(handle.fileno())
+        os.replace(tmp, path)
+    finally:
+        if tmp is not None and tmp.exists():
+            tmp.unlink()
+
+
+def execute(source, state_dir):
+    import acquisition_dispatch as dispatch
+    plan = dispatch.prepare(source)  # Reject held/disabled/unregistered sources before HTTP.
+    state_file = state_dir / (source + ".json")
+    old = json.loads(state_file.read_text(encoding="utf-8")) if state_file.exists() else None
+    if old is not None and (old.get("schema") != SCHEMA or old.get("source") != source or
+                            old.get("scope_sha256") != _digest(plan["scope"]) or
+                            old.get("route_sha256") != _digest([plan["entry"], plan["config"]])):
+        raise ValueError("Stale or incompatible prior head; reconcile before fetching")
+    body = _fetch(plan)
+    stamp = datetime.now(timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z")
+    sha = hashlib.sha256(body).hexdigest()
+    parsed = dispatch.parse(plan, body, stamp, "local-head:sha256:" + sha)
+    new = snapshot(plan, parsed, stamp, sha)
+    audit = compare(old, new) if old else {
+        "schema": "pcpums-head-compare-v1", "source": source,
+        "current_utc": stamp, "initial_head_only": True,
+        "current_count": len(new["items"]), "ordering_qualified": False,
+        "publication_verified": False, "sale_or_exit_inferred": False,
+        "next_action": "run again later; initial sighting is not new publication",
+    }
+    # Never commit raw source text or seller-identifying fields.
+    _write_atomic(state_file, new)
+    _write_atomic(state_dir / "receipts" / (source + "-" + stamp.replace(":", "") + ".json"), audit)
+    return audit
+
+
+def main(argv=None):
+    p = argparse.ArgumentParser(description="One current-head diagnostic; no automation or publication")
+    p.add_argument("--source", required=True, help="One of the 34 disabled partial-source adapters")
+    p.add_argument("--state-dir", type=Path, default=Path.home() / ".pcpums-head-diagnostics")
+    args = p.parse_args(argv)
+    try:
+        print(json.dumps(execute(args.source, args.state_dir), ensure_ascii=False, sort_keys=True))
+    except ProbeFailure as ex:
+        print(json.dumps({"source": args.source, "stage": ex.stage, "error": ex.kind,
+                          "http_status": ex.status, "state_unchanged": True}, sort_keys=True))
+        return 2
+    except (ValueError, KeyError, TypeError, UnicodeError) as ex:
+        print(json.dumps({"source": args.source, "stage": "validate", "error": type(ex).__name__,
+                          "state_unchanged": True}, sort_keys=True))
+        return 2
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
