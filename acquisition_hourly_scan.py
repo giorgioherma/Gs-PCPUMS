@@ -11,6 +11,8 @@ import json
 import os
 import sys
 import time
+from collections import Counter
+from lxml.etree import LxmlError
 from datetime import datetime, timezone
 from urllib import error, parse, request
 
@@ -18,7 +20,7 @@ import acquisition_dispatch as dispatch
 import acquisition_head_probe as transport
 import acquisition_hourly_scope as scope
 import acquisition_ebay_browse as ebay
-from acquisition_hourly_readers import observations
+from acquisition_hourly_readers import observations, reader_status
 from eu_sources import profile
 
 PRIORITY = ("bolha", "ebay", "vinted", "wallapop-es", "wallapop-it",
@@ -162,11 +164,90 @@ def cycle(sources, client, paused):
                 paused.add(source)
             yield dict(source=source,at_utc=stamp(),status="failed",stage=ex.stage,
                        error=ex.kind,http_status=ex.status,paused=source in paused)
-        except (ValueError,TypeError,KeyError,AttributeError,UnicodeError,ArithmeticError) as ex:
+        except (ValueError,TypeError,KeyError,AttributeError,UnicodeError,ArithmeticError,LxmlError) as ex:
             # Parser/route mismatch: do not continue hammering that source.
             paused.add(source)
             yield dict(source=source,at_utc=stamp(),status="failed",stage="parse",
                        error=type(ex).__name__,paused=True)
+
+
+QUALIFICATION_SCHEMA = "pcpums-hourly-qualification-v1"
+QUALIFICATION_ELIGIBLE = ("registered_head", "api_credentials_required")
+
+
+def qualification_plan(ebay_api=False):
+    """Preflight every target without any marketplace network access."""
+    results = []
+    for source in scope.marketplace_ids():
+        kind = plan_status(source, ebay_api=ebay_api)
+        item = dict(source=source, reader=reader_status(source), transport=kind,
+                    eligible_for_test=kind in QUALIFICATION_ELIGIBLE)
+        if kind == "registered_head":
+            try:
+                route = dispatch.prepare(source)
+                item["input_kind"] = route["input_kind"]
+            except (ValueError, TypeError, KeyError, AttributeError) as exc:
+                item.update(eligible_for_test=False, transport="preflight_failed",
+                            error=type(exc).__name__)
+        results.append(item)
+    return dict(schema=QUALIFICATION_SCHEMA, event="preflight", at_utc=stamp(),
+                network_requests=0, production_enabled=False, verified_recurring_count=0,
+                target_count=len(results),
+                reader_counts=dict(Counter(r["reader"] for r in results)),
+                transport_counts=dict(Counter(r["transport"] for r in results)),
+                test_candidate_count=sum(r["eligible_for_test"] for r in results),
+                sources=results)
+
+
+def aggregate_receipt(receipt):
+    """Shareable receipt: no listing titles, IDs, URLs, credentials or raw body."""
+    rows = receipt.get("listings", [])
+    out = {k:receipt[k] for k in ("source", "at_utc", "status", "stage",
+           "error", "http_status", "paused", "failed_category") if k in receipt}
+    out["listing_count"] = len(rows)
+    out["numeric_ask_count"] = sum(row.get("price") is not None for row in rows)
+    return out
+
+
+def qualify(plan, client=None):
+    """Two bounded combined cycles; no calendar job or automatic activation.
+
+    Any failed, partial or unparsed first read requires review before another
+    request. Each independent candidate still receives its first attempt.
+    """
+    sources = [r["source"] for r in plan["sources"] if r["eligible_for_test"]]
+    paused = set()
+    observed = {}
+    completed = 0
+    for index in (1, 2):
+        if not any(s not in paused for s in sources):
+            break
+        start = time.monotonic()
+        results = []
+        for receipt in cycle(sources, client, paused):
+            summary = aggregate_receipt(receipt)
+            source = summary["source"]
+            if summary["status"] == "observed" and summary["listing_count"] > 0:
+                observed[source] = observed.get(source, 0) + 1
+            elif summary["status"] != "paused_after_failure":
+                # Unknown/empty responses are not proof of an empty marketplace.
+                paused.add(source)
+                summary["paused"] = True
+            results.append(summary)
+        completed += 1
+        yield dict(schema=QUALIFICATION_SCHEMA, event="cycle", cycle=index,
+                   at_utc=stamp(), production_enabled=False,
+                   status_counts=dict(Counter(r["status"] for r in results)),
+                   results=results)
+        if index == 1 and any(s not in paused for s in sources):
+            time.sleep(max(0, scope.POLL_INTERVAL_SECONDS-(time.monotonic()-start)))
+    twice = sorted(s for s,n in observed.items() if n == 2)
+    yield dict(schema=QUALIFICATION_SCHEMA, event="result", at_utc=stamp(),
+               production_enabled=False, completed_cycle_count=completed,
+               test_candidate_count=len(sources), observed_both_cycles=twice,
+               observed_both_count=len(twice), needs_review=sorted(paused),
+               # No implicit production qualification from this diagnostic.
+               automatically_enabled_count=0)
 
 
 def main(argv=None):
@@ -175,7 +256,24 @@ def main(argv=None):
     p.add_argument("--run",action="store_true",help="Explicit local execution")
     p.add_argument("--repeat",action="store_true",help="Repeat every hour in this Windows process")
     p.add_argument("--ebay-api",action="store_true",help="Explicit optional official eBay Browse API fallback")
+    p.add_argument("--qualify",action="store_true",help="Full-roster dry preflight, or with --run two bounded Windows-local qualification cycles; aggregate receipts only")
     args=p.parse_args(argv)
+    if args.qualify:
+        if args.repeat or args.sources != ",".join(PRIORITY):
+            p.error("--qualify selects the full roster and performs at most two cycles")
+        plan=qualification_plan(args.ebay_api)
+        print(json.dumps(plan,sort_keys=True),flush=True)
+        if not args.run:
+            return 0
+        if sys.platform!="win32":
+            p.error("Live hourly execution is Windows-local only")
+        client=EbayClient() if args.ebay_api else None
+        try:
+            for receipt in qualify(plan,client):
+                print(json.dumps(receipt,sort_keys=True),flush=True)
+            return 0 if receipt["observed_both_count"] else 2
+        except KeyboardInterrupt:
+            return 130
     sources=tuple(x.strip() for x in args.sources.split(",") if x.strip())
     if not sources or len(set(sources))!=len(sources) or any(x not in scope.marketplace_ids() for x in sources):
         p.error("Select distinct marketplace IDs")

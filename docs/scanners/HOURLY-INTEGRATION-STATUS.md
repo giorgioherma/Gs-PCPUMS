@@ -1,5 +1,10 @@
 # Hourly parser integration — execution checkpoint (2026-12-16)
 
+## Combined qualification preparation — 2026-12-16
+
+Follow-up: [combined qualification](HOURLY-QUALIFICATION.md) prepares the two-cycle Windows test for the existing eligible set. The 14 missing-reader evidence requests below remain open. No new readers or live receipts were counted.
+
+
 Scope: parser-first P1–P3, not live qualification. Parent staging commit
 `0451e8433cafcfd7a5897ea07f17f12b9bd9fc42`. The v2 work-package roster is the pinned
 planning baseline; the runtime assembly is the current parser inventory.

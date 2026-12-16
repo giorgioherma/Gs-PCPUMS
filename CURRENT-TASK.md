@@ -1,5 +1,10 @@
 # ACTIVE COORDINATION — operational qualification (2026-12-16)
 
+## Combined qualification preparation — 2026-12-16
+
+P4 preparation: [combined Windows qualification](docs/scanners/HOURLY-QUALIFICATION.md). Full-roster dry preflight passed: 76 targets, 32 registered test candidates, 25 transport-pending, 19 method-held (includes the 14 missing-reader IDs). 478 local tests passed. No live execution or recurring proof; next action is the bounded Windows run and the outstanding owner captures. Missing evidence does not block eligible routes.
+
+
 ## Current parser integration checkpoint — 2026-12-16
 
 Current P1–P3 checkpoint: [hourly integration status](docs/scanners/HOURLY-INTEGRATION-STATUS.md). 62/76 readers assembled (32 registered diagnostic heads, 30 saved-page readers including ported Bolha); 14 lack reproducible parser evidence. Owner-supplied captures: 28/33 parsed offline, 1,326 observations/952 numeric asks; 471 local tests passed. eBay API now explicit opt-in. Remaining evidence list is in the checkpoint. No live scan, schedule, valuation or gate changes. Do not advance to P4 until the remaining parser/hold decisions are documented.

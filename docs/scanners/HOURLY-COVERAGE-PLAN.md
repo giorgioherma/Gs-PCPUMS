@@ -1,5 +1,10 @@
 # European hourly marketplace coverage — parser-first execution plan
 
+## Combined qualification preparation — 2026-12-16
+
+P4 coordinator tooling prepared: [combined Windows qualification](HOURLY-QUALIFICATION.md). All 76 source statuses are reported; 32 registered candidates reconstruct successfully. Run the bounded two-cycle test on Windows; unresolved capture and transport inputs remain pending. No new live evidence yet.
+
+
 ## Current parser integration checkpoint — 2026-12-16
 
 Implementation checkpoint: [HOURLY-INTEGRATION-STATUS.md](HOURLY-INTEGRATION-STATUS.md). The baseline table below is historical; current assembly is 62/76 (32 registered, 30 offline, 14 missing), with 0 verified recurring jobs. Use the checkpoint for outstanding reader evidence and continue the parser-first sequence.

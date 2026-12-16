@@ -1,5 +1,10 @@
 # System boundaries
 
+## Combined qualification preparation — 2026-12-16
+
+The [combined qualification runner](scanners/HOURLY-QUALIFICATION.md) uses the existing dispatcher and separate reader registry. `--qualify` is a full-roster no-network plan; explicit Windows-local `--qualify --run` performs at most two paced cycles, aggregate receipts only, pausing failed/partial/unparsed sources while preserving independent successes. No scheduler or automatic source activation.
+
+
 ## Current parser integration checkpoint — 2026-12-16
 
 Current parser-first architecture: [hourly integration status](scanners/HOURLY-INTEGRATION-STATUS.md). The offline registry combines existing readers and Bolha; its common observation schema is reused by the Windows worker but its offline inputs cannot enter the live dispatcher. Registered routes keep their gates. eBay API is an explicit opt-in fallback. Saved read time is not publication time; missing prices remain null.

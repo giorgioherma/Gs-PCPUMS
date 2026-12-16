@@ -1,5 +1,10 @@
 # Market research guide
 
+## Combined qualification preparation — 2026-12-16
+
+The [P4 qualification preparation](scanners/HOURLY-QUALIFICATION.md) adds no marketplace observations, sale evidence or valuation measurements. Its 32 registered candidates are local preflight results, not live coverage.
+
+
 ## Current parser integration checkpoint — 2026-12-16
 
 Current [hourly integration status](scanners/HOURLY-INTEGRATION-STATUS.md) documents 33 owner-supplied captures, their 28 positive offline reads, five no-card results, and remaining evidence gaps. Captured asks are not verified current listings or completed sales. These counts do not modify any valuation or market-demand measurement.

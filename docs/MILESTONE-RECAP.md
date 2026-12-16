@@ -1,5 +1,10 @@
 # Milestones
 
+## Combined qualification preparation — 2026-12-16
+
+Prepared [combined Windows qualification](scanners/HOURLY-QUALIFICATION.md): 76-source dry plan; 32 registered candidate routes, 25 pending transport, 19 method-held; 478 local tests passed. Actual recurring executions remain zero; no live data or scheduling changes.
+
+
 ## Current parser integration checkpoint — 2026-12-16
 
 Current [hourly integration checkpoint](scanners/HOURLY-INTEGRATION-STATUS.md): 62/76 reader paths assembled; Bolha ported offline; 28/33 saved captures parsed; 471 local regression tests passed (463 baseline). 14 evidence gaps and all future transport/recurrence checks remain outstanding. No production, live marketplace or scheduling changes.
