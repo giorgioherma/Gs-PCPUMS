@@ -1,5 +1,10 @@
 # Hourly parser integration — execution checkpoint (2026-12-16)
 
+## Owner scope update — 2026-12-16
+
+Zoll-Auktion is owner-deferred for hourly acquisition (no capture, parser, transport or test work); preserve its historical research. Active roster: 75 marketplace IDs, 62 assembled readers (32 registered, 30 saved-page), 13 missing readers, 18 method-held (including missing readers), 25 transport-pending, zero verified recurring jobs. The earlier 76-source snapshots below are historical. The owner supplied Round 5.zip: 11 category captures, all matching remaining missing-reader source IDs; received, not yet validated for extraction. Keep the archive private. Facebook is one source with 109 candidate city scopes across the 27 EU states, Prague pilot first; [city coverage plan](FACEBOOK-CITY-COVERAGE.md). No live city transport, scheduling, or new qualification is claimed.
+
+
 ## Combined qualification preparation — 2026-12-16
 
 Follow-up: [combined qualification](HOURLY-QUALIFICATION.md) prepares the two-cycle Windows test for the existing eligible set. The 14 missing-reader evidence requests below remain open. No new readers or live receipts were counted.
@@ -129,7 +134,6 @@ permitted transport is established.
 | subito | https://www.subito.it/annunci-italia/vendita/informatica |
 | tweakers | https://tweakers.net/basiscomponenten/aanbod/ |
 | willhaben | https://www.willhaben.at/iad/kaufen-und-verkaufen/marktplatz/pc-komponenten-5878 |
-| zoll-auktion | https://www.zoll-auktion.de/ — ordinary computer category; auction bid is not a fixed ask |
 
 The URLs are research references, not verified live scanner routes. In
 particular, recorded Car.gr and Markt.de terms prohibit automated collection

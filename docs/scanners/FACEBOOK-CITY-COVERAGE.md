@@ -1,0 +1,10 @@
+# Facebook Marketplace — EU city-based coverage
+
+Owner direction, 2026-12-16: search major EU cities independently instead of treating Facebook as a single national storefront. [Candidate scopes](../../data/facebook_city_scopes.json) contain 109 city centers across all 27 EU countries, including regional markets close to Slovenia. This is a proposed initial city list, not a population ranking or a claim of exhaustive coverage. The Facebook source remains one marketplace ID.
+
+1. Qualify Prague as the pilot: use the normal, permitted Marketplace interface/native saved-search notifications and verify the actual location, available radius, hardware/desktop scope, newest sorting if offered, and listing ID, URL, title and displayed price. Confirm that chosen location persists and that results are genuinely scoped. No fabricated city IDs or URL parameters.
+2. Build one reusable reader from legitimate listing-bearing evidence; keep each city/search separately identifiable, with actual radius, retrieval time, transport status and per-scope errors. Use the existing localized hardware and model vocabulary; validate search coverage for GPUs, CPUs, other parts, desktops and bundles.
+3. Expand to nearby and major EU cities, then all configured locations. Preserve repeats/overlapping catchments; never interpret overlap as additional distinct inventory. Keep the requested hourly discovery goal, but test permitted throughput before enabling it. An account's native location/radius limitations and shared origin limits take precedence over a requested frequency. No parallel city request burst, credential handling, CAPTCHA bypass, or restriction evasion.
+4. Qualify repeated permitted delivery by city, with visible coverage gaps and per-city outcomes before any schedule. A missing city or failed check is not an empty market. No automatic purchasing, contacting, production activation or valuation changes.
+
+Unresolved: supported radius, actual native location identifiers, access/notification mechanism, reliable chronology and attainable hourly coverage. All configured scopes are unqualified and inactive. No live request has been performed under this plan.

@@ -15,7 +15,7 @@ FORUM_ONLY = frozenset({
     "sweclockers", "techbbs", "toms-hardware-it", "zwame",
 })
 
-OWNER_DEFERRED = frozenset({"alo-bg", "rakuten-fr", "tradera"})
+OWNER_DEFERRED = frozenset({"alo-bg", "rakuten-fr", "tradera", "zoll-auktion"})
 
 POLL_INTERVAL_SECONDS = 3600
 

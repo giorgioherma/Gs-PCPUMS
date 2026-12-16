@@ -1,5 +1,10 @@
 # European hourly marketplace coverage — parser-first execution plan
 
+## Owner scope update — 2026-12-16
+
+Zoll-Auktion is owner-deferred for hourly acquisition (no capture, parser, transport or test work); preserve its historical research. Active roster: 75 marketplace IDs, 62 assembled readers (32 registered, 30 saved-page), 13 missing readers, 18 method-held (including missing readers), 25 transport-pending, zero verified recurring jobs. The earlier 76-source snapshots below are historical. The owner supplied Round 5.zip: 11 category captures, all matching remaining missing-reader source IDs; received, not yet validated for extraction. Keep the archive private. Facebook is one source with 109 candidate city scopes across the 27 EU states, Prague pilot first; [city coverage plan](FACEBOOK-CITY-COVERAGE.md). No live city transport, scheduling, or new qualification is claimed.
+
+
 ## Combined qualification preparation — 2026-12-16
 
 P4 coordinator tooling prepared: [combined Windows qualification](HOURLY-QUALIFICATION.md). All 76 source statuses are reported; 32 registered candidates reconstruct successfully. Run the bounded two-cycle test on Windows; unresolved capture and transport inputs remain pending. No new live evidence yet.
@@ -78,7 +83,6 @@ Later transport procedures are retained in the JSON file as `later_transport_act
 | ebay (EU) | **offline** — Offline 33 identities / unverified fixed purchase mode; optional Browse API implemented but owner does not want setup. | Reuse existing 33-ID eBay browser reader; verify native item link/title, observed price field and distinction from bids or unverified fixed mode. No API credentials, authentication or live fetch. |
 | kleinanzeigen (DE) | **missing** — Existing roster restriction: restricted_method | Inspect prior research/branches for kleinanzeigen. Reuse any available reader or real saved listing sample; if none exists, identify exact category and request one normal listing-bearing capture through coordinator. Implement source-local parser offline, test exact title/link/ask and missing/ambiguous fields. No source requests or scheduling in this stage. |
 | markt-de (DE) | **missing** — Published terms explicitly prohibit automated reading/collection without written permission. | Inspect prior research/branches for markt-de. Reuse any available reader or real saved listing sample; if none exists, identify exact category and request one normal listing-bearing capture through coordinator. Implement source-local parser offline, test exact title/link/ask and missing/ambiguous fields. No source requests or scheduling in this stage. |
-| zoll-auktion (DE) | **missing** — Existing roster restriction: restricted_method | Inspect prior research/branches for zoll-auktion. Reuse any available reader or real saved listing sample; if none exists, identify exact category and request one normal listing-bearing capture through coordinator. Implement source-local parser offline, test exact title/link/ask and missing/ambiguous fields. No source requests or scheduling in this stage. |
 | willhaben (AT) | **missing** — Existing roster restriction: restricted_method | Inspect prior research/branches for willhaben. Reuse any available reader or real saved listing sample; if none exists, identify exact category and request one normal listing-bearing capture through coordinator. Implement source-local parser offline, test exact title/link/ask and missing/ambiguous fields. No source requests or scheduling in this stage. |
 
 #### P1-H03 — 4 sources — `dev/hourly-p1-h03`

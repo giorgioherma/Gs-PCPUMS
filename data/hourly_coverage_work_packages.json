@@ -3,10 +3,10 @@
   "snapshot_date": "2026-12-16",
   "engine_base": "9e91e041a8faa7aef09e9c9151e96ae17546f785",
   "source_count": 91,
-  "target_count": 76,
+  "target_count": 75,
   "registered_head": 32,
   "offline_reader": 29,
-  "missing_staging_reader": 15,
+  "missing_staging_reader": 14,
   "verified_recurring": 0,
   "forum_excluded": [
     "bug-hr",
@@ -25,7 +25,8 @@
   "previously_deferred": [
     "alo-bg",
     "rakuten-fr",
-    "tradera"
+    "tradera",
+    "zoll-auktion"
   ],
   "assigned_groups": [
     {
@@ -49,7 +50,6 @@
         "ebay",
         "kleinanzeigen",
         "markt-de",
-        "zoll-auktion",
         "willhaben"
       ]
     },
@@ -264,8 +264,8 @@
       "state": "missing",
       "package": "P1-H03",
       "priority": false,
-      "current_evidence": "Existing roster restriction: restricted_method",
-      "next_action": "Inspect prior research/branches for adverts-ie. Reuse any available reader or real saved listing sample; if none exists, identify exact category and request one normal listing-bearing capture through coordinator. Implement source-local parser offline, test exact title/link/ask and missing/ambiguous fields. No source requests or scheduling in this stage.",
+      "current_evidence": "Existing roster restriction: restricted_method; Round 5.zip owner capture received; listing fields not yet validated",
+      "next_action": "Inspect matching private Round 5.zip capture first; if it contains actual native listing cards, implement source-local offline reader and test title/link/ask plus ambiguous fields. If not, document precise evidence gap. No live requests or scheduling.",
       "live_hourly_verified": false,
       "later_transport_action": "Find supported native listing notification/feed or direct route. Obtain one actual listing-bearing sample, map exact card fields and implement reader, then verify repeated hourly delivery; do not bypass historical restriction.",
       "parser_stage": "priority_or_missing"
@@ -480,8 +480,8 @@
       "state": "missing",
       "package": "P1-H05",
       "priority": false,
-      "current_evidence": "Published terms section 8 prohibit systematic/automated collection absent prior specific written permission.",
-      "next_action": "Inspect prior research/branches for car-gr. Reuse any available reader or real saved listing sample; if none exists, identify exact category and request one normal listing-bearing capture through coordinator. Implement source-local parser offline, test exact title/link/ask and missing/ambiguous fields. No source requests or scheduling in this stage.",
+      "current_evidence": "Published terms section 8 prohibit systematic/automated collection absent prior specific written permission.; Round 5.zip owner capture received; listing fields not yet validated",
+      "next_action": "Inspect matching private Round 5.zip capture first; if it contains actual native listing cards, implement source-local offline reader and test title/link/ask plus ambiguous fields. If not, document precise evidence gap. No live requests or scheduling.",
       "live_hourly_verified": false,
       "later_transport_action": "Prior explicit section 8 restriction. Find official native alert/approved route and only then map delivered item data.",
       "parser_stage": "priority_or_missing"
@@ -541,9 +541,9 @@
       "package": "P1-H05",
       "priority": true,
       "current_evidence": "Existing roster restriction: access_denied",
-      "next_action": "No staging parser. Obtain a listing-bearing normal public Marketplace page or owner-provided rendered capture, or a genuine native notification sample if public input is not available. Implement exact listing card ID/link/title/visible ask extraction offline; do not infer missing data.",
+      "next_action": "Use the city-based EU coverage plan in data/facebook_city_scopes.json; qualify Prague first using permitted native Marketplace search or notification evidence. Do not fetch held routes or schedule before qualification.",
       "live_hourly_verified": false,
-      "later_transport_action": "No staging reader; prior access denial. Verify account-native saved-search/marketplace notifications or official supported channel, then map actual delivered item URLs/title/price and test hourly intake. No login/challenge bypass.",
+      "later_transport_action": "Verify native location/radius and search/category controls per city; use same shared listing reader and one sequential rate-limited channel. Each city is a separate scope, not a marketplace identity.",
       "parser_stage": "priority_or_missing"
     },
     {
@@ -564,8 +564,8 @@
       "state": "missing",
       "package": "P1-H01",
       "priority": false,
-      "current_evidence": "Existing roster restriction: restricted_method",
-      "next_action": "Inspect prior research/branches for hardverapro. Reuse any available reader or real saved listing sample; if none exists, identify exact category and request one normal listing-bearing capture through coordinator. Implement source-local parser offline, test exact title/link/ask and missing/ambiguous fields. No source requests or scheduling in this stage.",
+      "current_evidence": "Existing roster restriction: restricted_method; Round 5.zip owner capture received; listing fields not yet validated",
+      "next_action": "Inspect matching private Round 5.zip capture first; if it contains actual native listing cards, implement source-local offline reader and test title/link/ask plus ambiguous fields. If not, document precise evidence gap. No live requests or scheduling.",
       "live_hourly_verified": false,
       "later_transport_action": "Find supported native listing notification/feed or direct route. Obtain one actual listing-bearing sample, map exact card fields and implement reader, then verify repeated hourly delivery; do not bypass historical restriction.",
       "parser_stage": "priority_or_missing"
@@ -624,8 +624,8 @@
       "state": "missing",
       "package": "P1-H01",
       "priority": false,
-      "current_evidence": "Existing roster restriction: restricted_method",
-      "next_action": "Inspect prior research/branches for index-oglasi. Reuse any available reader or real saved listing sample; if none exists, identify exact category and request one normal listing-bearing capture through coordinator. Implement source-local parser offline, test exact title/link/ask and missing/ambiguous fields. No source requests or scheduling in this stage.",
+      "current_evidence": "Existing roster restriction: restricted_method; Round 5.zip owner capture received; listing fields not yet validated",
+      "next_action": "Inspect matching private Round 5.zip capture first; if it contains actual native listing cards, implement source-local offline reader and test title/link/ask plus ambiguous fields. If not, document precise evidence gap. No live requests or scheduling.",
       "live_hourly_verified": false,
       "later_transport_action": "Find supported native listing notification/feed or direct route. Obtain one actual listing-bearing sample, map exact card fields and implement reader, then verify repeated hourly delivery; do not bypass historical restriction.",
       "parser_stage": "priority_or_missing"
@@ -660,8 +660,8 @@
       "state": "missing",
       "package": "P1-H02",
       "priority": false,
-      "current_evidence": "Existing roster restriction: restricted_method",
-      "next_action": "Inspect prior research/branches for kleinanzeigen. Reuse any available reader or real saved listing sample; if none exists, identify exact category and request one normal listing-bearing capture through coordinator. Implement source-local parser offline, test exact title/link/ask and missing/ambiguous fields. No source requests or scheduling in this stage.",
+      "current_evidence": "Existing roster restriction: restricted_method; Round 5.zip owner capture received; listing fields not yet validated",
+      "next_action": "Inspect matching private Round 5.zip capture first; if it contains actual native listing cards, implement source-local offline reader and test title/link/ask plus ambiguous fields. If not, document precise evidence gap. No live requests or scheduling.",
       "live_hourly_verified": false,
       "later_transport_action": "Find supported native listing notification/feed or direct route. Obtain one actual listing-bearing sample, map exact card fields and implement reader, then verify repeated hourly delivery; do not bypass historical restriction.",
       "parser_stage": "priority_or_missing"
@@ -684,8 +684,8 @@
       "state": "missing",
       "package": "P1-H03",
       "priority": false,
-      "current_evidence": "Existing roster restriction: restricted_method",
-      "next_action": "Inspect prior research/branches for leboncoin. Reuse any available reader or real saved listing sample; if none exists, identify exact category and request one normal listing-bearing capture through coordinator. Implement source-local parser offline, test exact title/link/ask and missing/ambiguous fields. No source requests or scheduling in this stage.",
+      "current_evidence": "Existing roster restriction: restricted_method; Round 5.zip owner capture received; listing fields not yet validated",
+      "next_action": "Inspect matching private Round 5.zip capture first; if it contains actual native listing cards, implement source-local offline reader and test title/link/ask plus ambiguous fields. If not, document precise evidence gap. No live requests or scheduling.",
       "live_hourly_verified": false,
       "later_transport_action": "Find supported native listing notification/feed or direct route. Obtain one actual listing-bearing sample, map exact card fields and implement reader, then verify repeated hourly delivery; do not bypass historical restriction.",
       "parser_stage": "priority_or_missing"
@@ -732,8 +732,8 @@
       "state": "missing",
       "package": "P1-H02",
       "priority": false,
-      "current_evidence": "Published terms explicitly prohibit automated reading/collection without written permission.",
-      "next_action": "Inspect prior research/branches for markt-de. Reuse any available reader or real saved listing sample; if none exists, identify exact category and request one normal listing-bearing capture through coordinator. Implement source-local parser offline, test exact title/link/ask and missing/ambiguous fields. No source requests or scheduling in this stage.",
+      "current_evidence": "Published terms explicitly prohibit automated reading/collection without written permission.; Round 5.zip owner capture received; listing fields not yet validated",
+      "next_action": "Inspect matching private Round 5.zip capture first; if it contains actual native listing cards, implement source-local offline reader and test title/link/ask plus ambiguous fields. If not, document precise evidence gap. No live requests or scheduling.",
       "live_hourly_verified": false,
       "later_transport_action": "Prior explicit automated-access restriction. Find native alerts or supported route; do not retry raw.",
       "parser_stage": "priority_or_missing"
@@ -768,8 +768,8 @@
       "state": "missing",
       "package": "P1-H01",
       "priority": false,
-      "current_evidence": "Existing roster restriction: restricted_method",
-      "next_action": "Inspect prior research/branches for njuskalo. Reuse any available reader or real saved listing sample; if none exists, identify exact category and request one normal listing-bearing capture through coordinator. Implement source-local parser offline, test exact title/link/ask and missing/ambiguous fields. No source requests or scheduling in this stage.",
+      "current_evidence": "Existing roster restriction: restricted_method; Round 5.zip owner capture received; listing fields not yet validated",
+      "next_action": "Inspect matching private Round 5.zip capture first; if it contains actual native listing cards, implement source-local offline reader and test title/link/ask plus ambiguous fields. If not, document precise evidence gap. No live requests or scheduling.",
       "live_hourly_verified": false,
       "later_transport_action": "Find supported native listing notification/feed or direct route. Obtain one actual listing-bearing sample, map exact card fields and implement reader, then verify repeated hourly delivery; do not bypass historical restriction.",
       "parser_stage": "priority_or_missing"
@@ -1008,8 +1008,8 @@
       "state": "missing",
       "package": "P1-H04",
       "priority": false,
-      "current_evidence": "Existing roster restriction: restricted_method",
-      "next_action": "Inspect prior research/branches for subito. Reuse any available reader or real saved listing sample; if none exists, identify exact category and request one normal listing-bearing capture through coordinator. Implement source-local parser offline, test exact title/link/ask and missing/ambiguous fields. No source requests or scheduling in this stage.",
+      "current_evidence": "Existing roster restriction: restricted_method; Round 5.zip owner capture received; listing fields not yet validated",
+      "next_action": "Inspect matching private Round 5.zip capture first; if it contains actual native listing cards, implement source-local offline reader and test title/link/ask plus ambiguous fields. If not, document precise evidence gap. No live requests or scheduling.",
       "live_hourly_verified": false,
       "later_transport_action": "Find supported native listing notification/feed or direct route. Obtain one actual listing-bearing sample, map exact card fields and implement reader, then verify repeated hourly delivery; do not bypass historical restriction.",
       "parser_stage": "priority_or_missing"
@@ -1032,8 +1032,8 @@
       "state": "missing",
       "package": "P1-H03",
       "priority": false,
-      "current_evidence": "Existing roster restriction: restricted_method",
-      "next_action": "Inspect prior research/branches for tweakers. Reuse any available reader or real saved listing sample; if none exists, identify exact category and request one normal listing-bearing capture through coordinator. Implement source-local parser offline, test exact title/link/ask and missing/ambiguous fields. No source requests or scheduling in this stage.",
+      "current_evidence": "Existing roster restriction: restricted_method; Round 5.zip owner capture received; listing fields not yet validated",
+      "next_action": "Inspect matching private Round 5.zip capture first; if it contains actual native listing cards, implement source-local offline reader and test title/link/ask plus ambiguous fields. If not, document precise evidence gap. No live requests or scheduling.",
       "live_hourly_verified": false,
       "later_transport_action": "Find supported native listing notification/feed or direct route. Obtain one actual listing-bearing sample, map exact card fields and implement reader, then verify repeated hourly delivery; do not bypass historical restriction.",
       "parser_stage": "priority_or_missing"
@@ -1128,22 +1128,10 @@
       "state": "missing",
       "package": "P1-H02",
       "priority": false,
-      "current_evidence": "Existing roster restriction: restricted_method",
-      "next_action": "Inspect prior research/branches for willhaben. Reuse any available reader or real saved listing sample; if none exists, identify exact category and request one normal listing-bearing capture through coordinator. Implement source-local parser offline, test exact title/link/ask and missing/ambiguous fields. No source requests or scheduling in this stage.",
+      "current_evidence": "Existing roster restriction: restricted_method; Round 5.zip owner capture received; listing fields not yet validated",
+      "next_action": "Inspect matching private Round 5.zip capture first; if it contains actual native listing cards, implement source-local offline reader and test title/link/ask plus ambiguous fields. If not, document precise evidence gap. No live requests or scheduling.",
       "live_hourly_verified": false,
       "later_transport_action": "Find supported native listing notification/feed or direct route. Obtain one actual listing-bearing sample, map exact card fields and implement reader, then verify repeated hourly delivery; do not bypass historical restriction.",
-      "parser_stage": "priority_or_missing"
-    },
-    {
-      "source_id": "zoll-auktion",
-      "country": "DE",
-      "state": "missing",
-      "package": "P1-H02",
-      "priority": false,
-      "current_evidence": "Existing roster restriction: restricted_method",
-      "next_action": "Inspect prior research/branches for zoll-auktion. Reuse any available reader or real saved listing sample; if none exists, identify exact category and request one normal listing-bearing capture through coordinator. Implement source-local parser offline, test exact title/link/ask and missing/ambiguous fields. No source requests or scheduling in this stage.",
-      "live_hourly_verified": false,
-      "later_transport_action": "Find official sale/auction alert or supported route, verify actual listing fields; never treat bid as fixed ask.",
       "parser_stage": "priority_or_missing"
     }
   ],
@@ -1161,7 +1149,6 @@
       "ebay",
       "kleinanzeigen",
       "markt-de",
-      "zoll-auktion",
       "willhaben",
       "vinted",
       "adverts-ie",

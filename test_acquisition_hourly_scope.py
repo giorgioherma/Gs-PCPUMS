@@ -14,6 +14,8 @@ class HourlyScope(unittest.TestCase):
             self.assertIn(key, s.marketplace_ids())
         self.assertEqual(s.scope("zwame"), "forum_skipped")
         self.assertEqual(s.scope("rakuten-fr"), "owner_deferred")
+        self.assertEqual(s.scope("zoll-auktion"), "owner_deferred")
+        self.assertNotIn("zoll-auktion", s.marketplace_ids())
         with self.assertRaises(ValueError):
             s.scope("unknown")
 if __name__ == "__main__":

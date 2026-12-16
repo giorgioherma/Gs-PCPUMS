@@ -1,5 +1,10 @@
 # System boundaries
 
+## Owner scope update — 2026-12-16
+
+Zoll-Auktion is owner-deferred for hourly acquisition (no capture, parser, transport or test work); preserve its historical research. Active roster: 75 marketplace IDs, 62 assembled readers (32 registered, 30 saved-page), 13 missing readers, 18 method-held (including missing readers), 25 transport-pending, zero verified recurring jobs. The earlier 76-source snapshots below are historical. The owner supplied Round 5.zip: 11 category captures, all matching remaining missing-reader source IDs; received, not yet validated for extraction. Keep the archive private. Facebook is one source with 109 candidate city scopes across the 27 EU states, Prague pilot first; [city coverage plan](scanners/FACEBOOK-CITY-COVERAGE.md). No live city transport, scheduling, or new qualification is claimed.
+
+
 ## Combined qualification preparation — 2026-12-16
 
 The [combined qualification runner](scanners/HOURLY-QUALIFICATION.md) uses the existing dispatcher and separate reader registry. `--qualify` is a full-roster no-network plan; explicit Windows-local `--qualify --run` performs at most two paced cycles, aggregate receipts only, pausing failed/partial/unparsed sources while preserving independent successes. No scheduler or automatic source activation.

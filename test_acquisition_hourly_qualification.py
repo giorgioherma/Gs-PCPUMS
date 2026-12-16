@@ -13,12 +13,12 @@ class Qualification(unittest.TestCase):
     def test_exact_roster_preflight(self):
         with patch.object(s.transport, "_fetch") as fetch, patch.object(s, "_api_json") as api:
             plan = s.qualification_plan()
-        self.assertEqual(plan["target_count"], 76)
+        self.assertEqual(plan["target_count"], 75)
         self.assertEqual(plan["test_candidate_count"], 32)
         self.assertEqual(plan["transport_counts"], {
-            "registered_head": 32, "transport_pending": 25, "access_method_pending": 19})
+            "registered_head": 32, "transport_pending": 25, "access_method_pending": 18})
         self.assertEqual(plan["reader_counts"], {
-            "registered_head": 32, "saved_page_reader": 30, "missing_reader": 14})
+            "registered_head": 32, "saved_page_reader": 30, "missing_reader": 13})
         self.assertEqual(set(x["source"] for x in plan["sources"]), set(s.scope.marketplace_ids()))
         self.assertTrue(all(x["reader"] == "registered_head" for x in plan["sources"] if x["eligible_for_test"]))
         self.assertFalse(plan["production_enabled"])
@@ -95,7 +95,7 @@ class Qualification(unittest.TestCase):
         self.assertEqual(plan["transport_counts"]["api_credentials_required"],1)
         with patch.object(s.transport,"_fetch") as fetch,contextlib.redirect_stdout(io.StringIO()) as out:
             self.assertEqual(s.main(["--qualify"]),0)
-            self.assertEqual(json.loads(out.getvalue())["target_count"],76)
+            self.assertEqual(json.loads(out.getvalue())["target_count"],75)
         fetch.assert_not_called()
         with patch.object(s.sys,"platform","linux"),patch.object(s,"qualify") as qualify,contextlib.redirect_stdout(io.StringIO()),contextlib.redirect_stderr(io.StringIO()):
             with self.assertRaises(SystemExit):

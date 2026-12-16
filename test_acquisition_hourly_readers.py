@@ -27,8 +27,8 @@ def page(*cards):
 class Readers(unittest.TestCase):
     def test_exact_coverage(self):
         cov = r.coverage()
-        self.assertEqual(len(cov), 76)
-        self.assertEqual(Counter(cov.values()), {"registered_head":32,"saved_page_reader":30,"missing_reader":14})
+        self.assertEqual(len(cov), 75)
+        self.assertEqual(Counter(cov.values()), {"registered_head":32,"saved_page_reader":30,"missing_reader":13})
         self.assertEqual(cov["bolha"],"saved_page_reader")
         self.assertEqual(r.reader_status("bug-hr"),"outside_marketplace_scope")
         self.assertEqual(r.reader_status("tradera"),"outside_marketplace_scope")

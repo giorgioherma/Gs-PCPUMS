@@ -1,5 +1,10 @@
 # ACTIVE COORDINATION — operational qualification (2026-12-16)
 
+## Owner scope update — 2026-12-16
+
+Zoll-Auktion is owner-deferred for hourly acquisition (no capture, parser, transport or test work); preserve its historical research. Active roster: 75 marketplace IDs, 62 assembled readers (32 registered, 30 saved-page), 13 missing readers, 18 method-held (including missing readers), 25 transport-pending, zero verified recurring jobs. The earlier 76-source snapshots below are historical. The owner supplied Round 5.zip: 11 category captures, all matching remaining missing-reader source IDs; received, not yet validated for extraction. Keep the archive private. Facebook is one source with 109 candidate city scopes across the 27 EU states, Prague pilot first; [city coverage plan](docs/scanners/FACEBOOK-CITY-COVERAGE.md). No live city transport, scheduling, or new qualification is claimed.
+
+
 ## Combined qualification preparation — 2026-12-16
 
 P4 preparation: [combined Windows qualification](docs/scanners/HOURLY-QUALIFICATION.md). Full-roster dry preflight passed: 76 targets, 32 registered test candidates, 25 transport-pending, 19 method-held (includes the 14 missing-reader IDs). 478 local tests passed. No live execution or recurring proof; next action is the bounded Windows run and the outstanding owner captures. Missing evidence does not block eligible routes.
