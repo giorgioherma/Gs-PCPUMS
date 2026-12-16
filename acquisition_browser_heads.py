@@ -16,13 +16,13 @@ ROUTES = {
     "maltapark": ("https://maltapark.com/listings/category/13/", "misc-components"),
     "hinnavaatlus": ("https://foorum.hinnavaatlus.ee/viewforum.php?f=3", "misc-components"),
 }
-LOCAL_CANDIDATES = ("hardwarehalle", "soov")
+LOCAL_CANDIDATES = ("hardwarehalle",)
 
 
 def route(source):
     entry, category = ROUTES[source]
     p = profile(source)
-    if not p or p["method_hold"] or entry not in [x["url"] for x in p["search_references"]]:
+    if not p or (source in LOCAL_CANDIDATES and p["method_hold"]) or entry not in [x["url"] for x in p["search_references"]]:
         raise ValueError("Unregistered or restricted browser route")
     host = urlsplit(entry).netloc
     return dict(source_id=source, entry=entry, host=host,

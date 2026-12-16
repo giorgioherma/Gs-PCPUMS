@@ -408,7 +408,7 @@ def execute(source, state_dir, include_candidates=False, identity_audit=False):
                             old.get("scope_sha256") != _digest(plan["scope"]) or
                             old.get("route_sha256") != _digest([plan["entry"], plan["config"]])):
         raise ValueError("Stale or incompatible prior head; reconcile before fetching")
-    body = _fetch(plan, strict_policy=True) if source in ("bazar-sk", "hardwarehalle", "soov") else _fetch(plan)
+    body = _fetch(plan, strict_policy=True) if source in ("bazar-sk", "hardwarehalle") else _fetch(plan)
     stamp = datetime.now(timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z")
     sha = hashlib.sha256(body).hexdigest()
     parsed = dispatch.parse(plan, body, stamp, "local-head:sha256:" + sha)

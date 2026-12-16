@@ -147,7 +147,8 @@
           "id": "shpock",
           "country": "AT",
           "family": "shpock",
-          "state": "route_review"
+          "state": "method_hold",
+          "reason": "Official Austrian terms prohibit automated extraction and commercial use absent authorization; browser parser remains offline-only."
         },
         {
           "id": "willhaben",
@@ -423,9 +424,7 @@
       ],
       "branch": "dev/eu-country-c06",
       "private_branch": "dev/eu-country-c06",
-      "priority": [
-        "milanuncios"
-      ],
+      "priority": [],
       "notes": "Existing OLX PT, CustoJusto and DoneDeal. HTCMania and Zwame require access/route review, Wallapop ES/PT deferred, Adverts.ie method hold.",
       "sources": [
         {
@@ -457,7 +456,8 @@
           "id": "milanuncios",
           "country": "ES",
           "family": "milanuncios",
-          "state": "pending_implementation"
+          "state": "method_hold",
+          "reason": "Official conditions prohibit automatic access for copying content without prior written consent; native saved-search alerts remain an alternative."
         },
         {
           "id": "olx-pt",
@@ -566,7 +566,6 @@
       "branch": "dev/eu-country-c08",
       "private_branch": "dev/eu-country-c08",
       "priority": [
-        "soov",
         "osta-ee",
         "hinnavaatlus",
         "ss-com",
@@ -617,7 +616,8 @@
           "id": "soov",
           "country": "EE",
           "family": "soov",
-          "state": "pending_implementation"
+          "state": "method_hold",
+          "reason": "Official user terms prohibit automated access/systematic collection without prior written consent; browser parser remains offline-only."
         },
         {
           "id": "ss-com",
@@ -767,7 +767,8 @@
           "id": "vinted",
           "country": "EU",
           "family": "vinted",
-          "state": "pending_implementation"
+          "state": "method_hold",
+          "reason": "No authorized automated acquisition route established; prior EU terms review reports external-tool restriction, applicable SI terms content not retrieved. Offline fixtures only pending authorization."
         }
       ]
     }

@@ -15,9 +15,9 @@ Read current `AGENTS.md`, `CURRENT-TASK.md`, `docs/ARCHITECTURE.md`, `docs/MARKE
 | C03 | Italy | 5 | 0 | hardware-upgrade, toms-hardware-it |
 | C04 | France, Benelux, Luxembourg | 12 | 3 | hardware-fr, paruvendu, vavato, bazar-lu, luxmaart, olux |
 | C05 | Poland, Czechia, Slovakia | 13 | 6 | lento, annonce, aukro-cz |
-| C06 | Spain, Portugal, Ireland | 9 | 3 | milanuncios |
+| C06 | Spain, Portugal, Ireland | 9 | 3 | none; authorized alert route review |
 | C07 | Sweden, Denmark, Finland | 8 | 4 | sweclockers, guloggratis, huuto |
-| C08 | Estonia, Latvia, Lithuania | 8 | 0 | soov, osta-ee, hinnavaatlus, ss-com, andele-mandele, alio |
+| C08 | Estonia, Latvia, Lithuania | 8 | 0 | osta-ee, hinnavaatlus, ss-com, andele-mandele, alio |
 | C09 | Romania, Bulgaria, Hungary, Greece, Cyprus | 14 | 3 | lajumate, okazii, insomnia, vendora, bazaraki |
 | A1 | Cross-border platforms and integration | 3 | 0 | Shared integration and supported platform research |
 
@@ -50,7 +50,7 @@ Engine branch: `dev/eu-country-c02`; private branch: `dev/eu-country-c02`.
 - `kleinanzeigen` — method_hold: Existing roster restriction: restricted_method
 - `markt-de` — method_hold: Published terms explicitly prohibit automated reading/collection without written permission.
 - `quoka` — pending_implementation
-- `shpock` — route_review
+- `shpock` — method_hold: Official Austrian terms prohibit automated extraction and commercial use absent authorization; browser parser remains offline-only.
 - `willhaben` — method_hold: Existing roster restriction: restricted_method
 - `zoll-auktion` — method_hold: Existing roster restriction: restricted_method
 
@@ -115,7 +115,7 @@ Engine branch: `dev/eu-country-c06`; private branch: `dev/eu-country-c06`.
 - `custojusto` — live_tested_partial
 - `donedeal` — live_tested_partial
 - `htcmania` — route_review
-- `milanuncios` — pending_implementation
+- `milanuncios` — method_hold: Official conditions prohibit automatic access for copying content without prior written consent; native saved-search alerts remain an alternative.
 - `olx-pt` — live_tested_partial
 - `wallapop-es` — deferred_route: HTTP 403 at robots retrieval
 - `wallapop-pt` — deferred_route: HTTP 403 at robots retrieval
@@ -148,7 +148,7 @@ Engine branch: `dev/eu-country-c08`; private branch: `dev/eu-country-c08`.
 - `okidoki` — deferred_route: HTTP 403 at category
 - `osta-ee` — pending_implementation
 - `skelbiu` — method_hold: Existing roster restriction: restricted_method
-- `soov` — pending_implementation
+- `soov` — method_hold: Official user terms prohibit automated access/systematic collection without prior written consent; browser parser remains offline-only.
 - `ss-com` — pending_implementation
 
 SOOV newest route research is promising. Okidoki deferred, Skelbiu method hold.
@@ -180,7 +180,7 @@ Engine branch: `staging/hwindex-valuation-alarm`; private branch: `dev/eu-newest
 
 - `ebay` — pending_implementation
 - `facebook-marketplace` — method_hold: Existing roster restriction: access_denied
-- `vinted` — pending_implementation
+- `vinted` — method_hold: No authorized automated acquisition route established; prior EU terms review reports external-tool restriction, applicable SI terms content not retrieved. Offline fixtures only pending authorization.
 
 Coordinator owns eBay/Vinted/Facebook family scope, authorized interfaces, common runtime/registry/CI, final merge and qualification. Facebook existing access hold.
 

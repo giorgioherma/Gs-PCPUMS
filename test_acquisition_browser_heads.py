@@ -42,11 +42,11 @@ class BrowserHeadTests(unittest.TestCase):
         self.assertEqual(p["stats"]["conflicts"],1)
         self.assertEqual(p["stats"]["rejected"],1)
     def test_soov_identity_sale_and_price_checks(self):
-        p=dispatched("soov",soov(),soov("124",label="Soovin osta:"),soov("125",mobile="200€"),soov("126",cardid="999"))
-        self.assertEqual(p["parsed"],2)
-        self.assertEqual(p["stats"]["priced"],1)
-        self.assertEqual(p["stats"]["rejected"],2)
-        self.assertEqual(f.stage(di.initialize(),p,STAMP)["price_unknown_count"],1)
+        page,stats=offline("soov",soov(),soov("124",label="Soovin osta:"),soov("125",mobile="200€"),soov("126",cardid="999"))
+        self.assertEqual(stats["parsed"],2)
+        self.assertEqual(stats["priced"],1)
+        self.assertEqual(stats["rejected"],2)
+        with self.assertRaises(ValueError):d.prepare("soov")
     def test_bazar_lu_offline_only(self):
         page,stats=offline("bazar-lu",lu(),lu("124","500 € à discuter"))
         self.assertEqual(stats["parsed"],2)

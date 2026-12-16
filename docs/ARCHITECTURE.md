@@ -707,4 +707,6 @@ ALO.bg excluded from active scanning by owner after cloud and local transport fa
 
 ## Browser-evidenced diagnostic candidates
 
-acquisition_browser_heads.py supplies normalized partial observations without fetching. The explicit LOCAL_CANDIDATES allowlist admits HardwareHalle and SOOV to the existing disabled dispatcher and strict-policy probe; offline-only Bazar.lu, MaltaPark and Hinnavaatlus cannot be prepared by the network dispatcher. No publication-time or condition inference, no new dependency, no production or schedule changes. Price discrepancies and ambiguous amounts remain withheld.
+acquisition_browser_heads.py supplies normalized partial observations without fetching. The explicit LOCAL_CANDIDATES allowlist admits HardwareHalle to the existing disabled dispatcher and strict-policy probe; offline-only SOOV, Bazar.lu, MaltaPark and Hinnavaatlus cannot be prepared by the network dispatcher. No publication-time or condition inference, no new dependency, no production or schedule changes. Price discrepancies and ambiguous amounts remain withheld.
+
+acquisition_browser_catalogs.py contains transient offline-only card mappings; no transport or discovery-index admission. Held sources remain outside the executable live registry.
