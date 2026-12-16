@@ -338,7 +338,7 @@ def _download(opener, url, stage, accept):
         raise ProbeFailure(stage, "transport_error") from ex
 
 
-def _fetch(plan):
+def _fetch(plan, strict_policy=False):
     """Exactly one robots and one category request; no redirects or retries."""
     entry = plan["entry"]
     u = parse.urlsplit(entry)
@@ -350,17 +350,26 @@ def _fetch(plan):
             raise ProbeFailure("robots", "unexpected_content_type")
         rules = robotparser.RobotFileParser()
         try:
-            rules.parse(body.decode("utf-8-sig").splitlines())
+            lines = body.decode("utf-8-sig").splitlines()
+            if strict_policy and not any(line.strip().lower().startswith("user-agent:") for line in lines):
+                raise ProbeFailure("robots", "unverified_policy_format")
+            rules.parse(lines)
         except UnicodeError as ex:
             raise ProbeFailure("robots", "invalid_encoding") from ex
         if not rules.can_fetch(USER_AGENT, entry):
             raise ProbeFailure("robots", "source_disallows_this_route")
         delay = rules.crawl_delay(USER_AGENT)
+        rate = rules.request_rate(USER_AGENT)
+        if rate and rate.requests > 0:
+            delay = max(delay or 0, rate.seconds / rate.requests)
     except ProbeFailure as ex:
-        if ex.stage != "robots" or ex.status != 404:
+        if strict_policy or ex.stage != "robots" or ex.status != 404:
             raise
         delay = None  # Standard no-robots-file case; still pace the origin.
-    time.sleep(max(MIN_ORIGIN_INTERVAL, delay if isinstance(delay, (int, float)) and delay >= 0 else 0))
+    interval = max(MIN_ORIGIN_INTERVAL, delay if isinstance(delay, (int, float)) and delay >= 0 else 0)
+    if strict_policy and interval > 90:
+        raise ProbeFailure("robots", "defer_long_policy_interval")
+    time.sleep(interval)
     kind = plan["input_kind"]
     accept = "application/rss+xml, application/xml, text/xml" if kind == "rss" else "text/html"
     body, mime = _download(opener, entry, "head", accept)
