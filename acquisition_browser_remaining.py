@@ -117,7 +117,7 @@ def amount(value, currency, prefix=False):
     m = re.fullmatch(re.escape(unit)+r"\s*"+number if prefix else number+r"\s*"+re.escape(unit), norm(value))
     if not m:
         return None
-    d = money(m[1].replace(" ", "").replace(".", "") + ("." + m[2] if m[2] else ""))
+    d = Decimal(m[1].replace(" ", "").replace(".", "") + ("." + m[2] if m[2] else ""))
     return d if d > 1 else None
 
 
@@ -161,7 +161,7 @@ def aukro(dom, r):
             if norm(a["itemName"]) != norm(p["name"]) or a["itemState"] != "ACTIVE":
                 raise ValueError("Inactive or title mismatch")
             price = None
-            kind = "auction" if a["auction"] is True else "unknown"
+            kind = ("auction_with_buy_now_unverified" if a["buyNowActive"] is True else "auction") if a["auction"] is True else "unknown"
             if a["buyNowActive"] is True and a["auction"] is False:
                 kind = "fixed"
                 b, current, offer = a["buyNowPrice"], a["price"], p["offers"]
@@ -177,20 +177,25 @@ def aukro(dom, r):
 def jofogas(dom, r):
     state = json.loads(one(dom.xpath('//script[@id="__NEXT_DATA__"]/text()')))
     records = state["props"]["pageProps"]["adList"]["ads"]
-    visible = {}
+    visible = {}; conflicts = set()
     for a in dom.xpath('//a[.//h2 and contains(@href,".htm")]'):
         try:
             url, ident = native(a.get("href"), r)
             titles = {norm(text(n)) for n in a.xpath('.//h2')}
-            if len(titles) != 1 or ident in visible:
-                raise ValueError("Duplicate or disagreeing card")
-            visible[ident] = (url, next(iter(titles)))
+            if len(titles) != 1:
+                conflicts.add(ident)
+                continue
+            value = (url, next(iter(titles)))
+            if ident in visible and visible[ident] != value:
+                conflicts.add(ident)
+                continue
+            visible[ident] = value
         except ValueError:
             continue
     for a in records:
         try:
             url, ident = native(a["url"], r)
-            if str(a["list_id"]) != ident or visible.get(ident) != (url, norm(a["subject"])) or a["type"]["value"] != "s":
+            if ident in conflicts or str(a["list_id"]) != ident or visible.get(ident) != (url, norm(a["subject"])) or a["type"]["value"] != "s":
                 raise ValueError("Not a corroborated sale card")
             p = a["price"]
             price = amount(p["label"], "HUF")
@@ -307,8 +312,10 @@ def visible(card, r):
     else:
         a = one(cls(card,"su-item-card__title"))
         title = text(one(a.xpath('.//h3')))
-        img = one(cls(card,"su-media-container__link"))
-        if native(img.get("href"),r)[1] != native(a.get("href"),r)[1]:
+        media = one(cls(card,"su-card-container__media"))
+        # Single-image link and carousel image links are both observed.
+        links = [n for n in cls(media,"su-media-container__link")+cls(media,"image-treatment") if n.tag=="a"]
+        if not links or {native(n.get("href"),r)[1] for n in links} != {native(a.get("href"),r)[1]}:
             raise ValueError("Card identity mismatch")
         # No explicit fixed-buying option was verified in this browse HTML.
         kind = "purchase_mode_unknown"
@@ -344,6 +351,14 @@ def extract(body, r):
         if ident in conflicts or ident in rows:
             duplicates += 1
             if ident in rows and rows[ident] != a:
+                old = rows[ident]
+                # Allegro sponsored direct and product-group cards can refer
+                # to the same representative offer. Require all non-URL fields
+                # to agree and prefer the actually observed direct offer path.
+                if s=="allegro" and {k:v for k,v in old.items() if k!="url"}=={k:v for k,v in a.items() if k!="url"}:
+                    if urlsplit(a["url"]).path=="/oferta/"+ident:
+                        rows[ident]=a
+                    continue
                 del rows[ident]
                 conflicts.add(ident)
             continue

@@ -62,9 +62,12 @@ class Remaining(unittest.TestCase):
         self.assertEqual(run("htcmania",active)[1]["parsed"],1)
         self.assertEqual(run("htcmania",active.replace("ACTIVA","CERRADA"))[1]["parsed"],0)
     def test_ebay_purchase_mode_unknown(self):
-        card='<div class="su-item-card"><a class="su-media-container__link" href="https://www.ebay.de/itm/123?itmmeta=x"></a><a class="su-item-card__title" href="https://www.ebay.de/itm/123?itmmeta=x"><h3>GPU</h3></a><span class="su-item-card__price">EUR 150,00</span></div>'
+        card='<div class="su-item-card"><div class="su-card-container__media"><a class="su-media-container__link" href="https://www.ebay.de/itm/123?itmmeta=x"></a></div><a class="su-item-card__title" href="https://www.ebay.de/itm/123?itmmeta=x"><h3>GPU</h3></a><span class="su-item-card__price">EUR 150,00</span></div>'
         self.assertEqual(run("ebay",card)[1]["parsed"],1)
         self.assertEqual(run("ebay",card)[1]["priced"],0)
+        multi=card.replace('<a class="su-media-container__link"','<a class="image-treatment"').replace('</a></div>','</a><a class="image-treatment" href="https://www.ebay.de/itm/123"></a></div>',1)
+        self.assertEqual(run("ebay",multi)[1]["parsed"],1)
+        self.assertEqual(run("ebay",multi.replace("/itm/123\"></a></div>","/itm/124\"></a></div>"))[1]["parsed"],0)
     def test_allegro_representative_identity(self):
         url="https://allegro.pl/produkt/gpu?offerId=123"
         v={"type":"product","url":url,"offerId":"123","title":{"text":"GPU"},"productDetails":{"representativeOfferId":"123"}}
@@ -76,3 +79,24 @@ class Remaining(unittest.TestCase):
     def test_offline_only(self):
         for source in a.ROUTES:
             with self.subTest(source=source),self.assertRaises(ValueError):d.prepare(source)
+
+    def test_allegro_identical_direct_and_representative_alias(self):
+        from urllib.parse import quote
+        direct="https://allegro.pl/events/clicks?redirect="+quote("https://allegro.pl/oferta/123?bi_s=ads",safe="")
+        product="https://allegro.pl/produkt/gpu?offerId=123"
+        def item(url,title):
+            return {"type":"product","url":url,"offerId":"123","title":{"text":title},"productDetails":{"representativeOfferId":"123"}}
+        def body(title):
+            return js("state",{"__listing_StoreState":{"items":{"elements":[item(product,"GPU"),item(direct,title)]}}})+f'<h2><a href="{product}">GPU</a></h2><h2><a href="{direct}">{title}</a></h2>'
+        rows,stats=run("allegro",body("GPU"))
+        self.assertEqual((stats["parsed"],stats["duplicates"],stats["conflicts"]),(1,1,0))
+        self.assertEqual(rows[0]["url"],"https://allegro.pl/oferta/123")
+        self.assertEqual(run("allegro",body("CPU"))[1]["conflicts"],1)
+    def test_zero_placeholder_preserves_identity(self):
+        card='<a href="/inzerat/123-gpu"><div class="line-clamp-2">GPU</div><b class="text-neutral-black">0 Kč</b></a>'
+        self.assertEqual((run("sbazar",card)[1]["parsed"],run("sbazar",card)[1]["priced"]),(1,0))
+    def test_mixed_auction_not_fixed_or_auction_only(self):
+        body=auction("aukcije-hr").replace('"auction": false','"auction": true')
+        rows,stats=run("aukcije-hr",body)
+        self.assertEqual((stats["parsed"],stats["priced"],stats["auction_only"]),(1,0,0))
+        self.assertEqual(rows[0]["offer_kind"],"auction_with_buy_now_unverified")
