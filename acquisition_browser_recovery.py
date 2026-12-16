@@ -49,13 +49,21 @@ def extract(body, source):
                     values = {amount(text(n),currency) for b in fixed for n in cls(b.getparent(),"ar")}
                     if len(values)==1:
                         price = values.pop()
+                        if price is not None:
+                            bound = card.xpath('.//button[@data-pid and @data-price]/@data-price')
+                            if not bound or any(amount(v + " Ft", currency) != price for v in bound):
+                                price = None
             else:
                 a = card
                 title = text(one(a.xpath('.//h2')))
                 pattern = r"/dettaglio/computer-informatica/([^/]+)"
                 p = [n for n in a.xpath('.//strong') if "text--section" in n.get("class","").split()]
                 if len(p)==1:
-                    price = amount(norm(text(p[0])).replace("."," "),currency)
+                    # Dot grouping only; do not turn a decimal point into a space.
+                    raw = norm(text(p[0]))
+                    if re.fullmatch(r"\d{1,3}(?:\.\d{3})+(?:,\d{1,2})?\s*€", raw):
+                        raw = raw.replace(".", "")
+                    price = amount(raw, currency)
             url = urljoin(entry,a.get("href"))
             u = urlsplit(url)
             host_ok = (bool(re.fullmatch(r"[a-z0-9-]+\.bakeca\.it",u.netloc)) if source=="bakeca" else u.netloc==urlsplit(entry).netloc)
@@ -63,7 +71,17 @@ def extract(body, source):
             if not host_ok or u.scheme!="https" or u.query or u.fragment or not m:
                 raise ValueError("Invalid native URL")
             ident = m[1]
-            if source=="vatera" and set(card.xpath('.//*[@data-qv-product-id]/@data-qv-product-id')) != {ident}:
+            if source == "bakeca":
+                # The human-readable URL slug can change; bind the actual
+                # native data-id to the exact final path token.
+                parent = card.getparent()
+                token = parent.get("data-id", "") if parent is not None else ""
+                if (not re.fullmatch(r"[a-z0-9]+", token)
+                        or not ident.endswith("-" + token)):
+                    raise ValueError("Bakeca card identity mismatch")
+                ident = token
+            if source=="vatera" and (set(card.xpath('.//*[@data-qv-product-id]/@data-qv-product-id')) != {ident}
+                    or set(card.xpath('.//button[@data-pid]/@data-pid')) != {ident}):
                 raise ValueError("Identity mismatch")
             record = row(url,ident,title,currency,price,"fixed" if price is not None else kind)
             if ident in rows and rows[ident]!=record:
