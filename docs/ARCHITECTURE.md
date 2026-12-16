@@ -1,5 +1,9 @@
 # System boundaries
 
+## Transient buyer-side first-sighting preview
+
+An explicitly requested `--show-candidates` option in the single-head probe is a **stdout-only presentation** of the current permitted response, not a second acquisition workflow. After the same route's prior hashed diagnostic state has been validated, nonpromoted first sightings may be displayed as redacted titles, canonical marketplace links and parser-observed asks for manual buyer review. Their position relative to the prior nonpromoted anchor is labeled; all remain unqualified for original publication or profitability. No preview content enters local JSON head state, receipt, production indexes, source collection queues or country valuations. A 25-item display cap protects local console output and is not a purchase policy. Batched group probes remain aggregate-only; no new request, detail traversal, activation or timer is introduced. Existing privacy/redaction and source restrictions in AGENTS.md still apply.
+
 ## Grouped diagnostics boundary
 
 `acquisition_head_batch.py` is a thin explicit, finite batch orchestrator over the existing one-shot local head probe, not a second independent collector. Preflight requires one to six distinct registered partial source IDs, each from a distinct origin and with a disabled/unqualified adapter. The default CLI only lists/preflights; an explicit `--run` performs serial one-head source tests. Individual network and parser policy is delegated unchanged to `acquisition_head_probe.execute`. All observed results remain local, no production index cursor or listing material is forwarded, per-source failures are classified without retries and later observations are still required for chronology qualification. Full contract: `docs/scanners/WINDOWS-GROUP-DIAGNOSTICS.md`.
