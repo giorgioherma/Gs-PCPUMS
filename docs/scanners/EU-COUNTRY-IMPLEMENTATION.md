@@ -18,7 +18,7 @@ Read current `AGENTS.md`, `CURRENT-TASK.md`, `docs/ARCHITECTURE.md`, `docs/MARKE
 | C06 | Spain, Portugal, Ireland | 9 | 3 | milanuncios |
 | C07 | Sweden, Denmark, Finland | 8 | 4 | sweclockers, guloggratis, huuto |
 | C08 | Estonia, Latvia, Lithuania | 8 | 0 | soov, osta-ee, hinnavaatlus, ss-com, andele-mandele, alio |
-| C09 | Romania, Bulgaria, Hungary, Greece, Cyprus | 14 | 3 | lajumate, okazii, alo-bg, insomnia, vendora, bazaraki |
+| C09 | Romania, Bulgaria, Hungary, Greece, Cyprus | 14 | 3 | lajumate, okazii, insomnia, vendora, bazaraki |
 | A1 | Cross-border platforms and integration | 3 | 0 | Shared integration and supported platform research |
 
 ## Exact ownership and disposition
@@ -81,7 +81,7 @@ Engine branch: `dev/eu-country-c04`; private branch: `dev/eu-country-c04`.
 - `marktplaats` — live_tested_partial
 - `olux` — pending_implementation
 - `paruvendu` — pending_implementation
-- `rakuten-fr` — unavailable_research
+- `rakuten-fr` — method_hold: owner-confirmed closure notice
 - `tweakers` — method_hold: Existing roster restriction: restricted_method
 - `vavato` — pending_implementation
 
@@ -157,7 +157,7 @@ SOOV newest route research is promising. Okidoki deferred, Skelbiu method hold.
 
 Engine branch: `dev/eu-country-c09`; private branch: `dev/eu-country-c09`.
 
-- `alo-bg` — pending_implementation
+- `alo-bg` — method_hold: owner excluded after failed browser and automated access
 - `bazar-bg` — live_tested_partial
 - `bazaraki` — pending_implementation
 - `car-gr` — method_hold: Published terms section 8 prohibit systematic/automated collection absent prior specific written permission.

@@ -294,7 +294,8 @@
           "id": "rakuten-fr",
           "country": "FR",
           "family": "rakuten-fr",
-          "state": "unavailable_research"
+          "state": "method_hold",
+          "reason": "Owner confirmed marketplace closure notice, 2026-12-16."
         },
         {
           "id": "tweakers",
@@ -641,7 +642,6 @@
       "priority": [
         "lajumate",
         "okazii",
-        "alo-bg",
         "insomnia",
         "vendora",
         "bazaraki"
@@ -652,7 +652,8 @@
           "id": "alo-bg",
           "country": "BG",
           "family": "alo-bg",
-          "state": "pending_implementation"
+          "state": "method_hold",
+          "reason": "Owner excluded after failed browser and automated access, 2026-12-16."
         },
         {
           "id": "bazar-bg",
