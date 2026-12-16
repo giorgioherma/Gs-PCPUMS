@@ -1,5 +1,10 @@
 # Market research guide
 
+## Latest owner snapshots — 2026-12-16
+
+Saved Firefox source HTML: Salomon 25 identities/24 admitted asks; Vatera 50/10 (3 non-listing containers rejected, auction prices withheld); Bakeca 25/25, native data-id now bound to URL suffix. Luxmaart still app shell only; Andele Mandele still 16 spotlight-only cards, no actual category result grid. Need rendered page captures for those two. These are offline extraction checks, not current market observations or valuation inputs. Acquisition roster is exclusively first-sighting discovery: 76 marketplace targets (32 disabled diagnostic adapters, 27 offline parsers, 17 no parser), 12 forum streams skipped, 3 previously owner-deferred.
+
+
 ## First-sighting versus publication time (owner policy, 2026-12-16)
 
 A newly detected listing means a stable source-scoped identity absent from the source's retained discovery history, **not** proof the seller originally posted that day. Original date, reposting, promoted location and relative head order never exclude that identity from deterministic hardware/valuation/risk screening. Include all first sightings (also initially observed heads and promoted cards) while applying precise hardware, condition, asking-price, landed-cost and exit-market checks downstream. Reappearing known identities do not count as new. Demand, supply, sales, verified price and profitability remain separate evidence questions. Current partial source adapters are not automatically production-approved by this admission policy.
