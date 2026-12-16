@@ -15,7 +15,7 @@ from recognition import recognize_fields, MOBILE, CAUTION
 from approximate_sales import reference_index as approximate_index
 from fx_rates import verify_table, quote as fx_quote
 from hwindex import (model_index as hwindex_model_index, exact_title_index, title_key,
-                     signal as hwindex_signal, approximate_index as hwindex_approximate_index, approximate_candidates)
+                     signal as hwindex_signal, approximate_index as hwindex_approximate_index, approximate_candidates, pc_group_index, pc_group_candidates)
 
 TERMINAL = {'expired', 'withdrawn', 'sold_unknown', 'verified_sale'}
 STATES = TERMINAL | {'active', 'unresolved', 'fetch_failed', 'review_required'}
@@ -266,13 +266,15 @@ def median_detail_screen(record, recognized, facts, overlay, market):
     category = value("category_hint")
     reviewed = bool(facts and facts.get("kind") == "component")
     summary = " ".join(str(value(f) or "") for f in ("title", "description", "specs", "terms"))
-    if re.search(r"(?i)(?:\s\+\s|\b(?:lot|kit|bundle|komplet|paket|set|wahlweise|optional|izbira|zamjena|menjava|swap|trade|kupim|kupujem|wanted|suche|konvolut)\b|\b\d+\s*(?:kos(?:ov)?|komada|pcs|pieces|stück)\b|\b(?:(?:[2-9]|[1-9]\d)\s*|\d+\s+)[x×]\s*(?:RTX|GTX|RX|Ryzen|CPU|GPU|Intel|AMD)\b)", summary):
-        return finish(reason="alternative_bundle_quantity_or_wanted_signal")
-    excluded = market.excluded(dict(listing=record["key"], source=record["source"],
-                                   listing_id=record["listing_id"]))
     pc_hint = (category in ("desktop", "desktops") or
                bool(facts and facts.get("kind") in {"desktop", "bundle"}) or
                any(h["type"] == "desktop" for h in recognized.get("offer_hints", [])))
+    if re.search(r"(?i)(?:\b(?:wahlweise|optional|izbira|zamjena|menjava|swap|trade|kupim|kupujem|wanted|suche)\b|\b\d+\s*(?:kos(?:ov)?|komada|pcs|pieces|stück)\b|\b(?:(?:[2-9]|[1-9]\d)\s*|\d+\s+)[x×]\s*(?:RTX|GTX|RX|Ryzen|CPU|GPU|Intel|AMD)\b)", summary):
+        return finish(reason="alternative_bundle_quantity_or_wanted_signal")
+    if not pc_hint and re.search(r"(?i)(?:\s\+\s|\b(?:lot|kit|bundle|komplet|paket|set|konvolut)\b)",summary):
+        return finish(reason="alternative_bundle_quantity_or_wanted_signal")
+    excluded = market.excluded(dict(listing=record["key"], source=record["source"],
+                                   listing_id=record["listing_id"]))
     recognition = recognized.get("recognition", {})
     hints = {h["type"] for h in recognized.get("condition_hints", [])}
     exact_kinds = {kind for kind in ("cpu","gpu") if _single_model(dict(
@@ -293,23 +295,42 @@ def median_detail_screen(record, recognized, facts, overlay, market):
         # External German aggregate is a discovery signal, not system or net value.
         recog = recognized.get('recognition', {})
         hints = {h['type'] for h in recognized.get('condition_hints', [])}
-        if not hints & {'faulty', 'untested'} and not recog.get('warnings'):
+        if not hints & {'faulty', 'untested'} and not recog.get('warnings') and not MOBILE.search(summary) and not CAUTION.search(summary):
             signals = []
             for kind in ('cpu', 'gpu'):
                 if kind in uncertain_kinds:
                     continue
                 model = _single_model(dict(model_claims=[c for c in recog.get('model_claims', []) if c['kind'] == kind], warnings=[]))
                 ext = market.hwindex_for(model, ask)
+                # A uniquely matched explicit provider model claim can cover
+                # catalogue gaps; never infer missing VRAM or suffix variants.
+                if ext is None and model is None:
+                    claims=[c for c in recog.get("model_claims",[]) if c["kind"]==kind]
+                    if claims and all(c["status"]=="unrecognized_or_incomplete_model"
+                            and not c["compatible_ids"] and not c["context_warning"]
+                            and not c["mobile_context"] for c in claims):
+                        options=[market.hwindex_exact(kind,c["raw"],ask) for c in claims]
+                        if all(options) and len({s["product_id"] for s in options})==1:
+                            ext=options[0]
                 if ext:
                     signals.append(dict(ext, component_kind=kind, inclusion_and_condition_unverified=True))
-            if signals:
+            support = market.hwindex_pc_groups(recog,summary)
+            if signals or support:
                 recent = [s for s in signals if s['median_basis'] == '30_day']
                 subtotal = sum((Decimal(s['median_eur']) for s in recent), Decimal(0))
-                base['hwindex_pc_context'] = dict(units=signals, recent_partial_subtotal_eur=str(subtotal),
-                    whole_system_value_unknown=True, net_profit_unknown=True)
-                # Preserve hidden flagship leads when GPU alone covers the ask,
-                # or a matched CPU+GPU partial subtotal exceeds it.
-                base['hwindex_priority'] = bool(base.get('hwindex_priority')) or any(s['component_kind'] == 'gpu' and Decimal(s['median_eur']) > ask for s in recent) or (len(recent) == 2 and subtotal > ask)
+                supporting_subtotal = sum((Decimal(s['median_eur']) for s in support), Decimal(0))
+                combined = subtotal + supporting_subtotal
+                base['hwindex_pc_context'] = dict(units=signals, supporting_groups=support,
+                    recent_partial_subtotal_eur=str(subtotal), supporting_group_subtotal_eur=str(supporting_subtotal),
+                    provisional_combined_subtotal_eur=str(combined),
+                    subtotal_basis="recent German component medians; supporting specification groups; inclusion unverified",
+                    whole_system_value_unknown=True, net_profit_unknown=True,
+                    component_inclusion_unverified=True, unpriced_slots=sorted(
+                        {"cpu","gpu","ram","motherboard","psu","ssd","hdd","cooler","case"} -
+                        {s["component_kind"] for s in signals+support}))
+                base['hwindex_priority'] = bool(base.get('hwindex_priority')) or any(s['component_kind'] == 'gpu' and Decimal(s['median_eur']) > ask for s in recent) or (len(recent) == 2 and subtotal > ask) or bool(recent and support and combined > ask)
+                if recent and support and combined > ask and subtotal <= ask:
+                    base["hwindex_pc_context"]["supporting_groups_triggered_review"]=True
         safe_recognized = recognized
         if uncertain_kinds:
             safe_recognized = dict(recognized, recognition=dict(recognition,
@@ -417,6 +438,7 @@ class MarketContext:
         self.hwindex_models = {}
         self.hwindex_titles = {}
         self.hwindex_approx = {}
+        self.hwindex_pc_group_index = ({},{})
         self.fresh = False
         self.index, self.estimates, self.aliases, self.observations = {}, {}, {}, {}
         self.approximate_rows, self.approximate, self._filtered_approximate = [], {}, {}
@@ -439,6 +461,7 @@ class MarketContext:
             self.hwindex_models = hwindex_model_index(self.hwindex, _sku_model)
             self.hwindex_titles = exact_title_index(self.hwindex)
             self.hwindex_approx = hwindex_approximate_index(self.hwindex)
+            self.hwindex_pc_group_index = pc_group_index(self.hwindex)
         self.revision = snapshot['revision']
         if document.get('valuation_revision') != self.revision:
             raise ValueError('Requested valuation revision differs')
@@ -484,6 +507,16 @@ class MarketContext:
         return dict(match_basis="approximate_title_review_only", matches=candidates,
                     possible_discovery_hit=any(c["possible_discovery_hit"] for m in candidates for c in m["candidates"]),
                     exact_model_unverified=True, valuation_authorized=False, net_profit_unknown=True)
+
+    def hwindex_pc_groups(self, recognition, summary):
+        result=[]
+        for kind,r in pc_group_candidates(self.hwindex_pc_group_index,recognition,summary):
+            if r["median_30_tage"] is None:
+                continue
+            sig=hwindex_signal(self.hwindex,r,None,self.cutoff.isoformat().replace("+00:00","Z"))
+            result.append(dict(sig,component_kind=kind,match_basis="provider_specification_group",
+                exact_sku_unverified=True,inclusion_and_condition_unverified=True,valuation_authorized=False))
+        return result
 
     def excluded(self, row):
         ids = {row['listing']}

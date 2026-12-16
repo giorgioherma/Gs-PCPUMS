@@ -217,3 +217,31 @@ class HWIndexTests(unittest.TestCase):
             self.assertEqual(r["hwindex_leads"],[])
         r=run(advance(di.initialize(),observation(title="Ryzen 5 5600X faulty",condition=None,price=None)),v)
         self.assertNotIn("price_lookup_required",detail(r))
+
+
+    def test_pc_supporting_groups_trigger_review_not_exact_valuation(self):
+        v=snapshot(provider(entry("cpu-x","Ryzen 5 5600X","Prozessoren",median="100",low="80",high="120"),
+                            entry("gpu-x","RTX 3090","Grafikkarten",median="300",low="200",high="350"),
+                            entry("ram","DDR4 32 GB","Arbeitsspeicher",median="60",low="40",high="70"),
+                            entry("mb","Mainboard AM4 B550","Mainboards",median="80",low="60",high="90"),
+                            entry("ssd","SSD 1 TB NVMe","SSDs",median="50",low="40",high="60"),
+                            entry("psu","650 W Netzteil","Netzteile",median="50",low="30",high="60")))
+        title="Gaming PC Ryzen 5 5600X + RTX 3090, DDR4 32GB, B550, 1 TB NVMe SSD, PSU 650W"
+        r=run(advance(di.initialize(),observation(title=title,category_hint="desktop",price="450")),v)
+        d=detail(r)
+        self.assertEqual(d["decision"],"priority",d)
+        c=d["hwindex_pc_context"]
+        self.assertTrue(c["supporting_groups_triggered_review"])
+        self.assertEqual(Decimal(c["recent_partial_subtotal_eur"]),Decimal(400))
+        self.assertGreater(Decimal(c["provisional_combined_subtotal_eur"]),Decimal(450))
+        self.assertTrue(c["whole_system_value_unknown"] and c["net_profit_unknown"])
+        self.assertTrue(all(not s["valuation_authorized"] for s in c["supporting_groups"]))
+        self.assertIn("case",c["unpriced_slots"])
+        for bad in (title+" optional",title+" faulty",title+" laptop",title+" wanted"):
+            r=run(advance(di.initialize(),observation(title=bad,category_hint="desktop",price="450")),v)
+            self.assertFalse(r["hwindex_leads"],bad)
+        r=run(advance(di.initialize(),observation(title=title,category_hint="cpu",price="450")),v)
+        # Explicit desktop wording establishes PC context even in a wrong source category.
+        self.assertTrue(detail(r).get("hwindex_pc_context"))
+        r=run(advance(di.initialize(),observation(title="Ryzen 5 5600X + RTX 3090",category_hint="cpu",price="180")),v)
+        self.assertFalse(r["hwindex_leads"])

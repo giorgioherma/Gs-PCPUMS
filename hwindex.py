@@ -309,6 +309,92 @@ def approximate_candidates(index, title, category=None, exact_kinds=()):
     return matches
 
 
+# These are HWIndex specification populations, not exact component SKUs.
+# Do not assume missing system parts, infer quantities, or sum alternative groups.
+PC_GROUP_CATEGORIES = {
+    "Arbeitsspeicher":"ram", "Mainboards":"motherboard", "Netzteile":"psu",
+    "SSDs":"ssd", "Festplatten":"hdd", "CPU-Kühler":"cooler",
+}
+
+def pc_group_index(doc):
+    by_name={}
+    duplicates=set()
+    chipsets={}
+    for r in doc["rows"]:
+        kind=PC_GROUP_CATEGORIES.get(r["kategorie"])
+        if not kind:
+            continue
+        key=(kind,r["produkt"].casefold())
+        if key in by_name:
+            duplicates.add(key)
+        by_name[key]=r
+        if kind=="motherboard":
+            m=re.fullmatch(r"Mainboard (?:AM[2-5]|FM[12]|LGA \d+(?:-3)?) ([A-Z]\d{2,3}[A-Z0-9]*)",r["produkt"],re.I)
+            if m:
+                chipsets.setdefault(m[1].upper(),set()).add(key)
+    return {k:v for k,v in by_name.items() if k not in duplicates},chipsets
+
+def pc_group_candidates(index, recognition, summary):
+    """Match one explicitly described group per slot; no guessed configuration."""
+    names,chipsets=index
+    wanted={}
+    def add(kind,name):
+        wanted.setdefault(kind,set()).add((kind,name.casefold()))
+    # Use existing local RAM/PSU specification claims rather than counting
+    # every capacity/wattage number (GPU VRAM, TDP etc.).
+    specs=recognition.get("specification_claims",[])
+    rams=[s for s in specs if s["kind"]=="ram"]
+    if rams and all(s.get("capacity_gb") and not s.get("quantity_conflict") for s in rams):
+        ram_keys={(s["capacity_gb"],s.get("generation")) for s in rams}
+        capacities={k[0] for k in ram_keys}
+        generations={k[1] for k in ram_keys if k[1]}
+        if len(capacities)==1 and len(generations)<=1:
+            cap=next(iter(capacities))
+            gen=next(iter(generations),"RAM")
+            # ECC and SO-DIMM populations are different; don't use ordinary RAM
+            # prices for explicit server/laptop memory.
+            if not re.search(r"(?i)\b(?:ECC|SO[ -]?DIMM|RDIMM|LRDIMM)\b",summary):
+                add("ram",f"{gen} {cap} GB")
+    watts={s["wattage"] for s in specs if s["kind"]=="psu"}
+    if len(watts)==1 and not re.search(r"(?i)\b(?:SFX|TFX|Flex[ -]?ATX)\b",summary):
+        add("psu",f"{next(iter(watts))} W Netzteil")
+    # Explicit chipset; only a unique provider group, never a socket-wide
+    # fallback derived from the CPU. Boundary avoids X5700 etc.
+    for chip in set(re.findall(r"(?i)(?<!\w)([ABXZH]\d{3}E?)(?!\w)",summary)):
+        keys=chipsets.get(chip.upper(),set())
+        if keys:
+            wanted.setdefault("motherboard",set()).update(keys)
+    # Require nearby type AND capacity; NVMe is a separate interface group.
+    # Do not infer SATA from an unspecified SSD or HDD.
+    for segment in re.split(r"[,;\n+|/]",summary):
+        if re.search(r"(?i)\b(?:SSD|NVMe|HDD)\b",segment):
+            capacities=set(re.findall(r"(?i)(?<![\w.])(\d+(?:[.,]\d+)?)\s*(GB|TB)\b",segment))
+            # Ambiguous VRAM/RAM and storage capacities in the same segment
+            # remain unpriced instead of guessing which capacity is storage.
+            if len(capacities)!=1 or re.search(r"(?i)\b(?:[2-9]\s*[x×]\s*\d+)",segment):
+                continue
+            cap,unit=next(iter(capacities))
+            cap=cap.replace(".",",")
+            nvme=bool(re.search(r"(?i)\bNVMe\b",segment))
+            sata=bool(re.search(r"(?i)\bSATA\b",segment))
+            hdd=bool(re.search(r"(?i)\bHDD\b",segment))
+            if nvme and not sata and not hdd:
+                add("ssd",f"SSD {cap} {unit.upper()} NVMe")
+            elif sata and not nvme:
+                if hdd and not re.search(r"(?i)\bSSD\b",segment):
+                    add("hdd",f"HDD {cap} {unit.upper()} SATA")
+                elif not hdd:
+                    add("ssd",f"SSD {cap} {unit.upper()} SATA")
+    if re.search(r"(?i)\bAIO\b",summary):
+        radiators=set(re.findall(r"(?i)\b(120|240|280|360|420)\s*mm\b",summary))
+        if len(radiators)==1:
+            add("cooler",f"AIO-Wasserkühlung {next(iter(radiators))} mm")
+    elif re.search(r"(?i)\b(?:CPU[ -]Luftkühler|CPU[ -]air[ -]cooler)\b",summary):
+        add("cooler","CPU-Luftkühler")
+    return [(kind,names[next(iter(keys))]) for kind,keys in sorted(wanted.items())
+            if len(keys)==1 and next(iter(keys)) in names]
+
+
 def acquisition_target(doc, r):
     return doc["targets"].get(r["produkt_id"])
 
