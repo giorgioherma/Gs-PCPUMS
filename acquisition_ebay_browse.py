@@ -12,7 +12,7 @@ from eu_sources import profile
 import discovery_index as di
 
 API="https://api.ebay.com/buy/browse/v1/item_summary/search"
-MARKETS={"EBAY_DE","EBAY_AT","EBAY_FR","EBAY_IT","EBAY_ES","EBAY_NL","EBAY_BE","EBAY_PL","EBAY_IE"}
+MARKETS={"EBAY_DE"}  # Initial documented German acquisition scope; expand only after verification.
 CATEGORIES={"175673":"misc-components","179":"desktop"}
 CURRENCIES={"EUR","GBP","PLN","CZK","HUF","DKK","SEK","NOK","RON","CHF"}
 
