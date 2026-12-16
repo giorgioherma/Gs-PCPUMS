@@ -1,5 +1,10 @@
 # System boundaries
 
+## Marketplace-only recurring scope — 2026-12-16
+
+`acquisition_hourly_scope.py` selects 76 marketplace/classified targets, excludes 12 general forum-topic streams and 3 owner-deferred entries, and exposes the 3600-second intended interval. The frozen research roster and dispatcher are unchanged; diagnostic transport stays separate. The scope module is not a running schedule or valuation producer. First-sighting inputs feed only opportunity detection, independent of resale-reference production. Recovery parsers verify native IDs rather than relying on mutable slugs, and corroborate fixed-price purchase amounts.
+
+
 ## Buyer discovery trigger: first seen, not first published
 
 The owner-approved discovery admission rule is `source_scope_identity not in prior_seen_identities`. The current-head date, original listing creation timestamp, promotion flag, relist/renewal status, and anchor position are descriptive metadata only. Every first sighting, including initial local discovery, promoted and after-anchor cards, may flow to the deterministic hardware/economic/risk filter stack. Maintain a source/scope-specific cumulative stable identity set; a previously observed ID reappearing after head turnover must not become a fresh candidate. Preserve last-good state when a request fails, and retain unknown price/condition as unknown rather than backfilling stale asks. Neither first sighting nor filter inclusion establishes actual availability, realized resale price or profit. A separate verified source-access, integrity and worker-publication gate still controls production activation; age proof is **not** a candidate-screening prerequisite.
