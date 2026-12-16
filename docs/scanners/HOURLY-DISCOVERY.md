@@ -1,5 +1,10 @@
 # Hourly buyer-side marketplace discovery
 
+## Active execution plan
+
+[Phased agent coverage plan](HOURLY-COVERAGE-PLAN.md) and [machine-readable packages](../../data/hourly_coverage_work_packages.json) record the current verified implementation status and outstanding source-local work. No proof of live recurring operation is implied.
+
+
 Owner clarification — 2026-12-16. This is the current implementation milestone, not a new valuation project or bulk acquisition campaign.
 
 ## Scope
