@@ -24,6 +24,7 @@ def extract(body,r,stamp,proof):
         titles=a.xpath(".//h3")
         prices=a.xpath('.//p[contains(concat(" ",normalize-space(@class)," ")," text-xl ") and contains(concat(" ",normalize-space(@class)," ")," font-bold ")]')
         if len(titles)!=1 or len(prices)!=1:continue
+        if any(n.xpath('ancestor-or-self::*[@hidden or @aria-hidden="true"] | .//*[@hidden or @aria-hidden="true"]') for n in (titles[0],prices[0])):continue
         val=amount(text(prices[0]),"oglasnik")
         if val is not None:visible.setdefault(ident,set()).add((redact_title(text(titles[0])),str(val)))
     suppressed=0
