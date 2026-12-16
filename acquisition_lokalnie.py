@@ -34,7 +34,7 @@ def url_identity(value,r):
 def fixed_price(value):
     """Single positive explicit PLN display amount, no shipping/bid inference."""
     value=" ".join(value.split())
-    m=re.fullmatch(r"(\d+|\d{1,3}(?: \d{3})+)(?:,(\d{2}))?\s*zł",value,re.I)
+    m=re.fullmatch(r"(\d+|\d{1,3}(?: \d{3})+)(?:\s*,(\d{2}))?\s*zł",value,re.I)
     if not m:return None
     d=Decimal(m[1].replace(" ","")+("."+m[2] if m[2] else ""))
     return str(d) if d>0 else None

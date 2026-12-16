@@ -29,5 +29,6 @@ class Lokalnie(unittest.TestCase):
         self.assertEqual(s["conflicting_urls"],1);self.assertEqual(s["parsed"],0)
     def test_price_ambiguity(self):
         self.assertEqual(a.fixed_price("100 zł"),"100")
+        self.assertEqual(a.fixed_price("999 ,99 zł"),"999.99")
         for value in ("100","100 EUR","100 zł 200 zł","0 zł","1 20 zł","1.000 zł","od 100 zł"):
             self.assertIsNone(a.fixed_price(value))
