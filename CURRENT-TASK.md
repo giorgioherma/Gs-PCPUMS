@@ -1,5 +1,10 @@
 # ACTIVE COORDINATION — operational qualification (2026-12-16)
 
+## Rendered browser category verification — 2026-12-16
+
+Owner provided both loaded catalog DOM captures, resolving the earlier empty-shell/spotlight-only parser gap. New offline-only `acquisition_browser_rendered.py` parses Luxmaart 30 distinct URL identities and 30 displayed asking prices; numeric path suffix is not independently verified as native ID. Andele Mandele actual catalog has 48 cards: 44 active and priced, 4 explicitly inactive withheld (37 featured carousel cards excluded). Native card IDs match direct paths; titles are URL-slug hints only, never exact visible titles or verified hardware identities. Currency EUR, no inferred condition or country. Code `ecc639fb953265c1f8efb16ee6ffafca1cfbb5aa`, tests `be38664c0551e43bd9061b028cf7828ce71d3d8f`, 22/22 focused tests passed with actual imports and both real captures reproduced. Revised marketplace-only target count remains 76: 32 disabled diagnostic adapters, 29 offline-only parsers, 15 without parsers. No marketplace requests, recurring transport, source enablement, raw HTML publication or valuation admission. No further owner capture needed for these two.
+
+
 ### Owner category clarification — Luxmaart and Andele Mandele
 
 Luxmaart: Classifieds → Electronics (`/en/recherche?category=electronique`). Andele Mandele: Home → Electronics → Desktop computers (`/perles/home/tehnika/#order:actual/attributes:413`); saved filter token 413 is labeled Stacionārie datori. Both second captures are Firefox View Source representations; Luxmaart decoded source is byte-equivalent to the prior decoded capture and has an empty root, Andele Mandele has 16 cards restricted to the featured products.slideshow carousel, not the filtered grid. Correct category navigation is not the missing step. Need rendered DOM from the ordinary loaded category page; do not infer empty inventory or usable transport from these captures. Preserve both marketplace targets, no parser or schedule change.
