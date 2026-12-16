@@ -11,7 +11,7 @@ MARKETS={"olx-pl":("www.olx.pl","PLN","oferta"),
          "olx-bg":("www.olx.bg","EUR","ad"),
          "olx-pt":("www.olx.pt","EUR","anuncio")}
 CURRENCIES={"zł":"PLN","pln":"PLN","lei":"RON","ron":"RON","€":"EUR","eur":"EUR"}
-NEGOTIABLE=r"(?:do negocjacji|negociabil|по договаряне|negociável)"
+NEGOTIABLE=r"(?:do negocjacji|pre[țţ]ul e negociabil|negociabil|по договаряне|negociável)"
 TOKEN=r"(?:zł|PLN|lei|RON|€|EUR)"
 AMOUNT=r"[0-9][0-9 .,]*"
 PRICE=re.compile(rf"^(?:(?P<pre>{TOKEN})\s*(?P<a>{AMOUNT})|(?P<b>{AMOUNT})\s*(?P<post>{TOKEN}))(?:\s+{NEGOTIABLE})?$",re.I)

@@ -13,6 +13,8 @@ class OLXPrices(unittest.TestCase):
         for source,value,expected in [
             ("olx-pl","1 200,50 zł",("1200.50","PLN")),
             ("olx-ro","200 lei",("200","RON")),
+            ("olx-ro","1 200 lei Prețul e negociabil",("1200","RON")),
+            ("olx-ro","200 lei Preţul e negociabil",("200","RON")),
             ("olx-ro","€ 200",("200","EUR")),
             ("olx-bg","90.50 €",("90.50","EUR")),
             ("olx-pt","1.200,50 €",("1200.50","EUR")),
