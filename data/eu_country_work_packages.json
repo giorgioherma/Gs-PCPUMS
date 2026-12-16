@@ -1,0 +1,774 @@
+{
+  "schema": "eu-country-implementation-work-packages-v1",
+  "snapshot_date": "2026-12-16",
+  "engine_base": "bc445294dd4278e8f9980d56009eb2261dcce339",
+  "private_data_base": "7f88050e18ba3933f753d0764bbca9dc6d9bbbe9",
+  "staging_branch": "staging/hwindex-valuation-alarm",
+  "private_integration_branch": "dev/eu-newest-integration",
+  "production_enabled": false,
+  "groups": [
+    {
+      "id": "C01",
+      "label": "Slovenia, Croatia, Malta",
+      "countries": [
+        "SI",
+        "HR",
+        "MT"
+      ],
+      "branch": "dev/eu-country-c01",
+      "private_branch": "dev/eu-country-c01",
+      "priority": [
+        "slo-tech",
+        "aukcije-hr",
+        "maltapark"
+      ],
+      "notes": "Oglasnik hidden server-rendered visibility; Bug.hr repeat/ordering. Bolha, Njuškalo and Index Oglasi have existing method holds.",
+      "sources": [
+        {
+          "id": "aukcije-hr",
+          "country": "HR",
+          "family": "aukcije",
+          "state": "pending_implementation"
+        },
+        {
+          "id": "bolha",
+          "country": "SI",
+          "family": "bolha",
+          "state": "method_hold",
+          "reason": "Existing roster restriction: restricted_method"
+        },
+        {
+          "id": "bug-hr",
+          "country": "HR",
+          "family": "bug",
+          "state": "live_tested_partial"
+        },
+        {
+          "id": "index-oglasi",
+          "country": "HR",
+          "family": "index",
+          "state": "method_hold",
+          "reason": "Existing roster restriction: restricted_method"
+        },
+        {
+          "id": "maltapark",
+          "country": "MT",
+          "family": "maltapark",
+          "state": "pending_implementation"
+        },
+        {
+          "id": "njuskalo",
+          "country": "HR",
+          "family": "njuskalo",
+          "state": "method_hold",
+          "reason": "Existing roster restriction: restricted_method"
+        },
+        {
+          "id": "oglasnik",
+          "country": "HR",
+          "family": "oglasnik",
+          "state": "live_tested_partial"
+        },
+        {
+          "id": "salomon",
+          "country": "SI",
+          "family": "salomon",
+          "state": "route_review"
+        },
+        {
+          "id": "slo-tech",
+          "country": "SI",
+          "family": "slo-tech",
+          "state": "pending_implementation"
+        }
+      ]
+    },
+    {
+      "id": "C02",
+      "label": "Germany, Austria",
+      "countries": [
+        "DE",
+        "AT"
+      ],
+      "branch": "dev/eu-country-c02",
+      "private_branch": "dev/eu-country-c02",
+      "priority": [
+        "quoka",
+        "hood",
+        "hardwarehalle"
+      ],
+      "notes": "Review existing source research for Hardwareluxx, ComputerBase and Shpock before any new request. Kleinanzeigen, Markt.de, Zoll-Auktion and Willhaben remain restricted.",
+      "sources": [
+        {
+          "id": "computerbase",
+          "country": "DE",
+          "family": "computerbase",
+          "state": "route_review"
+        },
+        {
+          "id": "hardwarehalle",
+          "country": "AT",
+          "family": "hardwarehalle",
+          "state": "pending_implementation"
+        },
+        {
+          "id": "hardwareluxx",
+          "country": "DE",
+          "family": "hardwareluxx",
+          "state": "route_review"
+        },
+        {
+          "id": "hood",
+          "country": "DE",
+          "family": "hood",
+          "state": "pending_implementation"
+        },
+        {
+          "id": "kleinanzeigen",
+          "country": "DE",
+          "family": "kleinanzeigen",
+          "state": "method_hold",
+          "reason": "Existing roster restriction: restricted_method"
+        },
+        {
+          "id": "markt-de",
+          "country": "DE",
+          "family": "markt-de",
+          "state": "method_hold",
+          "reason": "Published terms explicitly prohibit automated reading/collection without written permission."
+        },
+        {
+          "id": "quoka",
+          "country": "DE",
+          "family": "quoka",
+          "state": "pending_implementation"
+        },
+        {
+          "id": "shpock",
+          "country": "AT",
+          "family": "shpock",
+          "state": "route_review"
+        },
+        {
+          "id": "willhaben",
+          "country": "AT",
+          "family": "willhaben",
+          "state": "method_hold",
+          "reason": "Existing roster restriction: restricted_method"
+        },
+        {
+          "id": "zoll-auktion",
+          "country": "DE",
+          "family": "zoll",
+          "state": "method_hold",
+          "reason": "Existing roster restriction: restricted_method"
+        }
+      ]
+    },
+    {
+      "id": "C03",
+      "label": "Italy",
+      "countries": [
+        "IT"
+      ],
+      "branch": "dev/eu-country-c03",
+      "private_branch": "dev/eu-country-c03",
+      "priority": [
+        "hardware-upgrade",
+        "toms-hardware-it"
+      ],
+      "notes": "Bakeca and Wallapop IT deferred; Subito method hold. Focus on forum original-thread timestamps and sale/wanted prefixes.",
+      "sources": [
+        {
+          "id": "bakeca",
+          "country": "IT",
+          "family": "bakeca",
+          "state": "deferred_route",
+          "reason": "HTTP 403 at category"
+        },
+        {
+          "id": "hardware-upgrade",
+          "country": "IT",
+          "family": "hardware-upgrade",
+          "state": "pending_implementation"
+        },
+        {
+          "id": "subito",
+          "country": "IT",
+          "family": "subito",
+          "state": "method_hold",
+          "reason": "Existing roster restriction: restricted_method"
+        },
+        {
+          "id": "toms-hardware-it",
+          "country": "IT",
+          "family": "toms-hardware-it",
+          "state": "pending_implementation"
+        },
+        {
+          "id": "wallapop-it",
+          "country": "IT",
+          "family": "wallapop",
+          "state": "deferred_route",
+          "reason": "HTTP 403 at robots retrieval"
+        }
+      ]
+    },
+    {
+      "id": "C04",
+      "label": "France, Benelux, Luxembourg",
+      "countries": [
+        "FR",
+        "BE",
+        "NL",
+        "LU"
+      ],
+      "branch": "dev/eu-country-c04",
+      "private_branch": "dev/eu-country-c04",
+      "priority": [
+        "hardware-fr",
+        "paruvendu",
+        "vavato",
+        "bazar-lu",
+        "luxmaart",
+        "olux"
+      ],
+      "notes": "Existing Marktplaats/2dehands/2ememain share adapter; keep BE locale dedup and sort/price gaps as one family. Leboncoin and Tweakers method holds; Rakuten FR unavailable in research.",
+      "sources": [
+        {
+          "id": "2dehands",
+          "country": "BE",
+          "family": "2dehands",
+          "state": "live_tested_partial"
+        },
+        {
+          "id": "2ememain",
+          "country": "BE",
+          "family": "2dehands",
+          "state": "live_tested_partial"
+        },
+        {
+          "id": "bazar-lu",
+          "country": "LU",
+          "family": "bazar-lu",
+          "state": "pending_implementation"
+        },
+        {
+          "id": "hardware-fr",
+          "country": "FR",
+          "family": "hardware-fr",
+          "state": "pending_implementation"
+        },
+        {
+          "id": "leboncoin",
+          "country": "FR",
+          "family": "leboncoin",
+          "state": "method_hold",
+          "reason": "Existing roster restriction: restricted_method"
+        },
+        {
+          "id": "luxmaart",
+          "country": "LU",
+          "family": "luxmaart",
+          "state": "pending_implementation"
+        },
+        {
+          "id": "marktplaats",
+          "country": "NL",
+          "family": "marktplaats",
+          "state": "live_tested_partial"
+        },
+        {
+          "id": "olux",
+          "country": "LU",
+          "family": "olux",
+          "state": "pending_implementation"
+        },
+        {
+          "id": "paruvendu",
+          "country": "FR",
+          "family": "paruvendu",
+          "state": "pending_implementation"
+        },
+        {
+          "id": "rakuten-fr",
+          "country": "FR",
+          "family": "rakuten-fr",
+          "state": "unavailable_research"
+        },
+        {
+          "id": "tweakers",
+          "country": "NL",
+          "family": "tweakers",
+          "state": "method_hold",
+          "reason": "Existing roster restriction: restricted_method"
+        },
+        {
+          "id": "vavato",
+          "country": "BE",
+          "family": "vavato",
+          "state": "pending_implementation"
+        }
+      ]
+    },
+    {
+      "id": "C05",
+      "label": "Poland, Czechia, Slovakia",
+      "countries": [
+        "PL",
+        "CZ",
+        "SK"
+      ],
+      "branch": "dev/eu-country-c05",
+      "private_branch": "dev/eu-country-c05",
+      "priority": [
+        "lento",
+        "annonce",
+        "aukro-cz"
+      ],
+      "notes": "Existing OLX PL, Lokalnie, Sprzedajemy, Bazos CZ/SK and Hyperinzerce; prioritize native ID binding on Lokalnie and real newest-boundary proof. Allegro, Bazar.sk, Aukro.sk and Sbazar routes deferred.",
+      "sources": [
+        {
+          "id": "allegro",
+          "country": "PL",
+          "family": "allegro",
+          "state": "deferred_route",
+          "reason": "Category transport timeout"
+        },
+        {
+          "id": "allegro-lokalnie",
+          "country": "PL",
+          "family": "allegro",
+          "state": "live_tested_partial"
+        },
+        {
+          "id": "annonce",
+          "country": "CZ",
+          "family": "annonce",
+          "state": "pending_implementation"
+        },
+        {
+          "id": "aukro-cz",
+          "country": "CZ",
+          "family": "aukro",
+          "state": "pending_implementation"
+        },
+        {
+          "id": "aukro-sk",
+          "country": "SK",
+          "family": "aukro",
+          "state": "deferred_route",
+          "reason": "HTTP 403; stage uncertain"
+        },
+        {
+          "id": "bazar-sk",
+          "country": "SK",
+          "family": "bazar-sk",
+          "state": "deferred_route",
+          "reason": "Repeated connection reset; stage uncertain"
+        },
+        {
+          "id": "bazos-cz",
+          "country": "CZ",
+          "family": "bazos",
+          "state": "live_tested_partial"
+        },
+        {
+          "id": "bazos-sk",
+          "country": "SK",
+          "family": "bazos",
+          "state": "live_tested_partial"
+        },
+        {
+          "id": "hyperinzerce",
+          "country": "CZ",
+          "family": "hyperinzerce",
+          "state": "live_tested_partial"
+        },
+        {
+          "id": "lento",
+          "country": "PL",
+          "family": "lento",
+          "state": "pending_implementation"
+        },
+        {
+          "id": "olx-pl",
+          "country": "PL",
+          "family": "olx",
+          "state": "live_tested_partial"
+        },
+        {
+          "id": "sbazar",
+          "country": "CZ",
+          "family": "sbazar",
+          "state": "deferred_route",
+          "reason": "Previously denied route; no retry absent new permitted evidence"
+        },
+        {
+          "id": "sprzedajemy",
+          "country": "PL",
+          "family": "sprzedajemy",
+          "state": "live_tested_partial"
+        }
+      ]
+    },
+    {
+      "id": "C06",
+      "label": "Spain, Portugal, Ireland",
+      "countries": [
+        "ES",
+        "PT",
+        "IE"
+      ],
+      "branch": "dev/eu-country-c06",
+      "private_branch": "dev/eu-country-c06",
+      "priority": [
+        "milanuncios"
+      ],
+      "notes": "Existing OLX PT, CustoJusto and DoneDeal. HTCMania and Zwame require access/route review, Wallapop ES/PT deferred, Adverts.ie method hold.",
+      "sources": [
+        {
+          "id": "adverts-ie",
+          "country": "IE",
+          "family": "adverts",
+          "state": "method_hold",
+          "reason": "Existing roster restriction: restricted_method"
+        },
+        {
+          "id": "custojusto",
+          "country": "PT",
+          "family": "custojusto",
+          "state": "live_tested_partial"
+        },
+        {
+          "id": "donedeal",
+          "country": "IE",
+          "family": "donedeal",
+          "state": "live_tested_partial"
+        },
+        {
+          "id": "htcmania",
+          "country": "ES",
+          "family": "htcmania",
+          "state": "route_review"
+        },
+        {
+          "id": "milanuncios",
+          "country": "ES",
+          "family": "milanuncios",
+          "state": "pending_implementation"
+        },
+        {
+          "id": "olx-pt",
+          "country": "PT",
+          "family": "olx",
+          "state": "live_tested_partial"
+        },
+        {
+          "id": "wallapop-es",
+          "country": "ES",
+          "family": "wallapop",
+          "state": "deferred_route",
+          "reason": "HTTP 403 at robots retrieval"
+        },
+        {
+          "id": "wallapop-pt",
+          "country": "PT",
+          "family": "wallapop",
+          "state": "deferred_route",
+          "reason": "HTTP 403 at robots retrieval"
+        },
+        {
+          "id": "zwame",
+          "country": "PT",
+          "family": "zwame",
+          "state": "route_review"
+        }
+      ]
+    },
+    {
+      "id": "C07",
+      "label": "Sweden, Denmark, Finland",
+      "countries": [
+        "SE",
+        "DK",
+        "FI"
+      ],
+      "branch": "dev/eu-country-c07",
+      "private_branch": "dev/eu-country-c07",
+      "priority": [
+        "sweclockers",
+        "guloggratis",
+        "huuto"
+      ],
+      "notes": "Existing Blocket/DBA/Tori and TechBBS. Resolve Nordic structured/visible price disagreement and promotion semantics. Tradera owner-deferred.",
+      "sources": [
+        {
+          "id": "blocket",
+          "country": "SE",
+          "family": "blocket",
+          "state": "live_tested_partial"
+        },
+        {
+          "id": "dba",
+          "country": "DK",
+          "family": "dba",
+          "state": "live_tested_partial"
+        },
+        {
+          "id": "guloggratis",
+          "country": "DK",
+          "family": "guloggratis",
+          "state": "pending_implementation"
+        },
+        {
+          "id": "huuto",
+          "country": "FI",
+          "family": "huuto",
+          "state": "pending_implementation"
+        },
+        {
+          "id": "sweclockers",
+          "country": "SE",
+          "family": "sweclockers",
+          "state": "pending_implementation"
+        },
+        {
+          "id": "techbbs",
+          "country": "FI",
+          "family": "techbbs",
+          "state": "live_tested_partial"
+        },
+        {
+          "id": "tori",
+          "country": "FI",
+          "family": "tori",
+          "state": "live_tested_partial"
+        },
+        {
+          "id": "tradera",
+          "country": "SE",
+          "family": "tradera",
+          "state": "method_hold",
+          "reason": "Existing roster restriction: owner_deferred"
+        }
+      ]
+    },
+    {
+      "id": "C08",
+      "label": "Estonia, Latvia, Lithuania",
+      "countries": [
+        "EE",
+        "LV",
+        "LT"
+      ],
+      "branch": "dev/eu-country-c08",
+      "private_branch": "dev/eu-country-c08",
+      "priority": [
+        "soov",
+        "osta-ee",
+        "hinnavaatlus",
+        "ss-com",
+        "andele-mandele",
+        "alio"
+      ],
+      "notes": "SOOV newest route research is promising. Okidoki deferred, Skelbiu method hold.",
+      "sources": [
+        {
+          "id": "alio",
+          "country": "LT",
+          "family": "alio",
+          "state": "pending_implementation"
+        },
+        {
+          "id": "andele-mandele",
+          "country": "LV",
+          "family": "andele-mandele",
+          "state": "pending_implementation"
+        },
+        {
+          "id": "hinnavaatlus",
+          "country": "EE",
+          "family": "hinnavaatlus",
+          "state": "pending_implementation"
+        },
+        {
+          "id": "okidoki",
+          "country": "EE",
+          "family": "okidoki",
+          "state": "deferred_route",
+          "reason": "HTTP 403 at category"
+        },
+        {
+          "id": "osta-ee",
+          "country": "EE",
+          "family": "osta",
+          "state": "pending_implementation"
+        },
+        {
+          "id": "skelbiu",
+          "country": "LT",
+          "family": "skelbiu",
+          "state": "method_hold",
+          "reason": "Existing roster restriction: restricted_method"
+        },
+        {
+          "id": "soov",
+          "country": "EE",
+          "family": "soov",
+          "state": "pending_implementation"
+        },
+        {
+          "id": "ss-com",
+          "country": "LV",
+          "family": "ss",
+          "state": "pending_implementation"
+        }
+      ]
+    },
+    {
+      "id": "C09",
+      "label": "Romania, Bulgaria, Hungary, Greece, Cyprus",
+      "countries": [
+        "RO",
+        "BG",
+        "HU",
+        "GR",
+        "CY"
+      ],
+      "branch": "dev/eu-country-c09",
+      "private_branch": "dev/eu-country-c09",
+      "priority": [
+        "lajumate",
+        "okazii",
+        "alo-bg",
+        "insomnia",
+        "vendora",
+        "bazaraki"
+      ],
+      "notes": "Existing OLX RO/BG and Bazar.bg. Publi24/Jofogas deferred; Hardverapro and Car.gr method holds, Vatera requires a supported public route.",
+      "sources": [
+        {
+          "id": "alo-bg",
+          "country": "BG",
+          "family": "alo-bg",
+          "state": "pending_implementation"
+        },
+        {
+          "id": "bazar-bg",
+          "country": "BG",
+          "family": "bazar-bg",
+          "state": "live_tested_partial"
+        },
+        {
+          "id": "bazaraki",
+          "country": "CY",
+          "family": "bazaraki",
+          "state": "pending_implementation"
+        },
+        {
+          "id": "car-gr",
+          "country": "GR",
+          "family": "car-gr",
+          "state": "method_hold",
+          "reason": "Published terms section 8 prohibit systematic/automated collection absent prior specific written permission."
+        },
+        {
+          "id": "hardverapro",
+          "country": "HU",
+          "family": "hardverapro",
+          "state": "method_hold",
+          "reason": "Existing roster restriction: restricted_method"
+        },
+        {
+          "id": "insomnia",
+          "country": "GR",
+          "family": "insomnia",
+          "state": "pending_implementation"
+        },
+        {
+          "id": "jofogas",
+          "country": "HU",
+          "family": "jofogas",
+          "state": "deferred_route",
+          "reason": "HTTP 403 at category"
+        },
+        {
+          "id": "lajumate",
+          "country": "RO",
+          "family": "lajumate",
+          "state": "pending_implementation"
+        },
+        {
+          "id": "okazii",
+          "country": "RO",
+          "family": "okazii",
+          "state": "pending_implementation"
+        },
+        {
+          "id": "olx-bg",
+          "country": "BG",
+          "family": "olx",
+          "state": "live_tested_partial"
+        },
+        {
+          "id": "olx-ro",
+          "country": "RO",
+          "family": "olx",
+          "state": "live_tested_partial"
+        },
+        {
+          "id": "publi24",
+          "country": "RO",
+          "family": "publi24",
+          "state": "deferred_route",
+          "reason": "HTTP 403 at category"
+        },
+        {
+          "id": "vatera",
+          "country": "HU",
+          "family": "vatera",
+          "state": "route_review"
+        },
+        {
+          "id": "vendora",
+          "country": "GR",
+          "family": "vendora",
+          "state": "pending_implementation"
+        }
+      ]
+    },
+    {
+      "id": "A1",
+      "label": "Cross-border platforms and integration",
+      "countries": [
+        "EU"
+      ],
+      "branch": "staging/hwindex-valuation-alarm",
+      "private_branch": "dev/eu-newest-integration",
+      "priority": [],
+      "notes": "Coordinator owns eBay/Vinted/Facebook family scope, authorized interfaces, common runtime/registry/CI, final merge and qualification. Facebook existing access hold.",
+      "sources": [
+        {
+          "id": "ebay",
+          "country": "EU",
+          "family": "ebay",
+          "state": "pending_implementation"
+        },
+        {
+          "id": "facebook-marketplace",
+          "country": "EU",
+          "family": "facebook",
+          "state": "method_hold",
+          "reason": "Existing roster restriction: access_denied"
+        },
+        {
+          "id": "vinted",
+          "country": "EU",
+          "family": "vinted",
+          "state": "pending_implementation"
+        }
+      ]
+    }
+  ]
+}
