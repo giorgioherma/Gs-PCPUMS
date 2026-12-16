@@ -77,5 +77,48 @@ class AdmissionTests(unittest.TestCase):
         self.assertEqual(out["price_unknown_count"], 1)
 
 
+    def test_ss_head_to_existing_hwindex_filter_and_repeat(self):
+        # Synthetic HTML, no network or market claim. Use the actual dispatcher,
+        # discovery index and unchanged commercial filter, not a screening mock.
+        from test_hwindex import CUT, entry, provider, snapshot
+        from test_median_screening import run
+        later = "2026-12-14T17:00:00Z"
+        valuation = snapshot(provider(entry("gpu-x", "RTX 3090", "Grafikkarten")))
+
+        def card(code, price):
+            url = A + code + ".html"
+            return (f'<tr><td><a href="{url}"><img/></a></td>'
+                    f'<td class="msg2"><div class="d1"><a class="am" href="{url}">'
+                    f'RTX 3090</a></div></td><td class="msga2-o pp6">{price}</td></tr>')
+
+        def head(at, *cards):
+            body = ("<table>" + "".join(cards) + "</table>").encode()
+            return dispatch.parse(self.plan, body, at, "synthetic HTML fixture")
+
+        first = admission.stage(self.base, head(CUT, card("abcde", "900 €")), CUT)
+        initial = run(first["candidate_index"], valuation, at=CUT)
+        self.assertEqual(first["screening_count"], 1)
+        self.assertFalse(initial["hwindex_leads"])
+
+        # First sightings occur AFTER the known identity. One inexpensive ask
+        # and one unknown-price observation both reach the existing filters.
+        rows = (card("abcde", "900 €"), card("abcdf", "180 €"), card("abcdg", ""))
+        second = admission.stage(first["candidate_index"], head(later, *rows), later)
+        self.assertEqual(second["screening_count"], 2)
+        self.assertEqual(second["price_unknown_count"], 1)
+        report = run(second["candidate_index"], valuation, previous=initial, at=later)
+        self.assertEqual(report["counts"]["failed"], 0, report)
+        cheap, unknown = (di.identity(A + code + ".html")["key"] for code in ("abcdf", "abcdg"))
+        self.assertEqual(report["results"][cheap]["detail_screen"]["decision"], "priority")
+        self.assertTrue(report["results"][unknown]["detail_screen"]["price_lookup_required"])
+        self.assertEqual(len(report["hwindex_leads"]), 1, report)
+        self.assertEqual(report["hwindex_leads"][0]["availability"], "needs_live_verification")
+        self.assertEqual(report["hwindex_leads"][0]["event"], "newly_seen")
+        replay = admission.stage(second["candidate_index"], head(later, *rows), later)
+        self.assertEqual(replay["screening_count"], 0)
+        self.assertFalse(run(replay["candidate_index"], valuation, previous=report,
+                             at=later)["hwindex_leads"])
+
+
 if __name__ == "__main__":
     unittest.main()
