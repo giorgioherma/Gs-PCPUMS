@@ -4584,7 +4584,7 @@
       "search_references": [
         {
           "label": "desktop",
-          "url": "https://soov.ee/227-lauaarvutid/order_way-desc/order-date_added/listings.html"
+          "url": "https://soov.ee/227-lauaarvutid/order-date_added/listings.html"
         },
         {
           "label": "broad_computers",
@@ -4598,7 +4598,9 @@
           "order_way": "desc"
         },
         "sale_filter_observed": "tuup-m%C3%BC%C3%BCa on category; combined with sort not tested",
-        "url": "https://soov.ee/227-lauaarvutid/order_way-desc/order-date_added/listings.html"
+        "url": "https://soov.ee/227-lauaarvutid/order_way-desc/order-date_added/listings.html",
+        "browser_observed_url": "https://soov.ee/227-lauaarvutid/order-date_added/listings.html",
+        "browser_evidence": "Owner supplied HTML after redirect to this route; automated policy and publication order remain unqualified."
       },
       "research_status": "verified_search_sort",
       "method_hold": null,

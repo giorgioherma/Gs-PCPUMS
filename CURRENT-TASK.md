@@ -1,5 +1,9 @@
 # ACTIVE COORDINATION — operational qualification (2026-12-16)
 
+## Browser HTML integration batch 1 — 2026-12-16
+
+Owner-supplied Firefox source snapshots support five card/topic parsers. Offline structural run (parser with exact card selectors, locally stubbed profile and redaction helpers) found HardwareHalle 60/60 identities and 60 asks; SOOV 48/50 sale identities, 46 corroborated asks (two wanted listings excluded); Bazar.lu 20/20 identities, 11 fixed asks; MaltaPark 52/52 identities, 50 asks; Hinnavaatlus 51/52 sale topics, no fixed asks (one announcement excluded). These are not live listings or valuation evidence. New module acquisition_browser_heads.py uses native card binding and conservative price admission. HardwareHalle and SOOV enter disabled diagnostic dispatch, using strict robot-policy checks; local access still unqualified. Bazar.lu remains offline-only due unresolved original byte encoding; MaltaPark/Hinnavaatlus remain offline-only due unresolved robots responses. No bypass or production activation. SOOV route corrected to observed /227-lauaarvutid/order-date_added/listings.html. Rakuten France owner-confirmed closure notice: historical roster retained, owner_deferred and method_hold. Bazar.sk baseline private CI 49849900947 passed 412 tests at defad497; exact new batch CI pending. Next: verify pinned regression, then bounded local HardwareHalle/SOOV diagnostics and continue other browser parsers.
+
 ## Owner exclusion and browser evidence — 2026-12-16
 
 ALO.bg excluded from active scanning by owner after cloud and local transport failures and unsuccessful manual homepage/category access. Retain historical roster identity with owner_deferred status and method_hold; remove live qualification route. This is not a finding of worldwide outage. Other sources unchanged. Owner supplied browser HTML for Allegro, MaltaPark, Hinnavaatlus, SOOV and Bazar.lu; analyze offline only. Browser accessibility does not supersede prior automated access denial or unresolved policy checks. Do not retain raw HTML in public repository.
@@ -7,7 +11,7 @@ ALO.bg excluded from active scanning by owner after cloud and local transport fa
 
 ## Windows-local recovery qualification — 2026-12-16
 
-Owner requested a direct comparison of inconclusive GitHub-hosted retrieval with the Windows runtime. The five pinned routes in `local_route_qualification.py` are Allegro (content timeout), Bazar.sk (connection reset, stage unknown), ALO.bg (robots transport failure), MaltaPark and Hinnavaatlus (robots validation errors). Prior evidence comes from the private 91-source recovery audit at `4ed20b04352e4deb6d35893592d7574b3f894fe4`. These are a subset of the 27 deferred sources, not newly qualified sources. Explicit denials, challenges and method holds are excluded; Bazar.lu encoding and SOOV redirect remain separate issues. No attempt to circumvent an access restriction is authorized.
+Owner requested a direct comparison of inconclusive GitHub-hosted retrieval with the Windows runtime. The original five pinned routes in `local_route_qualification.py` are Allegro (content timeout), Bazar.sk (connection reset, stage unknown), ALO.bg (robots transport failure), MaltaPark and Hinnavaatlus (robots validation errors). Prior evidence comes from the private 91-source recovery audit at `4ed20b04352e4deb6d35893592d7574b3f894fe4`. These are a subset of the 27 deferred sources, not newly qualified sources. Explicit denials, challenges and method holds are excluded; Bazar.lu encoding and SOOV redirect remain separate issues. No attempt to circumvent an access restriction is authorized.
 
 Engine `b45343f502261885c0197d52ae8435e00206514d` passed **408/408 offline regression tests** in private CI run `49844924209`. The one-shot CLI defaults to dry-run and permits live execution only on Windows with explicit source selection and --run. It uses pinned URLs, strict robots validation, applicable pacing, no retries or redirects, aggregate structural counts only, and no production enablement, checkpoint mutation or persistent raw page storage. A successful response supports an environment-dependent difference but cannot establish IP blocking or an operational listing parser. Actual local results remain pending.
 
@@ -15,7 +19,7 @@ From the existing Windows project checkout:
 
 ```powershell
 git pull --ff-only
-.\.venv\Scripts\python.exe local_route_qualification.py --sources allegro,bazar-sk,alo-bg,maltapark,hinnavaatlus --run
+.\.venv\Scripts\python.exe local_route_qualification.py --sources allegro,bazar-sk,maltapark,hinnavaatlus --run
 ````
 
 Next decision: compare returned stage/status/structural counts with the prior cloud receipt. Qualify usable parsers only after real local evidence; preserve the other deferred states. No further cloud marketplace requests for this comparison.

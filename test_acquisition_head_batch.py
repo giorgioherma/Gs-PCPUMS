@@ -13,7 +13,7 @@ import acquisition_head_probe as probe
 class BatchTests(unittest.TestCase):
     def test_registered_source_roster_without_requests(self):
         with mock.patch.object(probe, "execute", side_effect=AssertionError("network")):
-            self.assertEqual(len(dispatch.sources()), 35)
+            self.assertEqual(len(dispatch.sources()), 37)
             self.assertEqual(batch.main(["--list"]), 0)
 
     def test_dry_run_does_not_execute(self):
@@ -34,7 +34,7 @@ class BatchTests(unittest.TestCase):
 
     def test_fails_closed_for_unregistered_or_held_source(self):
         with mock.patch.object(probe, "execute", side_effect=AssertionError("network")) as fetch:
-            for source in ("ebay", "bolha", "facebook-marketplace", "hardwarehalle", "unknown"):
+            for source in ("ebay", "bolha", "facebook-marketplace", "maltapark", "unknown"):
                 with self.subTest(source=source), self.assertRaises(ValueError):
                     batch.preflight(["ss-com", source])
             fetch.assert_not_called()

@@ -1,4 +1,4 @@
-"""Offline dispatch of live-tested partial EU adapters.
+"""Offline dispatch of partial EU adapters and explicit browser-evidenced diagnostic candidates.
 
 Caller supplies one permitted current-head response and evidence. This module
 does not fetch, schedule, publish, qualify chronology or activate any source.
@@ -27,6 +27,9 @@ _register("acquisition_lokalnie","allegro-lokalnie","single")
 _register("acquisition_bazos","bazos-cz bazos-sk","rss")
 _register("acquisition_regional","hyperinzerce sprzedajemy bazar-bg")
 _register("acquisition_bazar_sk","bazar-sk","single")
+# Browser-tested candidates only; strict local access qualification still required.
+from acquisition_browser_heads import LOCAL_CANDIDATES
+_register("acquisition_browser_heads"," ".join(LOCAL_CANDIDATES))
 _register("acquisition_c05_lento","lento","multi")
 _register("acquisition_olx","olx-pl olx-pt olx-bg olx-ro","olx")
 _register("acquisition_regional_more","custojusto donedeal")

@@ -704,3 +704,7 @@ Next decision: compare returned stage/status/structural counts with the prior cl
 ## Owner exclusion and browser evidence — 2026-12-16
 
 ALO.bg excluded from active scanning by owner after cloud and local transport failures and unsuccessful manual homepage/category access. Retain historical roster identity with owner_deferred status and method_hold; remove live qualification route. This is not a finding of worldwide outage. Other sources unchanged. Owner supplied browser HTML for Allegro, MaltaPark, Hinnavaatlus, SOOV and Bazar.lu; analyze offline only. Browser accessibility does not supersede prior automated access denial or unresolved policy checks. Do not retain raw HTML in public repository.
+
+## Browser-evidenced diagnostic candidates
+
+acquisition_browser_heads.py supplies normalized partial observations without fetching. The explicit LOCAL_CANDIDATES allowlist admits HardwareHalle and SOOV to the existing disabled dispatcher and strict-policy probe; offline-only Bazar.lu, MaltaPark and Hinnavaatlus cannot be prepared by the network dispatcher. No publication-time or condition inference, no new dependency, no production or schedule changes. Price discrepancies and ambiguous amounts remain withheld.

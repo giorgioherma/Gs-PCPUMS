@@ -456,7 +456,7 @@
       "country": "FR",
       "family": "rakuten-fr",
       "reference_url": "https://fr.shopping.rakuten.com/",
-      "status": "candidate",
+      "status": "owner_deferred",
       "enabled": false,
       "newest_url": null,
       "ordering": null,
