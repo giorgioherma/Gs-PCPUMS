@@ -1,5 +1,21 @@
 # ACTIVE COORDINATION — operational qualification (2026-12-16)
 
+## Windows-local recovery qualification — 2026-12-16
+
+Owner requested a direct comparison of inconclusive GitHub-hosted retrieval with the Windows runtime. The five pinned routes in `local_route_qualification.py` are Allegro (content timeout), Bazar.sk (connection reset, stage unknown), ALO.bg (robots transport failure), MaltaPark and Hinnavaatlus (robots validation errors). Prior evidence comes from the private 91-source recovery audit at `4ed20b04352e4deb6d35893592d7574b3f894fe4`. These are a subset of the 27 deferred sources, not newly qualified sources. Explicit denials, challenges and method holds are excluded; Bazar.lu encoding and SOOV redirect remain separate issues. No attempt to circumvent an access restriction is authorized.
+
+Engine `b45343f502261885c0197d52ae8435e00206514d` passed **408/408 offline regression tests** in private CI run `49844924209`. The one-shot CLI defaults to dry-run and permits live execution only on Windows with explicit source selection and --run. It uses pinned URLs, strict robots validation, applicable pacing, no retries or redirects, aggregate structural counts only, and no production enablement, checkpoint mutation or persistent raw page storage. A successful response supports an environment-dependent difference but cannot establish IP blocking or an operational listing parser. Actual local results remain pending.
+
+From the existing Windows project checkout:
+
+```powershell
+git pull --ff-only
+.\.venv\Scripts\python.exe local_route_qualification.py --sources allegro,bazar-sk,alo-bg,maltapark,hinnavaatlus --run
+````
+
+Next decision: compare returned stage/status/structural counts with the prior cloud receipt. Qualify usable parsers only after real local evidence; preserve the other deferred states. No further cloud marketplace requests for this comparison.
+
+
 Agent 1 is the sole integration lead. This dispatch supersedes all earlier agent assignments and bulk acquisition instructions below for this wave; historical sections are retained as evidence, not executable orders. Owner launches agents explicitly. Continue the approved HWIndex-first, newest-listing buyer-side discovery architecture, not a bulk census or redesign.
 
 ## Windows-local source identity audit — 2026-12-16
