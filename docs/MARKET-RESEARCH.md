@@ -454,3 +454,15 @@ CI 49702274848 job 153102252543 GREEN 296/296; private 7f88050e18ba3933f753d0764
 ## Country implementation coordination — 2026-12-16
 
 Country work packages reuse published source profiles and preserve access holds, aggregate receipts and native ask evidence; not new market-value evidence.
+
+
+## Scanner integrity and offline dispatch checkpoint — 2026-12-16
+
+Staging code a17994b1de8dd343892ec4d990ba7b315ba04a7d, offline CI [49746134255](https://github.com/giorgioherma/Gs-PCPUMS-Data/actions/runs/49746134255), job 153246108199: 360/360 passing tests (3.205s). Earlier price guard CI 49745651908 passed 354/354; Belgian first test run 49745952617 failed on incorrectly escaped native patterns, corrected and verified by final run.
+
+Oglasnik and Blocket/DBA/Tori use explicit retrieval-time price admission. Legacy uncorroborated prices remain historical evidence but are withheld from opportunity screening. Visible HTML/structured-field agreement is not a browser-visibility, seller-condition or profitability guarantee. Belgian positively bound 2dehands/2ememain native IDs share one namespace; Netherlands remains independent. Storefront query checkpoints remain separate. Pure revision-guarded reconcile_belgian migration retains aliases, conflicting field alternatives and prior evidence, invalidates old evaluations; shared Belgian batches reject surviving legacy identities. Production migration has NOT run; original index must be retained and candidate migration verified via the existing guarded publication mechanism before activation.
+
+acquisition_dispatch.py normalizes one supplied response for 34 live-tested partial sources, using pinned default candidate scopes, Bazos RSS and host-local Lento pages. No network calls, scheduling, automatic enabling, arbitrary URLs or completed watermarks. All plans are disabled and unqualified. Offline tests verify all 34 route plans plus RSS normalization and access gate; no new live request or proof of per-source subsequent-poll behavior.
+
+Next: validate actual subsequent permitted polls, promotion semantics, chronology, persistent replay, price/identity integrity, and coverage gaps before enabling any source. Then classify cloud/local access failures using the approved diagnostic policy and Windows runner; no alternate-network retries of confirmed denials, no paid services or production/schedule changes. Country audit counts remain unchanged (34 partial, 27 deferred, 17 hold, 10 route review, 1 parser blocked, 1 unavailable, 1 fixture-only).
+
