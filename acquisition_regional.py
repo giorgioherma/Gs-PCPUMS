@@ -76,7 +76,19 @@ def extract(body,r,stamp,proof):
                         unknown_shapes[shape]=unknown_shapes.get(shape,0)+1
                 dates+=int(len(cls(a,"date"))==1)
                 if "listTop" in a.get("class","").split():promoted.add(ident)
-            # Other sources' native price elements are not yet established.
+            else:
+                token="price" if source=="sprzedajemy" else "c-ad-list__item-price"
+                tag="span" if source=="sprzedajemy" else "div"
+                pn=[n for n in cls(card,token) if n.tag==tag]
+                price_fields+=int(len(pn)==1)
+                if len(pn)==1:
+                    value=text(pn[0])
+                    amount=fixed_price(value,source)
+                    if amount:material.update(price=amount,currency=cfg["currency"])
+                    else:unknown_shapes["other/nonfixed"]=unknown_shapes.get("other/nonfixed",0)+1
+                if source=="sprzedajemy":
+                    dates+=int(len([n for n in cls(card,"time") if n.tag=="time"])==1)
+            # Original publication, availability and transaction condition remain unverified.
             if ident in conflicts:duplicates+=1;continue
             if ident in rows:
                 duplicates+=1
