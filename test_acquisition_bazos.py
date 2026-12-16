@@ -186,3 +186,31 @@ class BazosProspective(unittest.TestCase):
         with self.assertRaises(ValueError):
             bazos.detail_page(html,route,expected["url"].replace("/123/","/124/"),expected,LATER,"fixture")
         self.assertFalse(bazos.detail_page(html.replace("RXT 4090","RTX 4080"),route,expected["url"],expected,LATER,"fixture")["price_confirmed"])
+
+
+    def test_native_pc_feed_description_without_extra_request(self):
+        route=bazos.routes("bazos-sk","desktop")
+        raw=b'<rss><channel><item><title>Gaming PC: 450</title><link>https://pc.bazos.sk/inzerat/123/pc.php</link><pubDate>Mon, 14 Dec 2026 10:00:00 GMT</pubDate><description><![CDATA[<p>Ryzen 5 5600X + RTX 3090</p><p>DDR4 32GB, B550</p><script>hidden</script><img src="https://invalid.example/photo.jpg">contact: user@example.invalid]]></description></item></channel></rss>'
+        feed=bazos.feed_identities(raw,route,CUT)
+        page,shape=bazos.feed_page(feed,route,CUT,"fixture")
+        d=page["observations"][0]["material"]["description"]
+        self.assertIn("Ryzen 5 5600X + RTX 3090",d)
+        self.assertIn("DDR4 32GB",d)
+        self.assertNotIn("hidden",d)
+        self.assertNotIn("user@example.invalid",d)
+        self.assertNotIn("https://",d)
+        self.assertEqual(shape["descriptions_present"],1)
+        self.assertEqual(page["observations"][0]["material"]["price"],"450")
+        v=snapshot(provider(entry("cpu-x","Ryzen 5 5600X","Prozessoren",median="100",low="80",high="120"),
+                            entry("gpu-x","RTX 3090","Grafikkarten",median="300",low="200",high="350"),
+                            entry("ram","DDR4 32 GB","Arbeitsspeicher",median="60",low="40",high="70"),
+                            entry("mb","Mainboard AM4 B550","Mainboards",median="80",low="60",high="90")))
+        idx=di.initialize()
+        idx=di.advance(idx,dict(base_revision=idx["revision"],cutoff=CUT,scope=route["feed_scope"],
+                      status="partial",proof="fixture",observations=page["observations"]))["index"]
+        result=bridge.run(idx,v,dict(cutoff=CUT,valuation_revision=v["revision"]))
+        self.assertEqual(len(result["hwindex_leads"]),1)
+        self.assertTrue(next(iter(result["results"].values()))["detail_screen"]["hwindex_pc_context"]["supporting_groups_triggered_review"])
+        gpu=bazos.routes("bazos-sk","gpu")
+        p,_=bazos.feed_page(bazos.feed_identities(raw,gpu,CUT),gpu,CUT,"fixture")
+        self.assertNotIn("description",p["observations"][0]["material"])

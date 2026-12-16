@@ -148,8 +148,34 @@ def head_page(body, route, stamp, proof):
     # Promotion mapping is still unknown. A shape-complete page is NOT ordering-qualified.
     return page,shape
 
+
+class FeedDescription(html.parser.HTMLParser):
+    """Native RSS description, stripped to text; no external resource requests."""
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.parts=[]
+        self.hidden=0
+    def handle_starttag(self,tag,attrs):
+        if tag in {"script","style"}:
+            self.hidden+=1
+    def handle_endtag(self,tag):
+        if tag in {"script","style"}:
+            self.hidden=max(0,self.hidden-1)
+    def handle_data(self,data):
+        if not self.hidden:
+            self.parts.append(data)
+
+def feed_description(raw):
+    if not raw:
+        return None
+    p=FeedDescription()
+    p.feed(raw);p.close()
+    value=redact(clean(" ".join(p.parts)))
+    return value[:8000] or None
+
+
 def feed_identities(raw, route, stamp):
-    """RSS identities and advertised event dates only; do not infer original publication."""
+    """RSS identities, native asking prices and PC descriptions; publication unverified."""
     if len(raw)>2_000_000 or re.search(br"<!DOCTYPE|<!ENTITY",raw,re.I):
         raise ValueError("Invalid RSS payload")
     root=ET.fromstring(raw)
@@ -175,8 +201,13 @@ def feed_identities(raw, route, stamp):
                      parsedate_to_datetime(raw_date) if date else None)
         title,price,price_status=split_feed_title(item.findtext("title") or "",route["source"][-2:])
         event_utc=dates[-1].astimezone(timezone.utc).isoformat().replace("+00:00","Z") if dates[-1] else None
-        items.append(dict(key=ident["key"],url=ident["url"],listing_id=ident["listing_id"],
-                          title=title,price=price,price_status=price_status,feed_event_date=date,feed_event_utc=event_utc))
+        item_row=dict(key=ident["key"],url=ident["url"],listing_id=ident["listing_id"],
+                          title=title,price=price,price_status=price_status,feed_event_date=date,feed_event_utc=event_utc)
+        if route["category"]=="desktop":
+            description=feed_description(item.findtext("description"))
+            if description:
+                item_row["description"]=description
+        items.append(item_row)
     if not items:
         raise ValueError("Empty feed not qualified")
     return dict(items=items,dated=sum(d is not None for d in dates),
@@ -208,6 +239,8 @@ def feed_page(feed, route, stamp, proof, html_page=None):
         material=dict(title=item["title"],category_hint=route["category"],currency=CURRENCY[route["source"][-2:]])
         if item.get("price") is not None:
             material["price"]=item["price"]
+        if route["category"]=="desktop" and item.get("description"):
+            material["description"]=item["description"]
         match=html.get(item["key"])
         if match:
             if match["material"]["title"].casefold()==item["title"].casefold():
@@ -234,6 +267,7 @@ def feed_page(feed, route, stamp, proof, html_page=None):
         dict(items=len(feed["items"]),price_joined=joined,title_conflicts=conflicts,
              price_confirmed=confirmed,price_conflicts=price_conflicts,
              rss_fixed=sum(i.get("price") is not None for i in feed["items"]),
+             descriptions_present=sum(bool(r["material"].get("description")) for r in rows),
              unpriced=sum("price" not in r["material"] for r in rows),original_publication_verified=False)
 
 
