@@ -1,5 +1,5 @@
 import unittest
-try:from lxml import html
+try:from lxml import html,etree
 except ImportError:html=None
 import acquisition_c01_oglasnik as a
 CUT="2026-12-16T00:00:00Z"
@@ -27,4 +27,4 @@ class OglasnikVisibility(unittest.TestCase):
     def test_unknown_price_and_malformed(self):
         p,s=a.extract('<main>'+self.card(price="po dogovoru")+'</main>',a.route(),CUT,"synthetic")
         self.assertEqual(s["priced"],0)
-        self.assertRaises((ValueError,TypeError),a.extract,"",a.route(),CUT,"synthetic")
+        self.assertRaises(etree.ParserError,a.extract,"",a.route(),CUT,"synthetic")
