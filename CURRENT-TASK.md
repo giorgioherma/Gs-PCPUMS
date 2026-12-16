@@ -1,3 +1,27 @@
+# ACTIVE COORDINATION — operational qualification (2026-12-16)
+
+Agent 1 is the sole integration lead. This dispatch supersedes all earlier agent assignments and bulk acquisition instructions below for this wave; historical sections are retained as evidence, not executable orders. Owner launches agents explicitly. Continue the approved HWIndex-first, newest-listing buyer-side discovery architecture, not a bulk census or redesign.
+
+## Recovery and baseline
+Preserve immutable country split bases: engine bc445294dd4278e8f9980d56009eb2261dcce339; private data 7f88050e18ba3933f753d0764bbca9dc6d9bbbe9. Read existing country contract and allocation below. C01–C07 handoffs reported complete but partial, not production qualified; verify exact commits and receipts before reuse. C08 was interrupted: inspect both dev/eu-country-c08 branches, private CI 49721118002 and existing structural receipts; recover verified work only. C09 status must be checked before starting. Do not reset or delete branches. Agent 1 retains cross-border sources.
+
+## Active assignments
+| Agent | Ownership | Objective |
+| --- | --- | --- |
+| B01 | C01, C02, C05 | Central Europe: resolve source-local defects, qualify prices, identity, publication and repeat polling; prioritize commercially relevant accessible sources. |
+| B02 | C03, C04, C06 | Western/Southern Europe: qualify accessible adapters and unresolved permitted routes; price semantics, chronology and repeat polling. |
+| B03 | C07, C08, C09 | Nordic/Baltic/Southeastern Europe: recover C08, check C09, finish accessible adapters and qualify operations. |
+| B04 | Restricted/deferred sources across all regions | Alternative discovery only: official alerts, RSS, APIs, supported exports; establish permitted access, latency, fields and feasibility; isolated proof of concept where justified. No direct collector work overlapping B01–B03. |
+| Agent 1 | Central integration | Verify handoffs, shared identity/price corrections, unified tests, valuation and guarded deployment. |
+
+## Execution contract
+Read AGENTS.md, architecture, market research, milestone recap, country implementation contract and frozen allocation. Inspect existing country branch heads and private handoffs at research/eu-newest/2026-12-16/country/. Use isolated follow-up branches with recorded ancestry; preserve prior commits. Work autonomously, prioritize useful accessible sources, reuse existing infrastructure, and publish intermediate verified milestones and a final HANDOFF.md with exact commits, tests, live receipts, blockers and qualification recommendations. No synthetic tests alone as live qualification. Verify fixed ask versus bids, currency, native identity, original publication versus activity, promoted listings, real subsequent-poll boundaries and persistent deduplication where applicable. Unknowns stay unknown. Minimal permitted live samples, no bulk census, no retries of denied routes absent new permitted evidence, no speculative fixes after two materially different failures. B04 must not create accounts or bypass restrictions. No shared engine changes by workers; submit patches for coordinator review. No main, production, schedules, financial policy or financial actions. No activation by workers. Agent 1 reconciles shared documentation and independently verifies integration.
+
+## Dispatch
+Owner triggers B01–B04 individually by agent ID. No agent is launched by this document. The previous country dispatch below is historical; its source ownership and technical constraints remain useful, but its assignments are superseded.
+
+---
+
 # ACTIVE STAGING PROPOSAL — HWIndex-first valuation and new-listing alarm (2026-12-15)
 
 ## Current coordination queue — country implementation packages (2026-12-16)
