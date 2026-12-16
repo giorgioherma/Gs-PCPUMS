@@ -16,19 +16,21 @@ A successful first run saves hashed source/identity/material fingerprints, order
 
 The script preserves last-good state when a request fails, a previous file is corrupt, a route changes, or a parser returns no rows. JSON receipts are aggregate-only. The tool is an investigation aid, not source activation. Source-specific actual publication/renewal behavior, stable overlap after a distinct later run, newest sort, body visibility and accepted price semantics must still be independently verified before a production checkpoint can advance.
 
-## Optional direct-link preview for manual buyer review
+## Source-scoped first-sighting history and buyer review
 
-After an initial successful head has been saved, run the **same pinned source and state directory** with `--show-candidates` on a later manual invocation:
+The diagnostic retains a cumulative, compact **hashed set of every identity observed from the current source scope**, not only the immediately prior head. Earlier local state created before this change is upgraded without erasing its previous head; older identities outside that snapshot cannot be retrospectively recovered. A known ID that disappears from page one and later returns counts as `reappeared_identity_count`, not another first sighting. The script keeps the prior hashed head, material fingerprints and cumulative hashes only. It never writes raw page text, seller fields, URLs or ask amounts to persisted diagnostics.
+
+Run the same one-shot command with `--show-candidates` to print **all newly detected** direct links, redacted titles and current parser-observed asks for manual buyer filtering:
 
 ```powershell
-.\.venv\Scripts\python.exe acquisition_head_probe.py --source ss-com --show-candidates
+.\\.venv\\Scripts\\python.exe acquisition_head_probe.py --source ss-com --show-candidates
 ```
 
-This still makes one gated current-head request and one robots check, not a bulk traversal, extra detail fetch or background job. The flag additionally prints up to 25 previously unseen, **non-promoted** first-sighting candidate direct links, redacted/truncated titles and any parser-observed asks **in local stdout only**. The aggregate output includes total, promoted-excluded count and an explicit truncation indicator. Every candidate distinguishes first sighting **before** the earlier anchor, an out-of-boundary/reordered row **after** it, or a head with **no** prior anchor. Prices are only unverified asks unless the existing source adapter separately establishes their extraction; there is no resale assessment or original-publication/availability claim.
+Unlike the earlier bounded preview, there is **no default count limit and no first-seen chronology/promotion exclusion**: initial head first sightings, later-before-anchor, after-anchor/reordered and promoted cards are eligible. Each result includes `identity_relation`, `promoted_on_head`, `first_seen_in_source_scope` and `screening_candidate`. An unknown ask is `unverified`; it is not guessed from a previous observation. A candidate is first seen by *our* scanner, not necessarily newly posted or active. Filtering, rather than original posting date, determines whether further detail review or alert is worthwhile.
 
-The candidate links, titles and ask figures are **not written** to the JSON head snapshot, diagnostic receipt, GitHub archive or production index. The normal invocation and grouped diagnostics remain aggregate-only. Do not copy direct-link stdout into a shared issue or public commit; review it locally. The initial head deliberately prints no candidate links; there is no qualified prior boundary. A previously completed comparison cannot be reconstructed into links from saved hashes and aggregate receipts: the six identities reported in the 15:39:39 UTC owner SS.com receipt cannot be recovered from those files alone. Later runs may detect additional newcomers, but will not re-emit unchanged earlier first sightings.
+Candidate URLs, truncated/redacted titles, and parser-observed asks appear **only in local stdout**. They are never added to persisted JSON snapshots, aggregate receipts, private historical research or public commits. Do not paste raw candidate stdout into public issues. No additional requests are made by displaying candidates, and this option does not contact sellers, notify, fetch detail pages or activate any source. Because the old 15:39Z SS.com receipt contained only hashes, its six candidates cannot be reconstructed offline from that receipt; future first-sighting results will be shown when selected.
 
-This 25-link output limit protects local logs; it is **not** a market exclusion or financial threshold. Every displayed direct URL remains subject to manual confirmation of condition, availability, publication/renewal, shipping and actual economic feasibility. No schedule or source is enabled by the flag.
+**Current scope limitation:** this examines only the source adapter's pinned current-head page/feed, not every marketplace category or hidden/off-page listing. An identity not seen because it was outside that scope cannot be declared absent from the market. Hourly scheduling and producer-to-valuation-filter integration remain separate owner-reviewed changes.
 
 ## Local/cloud comparison protocol
 

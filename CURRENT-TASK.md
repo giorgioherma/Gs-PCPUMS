@@ -2,6 +2,12 @@
 
 Agent 1 is the sole integration lead. This dispatch supersedes all earlier agent assignments and bulk acquisition instructions below for this wave; historical sections are retained as evidence, not executable orders. Owner launches agents explicitly. Continue the approved HWIndex-first, newest-listing buyer-side discovery architecture, not a bulk census or redesign.
 
+## OWNER DISCOVERY POLICY UPDATE — 2026-12-16
+
+The owner explicitly prioritizes **all first-seen source-scoped listing identities** for downstream commercial filtering. Original publication date, repost/renewal, promoted placement, and chronology/anchor position are **not discovery gates**. They remain diagnostic metadata; the scanner must neither call a first sighting a newly created advertisement nor silently exclude it for being old. Keep a cumulative hashed per-scope seen set so disappearing/reappearing IDs do not create duplicate leads. Include initial detected head identities (labeled as initial sightings) and promotions in candidate screening; do not cap or hide discovered identities. Existing hardware model/condition, HWIndex target, price, shipping, fraud/risk and resale-economics screening determines viability. Sources still need verified permitted access and stable identity before activation; no schedule or main/production change is authorized by this clarification.
+
+Implementation staged as a backwards-compatible extension of `acquisition_head_probe.py`: first-sighting counts, historical dedup, local stdout-only `--show-candidates` with all newly discovered cards. No new marketplace fetches or expanded scopes. Integration of first-sightings into the actual valuation/alert worker remains separate, unverified work. Supersedes any earlier note suggesting original publication chronology as a prerequisite to merely **screen** a first-seen candidate.
+
 ## SS.com native-source semantics check — 2026-12-16
 
 [Official SS.com help](https://www.ss.com/lv/feedback/7.html) states ads can be deleted, edited and republished; consequently the six local first sightings cannot be certified as six originally new physical-item offers. [Official API page](https://www.ss.com/lv/api/) documents a website iframe/embed category tool, not a confirmed read API or licensed market feed. Verified source distinctions and remaining acceptance checks are in [SS.com head chronology research](docs/scanners/SS-COM-HEAD-SEMANTICS.md). No source activation or native chronological qualification, and no new live source request for this documentation.

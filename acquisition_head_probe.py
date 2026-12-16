@@ -48,6 +48,106 @@ def _utc(value):
     return date
 
 
+def known_identities(state):
+    """Previous source-scoped sightings, including IDs absent from latest head.
+
+    Old single-head state without a seen-history field remains compatible;
+    initial history begins with that previous head, never a fabricated census.
+    """
+    if state is None:
+        return set()
+    if state.get("schema") != SCHEMA or state.get("coverage") != "partial_unqualified":
+        raise ValueError("Invalid local diagnostic state")
+    ordered = state["ordered_identity_sha256"]
+    items = state["items"]
+    if not isinstance(ordered, list) or not isinstance(items, dict) or len(ordered) != len(set(ordered)) or set(ordered) != set(items):
+        raise ValueError("Corrupt local head order")
+    history = state.get("seen_identity_sha256", ordered)
+    if not isinstance(history, list) or len(history) != len(set(history)) or not set(items) <= set(history):
+        raise ValueError("Corrupt local seen-history")
+    if any(not isinstance(key, str) or len(key) != 64 or any(c not in "0123456789abcdef" for c in key) for key in history):
+        raise ValueError("Invalid local identity hash")
+    return set(history)
+
+
+def attach_seen_history(previous, current):
+    """Revision-local union; no marketplace history scan or extra request."""
+    old = known_identities(previous)
+    new = known_identities(current)
+    current["seen_identity_sha256"] = sorted(old | new)
+    return current
+
+
+def _first_seen_keys(previous, current):
+    return set(current["items"]) - known_identities(previous)
+
+
+def _head_only_keys(previous, current):
+    return set(current["items"]) - (set(previous["items"]) if previous else set())
+
+
+def _reappeared_keys(previous, current):
+    return _head_only_keys(previous, current) & known_identities(previous)
+
+
+def _first_seen_count(previous, current):
+    return len(_first_seen_keys(previous, current))
+
+
+def _candidate_policy():
+    return "new_to_persistent_source_scope_no_posting_date_gate"
+
+
+def _candidate_completion():
+    return "screen first-seen identities with existing model/condition/value/risk filters; original publication remains unverified"
+
+
+def _candidate_status(previous, current):
+    unseen = _first_seen_keys(previous, current)
+    return dict(first_seen_identity_count=len(unseen),
+                discovery_candidates_count=len(unseen),
+                promoted_first_seen_count=sum(current["items"][key]["promoted"] for key in unseen),
+                reappeared_identity_count=len(_reappeared_keys(previous, current)),
+                new_to_latest_head_count=len(_head_only_keys(previous, current)),
+                discovery_policy=_candidate_policy())
+
+
+def _validate_seen_transition(previous, current):
+    if "seen_identity_sha256" in current:
+        expected = known_identities(previous) | set(current["items"])
+        if known_identities(current) != expected:
+            raise ValueError("Seen-history mismatch")
+
+
+def _checked_candidate_source(previous, current):
+    _validate_seen_transition(previous, current)
+    known_identities(current)
+    if previous is not None:
+        compare(previous, current)
+
+
+def _candidate_position(order, previous, current):
+    if previous is None:
+        return None
+    old_head = set(previous["items"])
+    return next((i for i, key in enumerate(order)
+                 if key in old_head and not current["items"][key]["promoted"]), None)
+
+
+def _candidate_relation(previous, anchor_pos, position):
+    if previous is None:
+        return "initial_head_first_sighting"
+    if anchor_pos is None:
+        return "prior_head_anchor_missing"
+    return "first_seen_before_anchor" if position < anchor_pos else "first_seen_after_anchor_or_reordered"
+
+
+def _empty_preview():
+    return dict(candidate_preview_total=0, candidate_preview_promoted_count=0,
+                candidate_preview_truncated=False, candidate_previews=[],
+                candidate_previews_persisted=False)
+
+
 def snapshot(plan, parsed, stamp, body_sha):
     """Store identity order and fingerprint evidence, not source content."""
     import discovery_index as di
@@ -112,7 +212,9 @@ def compare(previous, current):
         raise ValueError("Source/config changed; reconciliation required")
     if _utc(current["retrieved_utc"]) <= _utc(previous["retrieved_utc"]):
         raise ValueError("Non-increasing retrieval timestamps")
+    _validate_seen_transition(previous, current)
     old, new = previous["items"], current["items"]
+    first_seen = _first_seen_keys(previous, current)
     common = set(old) & set(new)
     anchor = next((k for k in current["ordered_identity_sha256"] if k in old and not new[k]["promoted"]), None)
     anchor_pos = current["ordered_identity_sha256"].index(anchor) if anchor else None
@@ -132,7 +234,13 @@ def compare(previous, current):
         "previous_utc": previous["retrieved_utc"],
         "current_utc": current["retrieved_utc"],
         "previous_count": len(old), "current_count": len(new),
-        "unseen_identity_count": len(set(new) - set(old)),
+        "unseen_identity_count": len(first_seen),
+        "first_seen_identity_count": len(first_seen),
+        "discovery_candidates_count": len(first_seen),
+        "promoted_first_seen_count": sum(new[k]["promoted"] for k in first_seen),
+        "new_to_latest_head_count": len(set(new) - set(old)),
+        "reappeared_identity_count": len(_reappeared_keys(previous, current)),
+        "discovery_policy": _candidate_policy(),
         "missing_from_head_count": len(set(old) - set(new)),
         "material_changed_count": sum(old[k]["material_sha256"] != new[k]["material_sha256"] for k in common),
         "price_changed_count": sum(old[k]["price_known"] and new[k]["price_known"] and old[k]["price_sha256"] != new[k]["price_sha256"] for k in common),
@@ -149,75 +257,62 @@ def compare(previous, current):
         "ordering_qualified": False,
         "publication_verified": False,
         "sale_or_exit_inferred": False,
-        "next_action": "manual source-specific chronological/promotion qualification; no checkpoint advance",
+        "next_action": _candidate_completion(),
     }
 
 
 
-MAX_CANDIDATE_PREVIEWS = 25
+def candidate_previews(previous, current, parsed, limit=None):
+    """All source-scoped first sightings, regardless of original posting date.
 
-
-def candidate_previews(previous, current, parsed, limit=MAX_CANDIDATE_PREVIEWS):
-    """Opt-in direct links for first sightings in this response; never persisted.
-
-    Review candidates are not verified fresh publication or profitable deals.
-    Reject mismatched scope, timestamps and identity order before showing links.
+    Promoted, reordered and old/relisted first sightings are not silently
+    dropped; carry uncertainty as labels for downstream buyer-side filters.
+    Transient titles/URLs/asks never enter JSON state or persisted receipts.
     """
     import discovery_index as di
     from acquisition_text import redact_title
 
-    compare(previous, current)
-    if type(limit) is not int or not 1 <= limit <= MAX_CANDIDATE_PREVIEWS:
-        raise ValueError("Invalid candidate limit")
-    old_keys = set(previous["items"])
-    current_order = current["ordered_identity_sha256"]
-    first_anchor = next(
-        (i for i, key in enumerate(current_order)
-         if key in old_keys and not current["items"][key]["promoted"]), None
-    )
+    _checked_candidate_source(previous, current)
+    if limit is not None and (type(limit) is not int or limit < 1):
+        raise ValueError("Invalid explicit display limit")
+    old_keys = known_identities(previous)
+    order = current["ordered_identity_sha256"]
+    anchor = _candidate_position(order, previous, current)
     rows = [row for page in parsed["pages"] for row in page["observations"]]
-    if len(rows) != len(current_order):
+    if len(rows) != len(order):
         raise ValueError("Parsed row count differs from checked snapshot")
-    selected = []
-    skipped_promoted = 0
-    total = 0
-    for position, row in enumerate(rows):
+    preview, total, promoted_count = [], 0, 0
+    for pos, row in enumerate(rows):
         canonical = di.identity(row["url"], row.get("listing_id"), row.get("identity_proof"))["key"]
         key = _digest([current["source"], canonical])
-        if key != current_order[position]:
+        if key != order[pos]:
             raise ValueError("Candidate row order/identity differs from snapshot")
         if key in old_keys:
             continue
-        if current["items"][key]["promoted"]:
-            skipped_promoted += 1
-            continue
         total += 1
-        if len(selected) >= limit:
+        promoted_count += int(current["items"][key]["promoted"])
+        if limit is not None and len(preview) >= limit:
             continue
         material = row["material"]
-        if first_anchor is None:
-            relation = "prior_anchor_missing"
-        elif position < first_anchor:
-            relation = "first_seen_before_anchor"
-        else:
-            relation = "first_seen_after_anchor_or_reordered"
-        price = material.get("price") if current["items"][key]["price_known"] else None
-        currency = material.get("currency") if price is not None else None
-        selected.append({
+        priced = current["items"][key]["price_known"]
+        preview.append({
             "url": row["url"],
             "title": redact_title(material["title"])[:180],
-            "ask": price,
-            "currency": currency,
-            "ask_status": "parser_observed_ask" if price is not None else "unverified",
-            "identity_relation": relation,
+            "ask": material.get("price") if priced else None,
+            "currency": material.get("currency") if priced else None,
+            "ask_status": "parser_observed_ask" if priced else "unverified",
+            "identity_relation": _candidate_relation(previous, anchor, pos),
+            "promoted_on_head": current["items"][key]["promoted"],
+            "screening_candidate": True,
+            "first_seen_in_source_scope": True,
             "original_publication_verified": False,
             "availability_verified": False,
         })
     return {
         "candidate_preview_total": total,
-        "candidate_preview_promoted_excluded": skipped_promoted,
-        "candidate_preview_truncated": total > limit,
-        "candidate_previews": selected,
+        "candidate_preview_promoted_count": promoted_count,
+        "candidate_preview_truncated": total > len(preview),
+        "candidate_previews": preview,
         "candidate_previews_persisted": False,
     }
 
@@ -304,21 +399,19 @@ def execute(source, state_dir, include_candidates=False):
     stamp = datetime.now(timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z")
     sha = hashlib.sha256(body).hexdigest()
     parsed = dispatch.parse(plan, body, stamp, "local-head:sha256:" + sha)
-    new = snapshot(plan, parsed, stamp, sha)
+    new = attach_seen_history(old, snapshot(plan, parsed, stamp, sha))
     audit = compare(old, new) if old else {
         "schema": "pcpums-head-compare-v1", "source": source,
         "current_utc": stamp, "initial_head_only": True,
         "current_count": len(new["items"]), "ordering_qualified": False,
         "publication_verified": False, "sale_or_exit_inferred": False,
-        "next_action": "run again later; initial sighting is not new publication",
+        **_candidate_status(old, new),
+        "unseen_identity_count": len(new["items"]),
+        "next_action": _candidate_completion(),
     }
     # Candidate links are transient stdout only. Neither state nor receipt
     # gains titles, URLs or ask amounts when preview is requested.
-    review = (candidate_previews(old, new, parsed) if old is not None else {
-        "candidate_preview_total": 0, "candidate_preview_promoted_excluded": 0,
-        "candidate_preview_truncated": False, "candidate_previews": [],
-        "candidate_previews_persisted": False,
-    }) if include_candidates else None
+    review = candidate_previews(old, new, parsed) if include_candidates else None
     # Never commit raw source text or seller-identifying fields.
     _write_atomic(state_file, new)
     _write_atomic(state_dir / "receipts" / (source + "-" + stamp.replace(":", "") + ".json"), audit)
@@ -330,7 +423,7 @@ def main(argv=None):
     p.add_argument("--source", required=True, help="One of the 34 disabled partial-source adapters")
     p.add_argument("--state-dir", type=Path, default=Path.home() / ".pcpums-head-diagnostics")
     p.add_argument("--show-candidates", action="store_true",
-                   help="Print first-sighting direct links and observed asks locally; never retain them")
+                   help="Print ALL first-sighting direct links and observed asks locally; never retain them")
     args = p.parse_args(argv)
     try:
         print(json.dumps(execute(args.source, args.state_dir, include_candidates=args.show_candidates),

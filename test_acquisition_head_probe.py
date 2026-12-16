@@ -192,9 +192,11 @@ class HeadProbeTests(unittest.TestCase):
         output = probe.candidate_previews(
             old, newer, self.parsed(T1, ("abcdg", "abcde", "abcdf", "abcdh"),
                                     promos=("abcdg",)))
-        self.assertEqual(output["candidate_preview_total"], 1)
-        self.assertEqual(output["candidate_preview_promoted_excluded"], 1)
-        self.assertEqual(output["candidate_previews"][0]["identity_relation"],
+        self.assertEqual(output["candidate_preview_total"], 2)
+        self.assertEqual(output["candidate_preview_promoted_count"], 1)
+        self.assertTrue(output["candidate_previews"][0]["promoted_on_head"])
+        self.assertTrue(output["candidate_previews"][0]["screening_candidate"])
+        self.assertEqual(output["candidate_previews"][1]["identity_relation"],
                          "first_seen_after_anchor_or_reordered")
         no_old_anchor = self.snap(T1, ("abcdg",))
         output = probe.candidate_previews(
@@ -209,8 +211,11 @@ class HeadProbeTests(unittest.TestCase):
         result = probe.candidate_previews(
             old, newer, self.parsed(T1, fresh + ("abcde",)))
         self.assertEqual(result["candidate_preview_total"], 26)
-        self.assertEqual(len(result["candidate_previews"]), probe.MAX_CANDIDATE_PREVIEWS)
-        self.assertTrue(result["candidate_preview_truncated"])
+        self.assertEqual(len(result["candidate_previews"]), 26)
+        self.assertFalse(result["candidate_preview_truncated"])
+        capped = probe.candidate_previews(old, newer, self.parsed(T1, fresh + ("abcde",)), limit=25)
+        self.assertEqual(len(capped["candidate_previews"]), 25)
+        self.assertTrue(capped["candidate_preview_truncated"])
         with self.assertRaises(ValueError):
             probe.candidate_previews(old, newer, self.parsed(T1, ("abcde",) + fresh))
         with self.assertRaises(ValueError):
@@ -235,14 +240,80 @@ class HeadProbeTests(unittest.TestCase):
                 first = probe.execute("ss-com", state, include_candidates=True)
                 latest = probe.execute("ss-com", state, include_candidates=True)
             self.assertTrue(first["initial_head_only"])
-            self.assertEqual(first["candidate_preview_total"], 0)
+            self.assertEqual(first["candidate_preview_total"], 1)
+            self.assertEqual(first["candidate_previews"][0]["identity_relation"], "initial_head_first_sighting")
             self.assertEqual(latest["candidate_preview_total"], 1)
+            self.assertEqual(latest["first_seen_identity_count"], 1)
+            self.assertEqual(latest["discovery_candidates_count"], 1)
             self.assertEqual(latest["candidate_previews"][0]["ask"], "180")
             for path in state.rglob("*.json"):
                 content = path.read_text(encoding="utf-8")
                 self.assertNotIn("www.ss.com/msg/", content)
                 self.assertNotIn("GPU abcdg", content)
                 self.assertNotIn("candidate_previews", content)
+
+    def test_persistent_history_reappearance_is_not_duplicate_candidate(self):
+        initial = probe.attach_seen_history(None, self.snap(T0, ("abcde", "abcdf")))
+        missing = probe.attach_seen_history(initial, self.snap(T1, ("abcde",)))
+        self.assertEqual(probe.compare(initial, missing)["first_seen_identity_count"], 0)
+        third_stamp = "2026-12-16T10:00:00Z"
+        returned = probe.attach_seen_history(missing, self.snap(third_stamp, ("abcdf", "abcde")))
+        difference = probe.compare(missing, returned)
+        self.assertEqual(difference["unseen_identity_count"], 0)
+        self.assertEqual(difference["first_seen_identity_count"], 0)
+        self.assertEqual(difference["new_to_latest_head_count"], 1)
+        self.assertEqual(difference["reappeared_identity_count"], 1)
+        preview = probe.candidate_previews(
+            missing, returned, self.parsed(third_stamp, ("abcdf", "abcde")))
+        self.assertEqual(preview["candidate_preview_total"], 0)
+        self.assertEqual(len(returned["seen_identity_sha256"]), 2)
+
+    def test_first_seen_promoted_and_below_anchor_both_eligible(self):
+        initial = probe.attach_seen_history(None, self.snap(T0, ("abcde", "abcdf")))
+        updated = probe.attach_seen_history(initial, self.snap(
+            T1, ("abcdg", "abcde", "abcdh", "abcdf"), promos=("abcdg",)))
+        out = probe.compare(initial, updated)
+        self.assertEqual(out["first_seen_identity_count"], 2)
+        self.assertEqual(out["promoted_first_seen_count"], 1)
+        self.assertEqual(out["unseen_after_anchor"], 1)
+        previews = probe.candidate_previews(initial, updated, self.parsed(
+            T1, ("abcdg", "abcde", "abcdh", "abcdf"), promos=("abcdg",)))
+        self.assertEqual(previews["candidate_preview_total"], 2)
+        self.assertEqual(previews["candidate_preview_promoted_count"], 1)
+        self.assertEqual(previews["candidate_previews"][0]["identity_relation"],
+                         "first_seen_before_anchor")
+        self.assertEqual(previews["candidate_previews"][1]["identity_relation"],
+                         "first_seen_after_anchor_or_reordered")
+        self.assertTrue(all(x["screening_candidate"] for x in previews["candidate_previews"]))
+        self.assertTrue(all(not x["original_publication_verified"] for x in previews["candidate_previews"]))
+
+    def test_invalid_or_truncated_seen_history_fails_closed(self):
+        old = probe.attach_seen_history(None, self.snap(T0))
+        missing = probe.attach_seen_history(old, self.snap(T1, ("abcde",)))
+        missing["seen_identity_sha256"] = []
+        with self.assertRaises(ValueError):
+            probe.compare(old, missing)
+        with self.assertRaises(ValueError):
+            probe.candidate_previews(old, missing, self.parsed(T1, ("abcde",)))
+        bad = probe.attach_seen_history(None, self.snap(T0))
+        bad["seen_identity_sha256"] = ["this-is-not-a-digest"]
+        with self.assertRaises(ValueError):
+            probe.known_identities(bad)
+
+    def test_legacy_snapshot_without_seen_history_upgrades(self):
+        old = self.snap(T0, ("abcde",))
+        self.assertNotIn("seen_identity_sha256", old)
+        new = probe.attach_seen_history(old, self.snap(T1, ("abcdg", "abcde")))
+        self.assertEqual(probe.compare(old, new)["first_seen_identity_count"], 1)
+        self.assertEqual(len(new["seen_identity_sha256"]), 2)
+
+    def test_first_probe_head_all_initial_identities_reach_filters(self):
+        initial = probe.attach_seen_history(None, self.snap(T0, ("abcde", "abcdf")))
+        out = probe.candidate_previews(None, initial, self.parsed(T0, ("abcde", "abcdf")))
+        self.assertEqual(out["candidate_preview_total"], 2)
+        self.assertFalse(out["candidate_preview_truncated"])
+        self.assertEqual([x["identity_relation"] for x in out["candidate_previews"]],
+                         ["initial_head_first_sighting"] * 2)
 
     def test_no_redirect_follow(self):
         h = probe._NoRedirect()

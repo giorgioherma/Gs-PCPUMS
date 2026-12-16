@@ -1,5 +1,10 @@
 # System boundaries
 
+## Buyer discovery trigger: first seen, not first published
+
+The owner-approved discovery admission rule is `source_scope_identity not in prior_seen_identities`. The current-head date, original listing creation timestamp, promotion flag, relist/renewal status, and anchor position are descriptive metadata only. Every first sighting, including initial local discovery, promoted and after-anchor cards, may flow to the deterministic hardware/economic/risk filter stack. Maintain a source/scope-specific cumulative stable identity set; a previously observed ID reappearing after head turnover must not become a fresh candidate. Preserve last-good state when a request fails, and retain unknown price/condition as unknown rather than backfilling stale asks. Neither first sighting nor filter inclusion establishes actual availability, realized resale price or profit. A separate verified source-access, integrity and worker-publication gate still controls production activation; age proof is **not** a candidate-screening prerequisite.
+
+
 ## Transient buyer-side first-sighting preview
 
 An explicitly requested `--show-candidates` option in the single-head probe is a **stdout-only presentation** of the current permitted response, not a second acquisition workflow. After the same route's prior hashed diagnostic state has been validated, nonpromoted first sightings may be displayed as redacted titles, canonical marketplace links and parser-observed asks for manual buyer review. Their position relative to the prior nonpromoted anchor is labeled; all remain unqualified for original publication or profitability. No preview content enters local JSON head state, receipt, production indexes, source collection queues or country valuations. A 25-item display cap protects local console output and is not a purchase policy. Batched group probes remain aggregate-only; no new request, detail traversal, activation or timer is introduced. Existing privacy/redaction and source restrictions in AGENTS.md still apply.

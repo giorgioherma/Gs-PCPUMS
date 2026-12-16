@@ -1,5 +1,10 @@
 # Market research guide
 
+## First-sighting versus publication time (owner policy, 2026-12-16)
+
+A newly detected listing means a stable source-scoped identity absent from the source's retained discovery history, **not** proof the seller originally posted that day. Original date, reposting, promoted location and relative head order never exclude that identity from deterministic hardware/valuation/risk screening. Include all first sightings (also initially observed heads and promoted cards) while applying precise hardware, condition, asking-price, landed-cost and exit-market checks downstream. Reappearing known identities do not count as new. Demand, supply, sales, verified price and profitability remain separate evidence questions. Current partial source adapters are not automatically production-approved by this admission policy.
+
+
 The [private archive](https://github.com/giorgioherma/Gs-PCPUMS-Data) holds research by date. Repository access is required.
 
 - [Market reports](https://github.com/giorgioherma/Gs-PCPUMS-Data/tree/main/reports) contain analysis, dated benchmarks and forecasts.

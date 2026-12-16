@@ -10,6 +10,10 @@ Keep marketplace traffic and data retention proportionate to that buyer-side pur
 
 Every agent must carry this operating purpose forward without asking the owner to restate it. Do not redesign the scanner into a bulk crawler; any material expansion of traffic, retention or financial authority requires owner approval.
 
+### Owner-approved first-sighting discovery policy — 2026-12-16
+
+The discovery trigger is a listing identity **not previously seen within the same source scope**, regardless of original posting date, renewal/relist age, promotion, or position relative to an earlier head anchor. Do not withhold the candidate merely because original publication or newest-first chronology is unverified. Route first sightings to the established exact-hardware, condition, valuation, landed-cost and risk filters; those filters determine commercial relevance and alert eligibility, not the ad's purported age. Retain the distinct factual label `first_seen`; never claim `originally_posted_now` without independent evidence. Track all previously seen stable source-scoped identities to prevent reappearance from becoming another newly discovered candidate. Missing price/condition remains unknown for screening; access/identity/data-integrity gates and marketplace restrictions remain mandatory. This does not authorize activating currently disabled sources, modifying schedules, contacting sellers, or making financial commitments.
+
 ## 1. Mandatory project rules
 
 1. Investigate, implement, test and verify autonomously within scope. Preserve owner policy, approved architecture and acceptance criteria.

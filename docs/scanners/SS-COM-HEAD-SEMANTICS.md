@@ -15,8 +15,8 @@ Private evidence: [owner receipts](https://github.com/giorgioherma/Gs-PCPUMS-Dat
 
 These are official documentation statements, not test-run measurements. They do not prove that any of the six observed newcomers were reposts. The `today/sell` route label and stable overlap support targeted discovery, **not** chronological qualification.
 
-## Acceptance gate
+## Owner discovery and separate operational gate
 
-Keep the source disabled pending: verify native original posting versus bump/republication semantics on a minimal ordinary first-seen example; distinguish promoted positions from chronological heads; verify price visibility and currency on candidates; verify stable routing and identity across later independent head comparisons; document source access terms and rate expectations. Never infer a completed sale from disappearance, or net profitability from a displayed EUR ask. No additional HTTP request was performed to create this research note.
+**Owner decision (2026-12-16):** Any SS.com stable URL newly seen in the retained source scope is eligible for downstream screening, even if it is an old ad, repost, promotion or after the previous head anchor. Original publication time is **not** a discovery gate. The source remains disabled for production pending valid access method and stable identity/price safeguards, not proof of original posting dates. Publish/renew semantics remain useful optional diagnostic metadata. An unseen listing is never labeled an original post, completed sale or profitable acquisition without independent evidence. No additional HTTP request was performed to create this research note.
 
 Existing staging architecture: `acquisition_c08_ss.py` (structural adapter), `acquisition_dispatch.py` (disabled profile), `acquisition_head_probe.py` (single head), and its optional stdout-only `--show-candidates` flag. The preview prints direct links for *future* first sightings only and does not persist seller material, URLs, titles or asks in diagnostics. The earlier six cannot be reconstructed offline from aggregate hashes.
