@@ -1,5 +1,10 @@
 # European Used PC Hardware Scanner
 
+## Active assignment reference
+
+For the current hourly-only milestone, use [HOURLY-COVERAGE-PLAN.md](docs/scanners/HOURLY-COVERAGE-PLAN.md) and the [source-specific machine-readable packages](data/hourly_coverage_work_packages.json). Assignments and execution phases live in CURRENT-TASK.md and the plan, not this permanent policy. No agents launched by the planning change.
+
+
 ## Owner clarification — direct-first hourly discovery (2026-12-16)
 
 Follow [hourly discovery contract](docs/scanners/HOURLY-DISCOVERY.md) for the current milestone. Read recent marketplace heads hourly where supported, keep boosted/repeated listings, avoid historical crawling and inter-hour deduplication. No required API registration, paid services or new valuation work; use existing measurements read-only for comparison once successful scans are verified. Preserve source access and integrity gates; native notification/RSS and optional API are alternate channels. Existing eBay API code is retained but owner does not want credentials setup as the initial path. Direct eBay transport is not yet qualified. No change to scheduling or source activation in this documentation commit.
