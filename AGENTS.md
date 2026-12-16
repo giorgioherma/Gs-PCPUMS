@@ -1,5 +1,10 @@
 # European Used PC Hardware Scanner
 
+## Owner clarification — marketplace-only hourly acquisition (2026-12-16)
+
+The expanded 91-ID acquisition roster is an opportunity-discovery input, not a valuation-reference roster. Recurring scans target first-seen public marketplace/classified advertisements hourly, without original-publication or promotion gating. Skip general forum-topic streams and retain dedicated marketplace/classified catalogs. Preserve earlier market evidence and independent valuation inputs; do not admit acquisition asks as valuation references. Keep historical IDs, parsers and access gates unchanged. Use `acquisition_hourly_scope.py` for target selection; scope inclusion never implies live qualification.
+
+
 Find undervalued European hardware for profitable resale in Slovenia or another feasible European resale market. Independently evaluate component resale, assembling PCs and dismantling purchased systems. Optimize sustainable risk-adjusted net profit, capital efficiency and turnover.
 
 ## Permanent operating purpose — buyer-side opportunity discovery
