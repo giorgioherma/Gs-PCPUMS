@@ -1,5 +1,10 @@
 # ACTIVE COORDINATION — operational qualification (2026-12-16)
 
+## Owner update — marketplace-only hourly first sightings (2026-12-16)
+
+Target scope: 76 marketplaces/classified catalogs; 12 forum-topic sources skipped, 3 previously owner-deferred retained historically. Of 76 targets, 32 have executable disabled diagnostic adapters, 27 have offline-only parsers, and 17 lack parsers. These are implementation counts, not live operational coverage. No conversion into valuation sources. `acquisition_hourly_scope.py` defines the target scope and 3600-second intended interval, without enabling or scheduling polls. Recovery parser fixes: Bakeca native `data-id` must match URL suffix, Vatera price requires fixed control and matching card amount/identity. Owner snapshots verified Salomon 25 identities/24 asks, Vatera 50/10, Bakeca 25/25. Four targeted recovery tests and two scope tests passed locally (recovery imports use an unused discovery_index stub; full CI not run). Next: obtain rendered listing HTML for Andele Mandele and Luxmaart; keep existing access barriers distinct from parser work; finish guarded Windows-local operational worker and replay verification before scheduling. No valuation, finance or production changes.
+
+
 Final verification: engine `8399fa1f4de88995635606943d810f8b16c9398d` passed **448/448** offline tests in [CI 49877031093](https://github.com/giorgioherma/Gs-PCPUMS-Data/actions/runs/49877031093). Browser parser batch 3 and narrowed legacy route guard are verified. No live access or production qualification added.
 
 ## Browser HTML integration batch 3 — verified 2026-12-16
