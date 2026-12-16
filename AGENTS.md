@@ -1,5 +1,10 @@
 # European Used PC Hardware Scanner
 
+## Owner correction — parser-first, combined test afterward (2026-12-16)
+
+The active construction milestone is marketplace reader implementation only, integrating all available readers before a combined Windows live test. The revised hourly coverage work packages v2 assign 20 priority/missing IDs to P1, 24 remaining saved-page readers to P2, and 32 existing registered readers to P3. Reuse 61 staging readers; finish 15 staging gaps, including isolated Bolha code. Offline fixture checks are appropriate; live scans, per-marketplace hourly waits, scheduler changes and credential setup are deferred to coordinated P4 after parser handoffs. P5 schedules verified eligible connections and connects unchanged measurements read-only. Source-specific future transport actions are retained but inactive. No agent launched by this change; no live tests performed. Revised plan `669e11f4d853de00a42847e1f336ddc5aee966e6`, packages `c0376a18c1551170af0675d227e296bf22359bc1`; exact 76 unique source assignments verified. This replaces any earlier phase ordering requiring individual hourly runs during reader construction.
+
+
 ## Active assignment reference
 
 For the current hourly-only milestone, use [HOURLY-COVERAGE-PLAN.md](docs/scanners/HOURLY-COVERAGE-PLAN.md) and the [source-specific machine-readable packages](data/hourly_coverage_work_packages.json). Assignments and execution phases live in CURRENT-TASK.md and the plan, not this permanent policy. No agents launched by the planning change.
