@@ -28,3 +28,11 @@ class OglasnikVisibility(unittest.TestCase):
         p,s=a.extract('<main>'+self.card(price="po dogovoru")+'</main>',a.route(),CUT,"synthetic")
         self.assertEqual(s["priced"],0)
         self.assertRaises(etree.ParserError,a.extract,"",a.route(),CUT,"synthetic")
+    def test_hidden_price_descendant_not_corroboration(self):
+        body='<main>'+self.card().replace('<p class=', '<p hidden class=')+'</main>'
+        p,s=a.extract(body,a.route(),CUT,"synthetic")
+        self.assertNotIn("price",p["observations"][0]["material"])
+    def test_hidden_title_descendant_not_corroboration(self):
+        body='<main>'+self.card().replace('<h3>', '<h3 aria-hidden="true">')+'</main>'
+        p,s=a.extract(body,a.route(),CUT,"synthetic")
+        self.assertNotIn("price",p["observations"][0]["material"])
