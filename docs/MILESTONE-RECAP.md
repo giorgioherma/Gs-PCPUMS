@@ -1,5 +1,10 @@
 # Milestones
 
+## Rendered browser category verification — 2026-12-16
+
+Owner provided both loaded catalog DOM captures, resolving the earlier empty-shell/spotlight-only parser gap. New offline-only `acquisition_browser_rendered.py` parses Luxmaart 30 distinct URL identities and 30 displayed asking prices; numeric path suffix is not independently verified as native ID. Andele Mandele actual catalog has 48 cards: 44 active and priced, 4 explicitly inactive withheld (37 featured carousel cards excluded). Native card IDs match direct paths; titles are URL-slug hints only, never exact visible titles or verified hardware identities. Currency EUR, no inferred condition or country. Code `ecc639fb953265c1f8efb16ee6ffafca1cfbb5aa`, tests `be38664c0551e43bd9061b028cf7828ce71d3d8f`, 22/22 focused tests passed with actual imports and both real captures reproduced. Revised marketplace-only target count remains 76: 32 disabled diagnostic adapters, 29 offline-only parsers, 15 without parsers. No marketplace requests, recurring transport, source enablement, raw HTML publication or valuation admission. No further owner capture needed for these two.
+
+
 Latest focused verification: 19/19 tests passed using the real fetched dependencies (no stubs), including all 13 prior browser-remaining tests, four new recovery regressions, and two scope tests. All three raw owner snapshots reproduced unchanged aggregate results; executable marketplace diagnostic intersection independently counted 32. Full repository CI and live Windows hourly operation remain unverified.
 
 ## Marketplace-only scope and recovery hardening — 2026-12-16
