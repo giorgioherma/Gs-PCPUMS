@@ -9,6 +9,11 @@ import discovery_index as di
 CUT="2026-12-16T00:00:00Z"
 
 class OLXPrices(unittest.TestCase):
+    def test_desktop_category_scope(self):
+        for source in ("olx-ro","olx-pt"):
+            self.assertEqual(olx.route(source,"desktops",True)["scope"]["category"],"mixed-computers")
+        for source in ("olx-pl","olx-bg"):
+            self.assertEqual(olx.route(source,"desktops",True)["scope"]["category"],"desktop")
     def test_explicit_native_prices(self):
         for source,value,expected in [
             ("olx-pl","1 200,50 zł",("1200.50","PLN")),

@@ -30,7 +30,7 @@ def route(source,category="components",newest=False):
         # Candidate URL from A4; actual control value observed on all four heads.
         url+="?"+urlencode({"search[order]":"created_at:desc"})
     return dict(source_id=source,host=host,currency=currency,kind=kind,entry=url,
-        scope=dict(source=host,query=url,category="misc-components" if category=="components" else "desktop",
+        scope=dict(source=host,query=url,category="misc-components" if category=="components" else ("mixed-computers" if source in {"olx-ro","olx-pt"} else "desktop"),
                    filters={},sort="requested created_at descending, unqualified" if newest else "native relevance order, unqualified"),
         config=dict(mode="newest_overlap",start_from_head=True,qualified=False,
                     proof="Live public l-card data-testid structure; chronology and repeat polling unqualified"))
