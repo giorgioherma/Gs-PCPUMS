@@ -115,6 +115,50 @@ class HeadProbeTests(unittest.TestCase):
                     probe.execute("ss-com", path)
             self.assertEqual((path / "ss-com.json").read_bytes(), before)
 
+    def test_two_manual_invocations_keep_scope_and_detect_price_delta(self):
+        from datetime import datetime
+        class FakeClock(datetime):
+            times = [datetime.fromisoformat(T0.replace("Z", "+00:00")),
+                     datetime.fromisoformat(T1.replace("Z", "+00:00"))]
+            @classmethod
+            def now(cls, tz=None):
+                return cls.times.pop(0)
+        with tempfile.TemporaryDirectory() as td:
+            path = Path(td)
+            with mock.patch.object(probe, "datetime", FakeClock), \
+                 mock.patch.object(probe, "_fetch", return_value=b"synthetic head"), \
+                 mock.patch.object(dispatch, "parse", side_effect=lambda plan, body, stamp, proof: self.parsed(
+                     stamp, prices={"abcde": "200" if stamp == T0 else "190"})):
+                first = probe.execute("ss-com", path)
+                self.assertTrue(first["initial_head_only"])
+                next_ = probe.execute("ss-com", path)
+            self.assertEqual(next_["price_changed_count"], 1)
+            self.assertEqual(next_["unseen_identity_count"], 0)
+            self.assertFalse(next_["ordering_qualified"])
+            self.assertEqual(len(list((path / "receipts").glob("*.json"))), 2)
+            self.assertNotIn("GPU", (path / "ss-com.json").read_text())
+
+    def test_robots_disallow_stops_before_category(self):
+        robots = b"User-agent: *\nDisallow: /lv/electronics/\n"
+        with mock.patch.object(probe.request, "build_opener", return_value=object()), \
+             mock.patch.object(probe, "_download", return_value=(robots, "text/plain")) as fetch, \
+             mock.patch.object(probe.time, "sleep") as sleep:
+            with self.assertRaises(probe.ProbeFailure) as caught:
+                probe._fetch(self.plan)
+        self.assertEqual(caught.exception.stage, "robots")
+        self.assertEqual(caught.exception.kind, "source_disallows_this_route")
+        self.assertEqual(fetch.call_count, 1)
+        sleep.assert_not_called()
+
+    def test_robots_404_is_distinct_from_denial(self):
+        responses = [probe.ProbeFailure("robots", "http_error", 404), (b"<html></html>", "text/html")]
+        with mock.patch.object(probe.request, "build_opener", return_value=object()), \
+             mock.patch.object(probe, "_download", side_effect=responses) as fetch, \
+             mock.patch.object(probe.time, "sleep") as sleep:
+            self.assertEqual(probe._fetch(self.plan), b"<html></html>")
+        self.assertEqual(fetch.call_count, 2)
+        sleep.assert_called_once()
+
     def test_no_redirect_follow(self):
         h = probe._NoRedirect()
         self.assertIsNone(h.redirect_request(None, None, 301, "Moved", {}, "https://example.test/"))
