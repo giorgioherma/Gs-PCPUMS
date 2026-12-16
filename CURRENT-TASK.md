@@ -1,5 +1,9 @@
 # ACTIVE COORDINATION — operational qualification (2026-12-16)
 
+### Owner category clarification — Luxmaart and Andele Mandele
+
+Luxmaart: Classifieds → Electronics (`/en/recherche?category=electronique`). Andele Mandele: Home → Electronics → Desktop computers (`/perles/home/tehnika/#order:actual/attributes:413`); saved filter token 413 is labeled Stacionārie datori. Both second captures are Firefox View Source representations; Luxmaart decoded source is byte-equivalent to the prior decoded capture and has an empty root, Andele Mandele has 16 cards restricted to the featured products.slideshow carousel, not the filtered grid. Correct category navigation is not the missing step. Need rendered DOM from the ordinary loaded category page; do not infer empty inventory or usable transport from these captures. Preserve both marketplace targets, no parser or schedule change.
+
 Latest focused verification: 19/19 tests passed using the real fetched dependencies (no stubs), including all 13 prior browser-remaining tests, four new recovery regressions, and two scope tests. All three raw owner snapshots reproduced unchanged aggregate results; executable marketplace diagnostic intersection independently counted 32. Full repository CI and live Windows hourly operation remain unverified.
 
 ## Owner update — marketplace-only hourly first sightings (2026-12-16)
