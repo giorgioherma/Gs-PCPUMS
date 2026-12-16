@@ -34,6 +34,7 @@ def extract(body,r,stamp,proof):
             del m["price"];m.pop("currency",None)
             row["identity_proof"]+="; native server markup; visible price not corroborated"
             suppressed+=1
+        m["price_admission"]="corroborated" if "price" in m else "withheld"
     stats["unverified_visibility_prices_suppressed"]=suppressed
     stats["priced"]=sum("price" in x["material"] for x in page["observations"])
     stats["browser_visibility_verified"]=False

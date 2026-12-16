@@ -28,7 +28,7 @@ PATTERNS = (
     (r"(?:www\.)?allegrolokalnie\.pl", "allegro-lokalnie", None),
 )
 MATERIAL = {"title", "price", "currency", "description", "specs", "condition",
-            "availability", "configuration", "terms", "image_revision", "category_hint"}
+            "availability", "configuration", "terms", "image_revision", "category_hint", "price_admission"}
 FINAL = {"evaluated", "excluded", "archived"}
 
 
@@ -125,6 +125,30 @@ def scope_key(scope):
     return digest(scope)
 
 
+# Price admission is a retrieval-time safeguard, not listing chronology. The
+# listed sources have evidenced price-corroboration defects in prior revisions.
+PRICE_GUARDED_SOURCES={"oglasnik.hr","www.oglasnik.hr","www.blocket.se","www.dba.dk","www.tori.fi"}
+
+def observation_material(row, source):
+    material=row.get("material", {})
+    if not isinstance(material,dict) or set(material)-MATERIAL:
+        raise ValueError("Unknown material fields")
+    material=dict(material)
+    if source in PRICE_GUARDED_SOURCES and material.get("price") is not None and "price_admission" not in material:
+        material["price_admission"]="withheld"
+    if "price_admission" in material:
+        if material["price_admission"] not in ("withheld","corroborated"):
+            raise ValueError("Invalid price admission")
+        if material["price_admission"]=="corroborated" and (material.get("price") is None or not material.get("currency")):
+            raise ValueError("Corroboration requires an explicit native price and currency")
+    return material
+
+def price_admitted(record):
+    guard=record["fields"].get("price_admission")
+    if guard is None:
+        return record["source"] not in PRICE_GUARDED_SOURCES
+    return guard["value"]=="corroborated" and not guard["alternatives"]
+
 def observe(record, row, cutoff):
     retrieved = utc(row["retrieved_utc"])
     observed = utc(row["observed_utc"]) if row.get("observed_utc") else None
@@ -137,20 +161,20 @@ def observe(record, row, cutoff):
         record["first_retrieved_utc"] = row["retrieved_utc"]
     if record["last_retrieved_utc"] is None or retrieved > utc(record["last_retrieved_utc"]):
         record["last_retrieved_utc"] = row["retrieved_utc"]
-    material = row.get("material", {})
-    if not isinstance(material, dict) or set(material) - MATERIAL:
-        raise ValueError("Unknown material fields")
+    material = observation_material(row, record["source"])
     for k,value in material.items():
         if value is None:
             continue  # absent summary fields do not erase detailed review
         f = record["fields"].get(k)
+        field_observed = retrieved if k=="price_admission" else observed
+        field_time = row["retrieved_utc"] if k=="price_admission" else row.get("observed_utc")
         if f is None:
-            record["fields"][k] = dict(value=value, observed_utc=row.get("observed_utc"), alternatives=[])
+            record["fields"][k] = dict(value=value, observed_utc=field_time, alternatives=[])
             continue
         old = utc(f["observed_utc"]) if f["observed_utc"] else None
-        if observed is not None and (old is None or observed > old):
-            f.update(value=value, observed_utc=row["observed_utc"], alternatives=[])
-        elif observed is None or old == observed:
+        if field_observed is not None and (old is None or field_observed > old):
+            f.update(value=value, observed_utc=field_time, alternatives=[])
+        elif field_observed is None or old == field_observed:
             if value != f["value"] and value not in f["alternatives"]:
                 f["alternatives"].append(value)
                 f["alternatives"].sort(key=digest)

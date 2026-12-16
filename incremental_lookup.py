@@ -95,9 +95,7 @@ class Lookup:
         output = {}
         for row in observations:
             i = di.identity(row["url"],row.get("listing_id"),row.get("identity_proof"))
-            material = row.get("material",{})
-            if not isinstance(material,dict) or set(material)-di.MATERIAL:
-                raise ValueError("Unknown material fields")
+            material = di.observation_material(row,i["source"])
             retrieved = di.utc(row["retrieved_utc"])
             observed = di.utc(row["observed_utc"]) if row.get("observed_utc") else None
             if observed is not None and observed > retrieved:
@@ -128,9 +126,10 @@ class Lookup:
                             break
                         old = di.utc(prior[1]) if prior[1] else None
                         h = di.digest(value)
-                        if observed is not None and (old is None or observed > old):
+                        field_observed = retrieved if name=="price_admission" else observed
+                        if field_observed is not None and (old is None or field_observed > old):
                             changed = h != prior[0] or bool(prior[2])
-                        elif observed is None or old == observed:
+                        elif field_observed is None or old == field_observed:
                             changed = h != prior[0] and h not in prior[2]
                         else:
                             changed = False

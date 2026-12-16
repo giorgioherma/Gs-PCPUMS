@@ -10,7 +10,7 @@ from decimal import Decimal, InvalidOperation
 from pathlib import Path
 
 from resale import EU, cohort, valuation_condition
-from discovery_index import digest
+from discovery_index import digest, price_admitted
 from recognition import recognize_fields, MOBILE, CAUTION
 from approximate_sales import reference_index as approximate_index
 from fx_rates import verify_table, quote as fx_quote
@@ -215,6 +215,10 @@ def median_detail_screen(record, recognized, facts, overlay, market):
     if market.revision is None:
         return finish(reason="no_valuation")
     currency, native = value("currency"), value("price")
+    if not price_admitted(record):
+        # Preserve evidence, but do not screen an unverified historical ask.
+        currency,native=None,None
+        base["price_admission_withheld"]=True
     if not currency or native is None:
         # A feed-only title is a reason to check price, not a cheap offer.
         # No synthetic asking price, profit, or purchase alert.

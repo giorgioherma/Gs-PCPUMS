@@ -141,6 +141,8 @@ def source_time(facts, cutoff, max_age):
 
 def price_bound(record, facts):
     """Use the indexed native amount; a different offer must first update the index."""
+    if not di.price_admitted(record):
+        raise ValueError("Indexed price admission requires reconciliation")
     require(facts.get("price_proof"), "fixed-price/configuration binding")
     ask = amount(facts["ask_eur"])
     if ask <= 0:
@@ -223,7 +225,10 @@ def _facts(record, overlay, cutoff, max_age):
         if facts.get("origin") not in EU or facts.get("kind") not in {"component", "desktop", "bundle"}:
             gaps.append("unknown acquisition origin or kind")
             base["status"] = "review_required"
-        if facts.get("ask_eur") is None:
+        if not di.price_admitted(record):
+            gaps.append("indexed price admission requires reconciliation")
+            base["status"]="review_required"
+        elif facts.get("ask_eur") is None:
             gaps.append("missing acquisition ask")
         else:
             price_bound(record, facts)
