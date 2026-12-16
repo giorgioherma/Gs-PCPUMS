@@ -392,3 +392,8 @@ CI 49702274848 job 153102252543 GREEN 296/296; private 7f88050e18ba3933f753d0764
 ## Country implementation coordination — 2026-12-16
 
 Country implementation dispatch prepared; 91/91 storefront IDs assigned exactly once, 21 live-tested at split; agents not started. No production changes.
+
+
+## Central country integration — 2026-12-16
+
+91 unique storefronts reconciled in the private [country audit](https://github.com/giorgioherma/Gs-PCPUMS-Data/blob/bb26395aef244b75baa483f86dec9caeef8fab4f/research/eu-newest/2026-12-16/integration/country-audit/README.md), 30 live-tested partial including 21 inherited. C01/C02/C04/C05/C07 source-local candidates and tests (19 files) staged at 0d5e4cc50df7becbacc2f394a8fb6987718c4e4b. Combined offline CI [49742688051](https://github.com/giorgioherma/Gs-PCPUMS-Data/actions/runs/49742688051), job 153234870203, verified exact checkout and **337/337 passing tests** (2.426s). No marketplace requests or operational qualification in this run; no source dispatch/registry activation, main, production or schedule changes. C03 fixture-only candidates remain isolated; C06 unchanged engine. C08 structural receipts recovered, C09 implementation absent, A1 supported-route work pending. Shared Nordic price, Belgian identity migration and Oglasnik stale-price reconciliation remain outstanding. Prioritize remaining coverage and operational qualification, then failure causes; preserve denied routes and prior evidence.
