@@ -52,6 +52,7 @@ def extract_pages(body,r,stamp,proof):
     cards=[n for n in cls(dom,"tablelist-tr") if n.tag=="div"]
     if not cards:raise ValueError("Missing verified Lento card structure; do not infer empty category")
     rows={};conflicts=set();bad=duplicates=price_fields=nonoffer=0
+    price_node_counts={};price_agreements=price_conflicts=0
     id_hosts=defaultdict(set)
     for card in cards:
         try:
@@ -65,11 +66,20 @@ def extract_pages(body,r,stamp,proof):
             id_hosts[ident].add(native["source"])
             material=dict(title=title,category_hint=r["scope"]["category"])
             pn=[n for n in cls(card,"price-list-item") if n.tag=="span"]
-            price_fields+=int(len(pn)==1)
+            price_fields+=int(bool(pn))
+            count=str(len(pn));price_node_counts[count]=price_node_counts.get(count,0)+1
             if NONOFFER.search(title):nonoffer+=1
-            elif len(pn)==1:
-                amount=fixed_price(text(pn[0]))
-                if amount is not None:material.update(price=amount,currency="PLN")
+            elif pn:
+                amounts=[fixed_price(text(n)) for n in pn]
+                numeric={Decimal(v) for v in amounts if v is not None}
+                # A card may repeat the exact observed price class. Only
+                # admit a positive amount when every rendition independently
+                # parses and agrees. Do not select among conflicting values.
+                if len(numeric)==1 and all(v is not None for v in amounts):
+                    material.update(price=amounts[0],currency="PLN")
+                    price_agreements+=int(len(pn)>1)
+                elif len(pn)>1:
+                    price_conflicts+=1
             if key in conflicts:duplicates+=1;continue
             if key in rows:
                 duplicates+=1
@@ -97,5 +107,6 @@ def extract_pages(body,r,stamp,proof):
     return pages,dict(cards=len(cards),parsed=len(rows),rejected=bad,duplicate_cards=duplicates,
         conflicting_ids=len(conflicts),price_fields=price_fields,priced=sum("price" in row["material"] for row in rows.values()),
         explicit_nonoffer_titles=nonoffer,native_host_scopes=len(grouped),
+        price_node_counts=price_node_counts,duplicate_price_agreements=price_agreements,duplicate_price_conflicts=price_conflicts,
         cross_host_id_collisions=sum(len(h)>1 for h in id_hosts.values()),
         newest_controls=newest,ordering_qualified=False,global_identity_qualified=False)
