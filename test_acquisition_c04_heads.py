@@ -54,16 +54,23 @@ class CountryC04(unittest.TestCase):
         p,s = self.extract("olux", self.olux().replace("</div>",'<a href="/fr/electronique/another-999">different</a></div>'))
         self.assertEqual(s["parsed"],0)
 
-    def test_paruvendu_title_corroboration_and_unknown_price(self):
-        c='<div class="debarras-annonce"><a href="/annonces/high-tech/pc/1234A1KBMUMI000" title="PC Ryzen"><img></a><a href="/annonces/high-tech/pc/1234A1KBMUMI000"><div>PC Ryzen</div><span>350 €</span></a></div>'
+    def test_paruvendu_visible_title_and_bound_price(self):
+        c='<div class="debarras-annonce"><a href="/annonces/high-tech/pc/1234A1KBMUMI000" title="PC Ryzen à Paris"><img alt="PC Ryzen - Paris"></a><a class="flex-1 overflow-hidden" href="/annonces/high-tech/pc/1234A1KBMUMI000"><div class="text-red border-red font-medium"><div>350 €</div></div><div><span class="px-2 text-black">Paris</span><p class="text-justify"><span class="font-semibold block">PC Ryzen</span> Description 100 €</p></div></a></div>'
         p,s = self.extract("paruvendu",c+c)
-        self.assertEqual((s["parsed"],s["duplicates"],s["title_attribute_matches"],s["priced"]),(1,1,2,0))
+        self.assertEqual((s["parsed"],s["duplicates"],s["title_attribute_matches"],s["priced"]),(1,1,2,1))
         self.assertEqual(p["observations"][0]["listing_id"],"1234A1KBMUMI000")
         self.assertEqual(p["observations"][0]["material"]["title"],"PC Ryzen")
-        self.assertEqual(s["price_candidate_shapes"],{"span.":2})
-        p,s = self.extract("paruvendu",c.replace("<div>PC Ryzen</div>","<div>Other</div>"))
+        self.assertEqual(p["observations"][0]["material"]["price"],"350")
+        self.assertEqual(s["price_candidate_shapes"],{"div.:explicit_eur":2})
+        p,s = self.extract("paruvendu",c.replace(">PC Ryzen</span>",">Other</span>"))
         self.assertEqual(s["rejected"],1)
         self.assertEqual(s["parsed"],0)
+        p,s = self.extract("paruvendu",c.replace("350 €","350 € à discuter"))
+        self.assertEqual(s["parsed"],1)
+        self.assertEqual(s["priced"],0)
+        p,s = self.extract("paruvendu",c.replace("<div>350 €</div>","<div>350 €</div> + shipping"))
+        self.assertEqual(s["parsed"],1)
+        self.assertEqual(s["priced"],0)
 
     def vavato(self, titles=("PC",), ids=("A1-123-4",), bid=100):
         items=[dict(displayId=i,title=t,currentBidAmount=bid) for t,i in zip(titles,ids)]
