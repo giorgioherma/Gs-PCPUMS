@@ -2,6 +2,14 @@
 
 Find undervalued European hardware for profitable resale in Slovenia or another feasible European resale market. Independently evaluate component resale, assembling PCs and dismantling purchased systems. Optimize sustainable risk-adjusted net profit, capital efficiency and turnover.
 
+## Permanent operating purpose — buyer-side opportunity discovery
+
+This project is a customer-side purchasing assistant, not a bulk marketplace data-harvesting, republication or competing marketplace service. Its commercial purpose is to discover genuine opportunities to buy advertised computer hardware through the originating marketplaces, bringing prospective buyers and business to those sites. The operational model is a few targeted listing checks per hour, current-head discovery and selective detail inspection for actionable candidates, rather than crawling inventories or harvesting seller records. Historical market-value inputs should preferentially come from independently available authorized aggregate or completed-sale evidence, not unnecessary marketplace traversal.
+
+Keep marketplace traffic and data retention proportionate to that buyer-side purpose. Prefer native alerts, RSS, permitted APIs, caching, incremental checks, deduplication and direct advertisement links; avoid repeated requests for unchanged material. Use honest client identification, respect source-specific access restrictions and published limits, and stop on actual access denial or challenges. Low frequency and commercial intent do not independently confer automated-access permission. A transport failure is not proof of a prohibition; record the actual failure stage and defer isolated blocked sources rather than speculatively retrying. No circumvention or disguise of automation. Purchasing, bids, messages to sellers, publication and financial commitments require explicit owner authorization.
+
+Every agent must carry this operating purpose forward without asking the owner to restate it. Do not redesign the scanner into a bulk crawler; any material expansion of traffic, retention or financial authority requires owner approval.
+
 ## 1. Mandatory project rules
 
 1. Investigate, implement, test and verify autonomously within scope. Preserve owner policy, approved architecture and acceptance criteria.

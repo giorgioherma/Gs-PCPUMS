@@ -1,5 +1,9 @@
 # System boundaries
 
+## Buyer-side acquisition traffic contract
+
+The permanent operating purpose in AGENTS.md governs source adapters and runtime scheduling. A low-frequency prospective purchase assistant consumes only necessary current listing fields, screens locally against existing valuation evidence and fetches individual details selectively. Native feeds/alerts and permitted APIs are preferred; cache access metadata within its valid lifetime, pace each origin, deduplicate requests, respect Retry-After and stop on explicit denial/challenges. Keep the acquisition identity, checkpoint and evidence paths shared; no seller-profile harvesting, image archive, public republication or bulk inventory census for this alarm workflow. Preserve direct marketplace links for owner-directed transactions. Distinguish access-policy evidence from transport errors, and defer blocked integrations without removing their source identities. Buyer intent is not a waiver of marketplace restrictions.
+
 The initial executable is an offline evidence audit using Python standard library and CSV. No runtime stack is committed for future integrations.
 
 - Source adapters will capture timestamped observations, source IDs, listing history and access provenance. Store the minimum necessary public facts.
