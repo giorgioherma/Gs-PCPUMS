@@ -1,5 +1,10 @@
 # Market research guide
 
+## Rendered browser category verification — 2026-12-16
+
+Owner provided both loaded catalog DOM captures, resolving the earlier empty-shell/spotlight-only parser gap. New offline-only `acquisition_browser_rendered.py` parses Luxmaart 30 distinct URL identities and 30 displayed asking prices; numeric path suffix is not independently verified as native ID. Andele Mandele actual catalog has 48 cards: 44 active and priced, 4 explicitly inactive withheld (37 featured carousel cards excluded). Native card IDs match direct paths; titles are URL-slug hints only, never exact visible titles or verified hardware identities. Currency EUR, no inferred condition or country. Code `ecc639fb953265c1f8efb16ee6ffafca1cfbb5aa`, tests `be38664c0551e43bd9061b028cf7828ce71d3d8f`, 22/22 focused tests passed with actual imports and both real captures reproduced. Revised marketplace-only target count remains 76: 32 disabled diagnostic adapters, 29 offline-only parsers, 15 without parsers. No marketplace requests, recurring transport, source enablement, raw HTML publication or valuation admission. No further owner capture needed for these two.
+
+
 ## Latest owner snapshots — 2026-12-16
 
 Saved Firefox source HTML: Salomon 25 identities/24 admitted asks; Vatera 50/10 (3 non-listing containers rejected, auction prices withheld); Bakeca 25/25, native data-id now bound to URL suffix. Luxmaart still app shell only; Andele Mandele still 16 spotlight-only cards, no actual category result grid. Need rendered page captures for those two. These are offline extraction checks, not current market observations or valuation inputs. Acquisition roster is exclusively first-sighting discovery: 76 marketplace targets (32 disabled diagnostic adapters, 27 offline parsers, 17 no parser), 12 forum streams skipped, 3 previously owner-deferred.
