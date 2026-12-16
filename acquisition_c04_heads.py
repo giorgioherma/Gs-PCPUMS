@@ -188,22 +188,33 @@ def extract(body, r, stamp, proof):
                         amount = eur_amount(text(pn[0]))
                         shape_counts[safe_shape(pn[0]) + (":explicit_eur" if amount is not None else ":other")] += 1
                 else:
-                    # Native image anchor title is a candidate, not enough alone:
-                    # require corroborating visible text in the same card.
-                    choices = {clean(a.get("title")) for a, _, _ in links}
-                    choices = {t for t in choices if t and not re.fullmatch(r"(?:voir|photo|image|annonce|détail|details)(?:\s+.*)?", t, re.I)}
-                    visible = {clean(text(n)).casefold() for n in card.xpath(".//*[self::div or self::span or self::p or self::a]")}
-                    matched = {t for t in choices if t.casefold() in visible}
-                    if len(matched) != 1:
-                        raise ValueError("No unique corroborated anchor title")
-                    title = next(iter(matched))
+                    # C04 diagnostic 49721750595: unique native content anchor,
+                    # bold title inside description, separately bound red price box.
+                    content = [(a, u) for a, u, i in links if {"flex-1","overflow-hidden"}.issubset(set((a.get("class") or "").split()))]
+                    if len(content) != 1:
+                        raise ValueError("Missing unique native content anchor")
+                    a, url = content[0]
+                    titles = [n for n in cls(a,"font-semibold") if n.tag=="span" and "block" in (n.get("class") or "").split()
+                              and n.xpath('ancestor::p[contains(concat(" ",normalize-space(@class)," ")," text-justify ")]')]
+                    if len(titles) != 1:
+                        raise ValueError("Missing unique visible title")
+                    title = clean(text(titles[0]))
+                    if not title:
+                        raise ValueError("Empty visible title")
+                    attrs = [clean(n.get("title")).casefold() for n,_,_ in links if n.get("title")]
+                    alts = [clean(im.get("alt")).casefold() for n,_,_ in links for im in n.xpath(".//img[@alt]")]
+                    # Metadata includes the title plus other listing text. Do not
+                    # treat city, price or the whole composite title as identity.
+                    if not any(title.casefold() in v for v in attrs) or not any(title.casefold() in v for v in alts):
+                        raise ValueError("Visible title lacks metadata corroboration")
                     stats["title_attribute_matches"] += 1
-                    url = next(u for a, u, _ in links if clean(a.get("title")) == title)
-                    # Inspect exact EUR leaf shapes for coordinator; do not admit
-                    # price from arbitrary text until a dedicated field is proven.
-                    for n in card.xpath(".//*[self::div or self::span or self::p]"):
-                        if eur_amount(text(n)) is not None and not any(eur_amount(text(k)) is not None for k in n.xpath("./*")):
-                            shape_counts[safe_shape(n)] += 1
+                    boxes = [n for n in a.xpath("./div") if {"text-red","border-red","font-medium"}.issubset(set((n.get("class") or "").split()))]
+                    if len(boxes) == 1:
+                        leaves = [n for n in boxes[0].xpath(".//div") if not len(n) and not (n.get("class") or "").strip()]
+                        stats["price_fields"] += int(len(leaves)==1)
+                        if len(leaves)==1 and text(boxes[0])==text(leaves[0]):
+                            amount=eur_amount(text(leaves[0]))
+                            shape_counts[safe_shape(leaves[0]) + (":explicit_eur" if amount is not None else ":other")] += 1
                 admit(row(url, ident, title, r, stamp, proof, amount))
             except (ValueError, TypeError, AttributeError, ArithmeticError, StopIteration):
                 stats["rejected"] += 1
