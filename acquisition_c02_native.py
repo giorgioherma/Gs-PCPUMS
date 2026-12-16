@@ -53,59 +53,124 @@ def fixed_price(value, source):
     d = Decimal(m[1].replace(sep,"").replace(" ","")+("." + m[2] if m[2] else ""))
     return str(d) if d > 0 else None
 
+def token_nodes(node, token):
+    return node.xpath('descendant-or-self::*[contains(concat(" ",normalize-space(@class)," "),$token)]',
+                      token=" "+token+" ")
+
+def native_links(node,r):
+    out=[]
+    for a in node.xpath("descendant-or-self::a[@href]"):
+        try: url,ident=identity(a.get("href"),r)
+        except ValueError: continue
+        out.append((a,url,ident))
+    return out
+
+def unique_block(a,ident,r):
+    block=a
+    for n in list(a.iterancestors())[:5]:
+        if n.tag in ("html","body","main","nav","footer","header"):
+            break
+        if {i for _,_,i in native_links(n,r)} != {ident}: break
+        block=n
+    return block
+
+def clean_title(value):
+    value=redact_title(value)
+    if not value or re.search(r"€|\bEUR\b|^(?:photo|image|details|mehr|buy now|view|ansehen|bild)$",value,re.I):
+        return None
+    return value
+
+def sale_price(block,price_node,source):
+    """Price field observed live; admit only when fixed sale type is explicit."""
+    raw=text(price_node)
+    label=text(block)
+    if re.search(r"\b(?:current bid|starting bid|auction|auktion|gebot|mindestgebot|ab|from|VB|verhandlungsbasis)\b",label,re.I):
+        return None
+    if source=="hood":
+        if not re.search(r"\b(?:Festpreis|Sofort[- ]?Kaufen|Sofortkauf)\b",label,re.I):return None
+        return fixed_price("Festpreis "+raw,source)
+    if source=="hardwarehalle":
+        if not re.search(r"\b(?:Buy now|Buy it now|Fixed price|Sofortkauf|Festpreis)\b",label,re.I):return None
+        return fixed_price("Buy now "+raw,source)
+    return None
+
 def extract(body, r, stamp, proof):
     from lxml import html
-    dom = html.fromstring(body)
-    links = {}
-    for a in dom.xpath("//a[@href]"):
-        try:
-            url, ident = identity(a.get("href"), r)
-        except ValueError:
+    dom=html.fromstring(body)
+    source=r["source_id"]
+    links={}
+    for a,url,ident in native_links(dom,r):
+        links.setdefault(ident,[]).append((a,url))
+    rows={}
+    conflicts=set()
+    rejected=duplicates=price_fields=untyped_prices=0
+    if source=="hood":
+        # Observed in live receipt 49721045525: iProductGridItem, iGridTitle, iPrice.
+        groups=[]
+        for block in token_nodes(dom,"iProductGridItem"):
+            native=native_links(block,r)
+            if len({i for _,_,i in native})!=1:
+                rejected+=1;continue
+            groups.append((native[0][2],native[0][1],block))
+    else:
+        groups=[]
+        for ident,anchors in links.items():
+            blocks={}
+            for a,url in anchors:
+                block=unique_block(a,ident,r)
+                blocks.setdefault(block,(ident,url,block))
+            groups.extend(blocks.values())
+    for ident,url,block in groups:
+        native=native_links(block,r)
+        if source=="hood":
+            titles=token_nodes(block,"iGridTitle")
+            title=clean_title(text(titles[0])) if len(titles)==1 else None
+            prices=token_nodes(block,"iPrice")
+        elif source=="hardwarehalle":
+            # span.price observed live. Require the title to be semantically associated
+            # with the same single-ID block; do not infer a site-specific title class.
+            prices=[n for n in token_nodes(block,"price") if n.tag=="span"]
+            headings=[clean_title(text(n)) for n in block.xpath("descendant-or-self::h2|descendant-or-self::h3|descendant-or-self::h4|descendant-or-self::h5|descendant-or-self::h6")]
+            headings={x for x in headings if x}
+            if len(headings)==1:title=next(iter(headings))
+            elif headings:title=None
+            else:
+                candidates=set()
+                for a,_,_ in native:
+                    for raw in [a.get("title"),a.get("aria-label")]:
+                        if raw:
+                            t=clean_title(raw)
+                            if t:candidates.add(t)
+                    if not a.xpath(".//*"):
+                        t=clean_title(text(a))
+                        if t:candidates.add(t)
+                title=next(iter(candidates)) if len(candidates)==1 else None
+        else:
+            # Quoka first live category response denied; no new fetch or selector guess.
+            prices=[]
+            titles={clean_title(text(n)) for a,_,_ in native for n in a.xpath(".//h2|.//h3|ancestor::h2[1]|ancestor::h3[1]")}
+            titles.discard(None)
+            title=next(iter(titles)) if len(titles)==1 else None
+        if not title:
+            rejected+=1;continue
+        material=dict(title=title,category_hint=r["scope"]["category"])
+        if len(prices)==1:
+            price_fields+=1
+            price=sale_price(block,prices[0],source)
+            if price:material.update(price=price,currency="EUR")
+            else:untyped_prices+=1
+        if ident in conflicts:
+            duplicates+=1;continue
+        if ident in rows:
+            duplicates+=1
+            if rows[ident]["material"]!=material:
+                conflicts.add(ident);del rows[ident]
             continue
-        links.setdefault(ident, []).append((a,url))
-    rows = []
-    rejected = duplicates = conflicts = 0
-    for ident, anchors in links.items():
-        candidates = []
-        for a,url in anchors:
-            headings = a.xpath(".//h2|.//h3|ancestor::h2[1]|ancestor::h3[1]")
-            if len(headings) != 1:
-                continue
-            title = redact_title(text(headings[0]))
-            if not title:
-                continue
-            # Select the largest nearby block containing only this native ID.
-            block = a
-            for n in list(a.iterancestors())[:5]:
-                if n.tag in ("html","body","main","nav","footer","header"):
-                    break
-                ids = set()
-                for link in n.xpath(".//a[@href]"):
-                    try: ids.add(identity(link.get("href"),r)[1])
-                    except ValueError: pass
-                if ids != {ident}: break
-                block = n
-            # Do not guess price selectors. Only a complete explicitly labeled leaf.
-            prices = set()
-            for node in block.xpath(".//*[not(*)]"):
-                value = fixed_price(text(node),r["source_id"])
-                if value is not None: prices.add(value)
-            price = next(iter(prices)) if len(prices)==1 else None
-            candidates.append((url,title,price))
-        if not candidates:
-            rejected += 1
-            continue
-        duplicates += len(candidates)-1
-        if len({(t,p) for _,t,p in candidates}) != 1:
-            conflicts += 1
-            continue
-        url,title,price = candidates[0]
-        material = dict(title=title, category_hint=r["scope"]["category"])
-        if price is not None: material.update(price=price,currency="EUR")
-        rows.append(dict(url=url,listing_id=ident,identity_proof="native detail path with unique linked heading",
-                         retrieved_utc=stamp,observed_utc=None,evidence=proof+"#"+ident,material=material))
+        rows[ident]=dict(url=url,listing_id=ident,identity_proof="native detail path with single-ID card title",
+                         retrieved_utc=stamp,observed_utc=None,evidence=proof+"#"+ident,material=material)
+    data=list(rows.values())
     return dict(scope=r["scope"],request_cursor=None,next_cursor=None,exhausted=False,
-                status="partial",proof=proof,observations=rows,promoted_keys=[]), dict(
-                native_ids=len(links),parsed=len(rows),rejected=rejected,duplicates=duplicates,
-                conflicts=conflicts,priced=sum("price" in x["material"] for x in rows),
-                ordering_qualified=False)
+                status="partial",proof=proof,observations=data,promoted_keys=[]), dict(
+                native_ids=len(links),parsed=len(data),rejected=rejected,duplicates=duplicates,
+                conflicts=len(conflicts),price_fields=price_fields,untyped_prices=untyped_prices,
+                priced=sum("price" in x["material"] for x in data),ordering_qualified=False)

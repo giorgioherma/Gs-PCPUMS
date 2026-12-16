@@ -9,13 +9,15 @@ STAMP="2026-12-16T04:45:00Z"
 @unittest.skipIf(html is None,"Existing optional selector dependency")
 class CountryC02(unittest.TestCase):
     def test_native_identity_and_dedup(self):
-        for source,path in [("quoka","/anzeigen/elektronik/computer/pcs/anzeige/pc/opaque123.html"),
-                            ("hood","/i/pc-123.htm"),("hardwarehalle","/en/inserate/123-pc")]:
+        for source,path,card in [
+            ("quoka","/anzeigen/elektronik/computer/pcs/anzeige/pc/opaque123.html",'<article><a href="{path}"><h2>Gaming PC</h2></a><a href="{path}">Photo</a></article>'),
+            ("hood","/i/pc-123.htm",'<div class="iProductGridItem"><a href="{path}">Photo</a><div class="iGridTitle">Gaming PC</div><div class="iPrice">900,00 €</div></div>'),
+            ("hardwarehalle","/en/inserate/123-pc",'<article><a href="{path}"><h5>Gaming PC</h5><span class="price">€900.00</span></a></article>')]:
             r=a.route(source)
-            body=f'<main><article><a href="{path}"><h2>Gaming PC</h2></a><a href="{path}">Photo</a></article></main>'
+            body='<main>'+card.format(path=path)+card.format(path=path)+'</main>'
             p,s=a.extract(body,r,STAMP,"synthetic fixture")
-            self.assertEqual(s["parsed"],1)
-            self.assertEqual(s["priced"],0)
+            self.assertEqual(s["parsed"],1,source)
+            self.assertEqual(s["priced"],0,source)
             self.assertIsNone(p["observations"][0]["observed_utc"])
             self.assertFalse(s["ordering_qualified"])
             with self.assertRaises(ValueError): a.identity("https://example.org"+path,r)
@@ -27,9 +29,16 @@ class CountryC02(unittest.TestCase):
             self.assertEqual(a.fixed_price(good,source),"1234.50")
             self.assertIsNone(a.fixed_price(bad,source))
             self.assertIsNone(a.fixed_price("99 €",source))
+    def test_fixed_sale_and_bid(self):
+        r=a.route("hood")
+        card='<div class="iProductGridItem"><a href="/i/a-1.htm">Photo</a><div class="iGridTitle">PC</div><div class="iPrice">1.234,50 €</div><span>Sofort-Kaufen</span></div>'
+        p,s=a.extract('<main>'+card+'</main>',r,STAMP,"fixture")
+        self.assertEqual(p["observations"][0]["material"]["price"],"1234.50")
+        self.assertEqual(a.extract(card.replace("Sofort-Kaufen","Gebot"),r,STAMP,"fixture")[1]["priced"],0)
+        self.assertEqual(a.extract(card.replace("Sofort-Kaufen","Sofort-Kaufen / Auktion"),r,STAMP,"fixture")[1]["priced"],0)
     def test_conflict_and_missing_title(self):
         r=a.route("hood")
-        p,s=a.extract('<main><article><a href="/i/a-1.htm"><h2>A</h2></a></article><article><a href="/i/b-1.htm"><h2>B</h2></a></article><a href="/i/c-2.htm">Photo</a></main>',r,STAMP,"fixture")
+        p,s=a.extract('<main><div class="iProductGridItem"><a href="/i/a-1.htm">Photo</a><div class="iGridTitle">A</div></div><div class="iProductGridItem"><a href="/i/b-1.htm">Photo</a><div class="iGridTitle">B</div></div><div class="iProductGridItem"><a href="/i/c-2.htm">Photo</a></div></main>',r,STAMP,"fixture")
         self.assertEqual(s["conflicts"],1)
         self.assertEqual(s["rejected"],1)
         self.assertEqual(p["observations"],[])
