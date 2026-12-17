@@ -800,7 +800,19 @@
       "seconds": 15.77,
       "crawlee_qualified": false,
       "incremental_qualified": false,
-      "disposition": "needs_work"
+      "disposition": "needs_work",
+      "parser_issue": {
+        "status": "identified",
+        "evidence": "marketplace_snapshots.zip/oglasnik.html; original snapshot replay",
+        "parsed": 100,
+        "price_fields": 100,
+        "hidden_server_cards": 100,
+        "suppressed": 100,
+        "priced": 0,
+        "cause": "visibility safeguard suppresses server-rendered prices; embedded structured EUR prices present",
+        "next_action": "corroborate native identity, title and numeric price against structured listing data",
+        "live_acquisition_verified": false
+      }
     },
     {
       "source": "okazii",
