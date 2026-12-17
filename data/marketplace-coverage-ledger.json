@@ -1209,7 +1209,18 @@
       "seconds": 16.19,
       "crawlee_qualified": false,
       "incremental_qualified": false,
-      "disposition": "needs_work"
+      "disposition": "needs_work",
+      "parser_issue": {
+        "status": "no_fixed_price_defect",
+        "evidence": "marketplace_snapshots.zip/vavato.html; inspected __NEXT_DATA__ props.pageProps.lotsData.results",
+        "structured_lots": 24,
+        "open_auctions": 24,
+        "current_bid_fields": 24,
+        "direct_sale_type_not_set": 24,
+        "fixed_prices": 0,
+        "next_action": "Separate auction bid and fee handling; do not admit bids as fixed asks",
+        "live_acquisition_verified": false
+      }
     },
     {
       "source": "vendora",
