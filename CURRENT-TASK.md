@@ -1,5 +1,10 @@
 # ACTIVE COORDINATION — operational qualification (2026-12-16)
 
+## Owner clarification — lean screening, 2026-12-17
+
+Current owner clarification: first replay fresh snapshots in offline CI for minimal listing extraction (identity/link, title, price/currency, hardware recognition, New/Used/Pending). Compare against unchanged condition-specific baseline in the intended operational flow; above-baseline offers are ignored, below-baseline offers proceed to selective investigation. Preserve Pending when identity, condition or baseline is uncertain; do not invent equality handling or thresholds. Test individual components first, then PC component recognition with suitable captures. Only surviving candidates warrant shipping, availability, description, exact specifications, location and risk checks. Use available snapshot data first; no additional live detail requests in this CI milestone. Keep auction prices separate from fixed asks. Defer Facebook/eBay-specific enrichment until connections are established. No valuation rebuild, consolidation or scheduling. Owner supplied retrieval report: 46 saved, 9 restricted, 1 rate-limited, 1 other failure, 18 held; 176.67 seconds. CI replay remains outstanding.
+
+
 ## Owner direction — snapshot-first hourly acquisition, 2026-12-17
 
 Adopt the snapshot-first design in docs/ARCHITECTURE.md. Next: qualify fresh delivery independently of local parsing; reuse existing reader registry and manual captures; test one bounded category snapshot per route, report retrieval and parsing outcomes separately. Retain latest successful snapshot locally, not a historical archive. Keep existing measurements unchanged and defer comparison until connectivity tests pass. No production scheduling or activation yet. Investigate eBay Browse API eligibility in parallel with permitted HTML delivery. No new implementation or live tests in this documentation change.
