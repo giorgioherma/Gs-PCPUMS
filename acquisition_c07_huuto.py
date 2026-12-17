@@ -19,7 +19,7 @@ def extract(body,r,stamp,proof):
             except ValueError:external+=1;continue
             titles=a.xpath('.//h3')
             types=a.xpath('.//p[contains(concat(" ",normalize-space(@class)," ")," uppercase ") and contains(concat(" ",normalize-space(@class)," ")," font-bold ")]')
-            prices=a.xpath('.//span[contains(concat(" ",normalize-space(@class)," ")," text-lg ") and contains(concat(" ",normalize-space(@class)," ")," text-blue-500 ") and contains(concat(" ",normalize-space(@class)," ")," font-bold ") and not(contains(concat(" ",normalize-space(@class)," ")," hidden ")) and not(@hidden)]')
+            prices=a.xpath('.//span[(contains(concat(" ",normalize-space(@class)," ")," text-lg ") or contains(concat(" ",normalize-space(@class)," ")," sm:text-lg ")) and contains(concat(" ",normalize-space(@class)," ")," text-blue-500 ") and contains(concat(" ",normalize-space(@class)," ")," font-bold ") and not(contains(concat(" ",normalize-space(@class)," ")," hidden ")) and not(@hidden)]')
             if len(titles)!=1:raise ValueError("Unbound title")
             t=text(titles[0])
             label=text(types[0]).casefold() if len(types)==1 else ""
