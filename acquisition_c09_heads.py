@@ -79,7 +79,7 @@ def extract(body,r,stamp,proof):
             elif source=="okazii":
                 titles=card.xpath('.//div['+cl("item-title")+']//a[@href]')
                 if len(titles)==1 and native(titles[0].get("href"),r)!=(url,i):raise ValueError("Unbound title")
-                pn=[]
+                pn=card.xpath('.//div['+cl("fixed-price")+']/div['+cl("main-cost")+' and @title="Pret Fix"]/span['+cl("prSup")+']')
             else:
                 titles=card.xpath('.//p['+cl("title")+']')
                 pn=card.xpath('.//span['+cl("label-l")+' and '+cl("tc-petrol-800")+']')
@@ -100,8 +100,8 @@ def extract(body,r,stamp,proof):
                 # unresolved when they differ or only one is numeric.
                 p=one_price(pn);q=one_price(card.xpath('.//p['+cl("subtitle")+']'))
                 if p and p==q:price=p;corroborated+=1
-            # Okazii ordinary cards: require native title, withhold price pending
-            # confirmed fixed-price vs auction/current vs crossed-out field mapping.
+            elif source=="okazii":
+                price=one_price(pn)
             mat=dict(title=title,category_hint=r["scope"]["category"])
             if price:mat.update(price=str(price[0]),currency=price[1])
             row=dict(url=url,listing_id=i,identity_proof="native detail path with scoped card title",retrieved_utc=stamp,observed_utc=None,evidence=proof+"#"+i,material=mat)
