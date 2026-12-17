@@ -4,6 +4,8 @@
 
 Snapshot-first changes transport, not screening policy. Keep first-pass extraction minimal; identify hardware, price/currency and condition, then compare against existing baseline. Investigate only candidates surviving screening. Follow CURRENT-TASK.md; do not expand extraction indiscriminately.
 
+Owner selected Crawlee for Python as the shared acquisition framework. Reuse its supported HTTP/browser infrastructure rather than building competing retrieval systems; preserve existing source readers, access safeguards and lean screening. Implementation and qualification follow CURRENT-TASK.md.
+
 
 ## Owner clarification — snapshot-first acquisition, 2026-12-17
 
