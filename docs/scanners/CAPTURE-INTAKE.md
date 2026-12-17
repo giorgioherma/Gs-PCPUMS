@@ -45,3 +45,11 @@ than 60 seconds and conservatively bounded remaining time.
 
 Do not distribute captures containing private account data or credentials.
 Share the aggregate JSON receipt rather than HTML or HAR.
+
+### Expanded one-pass route inventory
+The default dry report now includes all 75 active sources' configured route URLs
+and access gates. The Windows --run mode has 56 candidates, of which 24 are
+one-shot strict-policy diagnostics. The 18 method-held sources and eBay's
+separate API gate remain visible without an unauthorized page request.
+Fresh HTTP denials, policy disallowance, shell responses and parser failures
+are distinct from successful observations. No additional automatic retries.

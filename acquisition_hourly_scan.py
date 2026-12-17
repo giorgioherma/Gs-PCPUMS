@@ -200,10 +200,15 @@ def qualification_plan(ebay_api=False):
         item = dict(source=source, reader=reader_status(source), transport=kind,
                     eligible_for_test=kind in QUALIFICATION_ELIGIBLE,
                     capture_input_supported=reader_status(source) in ("registered_head", "saved_page_reader"))
+        if source in capture_head.ROUTES:
+            item.update(capture_head.describe(source))
         if kind in ("registered_head", "candidate_head"):
             try:
                 route = (capture_head.prepare(source) if kind == "candidate_head" else dispatch.prepare(source))
                 item["input_kind"] = route["input_kind"]
+                if kind == "registered_head":
+                    item.update(route_count=1,public_routes={"category":route["entry"]},
+                                access_gate="existing_registered_head")
             except (ValueError, TypeError, KeyError, AttributeError) as exc:
                 item.update(eligible_for_test=False, transport="preflight_failed",
                             error=type(exc).__name__)

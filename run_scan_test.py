@@ -10,7 +10,7 @@ from collections import Counter
 from pathlib import Path
 import acquisition_hourly_scan as scanner
 
-SCHEMA = "pcpums-single-pass-v2"
+SCHEMA = "pcpums-single-pass-v3"
 
 
 def test_report(run=False, output=Path("scan-test-report.json"), captures=None):
@@ -20,6 +20,9 @@ def test_report(run=False, output=Path("scan-test-report.json"), captures=None):
     for item in plan["sources"] + plan["excluded_sources"]:
         eligible = item["eligible_for_test"]
         rows.append(dict(source=item["source"], reader=item["reader"],
+                         route_count=item.get("route_count",1 if eligible else 0),
+                         public_routes=item.get("public_routes",{}),
+                         access_gate=item.get("access_gate"),
                          transport=item["transport"], eligible_for_test=eligible,
                          capture_available=item["source"] in captures, attempted=False,
                          status="eligible_not_run" if eligible else item["transport"]))

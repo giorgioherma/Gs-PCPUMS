@@ -11,7 +11,7 @@ class Hourly(unittest.TestCase):
             self.assertEqual(s.plan_status("ebay", ebay_api=True),"api_credentials_required")
             self.assertEqual(s.scan("ebay",None)["status"],"transport_pending")
             self.assertEqual(s.plan_status("facebook-marketplace"),"access_method_pending")
-            self.assertEqual(s.plan_status("wallapop-es"),"transport_pending")
+            self.assertEqual(s.plan_status("wallapop-es"),"candidate_head")
             self.assertEqual(s.plan_status("ss-com"),"registered_head")
             fetch.assert_not_called()
 

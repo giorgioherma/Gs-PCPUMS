@@ -245,3 +245,6 @@ Phase 2 and 3 agent work may run in parallel with missing-reader construction wh
 
 ## Single-pass update 2026-12-17
 All 75 readers have a common input path, including the 43 owner-snapshot readers. This is separate from network access: 32 existing registered head candidates, one strict one-shot Bazar.lu candidate, 42 remaining unavailable for automatic scanning. Use `run_scan_test.py` for the full 91-ID test receipt; supply a local capture manifest if available. A capture receipt is never a successful live connection. No denied route is retried, no schedule is enabled.
+
+## Expanded route inventory
+75/75 active sources have configured routes; 56 default one-shot diagnostic candidates, 19 method/access gated. The unattempted sources' route URLs and reasons appear in the full 91-source report. Neither a route mapping nor a mocked read is live qualification. The 24 strict candidates pause after one attempt and are not enabled for unattended recurring use.

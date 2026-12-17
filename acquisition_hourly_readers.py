@@ -1,7 +1,7 @@
 """Current-head reader assembly; *no* added live transport or activation.
 
-Existing source-local parsers stay authoritative. Saved-page input is explicitly
-offline and cannot enter the Windows worker's live dispatcher. Both paths use
+Existing source-local parsers stay authoritative. Saved-page input alone is explicitly offline. A separate one-shot
+diagnostic transport may pass a freshly fetched body through the same parser. Both paths use
 the same flat hourly listing output, preserving native uncertainty.
 """
 import hashlib

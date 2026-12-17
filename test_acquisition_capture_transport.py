@@ -13,7 +13,51 @@ class CaptureTransport(unittest.TestCase):
         plan = scanner.qualification_plan()
         self.assertEqual(len(plan["sources"]),75)
         self.assertTrue(all(x["capture_input_supported"] for x in plan["sources"]))
-        self.assertEqual(plan["test_candidate_count"],33)
+        self.assertEqual(plan["test_candidate_count"],56)
+
+    def test_all_saved_reader_routes_and_gate(self):
+        plan = scanner.qualification_plan()
+        saved=[r for r in plan["sources"] if r["reader"]=="saved_page_reader"]
+        self.assertEqual(len(saved),43)
+        self.assertEqual(len(scanner.capture_head.ROUTES),43)
+        self.assertTrue(all(r["public_routes"] and r["access_gate"] for r in saved))
+        self.assertEqual(sum(r["eligible_for_test"] for r in saved),24)
+        for r in saved:
+            source=r["source"]
+            if r["eligible_for_test"]:
+                route=scanner.capture_head.prepare(source)
+                self.assertEqual(route["entry"],r["public_routes"]["category"])
+            else:
+                with self.assertRaises(ValueError):
+                    scanner.capture_head.prepare(source)
+        self.assertEqual(len(scanner.capture_head.EBAY_ROUTES),15)
+        self.assertEqual(set(scanner.capture_head.EBAY_ROUTES),set(ebay.ROUTES))
+
+    def test_combined_mock_scan_covers_all_candidates(self):
+        with tempfile.TemporaryDirectory() as d:
+            output=Path(d)/"report.json"
+            def mock_scan(source, client):
+                return dict(source=source,status="observed",listings=[{"price":"10"}],
+                            paused=source in scanner.capture_head.CANDIDATES)
+            with patch.object(scanner,"scan",side_effect=mock_scan) as call, \
+                 patch.object(scanner.transport,"_fetch") as fetch, patch("builtins.print"):
+                report=runner.test_report(True,output)
+            self.assertEqual(len(report["results"]),91)
+            self.assertEqual(report["attempted_count"],56)
+            self.assertEqual(report["observed_count"],56)
+            self.assertEqual(len({x.args[0] for x in call.call_args_list}),56)
+            self.assertEqual(sum(r["route_count"]>0 for r in report["results"]),75)
+            self.assertFalse(report["scheduling_enabled"])
+            fetch.assert_not_called()
+
+    def test_candidate_denial_stops_and_does_not_affect_next(self):
+        failure=scanner.transport.ProbeFailure("head","http_error",403)
+        with patch.object(scanner.transport,"_fetch",side_effect=[failure,b"<html/>"]) as fetch:
+            paused=set()
+            first=list(scanner.cycle(["quoka","alio","quoka"],None,paused))
+        self.assertEqual([x["status"] for x in first],["failed","no_parsed_listings","paused_after_failure"])
+        self.assertEqual(fetch.call_count,2)
+        self.assertTrue(all(x.kwargs["strict_policy"] for x in fetch.call_args_list))
 
     def test_manifest_offline_held_and_full_report(self):
         with tempfile.TemporaryDirectory() as d:
