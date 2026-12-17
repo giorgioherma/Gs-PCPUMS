@@ -490,7 +490,23 @@
       "seconds": 16.03,
       "crawlee_qualified": false,
       "incremental_qualified": false,
-      "disposition": "needs_work"
+      "disposition": "needs_work",
+      "parser_issue": {
+        "status": "resolved",
+        "evidence": "marketplace_snapshots.zip/hood.html (automatic capture)",
+        "before": {
+          "parsed": 40,
+          "priced": 0
+        },
+        "after": {
+          "parsed": 40,
+          "priced": 40
+        },
+        "rejected": 7,
+        "commit": "78c541062ef1cfbcc0d400e8415c70a5c8592f31",
+        "regression_tests_passed": 5,
+        "live_acquisition_verified": false
+      }
     },
     {
       "source": "huuto",
