@@ -3321,10 +3321,7 @@
         "parameter": null
       },
       "research_status": "partial",
-      "method_hold": {
-        "reason": "Official conditions prohibit automatic access for copying content without prior written consent; native saved-search alerts remain an alternative.",
-        "url": "https://www.milanuncios.com/legal/condiciones-uso"
-      },
+      "method_hold": null,
       "coverage_in_scope": true,
       "operational_ordering_qualified": false,
       "enabled": false,
@@ -3332,7 +3329,12 @@
         "agent": "A5",
         "commit": "6f0b2962b62ffcaa6a28591a0f465bce4a3c0a72",
         "path": "research/eu-newest/2026-12-15/A5/milanuncios.json"
-      }
+      },
+      "previous_method_hold": {
+        "reason": "Official conditions prohibit automatic access for copying content without prior written consent; native saved-search alerts remain an alternative.",
+        "url": "https://www.milanuncios.com/legal/condiciones-uso"
+      },
+      "policy_review_required": true
     },
     {
       "source_id": "njuskalo",
@@ -4409,10 +4411,7 @@
         "verified_parameter": null
       },
       "research_status": "blocked",
-      "method_hold": {
-        "reason": "Official Austrian terms prohibit automated extraction and commercial use absent authorization; browser parser remains offline-only.",
-        "url": "https://www.shpock.com/de-at/terms-conditions"
-      },
+      "method_hold": null,
       "coverage_in_scope": true,
       "operational_ordering_qualified": false,
       "enabled": false,
@@ -4420,7 +4419,12 @@
         "agent": "A2",
         "commit": "41817c02c58543d8e54615b914c7faff23402884",
         "path": "research/eu-newest/2026-12-15/A2/shpock.json"
-      }
+      },
+      "previous_method_hold": {
+        "reason": "Official Austrian terms prohibit automated extraction and commercial use absent authorization; browser parser remains offline-only.",
+        "url": "https://www.shpock.com/de-at/terms-conditions"
+      },
+      "policy_review_required": true
     },
     {
       "source_id": "skelbiu",
@@ -4611,10 +4615,7 @@
         "browser_evidence": "Owner supplied HTML after redirect to this route; automated policy and publication order remain unqualified."
       },
       "research_status": "verified_search_sort",
-      "method_hold": {
-        "reason": "Official user terms prohibit automated access/systematic collection without prior written consent; browser parser remains offline-only.",
-        "url": "https://soov.ee/kasutajatugi/kasutustingimused"
-      },
+      "method_hold": null,
       "coverage_in_scope": true,
       "operational_ordering_qualified": false,
       "enabled": false,
@@ -4622,7 +4623,12 @@
         "agent": "A8",
         "commit": "2122a529e44aa6ce7b8b7d3fc495798634395a3e",
         "path": "research/eu-newest/2026-12-15/A8/soov.json"
-      }
+      },
+      "previous_method_hold": {
+        "reason": "Official user terms prohibit automated access/systematic collection without prior written consent; browser parser remains offline-only.",
+        "url": "https://soov.ee/kasutajatugi/kasutustingimused"
+      },
+      "policy_review_required": true
     },
     {
       "source_id": "sprzedajemy",
