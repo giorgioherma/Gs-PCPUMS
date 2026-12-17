@@ -802,16 +802,26 @@
       "incremental_qualified": false,
       "disposition": "needs_work",
       "parser_issue": {
-        "status": "identified",
+        "status": "resolved",
         "evidence": "marketplace_snapshots.zip/oglasnik.html; original snapshot replay",
         "parsed": 100,
         "price_fields": 100,
         "hidden_server_cards": 100,
-        "suppressed": 100,
-        "priced": 0,
+        "suppressed": 0,
+        "priced": 100,
         "cause": "visibility safeguard suppresses server-rendered prices; embedded structured EUR prices present",
-        "next_action": "corroborate native identity, title and numeric price against structured listing data",
-        "live_acquisition_verified": false
+        "next_action": "full regression and live qualification",
+        "live_acquisition_verified": false,
+        "before": {
+          "parsed": 100,
+          "priced": 0
+        },
+        "after": {
+          "parsed": 100,
+          "priced": 100
+        },
+        "commit": "aea3dbc2621bba8004a83c3aa8208937b3aa5bdf",
+        "regression_tests_passed": 6
       }
     },
     {
