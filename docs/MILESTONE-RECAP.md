@@ -6,6 +6,8 @@ Owner clarified lean screening after snapshot retrieval: minimal hardware/price/
 
 Owner selected Crawlee for Python as the acquisition framework after reviewing alternatives. Existing snapshot and lean-screening contracts remain in force. Selection recorded; owner clarified that existing parsers and marketplace configurations need not be preserved when framework-native alternatives simplify implementation and pass verification. Standalone Playwright remains a fallback. Integration, pilot and CI qualification outstanding.
 
+Owner clarified parallel new-listing collection, standard marketplace fields and separate second-phase Facebook/eBay integration after reviewing Crawlee research. Earlier fixed one-page collection assumption superseded. Boundary recovery, pagination limits and detail acquisition policy remain open. No implementation or runtime qualification performed.
+
 
 ## Snapshot-first design decision — 2026-12-17
 
