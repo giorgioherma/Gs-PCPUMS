@@ -1,5 +1,10 @@
 # System boundaries
 
+## Owner clarification — lean screening, 2026-12-17
+
+Two-stage local processing: minimal discovery (identity/link, title, native price/currency, hardware identity and condition) -> existing baseline screening -> selective candidate enrichment. Above-baseline listings need no deeper processing. Preserve uncertainty rather than guessing condition or model. Snapshot-first does not authorize exhaustive enrichment or new detail-page requests. Complete PCs require separate component recognition and existing system/part-out strategy logic; do not compare whole-PC price to a single component baseline.
+
+
 ## Snapshot-first hourly acquisition — owner direction, 2026-12-17
 
 Separate retrieval from processing. Target one fresh category snapshot per configured route per hourly cycle, using supported HTTP HTML or rendered DOM delivery as appropriate. Official API/RSS inputs remain compatible alternatives. Reuse existing readers; parsing, hardware identification, baseline comparison and opportunity evaluation run locally without further marketplace requests. Store the latest successful snapshot privately per route, with retrieval UTC, source URL, content type, hash and retrieval outcome; replace atomically, distinguish stale snapshots from fresh results, and never publish credentials or raw private captures. No historical crawling or automatic detail-page expansion in this milestone. Preserve existing access gates, pacing and stop/backoff behavior; a failed connection is an investigation item, not permanent exclusion. One page is not proof of exhaustive coverage. This is a design decision, not a deployed worker.
