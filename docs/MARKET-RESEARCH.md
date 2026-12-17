@@ -6,6 +6,8 @@ Use existing condition-specific baseline unchanged for first-pass screening; adv
 
 Incremental acquisition evidence: publication time, retrieval time and collection boundary are distinct. Availability must be supported by source evidence; unknown is not sold. Standard collection fields do not constitute new valuation measurements. Repeated/promoted observations may be retained to avoid missing new listings.
 
+Owner correction (2026-12-17): the standard field list defines required retrieval capability, NOT mandatory collection of every field for every listing. Routine new-listing discovery remains minimal: title, price/currency, URL/identity and collection boundary evidence, plus condition/model evidence readily available for initial screening. Use additional fields already delivered when useful; retrieve descriptions, availability, location and other details selectively for promising candidates. No automatic traversal of every listing URL. This supersedes any broader collection wording above; parallel incremental discovery and phase-two Facebook/eBay remain unchanged.
+
 
 ## Snapshot evidence boundary — 2026-12-17
 
