@@ -522,7 +522,24 @@
       "seconds": 15.97,
       "crawlee_qualified": false,
       "incremental_qualified": false,
-      "disposition": "needs_work"
+      "disposition": "needs_work",
+      "parser_issue": {
+        "status": "resolved",
+        "evidence": "marketplace_snapshots.zip/huuto.html",
+        "before": {
+          "parsed": 24,
+          "priced": 0
+        },
+        "after": {
+          "parsed": 24,
+          "priced": 14
+        },
+        "auction_excluded": 9,
+        "remaining_unknown": 1,
+        "commit": "7da35d4a4be406bf41e1ced60bb83eba245b9ac3",
+        "regression_tests_passed": 6,
+        "live_acquisition_verified": false
+      }
     },
     {
       "source": "hyperinzerce",
