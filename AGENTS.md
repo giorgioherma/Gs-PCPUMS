@@ -8,6 +8,8 @@ Owner selected Crawlee for Python as the shared acquisition framework. Reuse its
 
 Owner clarification: run independent marketplace collections in parallel, targeting new listings only while tolerating repeated/promoted observations to avoid missed listings. Use verified publication times or newest-first collection boundaries. Standard collection fields are title, description, availability, price/currency, URL/identity, location/country and publication time where available. Preserve lean screening; collecting available fields does not authorize indiscriminate detail requests. Facebook and eBay are phase two.
 
+Owner correction (2026-12-17): the standard field list defines required retrieval capability, NOT mandatory collection of every field for every listing. Routine new-listing discovery remains minimal: title, price/currency, URL/identity and collection boundary evidence, plus condition/model evidence readily available for initial screening. Use additional fields already delivered when useful; retrieve descriptions, availability, location and other details selectively for promising candidates. No automatic traversal of every listing URL. This supersedes any broader collection wording above; parallel incremental discovery and phase-two Facebook/eBay remain unchanged.
+
 
 ## Owner clarification — snapshot-first acquisition, 2026-12-17
 
