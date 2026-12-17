@@ -28,7 +28,7 @@ class Readers(unittest.TestCase):
     def test_exact_coverage(self):
         cov = r.coverage()
         self.assertEqual(len(cov), 75)
-        self.assertEqual(Counter(cov.values()), {"registered_head":32,"saved_page_reader":41,"missing_reader":2})
+        self.assertEqual(Counter(cov.values()), {"registered_head":32,"saved_page_reader":43})
         self.assertEqual(cov["bolha"],"saved_page_reader")
         self.assertEqual(r.reader_status("bug-hr"),"outside_marketplace_scope")
         self.assertEqual(r.reader_status("tradera"),"outside_marketplace_scope")
@@ -84,8 +84,7 @@ class Readers(unittest.TestCase):
         self.assertIsNone(row["price"])
 
     def test_missing_and_invalid_input_fail_closed(self):
-        with self.assertRaises(ValueError):
-            r.read_saved("skelbiu",b"<html></html>",AT)
+        self.assertEqual(r.read_saved("skelbiu",b"<html></html>",AT)["status"],"no_parsed_listings")
         with self.assertRaises(ValueError):
             r.read_saved("bolha",b"",AT)
         with self.assertRaises(ValueError):
