@@ -5322,7 +5322,9 @@
         "agent": "A6",
         "commit": "b11390828d975caebda1c2cc5bd2ca293d9a807d",
         "path": "research/eu-newest/2026-12-15/A6/vavato.json"
-      }
+      },
+      "phase": 2,
+      "marketplace_type": "auction"
     },
     {
       "source_id": "vendora",
