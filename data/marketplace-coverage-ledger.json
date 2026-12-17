@@ -748,7 +748,25 @@
       "seconds": 16.02,
       "crawlee_qualified": false,
       "incremental_qualified": false,
-      "disposition": "needs_work"
+      "disposition": "needs_work",
+      "parser_issue": {
+        "status": "resolved",
+        "evidence": "marketplace_snapshots.zip/marktplaats.html",
+        "before": {
+          "parsed": 18,
+          "priced": 0
+        },
+        "after": {
+          "parsed": 20,
+          "priced": 2
+        },
+        "structured_only": 2,
+        "minimum_bids_excluded": 11,
+        "non_native_excluded": 6,
+        "commit": "526250862373cda24e07230dfa2546ab41766415",
+        "regression_tests_passed": 5,
+        "live_acquisition_verified": false
+      }
     },
     {
       "source": "milanuncios",
