@@ -1218,9 +1218,10 @@
         "current_bid_fields": 24,
         "direct_sale_type_not_set": 24,
         "fixed_prices": 0,
-        "next_action": "Separate auction bid and fee handling; do not admit bids as fixed asks",
+        "next_action": "Retain source for separate auction opportunity workflow; extract current bid, buyer premium, applicable VAT, shipping or collection costs and closing time; never treat current bids as fixed asks",
         "live_acquisition_verified": false
-      }
+      },
+      "marketplace_type": "auction"
     },
     {
       "source": "vendora",
