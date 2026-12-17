@@ -783,7 +783,23 @@
       "seconds": 15.81,
       "crawlee_qualified": false,
       "incremental_qualified": false,
-      "disposition": "needs_work"
+      "disposition": "needs_work",
+      "parser_issue": {
+        "status": "resolved",
+        "evidence": "marketplace_snapshots.zip/okazii.html (automatic capture)",
+        "before": {
+          "parsed": 36,
+          "priced": 0
+        },
+        "after": {
+          "parsed": 36,
+          "priced": 31
+        },
+        "remaining_unknown": 5,
+        "commit": "3ea9cb2248d0ffb8ed335c8a71061be1e9455e46",
+        "regression_tests_passed": 4,
+        "live_acquisition_verified": false
+      }
     },
     {
       "source": "okidoki",
