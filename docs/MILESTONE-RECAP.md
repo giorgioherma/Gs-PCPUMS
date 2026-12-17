@@ -4,6 +4,8 @@
 
 Owner clarified lean screening after snapshot retrieval: minimal hardware/price/condition comparison first, selective enrichment only for candidates. Owner local retrieval report recorded 46 saved snapshots out of 75 targets, 176.67 seconds; content validation and CI replay outstanding. No implementation or production changes in this documentation update.
 
+Owner selected Crawlee for Python as the acquisition framework after reviewing alternatives. Existing snapshot and lean-screening contracts remain in force. Selection recorded; integration, pilot and CI qualification outstanding.
+
 
 ## Snapshot-first design decision — 2026-12-17
 
