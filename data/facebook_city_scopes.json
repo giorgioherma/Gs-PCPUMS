@@ -190,11 +190,14 @@
     },
     {
       "country": "LT",
-      "city": "Kaunas",
+      "city": "Vilnius",
       "status": "unqualified",
-      "native_location_id": null,
+      "native_location_id": "101877916520606",
       "radius_km": null,
-      "requested_radius_km": 500
+      "requested_radius_km": 500,
+      "latitude": 54.6833,
+      "longitude": 25.2833,
+      "location_evidence": "Owner HAR autocomplete, exact captured address, 2026-12-17"
     },
     {
       "country": "LU",
@@ -220,11 +223,14 @@
     },
     {
       "country": "NL",
-      "city": "Utrecht",
+      "city": "Maarsen",
       "status": "unqualified",
-      "native_location_id": null,
+      "native_location_id": "109326772421476",
       "radius_km": null,
-      "requested_radius_km": 500
+      "requested_radius_km": 500,
+      "latitude": 52.136556954436,
+      "longitude": 5.033129826142,
+      "location_evidence": "Owner HAR autocomplete, exact captured address, 2026-12-17"
     },
     {
       "country": "PL",
