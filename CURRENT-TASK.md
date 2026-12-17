@@ -10,6 +10,8 @@ Latest owner direction supersedes earlier one-page-only and unrestricted current
 
 Owner correction (2026-12-17): the standard field list defines required retrieval capability, NOT mandatory collection of every field for every listing. Routine new-listing discovery remains minimal: title, price/currency, URL/identity and collection boundary evidence, plus condition/model evidence readily available for initial screening. Use additional fields already delivered when useful; retrieve descriptions, availability, location and other details selectively for promising candidates. No automatic traversal of every listing URL. This supersedes any broader collection wording above; parallel incremental discovery and phase-two Facebook/eBay remain unchanged.
 
+Latest owner correction (2026-12-17): Crawlee acquisition targets 100% of new listings per marketplace with approximately five excess listings tolerated as overlap. Run independent collections in parallel. Qualify how each source identifies new listings (publication timestamps or newest-first collection boundaries) and which supported retrieval method and field locations provide required data. Acquisition is independent of hardware recognition, condition classification, valuation, candidate selection and opportunity ranking; none may gate new-listing acquisition. Field accessibility does not imply fetching every detail page. This supersedes earlier screening-dependent acquisition wording. Coverage is a target, not a verified guarantee. Facebook/eBay remain phase two.
+
 
 ## Owner direction — snapshot-first hourly acquisition, 2026-12-17
 
