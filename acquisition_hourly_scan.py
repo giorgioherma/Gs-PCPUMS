@@ -20,6 +20,7 @@ import acquisition_dispatch as dispatch
 import acquisition_head_probe as transport
 import acquisition_hourly_scope as scope
 import acquisition_ebay_browse as ebay
+import acquisition_capture_head as capture_head
 from acquisition_hourly_readers import observations, reader_status
 from eu_sources import profile
 
@@ -43,6 +44,8 @@ def plan_status(source, ebay_api=False):
         return "api_credentials_required" if ebay_api else "transport_pending"
     if source in scope.diagnostic_candidates():
         return "registered_head"
+    if source in capture_head.CANDIDATES:
+        return "candidate_head"
     return "transport_pending"
 
 
@@ -137,6 +140,16 @@ def scan(source, client):
         rows = [r for p in reports for r in p["listings"]]
         return dict(source=source,at_utc=stamp(),status="observed" if rows else "no_parsed_listings",
                     listings=rows,scopes=[dict(category=p["category"],stats=p["stats"]) for p in reports])
+    if kind == "candidate_head":
+        from acquisition_hourly_readers import read_saved
+        plan = capture_head.prepare(source)
+        body = transport._fetch(plan, strict_policy=True)
+        at = stamp()
+        parsed = read_saved(source,body,at)
+        rows = parsed["listings"]
+        return dict(source=source,at_utc=at,status="observed" if rows else "no_parsed_listings",
+                    listings=rows,stats=parsed["stats"],paused=True,
+                    input_kind="candidate_head",live_verified=False)
     if kind != "registered_head":
         return dict(source=source,at_utc=stamp(),status=kind)
     plan = dispatch.prepare(source)
@@ -148,18 +161,22 @@ def scan(source, client):
                 listings=rows,stats=parsed["stats"])
 
 
-def cycle(sources, client, paused):
+def cycle(sources, client, paused, captures=None):
     for source in sources:
         if source in paused:
             yield dict(source=source,at_utc=stamp(),status="paused_after_failure")
             continue
         try:
-            receipt=scan(source,client)
+            if captures and source in captures:
+                from acquisition_capture_transport import scan_capture
+                receipt=scan_capture(source,captures[source],stamp())
+            else:
+                receipt=scan(source,client)
             if receipt.get("paused"):
                 paused.add(source)
             yield receipt
         except transport.ProbeFailure as ex:
-            if (ex.status in (401,403,429) or ex.stage in ("robots","preflight")
+            if (source in capture_head.CANDIDATES or ex.status in (401,403,429) or ex.stage in ("robots","preflight")
                     or ex.kind in ("unexpected_content_type","invalid_json")):
                 paused.add(source)
             yield dict(source=source,at_utc=stamp(),status="failed",stage=ex.stage,
@@ -172,7 +189,7 @@ def cycle(sources, client, paused):
 
 
 QUALIFICATION_SCHEMA = "pcpums-hourly-qualification-v1"
-QUALIFICATION_ELIGIBLE = ("registered_head", "api_credentials_required")
+QUALIFICATION_ELIGIBLE = ("registered_head", "candidate_head", "api_credentials_required")
 
 
 def qualification_plan(ebay_api=False):
@@ -181,10 +198,11 @@ def qualification_plan(ebay_api=False):
     for source in scope.marketplace_ids():
         kind = plan_status(source, ebay_api=ebay_api)
         item = dict(source=source, reader=reader_status(source), transport=kind,
-                    eligible_for_test=kind in QUALIFICATION_ELIGIBLE)
-        if kind == "registered_head":
+                    eligible_for_test=kind in QUALIFICATION_ELIGIBLE,
+                    capture_input_supported=reader_status(source) in ("registered_head", "saved_page_reader"))
+        if kind in ("registered_head", "candidate_head"):
             try:
-                route = dispatch.prepare(source)
+                route = (capture_head.prepare(source) if kind == "candidate_head" else dispatch.prepare(source))
                 item["input_kind"] = route["input_kind"]
             except (ValueError, TypeError, KeyError, AttributeError) as exc:
                 item.update(eligible_for_test=False, transport="preflight_failed",
@@ -207,7 +225,8 @@ def aggregate_receipt(receipt):
     """Shareable receipt: no listing titles, IDs, URLs, credentials or raw body."""
     rows = receipt.get("listings", [])
     out = {k:receipt[k] for k in ("source", "at_utc", "status", "stage",
-           "error", "http_status", "paused", "failed_category") if k in receipt}
+           "error", "http_status", "paused", "failed_category", "input_kind",
+           "live_verified", "capture_count", "capture_errors") if k in receipt}
     out["listing_count"] = len(rows)
     out["numeric_ask_count"] = sum(row.get("price") is not None for row in rows)
     return out
@@ -261,7 +280,19 @@ def main(argv=None):
     p.add_argument("--repeat",action="store_true",help="Repeat every hour in this Windows process")
     p.add_argument("--ebay-api",action="store_true",help="Explicit optional official eBay Browse API fallback")
     p.add_argument("--qualify",action="store_true",help="Full-roster dry preflight, or with --run two bounded Windows-local qualification cycles; aggregate receipts only")
+    p.add_argument("--capture-manifest", help="Owner-provided local captures (single pass, no network)")
     args=p.parse_args(argv)
+    if args.capture_manifest:
+        if args.run or args.repeat or args.qualify or args.ebay_api:
+            p.error("Capture-only mode cannot fetch or schedule")
+        from acquisition_capture_transport import manifest
+        try:
+            captures=manifest(args.capture_manifest)
+        except (OSError, ValueError, TypeError, KeyError) as ex:
+            p.error("Invalid capture manifest: "+type(ex).__name__)
+        for receipt in cycle(sorted(captures),None,set(),captures):
+            print(json.dumps(aggregate_receipt(receipt),sort_keys=True),flush=True)
+        return 0
     if args.qualify:
         if args.repeat or args.sources != ",".join(PRIORITY):
             p.error("--qualify selects the full roster and performs at most two cycles")

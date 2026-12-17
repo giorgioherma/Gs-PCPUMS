@@ -12,10 +12,11 @@ class FacebookCityScope(unittest.TestCase):
         self.assertEqual(d["requested_interval_seconds"], 3600)
         pairs = {(r["country"], r["city"]) for r in d["scopes"]}
         self.assertEqual(len(pairs), len(d["scopes"]))
-        self.assertEqual(len(pairs), 109)
+        self.assertEqual(len(pairs), 27)
         self.assertEqual({country for country, _ in pairs}, set("AT BE BG HR CY CZ DK EE FI FR DE GR HU IE IT LV LT LU MT NL PL PT RO SK SI ES SE".split()))
         self.assertIn((d["pilot"]["country"], d["pilot"]["city"]), pairs)
         for row in d["scopes"]:
             self.assertEqual(row["status"], "unqualified")
-            self.assertIsNone(row["native_location_id"])
+            self.assertRegex(row["native_location_id"], r"^\d+$")
+            self.assertEqual(row["requested_radius_km"],500)
             self.assertIsNone(row["radius_km"])

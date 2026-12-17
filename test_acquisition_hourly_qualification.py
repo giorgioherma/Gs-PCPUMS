@@ -14,13 +14,13 @@ class Qualification(unittest.TestCase):
         with patch.object(s.transport, "_fetch") as fetch, patch.object(s, "_api_json") as api:
             plan = s.qualification_plan()
         self.assertEqual(plan["target_count"], 75)
-        self.assertEqual(plan["test_candidate_count"], 32)
+        self.assertEqual(plan["test_candidate_count"], 33)
         self.assertEqual(plan["transport_counts"], {
-            "registered_head": 32, "transport_pending": 25, "access_method_pending": 18})
+            "registered_head": 32, "candidate_head": 1, "transport_pending": 24, "access_method_pending": 18})
         self.assertEqual(plan["reader_counts"], {
             "registered_head": 32, "saved_page_reader": 43})
         self.assertEqual(set(x["source"] for x in plan["sources"]), set(s.scope.marketplace_ids()))
-        self.assertTrue(all(x["reader"] == "registered_head" for x in plan["sources"] if x["eligible_for_test"]))
+        self.assertTrue(all(x["reader"] in ("registered_head","saved_page_reader") for x in plan["sources"] if x["eligible_for_test"]))
         self.assertFalse(plan["production_enabled"])
         self.assertEqual(plan["verified_recurring_count"], 0)
         fetch.assert_not_called()
@@ -34,7 +34,7 @@ class Qualification(unittest.TestCase):
             return real(source)
         with patch.object(s.dispatch,"prepare",side_effect=prepare):
             plan=s.qualification_plan()
-        self.assertEqual(plan["test_candidate_count"],31)
+        self.assertEqual(plan["test_candidate_count"],32)
         self.assertEqual(plan["transport_counts"]["preflight_failed"],1)
 
     def test_two_cycles_all_eligible_others_not_requested(self):
@@ -43,10 +43,10 @@ class Qualification(unittest.TestCase):
         fixture={"url":"https://example.invalid/fixture", "title":"PRIVATE_FIXTURE", "listing_id":"123",
                  "price":"1","currency":"EUR"}
         def mock_scan(source, client):
-            return dict(source=source,at_utc=s.stamp(),status="observed",listings=[fixture])
+            return dict(source=source,at_utc=s.stamp(),status="observed",listings=[fixture],paused=source=="bazar-lu")
         with patch.object(s,"scan",side_effect=mock_scan) as scan, patch.object(s.time,"sleep") as sleep, patch.object(s.time,"monotonic",side_effect=[0,5,3600]):
             events=list(s.qualify(plan))
-        self.assertEqual([x.args[0] for x in scan.call_args_list],active+active)
+        self.assertEqual([x.args[0] for x in scan.call_args_list],active+[x for x in active if x != "bazar-lu"])
         sleep.assert_called_once_with(3595)
         self.assertEqual(events[-1]["observed_both_count"],32)
         self.assertEqual(events[-1]["completed_cycle_count"],2)
@@ -91,7 +91,7 @@ class Qualification(unittest.TestCase):
 
     def test_opt_in_ebay_and_cli_windows_gate(self):
         plan=s.qualification_plan(ebay_api=True)
-        self.assertEqual(plan["test_candidate_count"],33)
+        self.assertEqual(plan["test_candidate_count"],34)
         self.assertEqual(plan["transport_counts"]["api_credentials_required"],1)
         with patch.object(s.transport,"_fetch") as fetch,contextlib.redirect_stdout(io.StringIO()) as out:
             self.assertEqual(s.main(["--qualify"]),0)
