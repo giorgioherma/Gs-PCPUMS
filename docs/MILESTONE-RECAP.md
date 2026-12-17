@@ -1,5 +1,10 @@
 # Milestones
 
+## Owner clarification — lean screening, 2026-12-17
+
+Owner clarified lean screening after snapshot retrieval: minimal hardware/price/condition comparison first, selective enrichment only for candidates. Owner local retrieval report recorded 46 saved snapshots out of 75 targets, 176.67 seconds; content validation and CI replay outstanding. No implementation or production changes in this documentation update.
+
+
 ## Snapshot-first design decision — 2026-12-17
 
 Owner requested hourly fresh category snapshots followed by entirely local processing. Architecture and current task updated; existing readers and measurements retained. No worker implementation, live qualification, production activation or scheduling performed in this change.
