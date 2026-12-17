@@ -1,5 +1,10 @@
 # System boundaries
 
+## Snapshot-first hourly acquisition — owner direction, 2026-12-17
+
+Separate retrieval from processing. Target one fresh category snapshot per configured route per hourly cycle, using supported HTTP HTML or rendered DOM delivery as appropriate. Official API/RSS inputs remain compatible alternatives. Reuse existing readers; parsing, hardware identification, baseline comparison and opportunity evaluation run locally without further marketplace requests. Store the latest successful snapshot privately per route, with retrieval UTC, source URL, content type, hash and retrieval outcome; replace atomically, distinguish stale snapshots from fresh results, and never publish credentials or raw private captures. No historical crawling or automatic detail-page expansion in this milestone. Preserve existing access gates, pacing and stop/backoff behavior; a failed connection is an investigation item, not permanent exclusion. One page is not proof of exhaustive coverage. This is a design decision, not a deployed worker.
+
+
 ## Round 5 and Facebook offline reader integration — 2026-12-17
 
 Implemented 11 additional saved-page readers in `acquisition_browser_round5.py`, integrated into `acquisition_hourly_readers.py`. Actual owner captures reproduced 377 distinct per-source listing identities, 357 numeric asks; 34 focused tests passed using fetched real dependencies, not mocked imports. Full dry preflight: 91 research IDs, 75 active targets, 32 registered heads, 41 saved-page readers, two missing (Tweakers and Skelbiu). 32 test candidates, 25 transport-pending, 18 method-held (16 reader-present + two missing), zero verified recurring jobs. No marketplace requests, access-gate changes, raw capture publication, valuation changes or schedule. See the [remaining work inventory](scanners/HOURLY-REMAINING-WORK.md) for exact evidence and next actions. Earlier numbers below are historical.
