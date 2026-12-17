@@ -1,5 +1,10 @@
 # European Used PC Hardware Scanner
 
+## Owner clarification — lean screening, 2026-12-17
+
+Snapshot-first changes transport, not screening policy. Keep first-pass extraction minimal; identify hardware, price/currency and condition, then compare against existing baseline. Investigate only candidates surviving screening. Follow CURRENT-TASK.md; do not expand extraction indiscriminately.
+
+
 ## Owner clarification — snapshot-first acquisition, 2026-12-17
 
 Separate hourly marketplace retrieval from local processing; reuse existing readers and minimize network requests. Follow the snapshot-first design in docs/ARCHITECTURE.md and execution priorities in CURRENT-TASK.md. Preserve permanent access, evidence and credential safeguards. Do not equate low request frequency with proof of authorization or exhaustive coverage.
