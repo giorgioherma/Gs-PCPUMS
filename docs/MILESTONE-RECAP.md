@@ -8,6 +8,8 @@ Owner selected Crawlee for Python as the acquisition framework after reviewing a
 
 Owner clarified parallel new-listing collection, standard marketplace fields and separate second-phase Facebook/eBay integration after reviewing Crawlee research. Earlier fixed one-page collection assumption superseded. Boundary recovery, pagination limits and detail acquisition policy remain open. No implementation or runtime qualification performed.
 
+Owner correction (2026-12-17): the standard field list defines required retrieval capability, NOT mandatory collection of every field for every listing. Routine new-listing discovery remains minimal: title, price/currency, URL/identity and collection boundary evidence, plus condition/model evidence readily available for initial screening. Use additional fields already delivered when useful; retrieve descriptions, availability, location and other details selectively for promising candidates. No automatic traversal of every listing URL. This supersedes any broader collection wording above; parallel incremental discovery and phase-two Facebook/eBay remain unchanged.
+
 
 ## Snapshot-first design decision — 2026-12-17
 
