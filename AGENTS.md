@@ -6,6 +6,8 @@ Snapshot-first changes transport, not screening policy. Keep first-pass extracti
 
 Owner selected Crawlee for Python as the shared acquisition framework. Reuse its supported HTTP/browser infrastructure rather than building competing retrieval systems; reuse or replace existing readers and route configurations according to verified simplicity, coverage and maintainability; preserve access safeguards and lean screening. Implementation and qualification follow CURRENT-TASK.md.
 
+Owner clarification: run independent marketplace collections in parallel, targeting new listings only while tolerating repeated/promoted observations to avoid missed listings. Use verified publication times or newest-first collection boundaries. Standard collection fields are title, description, availability, price/currency, URL/identity, location/country and publication time where available. Preserve lean screening; collecting available fields does not authorize indiscriminate detail requests. Facebook and eBay are phase two.
+
 
 ## Owner clarification — snapshot-first acquisition, 2026-12-17
 
