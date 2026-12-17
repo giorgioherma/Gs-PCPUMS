@@ -268,7 +268,9 @@
       "next_action": "Implement and offline-test a source-local reader against the matching Round 5 capture. Prove native listing identity/title/link/ask binding and unknown/ambiguous price handling. No live requests.",
       "live_hourly_verified": false,
       "later_transport_action": "Find supported native listing notification/feed or direct route. Obtain one actual listing-bearing sample, map exact card fields and implement reader, then verify repeated hourly delivery; do not bypass historical restriction.",
-      "parser_stage": "priority_or_missing"
+      "parser_stage": "priority_or_missing",
+      "reader_checkpoint": "saved_page_reader",
+      "current_reader_evidence": "2026-12-17 owner HTML replay; offline only; access method hold retained; Facebook general top picks, not hardware scope."
     },
     {
       "source_id": "alio",
@@ -484,7 +486,9 @@
       "next_action": "Implement and offline-test a source-local reader against the matching Round 5 capture. Prove native listing identity/title/link/ask binding and unknown/ambiguous price handling. No live requests.",
       "live_hourly_verified": false,
       "later_transport_action": "Prior explicit section 8 restriction. Find official native alert/approved route and only then map delivered item data.",
-      "parser_stage": "priority_or_missing"
+      "parser_stage": "priority_or_missing",
+      "reader_checkpoint": "saved_page_reader",
+      "current_reader_evidence": "2026-12-17 owner HTML replay; offline only; access method hold retained; Facebook general top picks, not hardware scope."
     },
     {
       "source_id": "custojusto",
@@ -544,7 +548,9 @@
       "next_action": "Use the city-based EU coverage plan in data/facebook_city_scopes.json; qualify Prague first using permitted native Marketplace search or notification evidence. Do not fetch held routes or schedule before qualification.",
       "live_hourly_verified": false,
       "later_transport_action": "Verify native location/radius and search/category controls per city; use same shared listing reader and one sequential rate-limited channel. Each city is a separate scope, not a marketplace identity.",
-      "parser_stage": "priority_or_missing"
+      "parser_stage": "priority_or_missing",
+      "reader_checkpoint": "saved_page_reader",
+      "current_reader_evidence": "2026-12-17 owner HTML replay; offline only; access method hold retained; Facebook general top picks, not hardware scope."
     },
     {
       "source_id": "guloggratis",
@@ -568,7 +574,9 @@
       "next_action": "Implement and offline-test a source-local reader against the matching Round 5 capture. Prove native listing identity/title/link/ask binding and unknown/ambiguous price handling. No live requests.",
       "live_hourly_verified": false,
       "later_transport_action": "Find supported native listing notification/feed or direct route. Obtain one actual listing-bearing sample, map exact card fields and implement reader, then verify repeated hourly delivery; do not bypass historical restriction.",
-      "parser_stage": "priority_or_missing"
+      "parser_stage": "priority_or_missing",
+      "reader_checkpoint": "saved_page_reader",
+      "current_reader_evidence": "2026-12-17 owner HTML replay; offline only; access method hold retained; Facebook general top picks, not hardware scope."
     },
     {
       "source_id": "hardwarehalle",
@@ -628,7 +636,9 @@
       "next_action": "Implement and offline-test a source-local reader against the matching Round 5 capture. Prove native listing identity/title/link/ask binding and unknown/ambiguous price handling. No live requests.",
       "live_hourly_verified": false,
       "later_transport_action": "Find supported native listing notification/feed or direct route. Obtain one actual listing-bearing sample, map exact card fields and implement reader, then verify repeated hourly delivery; do not bypass historical restriction.",
-      "parser_stage": "priority_or_missing"
+      "parser_stage": "priority_or_missing",
+      "reader_checkpoint": "saved_page_reader",
+      "current_reader_evidence": "2026-12-17 owner HTML replay; offline only; access method hold retained; Facebook general top picks, not hardware scope."
     },
     {
       "source_id": "insomnia",
@@ -664,7 +674,9 @@
       "next_action": "Implement and offline-test a source-local reader against the matching Round 5 capture. Prove native listing identity/title/link/ask binding and unknown/ambiguous price handling. No live requests.",
       "live_hourly_verified": false,
       "later_transport_action": "Find supported native listing notification/feed or direct route. Obtain one actual listing-bearing sample, map exact card fields and implement reader, then verify repeated hourly delivery; do not bypass historical restriction.",
-      "parser_stage": "priority_or_missing"
+      "parser_stage": "priority_or_missing",
+      "reader_checkpoint": "saved_page_reader",
+      "current_reader_evidence": "2026-12-17 owner HTML replay; offline only; access method hold retained; Facebook general top picks, not hardware scope."
     },
     {
       "source_id": "lajumate",
@@ -688,7 +700,9 @@
       "next_action": "Implement and offline-test a source-local reader against the matching Round 5 capture. Prove native listing identity/title/link/ask binding and unknown/ambiguous price handling. No live requests.",
       "live_hourly_verified": false,
       "later_transport_action": "Find supported native listing notification/feed or direct route. Obtain one actual listing-bearing sample, map exact card fields and implement reader, then verify repeated hourly delivery; do not bypass historical restriction.",
-      "parser_stage": "priority_or_missing"
+      "parser_stage": "priority_or_missing",
+      "reader_checkpoint": "saved_page_reader",
+      "current_reader_evidence": "2026-12-17 owner HTML replay; offline only; access method hold retained; Facebook general top picks, not hardware scope."
     },
     {
       "source_id": "lento",
@@ -736,7 +750,9 @@
       "next_action": "Implement and offline-test a source-local reader against the matching Round 5 capture. Prove native listing identity/title/link/ask binding and unknown/ambiguous price handling. No live requests.",
       "live_hourly_verified": false,
       "later_transport_action": "Prior explicit automated-access restriction. Find native alerts or supported route; do not retry raw.",
-      "parser_stage": "priority_or_missing"
+      "parser_stage": "priority_or_missing",
+      "reader_checkpoint": "saved_page_reader",
+      "current_reader_evidence": "2026-12-17 owner HTML replay; offline only; access method hold retained; Facebook general top picks, not hardware scope."
     },
     {
       "source_id": "marktplaats",
@@ -772,7 +788,9 @@
       "next_action": "Implement and offline-test a source-local reader against the matching Round 5 capture. Prove native listing identity/title/link/ask binding and unknown/ambiguous price handling. No live requests.",
       "live_hourly_verified": false,
       "later_transport_action": "Find supported native listing notification/feed or direct route. Obtain one actual listing-bearing sample, map exact card fields and implement reader, then verify repeated hourly delivery; do not bypass historical restriction.",
-      "parser_stage": "priority_or_missing"
+      "parser_stage": "priority_or_missing",
+      "reader_checkpoint": "saved_page_reader",
+      "current_reader_evidence": "2026-12-17 owner HTML replay; offline only; access method hold retained; Facebook general top picks, not hardware scope."
     },
     {
       "source_id": "oglasnik",
@@ -1012,7 +1030,9 @@
       "next_action": "Implement and offline-test a source-local reader against the matching Round 5 capture. Prove native listing identity/title/link/ask binding and unknown/ambiguous price handling. No live requests.",
       "live_hourly_verified": false,
       "later_transport_action": "Find supported native listing notification/feed or direct route. Obtain one actual listing-bearing sample, map exact card fields and implement reader, then verify repeated hourly delivery; do not bypass historical restriction.",
-      "parser_stage": "priority_or_missing"
+      "parser_stage": "priority_or_missing",
+      "reader_checkpoint": "saved_page_reader",
+      "current_reader_evidence": "2026-12-17 owner HTML replay; offline only; access method hold retained; Facebook general top picks, not hardware scope."
     },
     {
       "source_id": "tori",
@@ -1132,7 +1152,9 @@
       "next_action": "Implement and offline-test a source-local reader against the matching Round 5 capture. Prove native listing identity/title/link/ask binding and unknown/ambiguous price handling. No live requests.",
       "live_hourly_verified": false,
       "later_transport_action": "Find supported native listing notification/feed or direct route. Obtain one actual listing-bearing sample, map exact card fields and implement reader, then verify repeated hourly delivery; do not bypass historical restriction.",
-      "parser_stage": "priority_or_missing"
+      "parser_stage": "priority_or_missing",
+      "reader_checkpoint": "saved_page_reader",
+      "current_reader_evidence": "2026-12-17 owner HTML replay; offline only; access method hold retained; Facebook general top picks, not hardware scope."
     }
   ],
   "execution_order": "parser_first_then_combined_live",
@@ -1218,5 +1240,19 @@
       "bazos-cz",
       "bazos-sk"
     ]
+  },
+  "reader_inventory_current": {
+    "date": "2026-12-17",
+    "registered_head": 32,
+    "saved_page_reader": 41,
+    "missing_reader": 2,
+    "missing_ids": [
+      "skelbiu",
+      "tweakers"
+    ],
+    "transport_pending": 25,
+    "method_held": 18,
+    "verified_recurring": 0,
+    "proof": "Offline replay and dry qualification, see docs/scanners/HOURLY-REMAINING-WORK.md; original work-package baseline preserved."
   }
 }

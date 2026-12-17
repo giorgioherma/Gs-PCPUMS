@@ -1,5 +1,10 @@
 # Facebook Marketplace — EU city-based coverage
 
+## Current scope and offline format reader — 2026-12-17
+
+The owner-approved registry `data/facebook_city_scopes.json` supersedes the older 109-city proposal: 27 city scopes (one per EU state), 27 native IDs, all unqualified, requested radius 500 km but no verified effective radius. The owner HAR named `www.facebook.com_Archive HTML[26-12-17 01-25-30].har` contains an ordinary HTML response with 20 native listing cards, 19 explicit EUR asks. These are **general Paris Marketplace top picks, not a hardware/newest search**. Shared offline reader now extracts card IDs, visible title and explicit amount; free/unknown amounts remain unknown. No session material retained, no private-request replay, no actual city transport, no claimed geographic coverage. Next validate the normal permitted hardware/newest result and radius, then city-specific transport. Previous 109-city proposal and numeric-resolution notes below are historical.
+
+
 Owner direction, 2026-12-16: search major EU cities independently instead of treating Facebook as a single national storefront. [Candidate scopes](../../data/facebook_city_scopes.json) contain 109 city centers across all 27 EU countries, including regional markets close to Slovenia. This is a proposed initial city list, not a population ranking or a claim of exhaustive coverage. The Facebook source remains one marketplace ID.
 
 1. Qualify Prague as the pilot: use the normal, permitted Marketplace interface/native saved-search notifications and verify the actual location, available radius, hardware/desktop scope, newest sorting if offered, and listing ID, URL, title and displayed price. Confirm that chosen location persists and that results are genuinely scoped. No fabricated city IDs or URL parameters.

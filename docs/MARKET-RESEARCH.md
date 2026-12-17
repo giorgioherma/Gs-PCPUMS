@@ -1,5 +1,10 @@
 # Market research guide
 
+## Round 5 and Facebook offline reader integration — 2026-12-17
+
+Implemented 11 additional saved-page readers in `acquisition_browser_round5.py`, integrated into `acquisition_hourly_readers.py`. Actual owner captures reproduced 377 distinct per-source listing identities, 357 numeric asks; 34 focused tests passed using fetched real dependencies, not mocked imports. Full dry preflight: 91 research IDs, 75 active targets, 32 registered heads, 41 saved-page readers, two missing (Tweakers and Skelbiu). 32 test candidates, 25 transport-pending, 18 method-held (16 reader-present + two missing), zero verified recurring jobs. No marketplace requests, access-gate changes, raw capture publication, valuation changes or schedule. See the [remaining work inventory](scanners/HOURLY-REMAINING-WORK.md) for exact evidence and next actions. Earlier numbers below are historical.
+
+
 ## Active remaining-work audit — 2026-12-16
 
 See [current remaining-work inventory](scanners/HOURLY-REMAINING-WORK.md) for the authoritative counts and source-by-source next steps. Dry preflight reconfirmed 75 targets, 62 assembled readers, 13 missing, 32 registered candidates, 25 transport-pending and 18 method-held. Round 5 archive inspected: ten promising category captures awaiting parser implementation, Tweakers captured retail Pricewatch instead of classifieds. Owner evidence still needed for Tweakers, Skelbiu, Facebook (Prague pilot), and a real Bolha replay. Owner Windows already has parsel; cloud-only dependency error does not require owner installation. Earlier 76-source counts and capture requests below are historical. No live test or schedule performed.

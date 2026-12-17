@@ -1,46 +1,49 @@
-# Current hourly scanner backlog — 2026-12-16
+# Current hourly scanner backlog — 2026-12-17
 
-This is the active remaining-work inventory. It supersedes earlier capture request lists and 76-target counts, not the historical evidence. No new parser was implemented in this audit.
-
-## Verified inventory
+Supersedes earlier capture lists and counts. All 91 research sources are retained: 75 active marketplace targets, 12 excluded forums, four owner-deferred storefronts (Alo.bg, Rakuten FR, Tradera, Zoll-Auktion).
 
 | Runtime state | Count |
 |---|---:|
 | Target marketplaces | 75 |
 | Registered diagnostic readers | 32 |
-| Saved-page readers | 30 |
-| Missing readers | 13 |
+| Saved-page readers | 41 |
+| Missing readers | 2 |
 | Verified actual recurring live jobs | 0 |
 
-A fresh no-network `acquisition_hourly_scan.py --qualify` reports 32 registered test candidates, 25 reader-present transport-pending, and 18 access-method-pending (13 missing readers + five reader-present). These three transport buckets are exclusive and total 75. Reader coverage is 62/75, not live coverage. The complete historical 91-source research roster is retained; 12 forum-only streams and four owner-deferred storefronts (Alo.bg, Rakuten FR, Tradera, Zoll-Auktion) are outside the active operation.
+No-network preflight reproduced 32 registered candidates, 25 reader-present transport-pending and 18 method-held (16 with readers and two missing). Readers are not live connections.
 
-## P1 — offline readers: 13 outstanding
+## P1 — 11 new offline readers, two captures outstanding
 
-Round 5.zip is saved privately in project resources. SHA-256 `c8730daf19c1b3e56ad003b2a05d73e31a13384bfb24891c9cfe88a7c881f6c4`; 11 members; ZIP integrity passed. Inspected decoded HTML/DOM structure only, no listing material committed. Ten samples have promising listing links, cards or structured data; neither field extraction nor actual live transport is demonstrated.
+Actual owner Round 5 ZIP and ordinary Facebook HTML response replayed through the common saved-page reader:
 
-| Source | Evidence | Next action |
-|---|---|---|
-| adverts-ie | Desktop/monitor classifieds; listing-shaped links | Bind native link/title/ask |
-| car-gr | Current hardware classified head; item view links | Bind native fields; preserve access hold |
-| hardverapro | Desktop listings with /apro/ links | Confirm native identity and price grammar |
-| index-oglasi | PC category; ad-card containers | Verify native link/title/ask |
-| kleinanzeigen | Newest PC accessories category; /s-anzeige links | Bind card and price |
-| leboncoin | Computer category; /ad/ordinateurs links | Bind title/ID/price and exclude unrelated ads |
-| markt-de | Twenty result-list-item containers | Verify native identity and ask; preserve access hold |
-| njuskalo | PC component links; oglas ID-shaped paths | Verify title/price and exact identity |
-| subito | Informatica category; listing-shaped links | Bind card title/price/identity |
-| willhaben | ItemList JSON-LD and NEXT_DATA | Inspect native structured ad records; cross-check visible fields where present |
-| tweakers | Wrong Round 5 capture: Pricewatch retail comparison | Owner: save loaded second-hand Vraag & Aanbod, candidate https://tweakers.net/basiscomponenten/aanbod/ |
-| skelbiu | No matching supplied capture in rounds 1–5 | Owner: save loaded component category, candidate https://www.skelbiu.lt/skelbimai/kompiuterija/kompiuteriu-komponentai/stacionariems-kompiuteriams/ |
-| facebook-marketplace | No supplied native listing/notification sample | Separate city pilot: Prague; owner can supply ordinary loaded listing-bearing capture or native notification, without credentials |
+| Source | Cards | Distinct observations | Numeric asks |
+|---|---:|---:|---:|
+| Kleinanzeigen | 27 | 27 | 25 |
+| Leboncoin | 35 | 35 | 34 |
+| Markt.de | 20 | 20 | 20 |
+| Njuškalo | 39 | 37 | 34 |
+| Subito | 42 | 42 | 42 |
+| Willhaben | 30 structured (5 visible) | 30 | 30 |
+| HardverApró | 100 | 100 | 87 |
+| Adverts.ie | 30 | 30 | 30 |
+| Car.gr | 24 | 24 | 24 |
+| Index Oglasi | 12 | 12 | 12 |
+| Facebook Marketplace | 20 | 20 | 19 |
+| **Total** | **379** | **377** | **357** |
 
-For each promising sample: implement source-local parser, bind native URL/ID, title and numeric or unknown ask/currency, exclude navigation/retail comparison and non-listing content, run source-specific regressions and report actual captured counts. Preserve repeats between scans. Failed or ambiguous sample fields remain unknown. Do not equate saved-page extraction with permission to poll.
+All are offline only and retain the existing method holds. Njuškalo duplicate cards with missing versus numeric price preserve identity with unknown ask. Conflicting numeric prices/identities are rejected. Willhaben verifies embedded active category records against ItemList links and visible fields where present. Leboncoin validates visible identity/title against structured active offers and price cents. HardverApró reserved listings preserve identity with unknown price. Facebook cards are general Paris top picks, NOT a qualified hardware search. No seller data, raw captures or credentials committed. Tests: 13 new synthetic regressions plus 21 existing reader/scan/qualification checks = 34 passed; actual owner inputs replayed; no full CI claim.
 
-Facebook: [109 candidate city scopes for all 27 EU countries](FACEBOOK-CITY-COVERAGE.md). Validate native location/radius, legal supported transport, cadence and shared origin limits before running city scopes. No actual city result or radius is qualified.
+Missing reader inputs:
+- Tweakers: actual second-hand Vraag & Aanbod category, https://tweakers.net/basiscomponenten/aanbod/ (existing capture is retail Pricewatch).
+- Skelbiu: loaded component category, https://www.skelbiu.lt/skelbimai/kompiuterija/kompiuteriu-komponentai/stacionariems-kompiuteriams/ (no matching project capture).
+
+Separate eBay expansion: owner supplied 10 newest-category captures (DE/IT/FR/ES/PL, components and desktops) and two ending-soon auction captures (DE and PL components). Integration is still pending. Auctions must be separate from fixed asks and only eligible within 60 minutes; no valuation/shipping gate added to this scan stage.
+
+Facebook: 27/27 native location IDs registered, one per EU country; no city radius or live hardware delivery verified. See [city coverage](FACEBOOK-CITY-COVERAGE.md).
 
 ## P2/P3 — existing readers and transport
 
-Already assembled readers must be reused, not rewritten. Existing five reader-present access-method holds: bolha, milanuncios, shpock, soov and vinted. Bolha's previously documented original AMD fixture is still absent here; request a fresh permitted loaded category sample for a real offline replay, not for new parser development. Earlier Luxmaart and Andele Mandele loaded DOM samples resolved the structural gap; retest any available actual loaded inputs, not empty source shells.
+Already assembled readers must be reused, not rewritten. Sixteen reader-present method holds: adverts-ie, bolha, car-gr, facebook-marketplace, hardverapro, index-oglasi, kleinanzeigen, leboncoin, markt-de, milanuncios, njuskalo, shpock, soov, subito, vinted and willhaben. Bolha's previously documented original AMD fixture is still absent here; request a fresh permitted loaded category sample for a real offline replay, not for new parser development. Earlier Luxmaart and Andele Mandele loaded DOM samples resolved the structural gap; retest any available actual loaded inputs, not empty source shells.
 
 Transport-pending readers (25): alio, allegro, andele-mandele, annonce, aukcije-hr, aukro-cz, aukro-sk, bakeca, bazar-lu, bazaraki, ebay, insomnia, jofogas, luxmaart, maltapark, okidoki, osta-ee, publi24, quoka, salomon, sbazar, vatera, wallapop-es, wallapop-it, wallapop-pt.
 
@@ -52,7 +55,7 @@ Existing method restrictions, including Car.gr and Markt.de, remain intact. Perm
 
 ## P4 — coordinated Windows live qualification
 
-After assembling the remaining available readers, rerun offline fixtures and full regression; run the existing combined Windows dry plan, then one bounded two-cycle qualification on eligible routes. Record source-level positive/failed/paused counts. Missing inputs or denied routes do not block independently eligible sources. Full end-to-end hourly coverage is not yet demonstrated.
+After assembling the remaining available readers, rerun offline fixtures and full regression; run the existing combined Windows dry plan, then coordinate a scan-only qualification with explicit per-source outcomes. The current two-cycle runner only attempts registered eligible routes; expand connection coverage before claiming a full-marketplace scan. Record source-level positive/failed/paused counts. Missing inputs or denied routes do not block independently eligible sources. Full end-to-end hourly coverage is not yet demonstrated.
 
 Latest owner Windows output confirms `parsel 1.10.0` is installed in project .venv; no owner installation is required. Previous cloud full suite reported one import error (cloud-only missing parsel, Bug.hr historical adapter), three skips; focused scope/reader/qualification/city suite passed 18 tests. Do not treat this cloud dependency issue as a marketplace defect.
 

@@ -28,7 +28,7 @@ class Readers(unittest.TestCase):
     def test_exact_coverage(self):
         cov = r.coverage()
         self.assertEqual(len(cov), 75)
-        self.assertEqual(Counter(cov.values()), {"registered_head":32,"saved_page_reader":30,"missing_reader":13})
+        self.assertEqual(Counter(cov.values()), {"registered_head":32,"saved_page_reader":41,"missing_reader":2})
         self.assertEqual(cov["bolha"],"saved_page_reader")
         self.assertEqual(r.reader_status("bug-hr"),"outside_marketplace_scope")
         self.assertEqual(r.reader_status("tradera"),"outside_marketplace_scope")
@@ -85,7 +85,7 @@ class Readers(unittest.TestCase):
 
     def test_missing_and_invalid_input_fail_closed(self):
         with self.assertRaises(ValueError):
-            r.read_saved("facebook-marketplace",b"<html></html>",AT)
+            r.read_saved("skelbiu",b"<html></html>",AT)
         with self.assertRaises(ValueError):
             r.read_saved("bolha",b"",AT)
         with self.assertRaises(ValueError):
@@ -111,3 +111,4 @@ class Readers(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+

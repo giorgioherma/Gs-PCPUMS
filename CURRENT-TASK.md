@@ -1,5 +1,12 @@
 # ACTIVE COORDINATION — operational qualification (2026-12-16)
 
+## Round 5 and Facebook offline reader integration — 2026-12-17
+
+Implemented 11 additional saved-page readers in `acquisition_browser_round5.py`, integrated into `acquisition_hourly_readers.py`. Actual owner captures reproduced 377 distinct per-source listing identities, 357 numeric asks; 34 focused tests passed using fetched real dependencies, not mocked imports. Full dry preflight: 91 research IDs, 75 active targets, 32 registered heads, 41 saved-page readers, two missing (Tweakers and Skelbiu). 32 test candidates, 25 transport-pending, 18 method-held (16 reader-present + two missing), zero verified recurring jobs. No marketplace requests, access-gate changes, raw capture publication, valuation changes or schedule. See the [remaining work inventory](docs/scanners/HOURLY-REMAINING-WORK.md) for exact evidence and next actions. Earlier numbers below are historical.
+
+Next: obtain the actual second-hand Tweakers category and Skelbiu component captures; integrate the supplied five-country eBay and ending-soon auction captures separately; establish permitted transports for saved readers; then execute a scan-only combined test before scheduling. Facebook scope registry is now 27/27 native city IDs, all unqualified; general cards in the HAR support a format reader, not hardware search qualification.
+
+
 ## Facebook location registry checkpoint — 2026-12-17
 
 [City coverage and importer](docs/scanners/FACEBOOK-CITY-COVERAGE.md): eight of 109 native city IDs matched by city and country from three owner HARs; three matching route bases captured, Prague route separately documented; 101 IDs unresolved. Offline importer `facebook_location_resolver.py` and five tests committed; actual replay byte-identical. All scopes remain disabled/unqualified; no automatic lookup or live/scheduled transport verified. Public Marketplace search access was restricted; do not replay private requests or credentials. Next qualify permitted location discovery and normal scope delivery before activation.

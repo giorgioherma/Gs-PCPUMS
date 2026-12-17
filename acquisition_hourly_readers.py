@@ -15,6 +15,7 @@ import acquisition_browser_heads as heads
 import acquisition_browser_remaining as remaining
 import acquisition_browser_recovery as recovery
 import acquisition_browser_rendered as rendered
+import acquisition_browser_round5 as round5
 import acquisition_bolha_head as bolha
 import discovery_index as di
 
@@ -23,7 +24,7 @@ MAX_BODY_BYTES = 8_000_000
 # Use only source-local readers already present, or a separately reviewed port.
 # This registry is deliberately separate from the network-route allowlist.
 _OFFLINE = {}
-for module in (catalogs, heads, remaining, recovery, rendered):
+for module in (catalogs, heads, remaining, recovery, rendered, round5):
     for source in module.ROUTES:
         if source in scope.marketplace_ids() and source not in scope.diagnostic_candidates():
             if source in _OFFLINE:
@@ -140,7 +141,7 @@ def read_saved(source, body, read_at_utc):
         else:
             if module is bolha:
                 rows, stats = bolha.extract(raw)
-            elif module in (recovery, rendered):
+            elif module in (recovery, rendered, round5):
                 rows, stats = module.extract(raw, source)
             else:
                 rows, stats = module.extract(raw, module.route(source))
@@ -190,3 +191,4 @@ def main(argv=None):
 
 if __name__ == "__main__":
     raise SystemExit(main())
+

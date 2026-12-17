@@ -18,7 +18,7 @@ class Qualification(unittest.TestCase):
         self.assertEqual(plan["transport_counts"], {
             "registered_head": 32, "transport_pending": 25, "access_method_pending": 18})
         self.assertEqual(plan["reader_counts"], {
-            "registered_head": 32, "saved_page_reader": 30, "missing_reader": 13})
+            "registered_head": 32, "saved_page_reader": 41, "missing_reader": 2})
         self.assertEqual(set(x["source"] for x in plan["sources"]), set(s.scope.marketplace_ids()))
         self.assertTrue(all(x["reader"] == "registered_head" for x in plan["sources"] if x["eligible_for_test"]))
         self.assertFalse(plan["production_enabled"])
@@ -104,3 +104,4 @@ class Qualification(unittest.TestCase):
 
 if __name__=="__main__":
     unittest.main()
+
