@@ -1227,7 +1227,9 @@
         "next_action": "Retain source for separate auction opportunity workflow; extract current bid, buyer premium, applicable VAT, shipping or collection costs and closing time; never treat current bids as fixed asks",
         "live_acquisition_verified": false
       },
-      "marketplace_type": "auction"
+      "marketplace_type": "auction",
+      "phase": 2,
+      "current_disposition": "phase_2_deferred_auction"
     },
     {
       "source": "vendora",
