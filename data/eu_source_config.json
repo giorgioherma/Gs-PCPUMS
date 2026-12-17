@@ -358,7 +358,8 @@
         "agent": "A4",
         "commit": "03164a3e91ea34346e1dc86b5b51fa10f7b1388f",
         "path": "research/eu-newest/2026-12-15/A4/allegro.json"
-      }
+      },
+      "policy_review_required": true
     },
     {
       "source_id": "allegro-lokalnie",
@@ -853,7 +854,8 @@
         "agent": "A5",
         "commit": "6f0b2962b62ffcaa6a28591a0f465bce4a3c0a72",
         "path": "research/eu-newest/2026-12-15/A5/bakeca.json"
-      }
+      },
+      "policy_review_required": true
     },
     {
       "source_id": "bazar-bg",
@@ -1095,7 +1097,8 @@
         "agent": "A10",
         "commit": "5dc3ef56d208ae7fcb36ebd04b137bfc9a6559a0",
         "path": "research/eu-newest/2026-12-15/A10/bazaraki.json"
-      }
+      },
+      "policy_review_required": true
     },
     {
       "source_id": "bazos-cz",
@@ -1870,7 +1873,9 @@
         "agent": "A9",
         "commit": "f380644e699605e48c26d1774f21795c8bf6395f",
         "path": "research/eu-newest/2026-12-15/A9/ebay.json"
-      }
+      },
+      "policy_review_required": true,
+      "phase": 2
     },
     {
       "source_id": "facebook-marketplace",
@@ -3614,7 +3619,8 @@
         "agent": "A8",
         "commit": "2122a529e44aa6ce7b8b7d3fc495798634395a3e",
         "path": "research/eu-newest/2026-12-15/A8/okidoki.json"
-      }
+      },
+      "policy_review_required": true
     },
     {
       "source_id": "olux",
@@ -3965,7 +3971,8 @@
         "agent": "A8",
         "commit": "2122a529e44aa6ce7b8b7d3fc495798634395a3e",
         "path": "research/eu-newest/2026-12-15/A8/osta-ee.json"
-      }
+      },
+      "policy_review_required": true
     },
     {
       "source_id": "paruvendu",
@@ -4083,7 +4090,8 @@
         "agent": "A9",
         "commit": "f380644e699605e48c26d1774f21795c8bf6395f",
         "path": "research/eu-newest/2026-12-15/A9/publi24.json"
-      }
+      },
+      "policy_review_required": true
     },
     {
       "source_id": "quoka",
@@ -4160,7 +4168,8 @@
         "agent": "A2",
         "commit": "41817c02c58543d8e54615b914c7faff23402884",
         "path": "research/eu-newest/2026-12-15/A2/quoka.json"
-      }
+      },
+      "policy_review_required": true
     },
     {
       "source_id": "rakuten-fr",
@@ -4342,7 +4351,8 @@
         "agent": "A3",
         "commit": "7b50b6a9df16234b1426f4298cbaadb49de7f686",
         "path": "research/eu-newest/2026-12-15/A3/sbazar.json"
-      }
+      },
+      "policy_review_required": true
     },
     {
       "source_id": "shpock",
