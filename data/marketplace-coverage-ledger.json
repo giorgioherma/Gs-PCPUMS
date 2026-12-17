@@ -782,7 +782,9 @@
       "attempted": false,
       "crawlee_qualified": false,
       "incremental_qualified": false,
-      "disposition": "needs_work"
+      "disposition": "needs_work",
+      "current_disposition": "permitted_acquisition_method_review_pending",
+      "hold_review": "Owner removed internal method hold; documented external terms remain applicable; verify permitted acquisition route before automated access"
     },
     {
       "source": "njuskalo",
@@ -1065,7 +1067,9 @@
       "attempted": false,
       "crawlee_qualified": false,
       "incremental_qualified": false,
-      "disposition": "needs_work"
+      "disposition": "needs_work",
+      "current_disposition": "permitted_acquisition_method_review_pending",
+      "hold_review": "Owner removed internal method hold; documented external terms remain applicable; verify permitted acquisition route before automated access"
     },
     {
       "source": "skelbiu",
@@ -1096,7 +1100,9 @@
       "attempted": false,
       "crawlee_qualified": false,
       "incremental_qualified": false,
-      "disposition": "needs_work"
+      "disposition": "needs_work",
+      "current_disposition": "permitted_acquisition_method_review_pending",
+      "hold_review": "Owner removed internal method hold; documented external terms remain applicable; verify permitted acquisition route before automated access"
     },
     {
       "source": "sprzedajemy",
