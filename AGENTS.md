@@ -1,5 +1,10 @@
 # European Used PC Hardware Scanner
 
+## Owner clarification — snapshot-first acquisition, 2026-12-17
+
+Separate hourly marketplace retrieval from local processing; reuse existing readers and minimize network requests. Follow the snapshot-first design in docs/ARCHITECTURE.md and execution priorities in CURRENT-TASK.md. Preserve permanent access, evidence and credential safeguards. Do not equate low request frequency with proof of authorization or exhaustive coverage.
+
+
 ## Current parser integration checkpoint — 2026-12-16
 
 Use the current [hourly integration checkpoint](docs/scanners/HOURLY-INTEGRATION-STATUS.md) to distinguish implemented readers from verified recurring transports. Execution progress lives in CURRENT-TASK.md; the permanent access and evidence rules remain unchanged.
