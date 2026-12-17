@@ -1,5 +1,10 @@
 # Market research guide
 
+## Snapshot evidence boundary — 2026-12-17
+
+Hourly category snapshots are acquisition evidence, not completed sales or valuation references. Retrieval time is not publication time. Record fresh versus stale delivery independently of parser success. No new valuation measurements introduced by the snapshot-first design.
+
+
 ## Round 5 and Facebook offline reader integration — 2026-12-17
 
 Implemented 11 additional saved-page readers in `acquisition_browser_round5.py`, integrated into `acquisition_hourly_readers.py`. Actual owner captures reproduced 377 distinct per-source listing identities, 357 numeric asks; 34 focused tests passed using fetched real dependencies, not mocked imports. Full dry preflight: 91 research IDs, 75 active targets, 32 registered heads, 41 saved-page readers, two missing (Tweakers and Skelbiu). 32 test candidates, 25 transport-pending, 18 method-held (16 reader-present + two missing), zero verified recurring jobs. No marketplace requests, access-gate changes, raw capture publication, valuation changes or schedule. See the [remaining work inventory](scanners/HOURLY-REMAINING-WORK.md) for exact evidence and next actions. Earlier numbers below are historical.
