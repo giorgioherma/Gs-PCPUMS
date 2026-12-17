@@ -190,7 +190,11 @@ def qualification_plan(ebay_api=False):
                 item.update(eligible_for_test=False, transport="preflight_failed",
                             error=type(exc).__name__)
         results.append(item)
+    from eu_sources import load
+    excluded = [dict(source=s, reader="not_evaluated", transport=scope.scope(s), eligible_for_test=False)
+                for s in sorted(set(load()[0]) - set(scope.marketplace_ids()))]
     return dict(schema=QUALIFICATION_SCHEMA, event="preflight", at_utc=stamp(),
+                research_count=len(results)+len(excluded), excluded_sources=excluded,
                 network_requests=0, production_enabled=False, verified_recurring_count=0,
                 target_count=len(results),
                 reader_counts=dict(Counter(r["reader"] for r in results)),
