@@ -90,7 +90,9 @@
       "http_status": 403,
       "crawlee_qualified": false,
       "incremental_qualified": false,
-      "disposition": "needs_work"
+      "disposition": "needs_work",
+      "current_disposition": "permitted_acquisition_method_review_pending",
+      "hold_review": "Owner removed internal hold flags; original access failure evidence retained; no bypass of explicit denial or CAPTCHA"
     },
     {
       "source": "allegro-lokalnie",
@@ -199,7 +201,9 @@
       "http_status": 403,
       "crawlee_qualified": false,
       "incremental_qualified": false,
-      "disposition": "needs_work"
+      "disposition": "needs_work",
+      "current_disposition": "permitted_acquisition_method_review_pending",
+      "hold_review": "Owner removed internal hold flags; original access failure evidence retained; no bypass of explicit denial or CAPTCHA"
     },
     {
       "source": "bazar-bg",
@@ -260,7 +264,9 @@
       "http_status": 403,
       "crawlee_qualified": false,
       "incremental_qualified": false,
-      "disposition": "needs_work"
+      "disposition": "needs_work",
+      "current_disposition": "permitted_acquisition_method_review_pending",
+      "hold_review": "Owner removed internal hold flags; original access failure evidence retained; no bypass of explicit denial or CAPTCHA"
     },
     {
       "source": "bazos-cz",
@@ -407,7 +413,10 @@
       "http_status": 403,
       "crawlee_qualified": false,
       "incremental_qualified": false,
-      "disposition": "needs_work"
+      "disposition": "needs_work",
+      "current_disposition": "phase_2_deferred",
+      "hold_review": "Owner removed internal hold flags; original access failure evidence retained; no bypass of explicit denial or CAPTCHA",
+      "phase": 2
     },
     {
       "source": "facebook-marketplace",
@@ -889,7 +898,9 @@
       "http_status": 403,
       "crawlee_qualified": false,
       "incremental_qualified": false,
-      "disposition": "needs_work"
+      "disposition": "needs_work",
+      "current_disposition": "permitted_acquisition_method_review_pending",
+      "hold_review": "Owner removed internal hold flags; original access failure evidence retained; no bypass of explicit denial or CAPTCHA"
     },
     {
       "source": "olux",
@@ -982,7 +993,9 @@
       "http_status": 403,
       "crawlee_qualified": false,
       "incremental_qualified": false,
-      "disposition": "needs_work"
+      "disposition": "needs_work",
+      "current_disposition": "permitted_acquisition_method_review_pending",
+      "hold_review": "Owner removed internal hold flags; original access failure evidence retained; no bypass of explicit denial or CAPTCHA"
     },
     {
       "source": "paruvendu",
@@ -1011,7 +1024,9 @@
       "http_status": null,
       "crawlee_qualified": false,
       "incremental_qualified": false,
-      "disposition": "needs_work"
+      "disposition": "needs_work",
+      "current_disposition": "permitted_acquisition_method_review_pending",
+      "hold_review": "Owner removed internal hold flags; original access failure evidence retained; no bypass of explicit denial or CAPTCHA"
     },
     {
       "source": "quoka",
@@ -1024,7 +1039,9 @@
       "http_status": 403,
       "crawlee_qualified": false,
       "incremental_qualified": false,
-      "disposition": "needs_work"
+      "disposition": "needs_work",
+      "current_disposition": "permitted_acquisition_method_review_pending",
+      "hold_review": "Owner removed internal hold flags; original access failure evidence retained; no bypass of explicit denial or CAPTCHA"
     },
     {
       "source": "salomon",
@@ -1053,7 +1070,9 @@
       "http_status": null,
       "crawlee_qualified": false,
       "incremental_qualified": false,
-      "disposition": "needs_work"
+      "disposition": "needs_work",
+      "current_disposition": "permitted_acquisition_method_review_pending",
+      "hold_review": "Owner removed internal hold flags; original access failure evidence retained; no bypass of explicit denial or CAPTCHA"
     },
     {
       "source": "shpock",
