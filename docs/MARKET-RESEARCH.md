@@ -4,6 +4,8 @@
 
 Use existing condition-specific baseline unchanged for first-pass screening; advertised asks are not realized resale prices. Unknown condition, missing baseline or uncertain identity remain unresolved. Keep fixed asks and auction bids distinct; shipping and availability are candidate-stage evidence, not assumed facts.
 
+Incremental acquisition evidence: publication time, retrieval time and collection boundary are distinct. Availability must be supported by source evidence; unknown is not sold. Standard collection fields do not constitute new valuation measurements. Repeated/promoted observations may be retained to avoid missing new listings.
+
 
 ## Snapshot evidence boundary — 2026-12-17
 
