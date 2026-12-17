@@ -6,372 +6,104 @@
     "country": "CZ",
     "city": "Prague"
   },
-  "scope_policy": "Candidate city centers, not verified platform location IDs or geographic coverage. Validate native supported radius and recency controls; overlaps acceptable. EU 27 only.",
+  "scope_policy": "Owner-approved replacement: one approximately central city per EU country; 27 scopes. Target radius 500 km, actual radius unverified; no exhaustive coverage claim.",
   "requested_interval_seconds": 3600,
   "scopes": [
-    {
-      "country": "AT",
-      "city": "Vienna",
-      "status": "unqualified",
-      "native_location_id": null,
-      "radius_km": null
-    },
-    {
-      "country": "AT",
-      "city": "Graz",
-      "status": "unqualified",
-      "native_location_id": null,
-      "radius_km": null
-    },
     {
       "country": "AT",
       "city": "Linz",
       "status": "unqualified",
       "native_location_id": null,
-      "radius_km": null
-    },
-    {
-      "country": "AT",
-      "city": "Salzburg",
-      "status": "unqualified",
-      "native_location_id": null,
-      "radius_km": null
+      "radius_km": null,
+      "requested_radius_km": 500
     },
     {
       "country": "BE",
       "city": "Brussels",
       "status": "unqualified",
       "native_location_id": null,
-      "radius_km": null
-    },
-    {
-      "country": "BE",
-      "city": "Antwerp",
-      "status": "unqualified",
-      "native_location_id": null,
-      "radius_km": null
-    },
-    {
-      "country": "BE",
-      "city": "Ghent",
-      "status": "unqualified",
-      "native_location_id": null,
-      "radius_km": null
-    },
-    {
-      "country": "BG",
-      "city": "Sofia",
-      "status": "unqualified",
-      "native_location_id": null,
-      "radius_km": null
+      "radius_km": null,
+      "requested_radius_km": 500
     },
     {
       "country": "BG",
       "city": "Plovdiv",
       "status": "unqualified",
       "native_location_id": null,
-      "radius_km": null
-    },
-    {
-      "country": "BG",
-      "city": "Varna",
-      "status": "unqualified",
-      "native_location_id": null,
-      "radius_km": null
+      "radius_km": null,
+      "requested_radius_km": 500
     },
     {
       "country": "HR",
       "city": "Zagreb",
       "status": "unqualified",
       "native_location_id": null,
-      "radius_km": null
-    },
-    {
-      "country": "HR",
-      "city": "Split",
-      "status": "unqualified",
-      "native_location_id": null,
-      "radius_km": null
-    },
-    {
-      "country": "HR",
-      "city": "Rijeka",
-      "status": "unqualified",
-      "native_location_id": null,
-      "radius_km": null
-    },
-    {
-      "country": "HR",
-      "city": "Osijek",
-      "status": "unqualified",
-      "native_location_id": null,
-      "radius_km": null
+      "radius_km": null,
+      "requested_radius_km": 500
     },
     {
       "country": "CY",
       "city": "Nicosia",
       "status": "unqualified",
       "native_location_id": null,
-      "radius_km": null
-    },
-    {
-      "country": "CY",
-      "city": "Limassol",
-      "status": "unqualified",
-      "native_location_id": null,
-      "radius_km": null
+      "radius_km": null,
+      "requested_radius_km": 500
     },
     {
       "country": "CZ",
       "city": "Prague",
       "status": "unqualified",
       "native_location_id": null,
-      "radius_km": null
-    },
-    {
-      "country": "CZ",
-      "city": "Brno",
-      "status": "unqualified",
-      "native_location_id": null,
-      "radius_km": null
-    },
-    {
-      "country": "CZ",
-      "city": "Ostrava",
-      "status": "unqualified",
-      "native_location_id": null,
-      "radius_km": null
-    },
-    {
-      "country": "DK",
-      "city": "Copenhagen",
-      "status": "unqualified",
-      "native_location_id": null,
-      "radius_km": null
+      "radius_km": null,
+      "requested_radius_km": 500
     },
     {
       "country": "DK",
       "city": "Aarhus",
       "status": "unqualified",
       "native_location_id": null,
-      "radius_km": null
-    },
-    {
-      "country": "EE",
-      "city": "Tallinn",
-      "status": "unqualified",
-      "native_location_id": null,
-      "radius_km": null
+      "radius_km": null,
+      "requested_radius_km": 500
     },
     {
       "country": "EE",
       "city": "Tartu",
       "status": "unqualified",
       "native_location_id": null,
-      "radius_km": null
-    },
-    {
-      "country": "FI",
-      "city": "Helsinki",
-      "status": "unqualified",
-      "native_location_id": null,
-      "radius_km": null
+      "radius_km": null,
+      "requested_radius_km": 500
     },
     {
       "country": "FI",
       "city": "Tampere",
       "status": "unqualified",
       "native_location_id": null,
-      "radius_km": null
-    },
-    {
-      "country": "FI",
-      "city": "Turku",
-      "status": "unqualified",
-      "native_location_id": null,
-      "radius_km": null
-    },
-    {
-      "country": "FR",
-      "city": "Paris",
-      "status": "unqualified",
-      "native_location_id": "110774245616525",
       "radius_km": null,
-      "location_id_evidence_sha256": [
-        "6bac26ccdd77fa6025434d3d91974bd40b10ba057dd6a2659f0a0a8f5ec405de"
-      ],
-      "captured_route_path": "/marketplace/paris/",
-      "route_evidence_sha256": [
-        "6bac26ccdd77fa6025434d3d91974bd40b10ba057dd6a2659f0a0a8f5ec405de"
-      ]
+      "requested_radius_km": 500
     },
     {
       "country": "FR",
-      "city": "Lyon",
+      "city": "Clermont-Ferrand",
       "status": "unqualified",
       "native_location_id": null,
-      "radius_km": null
-    },
-    {
-      "country": "FR",
-      "city": "Marseille",
-      "status": "unqualified",
-      "native_location_id": null,
-      "radius_km": null
-    },
-    {
-      "country": "FR",
-      "city": "Lille",
-      "status": "unqualified",
-      "native_location_id": null,
-      "radius_km": null
-    },
-    {
-      "country": "FR",
-      "city": "Toulouse",
-      "status": "unqualified",
-      "native_location_id": null,
-      "radius_km": null
-    },
-    {
-      "country": "FR",
-      "city": "Bordeaux",
-      "status": "unqualified",
-      "native_location_id": null,
-      "radius_km": null
-    },
-    {
-      "country": "FR",
-      "city": "Nantes",
-      "status": "unqualified",
-      "native_location_id": null,
-      "radius_km": null
-    },
-    {
-      "country": "FR",
-      "city": "Strasbourg",
-      "status": "unqualified",
-      "native_location_id": null,
-      "radius_km": null
-    },
-    {
-      "country": "FR",
-      "city": "Nice",
-      "status": "unqualified",
-      "native_location_id": null,
-      "radius_km": null
-    },
-    {
-      "country": "DE",
-      "city": "Berlin",
-      "status": "unqualified",
-      "native_location_id": "111175118906315",
       "radius_km": null,
-      "location_id_evidence_sha256": [
-        "73383a5458fe1424bec9d36145f34b4e7429b6bac69a0cbc1bfc58ff7e815b38"
-      ],
-      "captured_route_path": "/marketplace/berlin/",
-      "route_evidence_sha256": [
-        "73383a5458fe1424bec9d36145f34b4e7429b6bac69a0cbc1bfc58ff7e815b38"
-      ]
-    },
-    {
-      "country": "DE",
-      "city": "Hamburg",
-      "status": "unqualified",
-      "native_location_id": null,
-      "radius_km": null
-    },
-    {
-      "country": "DE",
-      "city": "Munich",
-      "status": "unqualified",
-      "native_location_id": null,
-      "radius_km": null
-    },
-    {
-      "country": "DE",
-      "city": "Cologne",
-      "status": "unqualified",
-      "native_location_id": null,
-      "radius_km": null
+      "requested_radius_km": 500
     },
     {
       "country": "DE",
       "city": "Frankfurt",
       "status": "unqualified",
       "native_location_id": null,
-      "radius_km": null
-    },
-    {
-      "country": "DE",
-      "city": "Stuttgart",
-      "status": "unqualified",
-      "native_location_id": null,
-      "radius_km": null
-    },
-    {
-      "country": "DE",
-      "city": "Düsseldorf",
-      "status": "unqualified",
-      "native_location_id": null,
-      "radius_km": null
-    },
-    {
-      "country": "DE",
-      "city": "Dortmund",
-      "status": "unqualified",
-      "native_location_id": null,
-      "radius_km": null
-    },
-    {
-      "country": "DE",
-      "city": "Leipzig",
-      "status": "unqualified",
-      "native_location_id": null,
-      "radius_km": null
-    },
-    {
-      "country": "DE",
-      "city": "Dresden",
-      "status": "unqualified",
-      "native_location_id": null,
-      "radius_km": null
-    },
-    {
-      "country": "DE",
-      "city": "Nuremberg",
-      "status": "unqualified",
-      "native_location_id": null,
-      "radius_km": null
-    },
-    {
-      "country": "DE",
-      "city": "Hanover",
-      "status": "unqualified",
-      "native_location_id": null,
-      "radius_km": null
-    },
-    {
-      "country": "DE",
-      "city": "Bremen",
-      "status": "unqualified",
-      "native_location_id": null,
-      "radius_km": null
+      "radius_km": null,
+      "requested_radius_km": 500
     },
     {
       "country": "GR",
-      "city": "Athens",
+      "city": "Larissa",
       "status": "unqualified",
       "native_location_id": null,
-      "radius_km": null
-    },
-    {
-      "country": "GR",
-      "city": "Thessaloniki",
-      "status": "unqualified",
-      "native_location_id": null,
-      "radius_km": null
+      "radius_km": null,
+      "requested_radius_km": 500
     },
     {
       "country": "HU",
@@ -381,327 +113,96 @@
       "radius_km": null,
       "location_id_evidence_sha256": [
         "73383a5458fe1424bec9d36145f34b4e7429b6bac69a0cbc1bfc58ff7e815b38"
-      ]
-    },
-    {
-      "country": "HU",
-      "city": "Debrecen",
-      "status": "unqualified",
-      "native_location_id": null,
-      "radius_km": null
+      ],
+      "requested_radius_km": 500
     },
     {
       "country": "IE",
-      "city": "Dublin",
+      "city": "Athlone",
       "status": "unqualified",
       "native_location_id": null,
-      "radius_km": null
-    },
-    {
-      "country": "IE",
-      "city": "Cork",
-      "status": "unqualified",
-      "native_location_id": null,
-      "radius_km": null
+      "radius_km": null,
+      "requested_radius_km": 500
     },
     {
       "country": "IT",
       "city": "Rome",
       "status": "unqualified",
       "native_location_id": null,
-      "radius_km": null
-    },
-    {
-      "country": "IT",
-      "city": "Milan",
-      "status": "unqualified",
-      "native_location_id": null,
-      "radius_km": null
-    },
-    {
-      "country": "IT",
-      "city": "Naples",
-      "status": "unqualified",
-      "native_location_id": null,
-      "radius_km": null
-    },
-    {
-      "country": "IT",
-      "city": "Turin",
-      "status": "unqualified",
-      "native_location_id": null,
-      "radius_km": null
-    },
-    {
-      "country": "IT",
-      "city": "Bologna",
-      "status": "unqualified",
-      "native_location_id": null,
-      "radius_km": null
-    },
-    {
-      "country": "IT",
-      "city": "Florence",
-      "status": "unqualified",
-      "native_location_id": null,
-      "radius_km": null
-    },
-    {
-      "country": "IT",
-      "city": "Venice",
-      "status": "unqualified",
-      "native_location_id": null,
-      "radius_km": null
-    },
-    {
-      "country": "IT",
-      "city": "Verona",
-      "status": "unqualified",
-      "native_location_id": null,
-      "radius_km": null
-    },
-    {
-      "country": "IT",
-      "city": "Trieste",
-      "status": "unqualified",
-      "native_location_id": null,
-      "radius_km": null
-    },
-    {
-      "country": "IT",
-      "city": "Bari",
-      "status": "unqualified",
-      "native_location_id": null,
-      "radius_km": null
-    },
-    {
-      "country": "IT",
-      "city": "Palermo",
-      "status": "unqualified",
-      "native_location_id": null,
-      "radius_km": null
-    },
-    {
-      "country": "IT",
-      "city": "Genoa",
-      "status": "unqualified",
-      "native_location_id": null,
-      "radius_km": null
+      "radius_km": null,
+      "requested_radius_km": 500
     },
     {
       "country": "LV",
       "city": "Riga",
       "status": "unqualified",
       "native_location_id": null,
-      "radius_km": null
-    },
-    {
-      "country": "LT",
-      "city": "Vilnius",
-      "status": "unqualified",
-      "native_location_id": "101877916520606",
       "radius_km": null,
-      "location_id_evidence_sha256": [
-        "6bac26ccdd77fa6025434d3d91974bd40b10ba057dd6a2659f0a0a8f5ec405de"
-      ]
+      "requested_radius_km": 500
     },
     {
       "country": "LT",
       "city": "Kaunas",
       "status": "unqualified",
       "native_location_id": null,
-      "radius_km": null
-    },
-    {
-      "country": "LT",
-      "city": "Klaipėda",
-      "status": "unqualified",
-      "native_location_id": null,
-      "radius_km": null
+      "radius_km": null,
+      "requested_radius_km": 500
     },
     {
       "country": "LU",
       "city": "Luxembourg",
       "status": "unqualified",
       "native_location_id": null,
-      "radius_km": null
+      "radius_km": null,
+      "requested_radius_km": 500
     },
     {
       "country": "MT",
       "city": "Valletta",
       "status": "unqualified",
       "native_location_id": null,
-      "radius_km": null
-    },
-    {
-      "country": "NL",
-      "city": "Amsterdam",
-      "status": "unqualified",
-      "native_location_id": null,
-      "radius_km": null
-    },
-    {
-      "country": "NL",
-      "city": "Rotterdam",
-      "status": "unqualified",
-      "native_location_id": null,
-      "radius_km": null
-    },
-    {
-      "country": "NL",
-      "city": "The Hague",
-      "status": "unqualified",
-      "native_location_id": null,
-      "radius_km": null
+      "radius_km": null,
+      "requested_radius_km": 500
     },
     {
       "country": "NL",
       "city": "Utrecht",
       "status": "unqualified",
       "native_location_id": null,
-      "radius_km": null
-    },
-    {
-      "country": "NL",
-      "city": "Eindhoven",
-      "status": "unqualified",
-      "native_location_id": null,
-      "radius_km": null
-    },
-    {
-      "country": "PL",
-      "city": "Warsaw",
-      "status": "unqualified",
-      "native_location_id": "108126032553728",
       "radius_km": null,
-      "location_id_evidence_sha256": [
-        "73383a5458fe1424bec9d36145f34b4e7429b6bac69a0cbc1bfc58ff7e815b38"
-      ]
-    },
-    {
-      "country": "PL",
-      "city": "Kraków",
-      "status": "unqualified",
-      "native_location_id": null,
-      "radius_km": null
-    },
-    {
-      "country": "PL",
-      "city": "Wrocław",
-      "status": "unqualified",
-      "native_location_id": null,
-      "radius_km": null
-    },
-    {
-      "country": "PL",
-      "city": "Poznań",
-      "status": "unqualified",
-      "native_location_id": null,
-      "radius_km": null
-    },
-    {
-      "country": "PL",
-      "city": "Gdańsk",
-      "status": "unqualified",
-      "native_location_id": null,
-      "radius_km": null
+      "requested_radius_km": 500
     },
     {
       "country": "PL",
       "city": "Łódź",
       "status": "unqualified",
       "native_location_id": null,
-      "radius_km": null
-    },
-    {
-      "country": "PL",
-      "city": "Katowice",
-      "status": "unqualified",
-      "native_location_id": null,
-      "radius_km": null
-    },
-    {
-      "country": "PT",
-      "city": "Lisbon",
-      "status": "unqualified",
-      "native_location_id": "110432202311659",
       "radius_km": null,
-      "location_id_evidence_sha256": [
-        "6bac26ccdd77fa6025434d3d91974bd40b10ba057dd6a2659f0a0a8f5ec405de"
-      ]
+      "requested_radius_km": 500
     },
     {
       "country": "PT",
-      "city": "Porto",
+      "city": "Coimbra",
       "status": "unqualified",
       "native_location_id": null,
-      "radius_km": null
-    },
-    {
-      "country": "PT",
-      "city": "Braga",
-      "status": "unqualified",
-      "native_location_id": null,
-      "radius_km": null
-    },
-    {
-      "country": "RO",
-      "city": "Bucharest",
-      "status": "unqualified",
-      "native_location_id": "114304211920174",
       "radius_km": null,
-      "location_id_evidence_sha256": [
-        "73383a5458fe1424bec9d36145f34b4e7429b6bac69a0cbc1bfc58ff7e815b38"
-      ]
-    },
-    {
-      "country": "RO",
-      "city": "Cluj-Napoca",
-      "status": "unqualified",
-      "native_location_id": null,
-      "radius_km": null
-    },
-    {
-      "country": "RO",
-      "city": "Timișoara",
-      "status": "unqualified",
-      "native_location_id": null,
-      "radius_km": null
-    },
-    {
-      "country": "RO",
-      "city": "Iași",
-      "status": "unqualified",
-      "native_location_id": null,
-      "radius_km": null
+      "requested_radius_km": 500
     },
     {
       "country": "RO",
       "city": "Brașov",
       "status": "unqualified",
       "native_location_id": null,
-      "radius_km": null
-    },
-    {
-      "country": "RO",
-      "city": "Constanța",
-      "status": "unqualified",
-      "native_location_id": null,
-      "radius_km": null
+      "radius_km": null,
+      "requested_radius_km": 500
     },
     {
       "country": "SK",
-      "city": "Bratislava",
+      "city": "Banská Bystrica",
       "status": "unqualified",
       "native_location_id": null,
-      "radius_km": null
-    },
-    {
-      "country": "SK",
-      "city": "Košice",
-      "status": "unqualified",
-      "native_location_id": null,
-      "radius_km": null
+      "radius_km": null,
+      "requested_radius_km": 500
     },
     {
       "country": "SI",
@@ -715,98 +216,24 @@
       "captured_route_path": "/marketplace/111980668819694/",
       "route_evidence_sha256": [
         "73383a5458fe1424bec9d36145f34b4e7429b6bac69a0cbc1bfc58ff7e815b38"
-      ]
-    },
-    {
-      "country": "SI",
-      "city": "Maribor",
-      "status": "unqualified",
-      "native_location_id": null,
-      "radius_km": null
-    },
-    {
-      "country": "SI",
-      "city": "Koper",
-      "status": "unqualified",
-      "native_location_id": null,
-      "radius_km": null
+      ],
+      "requested_radius_km": 500
     },
     {
       "country": "ES",
       "city": "Madrid",
       "status": "unqualified",
       "native_location_id": null,
-      "radius_km": null
-    },
-    {
-      "country": "ES",
-      "city": "Barcelona",
-      "status": "unqualified",
-      "native_location_id": null,
-      "radius_km": null
-    },
-    {
-      "country": "ES",
-      "city": "Valencia",
-      "status": "unqualified",
-      "native_location_id": null,
-      "radius_km": null
-    },
-    {
-      "country": "ES",
-      "city": "Seville",
-      "status": "unqualified",
-      "native_location_id": null,
-      "radius_km": null
-    },
-    {
-      "country": "ES",
-      "city": "Bilbao",
-      "status": "unqualified",
-      "native_location_id": null,
-      "radius_km": null
-    },
-    {
-      "country": "ES",
-      "city": "Málaga",
-      "status": "unqualified",
-      "native_location_id": null,
-      "radius_km": null
-    },
-    {
-      "country": "ES",
-      "city": "Zaragoza",
-      "status": "unqualified",
-      "native_location_id": null,
-      "radius_km": null
-    },
-    {
-      "country": "ES",
-      "city": "Alicante",
-      "status": "unqualified",
-      "native_location_id": null,
-      "radius_km": null
+      "radius_km": null,
+      "requested_radius_km": 500
     },
     {
       "country": "SE",
-      "city": "Stockholm",
+      "city": "Sundsvall",
       "status": "unqualified",
       "native_location_id": null,
-      "radius_km": null
-    },
-    {
-      "country": "SE",
-      "city": "Gothenburg",
-      "status": "unqualified",
-      "native_location_id": null,
-      "radius_km": null
-    },
-    {
-      "country": "SE",
-      "city": "Malmö",
-      "status": "unqualified",
-      "native_location_id": null,
-      "radius_km": null
+      "radius_km": null,
+      "requested_radius_km": 500
     }
   ]
 }
