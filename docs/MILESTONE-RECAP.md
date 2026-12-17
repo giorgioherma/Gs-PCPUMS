@@ -555,3 +555,5 @@ Final verification: engine `8399fa1f4de88995635606943d810f8b16c9398d` passed **4
 2026-12-17: shared single-pass scanner connects 75/75 readers through registered head or explicit local-capture intake, reports all 91 research IDs, plus one new strict one-shot Bazar.lu diagnostic candidate (33 live test candidates total; 42 not live-ready). Five eBay market capture mappings and one-hour auction timing handling implemented. 28 targeted regressions pass; full 501-test suite has one missing-parsel environment error and three skipped. No live marketplace verification or recurring activation claimed.
 
 2026-12-17 expansion: 75/75 active route inventories, 56 one-pass live diagnostic candidates (32 existing, 24 strict one-shot), 19 gated (18 method holds, one optional eBay API). This is +23 live candidates vs previous checkpoint. 31 focused offline regressions passed, actual live receipts pending.
+
+2026-12-17 — Bolha acquisition-method phase resolved by owner: first successful local Crawlee HTTP pilot, 26/26 cards and prices. Coverage ledger commit 99a31c6c817c96a6ad1233245ee5bcd3bd495a38. No recurring or incremental qualification claimed.
