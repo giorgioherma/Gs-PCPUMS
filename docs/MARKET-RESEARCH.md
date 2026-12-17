@@ -1,5 +1,10 @@
 # Market research guide
 
+## Owner clarification — lean screening, 2026-12-17
+
+Use existing condition-specific baseline unchanged for first-pass screening; advertised asks are not realized resale prices. Unknown condition, missing baseline or uncertain identity remain unresolved. Keep fixed asks and auction bids distinct; shipping and availability are candidate-stage evidence, not assumed facts.
+
+
 ## Snapshot evidence boundary — 2026-12-17
 
 Hourly category snapshots are acquisition evidence, not completed sales or valuation references. Retrieval time is not publication time. Record fresh versus stale delivery independently of parser success. No new valuation measurements introduced by the snapshot-first design.
