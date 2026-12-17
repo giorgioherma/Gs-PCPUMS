@@ -12,6 +12,8 @@ from lxml import html
 from acquisition_browser_remaining import row, norm
 
 ROUTES = {
+    "tweakers": "https://tweakers.net/componenten-en-randapparatuur/aanbod/",
+    "skelbiu": "https://www.skelbiu.lt/skelbimai/",
     "adverts-ie": "https://www.adverts.ie/for-sale/computers/desktops-and-monitors/125/",
     "car-gr": "https://www.car.gr/xyma/7363/diafora-ypologistwn-aksesoyar.html",
     "hardverapro": "https://hardverapro.hu/aprok/pc_szerver/asztali_gep/index.html",
@@ -26,6 +28,8 @@ ROUTES = {
 }
 
 PATTERNS = {
+    "tweakers": r"/aanbod/(\d+)/[^/]+\.html",
+    "skelbiu": r"/skelbimai/[^/]+-(\d+)\.html",
     "adverts-ie": r"/(?:desktops|monitors|memory|graphics-cards|motherboards|processors)/[^/]+/(\d+)/?",
     "car-gr": r"/xyma/view/(\d+)-[^/]+",
     "hardverapro": r"/apro/([^/]+)/friss\.html",
@@ -153,7 +157,21 @@ def card_record(source, card, context):
         return one(card.xpath(q))
     currency = "HUF" if source == "hardverapro" else "EUR"
     ident_override = None
-    if source == "adverts-ie":
+    if source == "tweakers":
+        a = one(card.xpath('.//p[contains(concat(" ",normalize-space(@class)," ")," title ")]/a'))
+        title = txt(a)
+        prices = card.xpath('.//td[@class="vaprice"]//a')
+        if any(native(source,n.get("href")) != native(source,a.get("href")) for n in prices):
+            raise ValueError("Price link mismatch")
+        price = money(re.sub(r",-$","",txt(prices[0]))) if len(prices)==1 else None
+    elif source == "skelbiu":
+        a = card
+        ident = native(source,a.get("href"))[1]
+        if card.get("data-item-id") != ident or card.get("id") != "ads"+ident:
+            raise ValueError("Card identity mismatch")
+        title = one(list({txt(n) for n in with_class(card,"title")}))
+        price = price_nodes(with_class(card,"price"))
+    elif source == "adverts-ie":
         a = link('.//div[@class="title"]/a')
         title = txt(a)
         prices = card.xpath('.//div[@class="price"]/a')
@@ -265,6 +283,8 @@ def card_record(source, card, context):
 
 
 SELECTORS = {
+    "tweakers": '//tr[.//p[contains(concat(" ",normalize-space(@class)," ")," title ")]/a[contains(@href,"/aanbod/")]][.//td[@class="vaprice"]]',
+    "skelbiu": '//a[@data-item-id][contains(concat(" ",normalize-space(@class)," ")," standard-list-item ")]',
     "adverts-ie": '//div[contains(concat(" ",normalize-space(@class)," ")," sr-grid-cell ")]',
     "car-gr": '//a[contains(@href,"/xyma/view/") and .//h3]',
     "hardverapro": '//li[@data-uadid][.//h1/a[contains(@href,"/apro/")]]',
