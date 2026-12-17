@@ -52,3 +52,38 @@ def extract(payload, currency):
         rejected=rejected, duplicates=duplicates, conflicts=len(conflicts),
         priced=sum(row["price"] is not None for row in rows.values()),
         offline_only=True)
+
+
+def extract_html(body, currency):
+    """Read embedded JSON only; never execute scripts or make requests."""
+    import json
+    from lxml import html
+    edges = []
+    feeds = 0
+
+    def walk(value):
+        nonlocal feeds
+        if isinstance(value, dict):
+            for key, child in value.items():
+                if key == "marketplace_home_feed" and isinstance(child, dict):
+                    feeds += 1
+                    for edge in child.get("edges", []):
+                        for item in edge.get("node", {}).get("marketplace_listings", []):
+                            edges.append({"node": {"listing": item}})
+                elif key == "marketplace_search" and isinstance(child, dict):
+                    feeds += 1
+                    edges.extend(child.get("feed_units", {}).get("edges", []))
+                else:
+                    walk(child)
+        elif isinstance(value, list):
+            for child in value:
+                walk(child)
+
+    for script in html.fromstring(body).xpath('//script[@type="application/json"]'):
+        raw = script.text or ""
+        if "marketplace_home_feed" not in raw and "marketplace_search" not in raw:
+            continue
+        walk(json.loads(raw))
+    if not feeds:
+        raise ValueError("No embedded Facebook listing feed")
+    return extract({"data": {"marketplace_search": {"feed_units": {"edges": edges}}}}, currency)
