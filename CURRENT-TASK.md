@@ -1,5 +1,10 @@
 # ACTIVE COORDINATION — operational qualification (2026-12-16)
 
+## Manual component connectivity smoke test — 2026-12-17
+
+Owner requested one local manual scan, components only, no PC discovery, baseline, valuation, storage or scheduling. Run `python component_connection_test.py` on staging; `--dry-run` prints eligibility without network. All 75 targets receive an outcome; registered component scopes and explicit saved-reader component routes use existing paced transport, method holds remain skipped. Three transient sample rows per successful source. Commit eb031b495dbb00ee77cf23781b411b029eb579fb; source readback verified, runtime and full regression pending owner Windows execution. Mixed/unknown routes and missing readers are reported, not activated.
+
+
 ## Round 5 and Facebook offline reader integration — 2026-12-17
 
 Implemented 11 additional saved-page readers in `acquisition_browser_round5.py`, integrated into `acquisition_hourly_readers.py`. Actual owner captures reproduced 377 distinct per-source listing identities, 357 numeric asks; 34 focused tests passed using fetched real dependencies, not mocked imports. Full dry preflight: 91 research IDs, 75 active targets, 32 registered heads, 41 saved-page readers, two missing (Tweakers and Skelbiu). 32 test candidates, 25 transport-pending, 18 method-held (16 reader-present + two missing), zero verified recurring jobs. No marketplace requests, access-gate changes, raw capture publication, valuation changes or schedule. See the [remaining work inventory](docs/scanners/HOURLY-REMAINING-WORK.md) for exact evidence and next actions. Earlier numbers below are historical.
