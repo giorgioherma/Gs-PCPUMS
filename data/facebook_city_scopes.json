@@ -195,8 +195,15 @@
       "country": "FR",
       "city": "Paris",
       "status": "unqualified",
-      "native_location_id": null,
-      "radius_km": null
+      "native_location_id": "110774245616525",
+      "radius_km": null,
+      "location_id_evidence_sha256": [
+        "6bac26ccdd77fa6025434d3d91974bd40b10ba057dd6a2659f0a0a8f5ec405de"
+      ],
+      "captured_route_path": "/marketplace/paris/",
+      "route_evidence_sha256": [
+        "6bac26ccdd77fa6025434d3d91974bd40b10ba057dd6a2659f0a0a8f5ec405de"
+      ]
     },
     {
       "country": "FR",
@@ -258,8 +265,15 @@
       "country": "DE",
       "city": "Berlin",
       "status": "unqualified",
-      "native_location_id": null,
-      "radius_km": null
+      "native_location_id": "111175118906315",
+      "radius_km": null,
+      "location_id_evidence_sha256": [
+        "73383a5458fe1424bec9d36145f34b4e7429b6bac69a0cbc1bfc58ff7e815b38"
+      ],
+      "captured_route_path": "/marketplace/berlin/",
+      "route_evidence_sha256": [
+        "73383a5458fe1424bec9d36145f34b4e7429b6bac69a0cbc1bfc58ff7e815b38"
+      ]
     },
     {
       "country": "DE",
@@ -363,8 +377,11 @@
       "country": "HU",
       "city": "Budapest",
       "status": "unqualified",
-      "native_location_id": null,
-      "radius_km": null
+      "native_location_id": "106502519386806",
+      "radius_km": null,
+      "location_id_evidence_sha256": [
+        "73383a5458fe1424bec9d36145f34b4e7429b6bac69a0cbc1bfc58ff7e815b38"
+      ]
     },
     {
       "country": "HU",
@@ -482,8 +499,11 @@
       "country": "LT",
       "city": "Vilnius",
       "status": "unqualified",
-      "native_location_id": null,
-      "radius_km": null
+      "native_location_id": "101877916520606",
+      "radius_km": null,
+      "location_id_evidence_sha256": [
+        "6bac26ccdd77fa6025434d3d91974bd40b10ba057dd6a2659f0a0a8f5ec405de"
+      ]
     },
     {
       "country": "LT",
@@ -552,8 +572,11 @@
       "country": "PL",
       "city": "Warsaw",
       "status": "unqualified",
-      "native_location_id": null,
-      "radius_km": null
+      "native_location_id": "108126032553728",
+      "radius_km": null,
+      "location_id_evidence_sha256": [
+        "73383a5458fe1424bec9d36145f34b4e7429b6bac69a0cbc1bfc58ff7e815b38"
+      ]
     },
     {
       "country": "PL",
@@ -601,8 +624,11 @@
       "country": "PT",
       "city": "Lisbon",
       "status": "unqualified",
-      "native_location_id": null,
-      "radius_km": null
+      "native_location_id": "110432202311659",
+      "radius_km": null,
+      "location_id_evidence_sha256": [
+        "6bac26ccdd77fa6025434d3d91974bd40b10ba057dd6a2659f0a0a8f5ec405de"
+      ]
     },
     {
       "country": "PT",
@@ -622,8 +648,11 @@
       "country": "RO",
       "city": "Bucharest",
       "status": "unqualified",
-      "native_location_id": null,
-      "radius_km": null
+      "native_location_id": "114304211920174",
+      "radius_km": null,
+      "location_id_evidence_sha256": [
+        "73383a5458fe1424bec9d36145f34b4e7429b6bac69a0cbc1bfc58ff7e815b38"
+      ]
     },
     {
       "country": "RO",
@@ -678,8 +707,15 @@
       "country": "SI",
       "city": "Ljubljana",
       "status": "unqualified",
-      "native_location_id": null,
-      "radius_km": null
+      "native_location_id": "111980668819694",
+      "radius_km": null,
+      "location_id_evidence_sha256": [
+        "73383a5458fe1424bec9d36145f34b4e7429b6bac69a0cbc1bfc58ff7e815b38"
+      ],
+      "captured_route_path": "/marketplace/111980668819694/",
+      "route_evidence_sha256": [
+        "73383a5458fe1424bec9d36145f34b4e7429b6bac69a0cbc1bfc58ff7e815b38"
+      ]
     },
     {
       "country": "SI",
