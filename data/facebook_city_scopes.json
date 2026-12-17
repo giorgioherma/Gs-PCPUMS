@@ -13,97 +13,133 @@
       "country": "AT",
       "city": "Linz",
       "status": "unqualified",
-      "native_location_id": null,
+      "native_location_id": "106242929412108",
       "radius_km": null,
-      "requested_radius_km": 500
+      "requested_radius_km": 500,
+      "latitude": 48.3,
+      "longitude": 14.3,
+      "location_evidence": "Owner browser HAR autocomplete replay, 2026-12-17; city/country matched"
     },
     {
       "country": "BE",
       "city": "Brussels",
       "status": "unqualified",
-      "native_location_id": null,
+      "native_location_id": "108429795855423",
       "radius_km": null,
-      "requested_radius_km": 500
+      "requested_radius_km": 500,
+      "latitude": 50.85,
+      "longitude": 4.35,
+      "location_evidence": "Owner browser HAR autocomplete replay, 2026-12-17; city/country matched"
     },
     {
       "country": "BG",
       "city": "Plovdiv",
       "status": "unqualified",
-      "native_location_id": null,
+      "native_location_id": "110234925673168",
       "radius_km": null,
-      "requested_radius_km": 500
+      "requested_radius_km": 500,
+      "latitude": 42.15,
+      "longitude": 24.75,
+      "location_evidence": "Owner browser HAR autocomplete replay, 2026-12-17; city/country matched"
     },
     {
       "country": "HR",
       "city": "Zagreb",
       "status": "unqualified",
-      "native_location_id": null,
+      "native_location_id": "116619061681465",
       "radius_km": null,
-      "requested_radius_km": 500
+      "requested_radius_km": 500,
+      "latitude": 45.8121,
+      "longitude": 15.9835,
+      "location_evidence": "Owner browser HAR autocomplete replay, 2026-12-17; city/country matched"
     },
     {
       "country": "CY",
       "city": "Nicosia",
       "status": "unqualified",
-      "native_location_id": null,
+      "native_location_id": "110929015601194",
       "radius_km": null,
-      "requested_radius_km": 500
+      "requested_radius_km": 500,
+      "latitude": 35.1696,
+      "longitude": 33.3595,
+      "location_evidence": "Owner browser HAR autocomplete replay, 2026-12-17; city/country matched"
     },
     {
       "country": "CZ",
       "city": "Prague",
       "status": "unqualified",
-      "native_location_id": null,
+      "native_location_id": "110589025635590",
       "radius_km": null,
-      "requested_radius_km": 500
+      "requested_radius_km": 500,
+      "latitude": 50.0876,
+      "longitude": 14.4215,
+      "location_evidence": "Owner browser HAR autocomplete replay, 2026-12-17; city/country matched"
     },
     {
       "country": "DK",
       "city": "Aarhus",
       "status": "unqualified",
-      "native_location_id": null,
+      "native_location_id": "115061638506051",
       "radius_km": null,
-      "requested_radius_km": 500
+      "requested_radius_km": 500,
+      "latitude": 56.1506,
+      "longitude": 10.2047,
+      "location_evidence": "Owner browser HAR autocomplete replay, 2026-12-17; city/country matched"
     },
     {
       "country": "EE",
       "city": "Tartu",
       "status": "unqualified",
-      "native_location_id": null,
+      "native_location_id": "106561152712690",
       "radius_km": null,
-      "requested_radius_km": 500
+      "requested_radius_km": 500,
+      "latitude": 58.377712,
+      "longitude": 26.729417,
+      "location_evidence": "Owner browser HAR autocomplete replay, 2026-12-17; city/country matched"
     },
     {
       "country": "FI",
       "city": "Tampere",
       "status": "unqualified",
-      "native_location_id": null,
+      "native_location_id": "106245332744025",
       "radius_km": null,
-      "requested_radius_km": 500
+      "requested_radius_km": 500,
+      "latitude": 61.5001,
+      "longitude": 23.7517,
+      "location_evidence": "Owner browser HAR autocomplete replay, 2026-12-17; city/country matched"
     },
     {
       "country": "FR",
       "city": "Clermont-Ferrand",
       "status": "unqualified",
-      "native_location_id": null,
+      "native_location_id": "106263062746008",
       "radius_km": null,
-      "requested_radius_km": 500
+      "requested_radius_km": 500,
+      "latitude": 45.7784,
+      "longitude": 3.0867,
+      "location_evidence": "Owner browser HAR autocomplete replay, 2026-12-17; city/country matched"
     },
     {
       "country": "DE",
       "city": "Frankfurt",
       "status": "unqualified",
-      "native_location_id": null,
+      "native_location_id": "110221372332205",
       "radius_km": null,
-      "requested_radius_km": 500
+      "requested_radius_km": 500,
+      "latitude": 50.1154,
+      "longitude": 8.6709,
+      "location_evidence": "Owner browser HAR autocomplete replay, 2026-12-17; city/country matched"
     },
     {
       "country": "GR",
       "city": "Larissa",
       "status": "unqualified",
-      "native_location_id": null,
+      "native_location_id": "107887592577314",
       "radius_km": null,
-      "requested_radius_km": 500
+      "requested_radius_km": 500,
+      "latitude": 39.6372,
+      "longitude": 22.4203,
+      "location_evidence": "Owner browser HAR autocomplete replay, 2026-12-17; city/country matched"
     },
     {
       "country": "HU",
@@ -114,31 +150,43 @@
       "location_id_evidence_sha256": [
         "73383a5458fe1424bec9d36145f34b4e7429b6bac69a0cbc1bfc58ff7e815b38"
       ],
-      "requested_radius_km": 500
+      "requested_radius_km": 500,
+      "latitude": 47.4719,
+      "longitude": 19.0503,
+      "location_evidence": "Owner browser HAR autocomplete replay, 2026-12-17; city/country matched"
     },
     {
       "country": "IE",
       "city": "Athlone",
       "status": "unqualified",
-      "native_location_id": null,
+      "native_location_id": "111879098830597",
       "radius_km": null,
-      "requested_radius_km": 500
+      "requested_radius_km": 500,
+      "latitude": 53.42328,
+      "longitude": -7.93723,
+      "location_evidence": "Owner browser HAR autocomplete replay, 2026-12-17; city/country matched"
     },
     {
       "country": "IT",
       "city": "Rome",
       "status": "unqualified",
-      "native_location_id": null,
+      "native_location_id": "115353315143936",
       "radius_km": null,
-      "requested_radius_km": 500
+      "requested_radius_km": 500,
+      "latitude": 41.9,
+      "longitude": 12.5,
+      "location_evidence": "Owner browser HAR autocomplete replay, 2026-12-17; city/country matched"
     },
     {
       "country": "LV",
       "city": "Riga",
       "status": "unqualified",
-      "native_location_id": null,
+      "native_location_id": "111536985531661",
       "radius_km": null,
-      "requested_radius_km": 500
+      "requested_radius_km": 500,
+      "latitude": 56.9564,
+      "longitude": 24.1213,
+      "location_evidence": "Owner browser HAR autocomplete replay, 2026-12-17; city/country matched"
     },
     {
       "country": "LT",
@@ -152,17 +200,23 @@
       "country": "LU",
       "city": "Luxembourg",
       "status": "unqualified",
-      "native_location_id": null,
+      "native_location_id": "106411452727638",
       "radius_km": null,
-      "requested_radius_km": 500
+      "requested_radius_km": 500,
+      "latitude": 49.6117,
+      "longitude": 6.13,
+      "location_evidence": "Owner browser HAR autocomplete replay, 2026-12-17; city/country matched"
     },
     {
       "country": "MT",
       "city": "Valletta",
       "status": "unqualified",
-      "native_location_id": null,
+      "native_location_id": "110612325626836",
       "radius_km": null,
-      "requested_radius_km": 500
+      "requested_radius_km": 500,
+      "latitude": 35.8997,
+      "longitude": 14.5147,
+      "location_evidence": "Owner browser HAR autocomplete replay, 2026-12-17; city/country matched"
     },
     {
       "country": "NL",
@@ -176,33 +230,45 @@
       "country": "PL",
       "city": "Łódź",
       "status": "unqualified",
-      "native_location_id": null,
+      "native_location_id": "111112818913904",
       "radius_km": null,
-      "requested_radius_km": 500
+      "requested_radius_km": 500,
+      "latitude": 51.7602,
+      "longitude": 19.4688,
+      "location_evidence": "Owner browser HAR autocomplete replay, 2026-12-17; city/country matched"
     },
     {
       "country": "PT",
       "city": "Coimbra",
       "status": "unqualified",
-      "native_location_id": null,
+      "native_location_id": "107911285910314",
       "radius_km": null,
-      "requested_radius_km": 500
+      "requested_radius_km": 500,
+      "latitude": 40.2,
+      "longitude": -8.41667,
+      "location_evidence": "Owner browser HAR autocomplete replay, 2026-12-17; city/country matched"
     },
     {
       "country": "RO",
       "city": "Brașov",
       "status": "unqualified",
-      "native_location_id": null,
+      "native_location_id": "114791928537378",
       "radius_km": null,
-      "requested_radius_km": 500
+      "requested_radius_km": 500,
+      "latitude": 45.6524,
+      "longitude": 25.6084,
+      "location_evidence": "Owner browser HAR autocomplete replay, 2026-12-17; city/country matched"
     },
     {
       "country": "SK",
       "city": "Banská Bystrica",
       "status": "unqualified",
-      "native_location_id": null,
+      "native_location_id": "111896325494955",
       "radius_km": null,
-      "requested_radius_km": 500
+      "requested_radius_km": 500,
+      "latitude": 48.73733,
+      "longitude": 19.14189,
+      "location_evidence": "Owner browser HAR autocomplete replay, 2026-12-17; city/country matched"
     },
     {
       "country": "SI",
@@ -217,23 +283,32 @@
       "route_evidence_sha256": [
         "73383a5458fe1424bec9d36145f34b4e7429b6bac69a0cbc1bfc58ff7e815b38"
       ],
-      "requested_radius_km": 500
+      "requested_radius_km": 500,
+      "latitude": 46.0576,
+      "longitude": 14.506,
+      "location_evidence": "Owner browser HAR autocomplete replay, 2026-12-17; city/country matched"
     },
     {
       "country": "ES",
       "city": "Madrid",
       "status": "unqualified",
-      "native_location_id": null,
+      "native_location_id": "106504859386230",
       "radius_km": null,
-      "requested_radius_km": 500
+      "requested_radius_km": 500,
+      "latitude": 40.4,
+      "longitude": -3.68333,
+      "location_evidence": "Owner browser HAR autocomplete replay, 2026-12-17; city/country matched"
     },
     {
       "country": "SE",
       "city": "Sundsvall",
       "status": "unqualified",
-      "native_location_id": null,
+      "native_location_id": "110103992352737",
       "radius_km": null,
-      "requested_radius_km": 500
+      "requested_radius_km": 500,
+      "latitude": 62.38889,
+      "longitude": 17.30673,
+      "location_evidence": "Owner browser HAR autocomplete replay, 2026-12-17; city/country matched"
     }
   ]
 }
