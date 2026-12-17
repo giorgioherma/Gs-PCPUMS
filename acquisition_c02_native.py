@@ -87,7 +87,17 @@ def sale_price(block,price_node,source):
     if re.search(r"\b(?:current bid|starting bid|auction|auktion|gebot|mindestgebot|ab|from|VB|verhandlungsbasis)\b",label,re.I):
         return None
     if source=="hood":
-        if not re.search(r"\b(?:Festpreis|Sofort[- ]?Kaufen|Sofortkauf)\b",label,re.I):return None
+        if not re.search(r"\b(?:Festpreis|Sofort[- ]?Kaufen|Sofortkauf)\b",label,re.I):
+            offers=price_node.xpath('ancestor::*[@itemprop="offers" and (@itemtype="http://schema.org/Offer" or @itemtype="https://schema.org/Offer")][1]')
+            if len(offers)!=1 or offers[0] not in block.iterdescendants():return None
+            offer=offers[0]
+            if price_node.get("itemprop")!="price" or offer.xpath('.//*[@itemprop="price"]')!=[price_node]:return None
+            if offer.xpath('.//*[@itemprop="priceCurrency"]/@content')!=["EUR"] or not offer.xpath('.//*[@itemprop="inventoryLevel"]'):return None
+            if price_node.xpath('ancestor-or-self::del|ancestor-or-self::s|ancestor-or-self::strike|ancestor-or-self::*[@hidden or @aria-hidden="true"]'):return None
+            visible=fixed_price("Festpreis "+raw,source)
+            machine=price_node.get("content", "")
+            if not visible or not re.fullmatch(r"\d+(?:\.\d{1,2})?",machine) or Decimal(visible)!=Decimal(machine):return None
+            return visible
         return fixed_price("Festpreis "+raw,source)
     if source=="hardwarehalle":
         if not re.search(r"\b(?:Buy now|Buy it now|Fixed price|Sofortkauf|Festpreis)\b",label,re.I):return None
