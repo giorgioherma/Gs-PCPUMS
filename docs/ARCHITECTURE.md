@@ -13,6 +13,8 @@ Crawlee for Python is the owner-selected shared acquisition framework. Use light
 
 Owner clarification: independent parallel incremental collections, with per-route collection boundaries based on reliable publication time or previous listing identities on verified newest-first routes. Collect new listings with tolerated overlap; failed/incomplete runs must not advance boundaries. The previous one-page target is not a hard cap; pagination must reach the boundary within qualified limits, with incomplete coverage reported. Standard data contract: title, description, availability, price/currency, URL/identity, location/country and publication time where available; unknowns explicit. Prefer fields already delivered in the category response; detail-page acquisition policy remains open. Facebook and eBay are separate second-phase integrations. Preserve lean screening and native Crawlee preference.
 
+Owner correction (2026-12-17): the standard field list defines required retrieval capability, NOT mandatory collection of every field for every listing. Routine new-listing discovery remains minimal: title, price/currency, URL/identity and collection boundary evidence, plus condition/model evidence readily available for initial screening. Use additional fields already delivered when useful; retrieve descriptions, availability, location and other details selectively for promising candidates. No automatic traversal of every listing URL. This supersedes any broader collection wording above; parallel incremental discovery and phase-two Facebook/eBay remain unchanged.
+
 
 ## Round 5 and Facebook offline reader integration — 2026-12-17
 
