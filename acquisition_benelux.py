@@ -76,7 +76,14 @@ def extract(body,r,stamp,proof):
     rows=[];title_matches=0;price_agreements=0;price_conflicts=0;unbound=0;promotion_unknown=0
     for ident,(url,x) in structured.items():
         if ident in duplicates or ident in visible_conflicts:continue
-        if ident not in visible:unbound+=1;continue
+        if ident not in visible:
+            unbound+=1
+            info=x.get("priceInfo")
+            title=redact_title(x["title"]) if isinstance(x.get("title"),str) else ""
+            if r["source_id"]=="marktplaats" and title and isinstance(info,dict) and info.get("priceType")=="FIXED" and type(info.get("priceCents")) is int and info["priceCents"]>0:
+                rows.append(dict(url=url,listing_id=ident,identity_proof="native vipUrl + itemId; structured only",retrieved_utc=stamp,observed_utc=None,evidence=proof+"#"+ident,material=dict(title=title,category_hint=r["scope"]["category"],price=str((Decimal(info["priceCents"])/100).quantize(Decimal("0.01"))),currency="EUR")))
+                promotion_unknown+=1
+            continue
         title=redact_title(x["title"]) if isinstance(x.get("title"),str) else ""
         vt,vp=visible[ident]
         if not title or title.casefold()!=vt.casefold():bad+=1;continue
