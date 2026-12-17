@@ -1,5 +1,10 @@
 # ACTIVE COORDINATION — operational qualification (2026-12-16)
 
+## Owner direction — snapshot-first hourly acquisition, 2026-12-17
+
+Adopt the snapshot-first design in docs/ARCHITECTURE.md. Next: qualify fresh delivery independently of local parsing; reuse existing reader registry and manual captures; test one bounded category snapshot per route, report retrieval and parsing outcomes separately. Retain latest successful snapshot locally, not a historical archive. Keep existing measurements unchanged and defer comparison until connectivity tests pass. No production scheduling or activation yet. Investigate eBay Browse API eligibility in parallel with permitted HTML delivery. No new implementation or live tests in this documentation change.
+
+
 ## Manual component connectivity smoke test — 2026-12-17
 
 Owner requested one local manual scan, components only, no PC discovery, baseline, valuation, storage or scheduling. Run `python component_connection_test.py` on staging; `--dry-run` prints eligibility without network. All 75 targets receive an outcome; registered component scopes and explicit saved-reader component routes use existing paced transport, method holds remain skipped. Three transient sample rows per successful source. Commit eb031b495dbb00ee77cf23781b411b029eb579fb; source readback verified, runtime and full regression pending owner Windows execution. Mixed/unknown routes and missing readers are reported, not activated.
