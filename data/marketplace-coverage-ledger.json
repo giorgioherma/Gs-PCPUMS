@@ -323,7 +323,9 @@
       "attempted": false,
       "crawlee_qualified": false,
       "incremental_qualified": false,
-      "disposition": "needs_work"
+      "disposition": "needs_work",
+      "current_disposition": "acquisition_test_pending",
+      "hold_review": "Owner removed inherited flag; prior test not attempted; stop on explicit denial or documented restriction"
     },
     {
       "source": "car-gr",
@@ -1078,7 +1080,9 @@
       "attempted": false,
       "crawlee_qualified": false,
       "incremental_qualified": false,
-      "disposition": "needs_work"
+      "disposition": "needs_work",
+      "current_disposition": "acquisition_test_pending",
+      "hold_review": "Owner removed inherited flag; prior test not attempted; stop on explicit denial or documented restriction"
     },
     {
       "source": "soov",
@@ -1177,7 +1181,9 @@
       "attempted": false,
       "crawlee_qualified": false,
       "incremental_qualified": false,
-      "disposition": "needs_work"
+      "disposition": "needs_work",
+      "current_disposition": "acquisition_test_pending",
+      "hold_review": "Owner removed inherited flag; prior test not attempted; stop on explicit denial or documented restriction"
     },
     {
       "source": "vatera",
@@ -1251,7 +1257,9 @@
       "attempted": false,
       "crawlee_qualified": false,
       "incremental_qualified": false,
-      "disposition": "needs_work"
+      "disposition": "needs_work",
+      "phase": 2,
+      "current_disposition": "phase_2_deferred"
     },
     {
       "source": "wallapop-es",
