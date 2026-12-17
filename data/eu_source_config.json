@@ -1414,11 +1414,7 @@
         "url": "https://www.bolha.com/nvidia-graficne-kartice"
       },
       "research_status": "deferred",
-      "method_hold": {
-        "additional": null,
-        "reason": "Existing roster restriction: restricted_method",
-        "url": "https://www.bolha.com/"
-      },
+      "method_hold": null,
       "coverage_in_scope": true,
       "operational_ordering_qualified": false,
       "enabled": false,
@@ -1426,6 +1422,11 @@
         "agent": "A1",
         "commit": "94a5c5186d041561432392fe5079c4e793e4ff85",
         "path": "research/eu-newest/2026-12-15/A1/source-profiles.json"
+      },
+      "previous_method_hold": {
+        "additional": null,
+        "reason": "Existing roster restriction: restricted_method",
+        "url": "https://www.bolha.com/"
       }
     },
     {
@@ -4469,11 +4470,7 @@
         "parameter": null
       },
       "research_status": "deferred",
-      "method_hold": {
-        "additional": null,
-        "reason": "Existing roster restriction: restricted_method",
-        "url": "https://www.skelbiu.lt/"
-      },
+      "method_hold": null,
       "coverage_in_scope": true,
       "operational_ordering_qualified": false,
       "enabled": false,
@@ -4481,6 +4478,11 @@
         "agent": "A8",
         "commit": "2122a529e44aa6ce7b8b7d3fc495798634395a3e",
         "path": "research/eu-newest/2026-12-15/A8/skelbiu.json"
+      },
+      "previous_method_hold": {
+        "additional": null,
+        "reason": "Existing roster restriction: restricted_method",
+        "url": "https://www.skelbiu.lt/"
       }
     },
     {
@@ -5180,11 +5182,7 @@
         "working_url": "https://tweakers.net/pcs/aanbod/"
       },
       "research_status": "verified_search_sort",
-      "method_hold": {
-        "additional": null,
-        "reason": "Existing roster restriction: restricted_method",
-        "url": "https://tweakers.net/"
-      },
+      "method_hold": null,
       "coverage_in_scope": true,
       "operational_ordering_qualified": false,
       "enabled": false,
@@ -5192,6 +5190,11 @@
         "agent": "A6",
         "commit": "b11390828d975caebda1c2cc5bd2ca293d9a807d",
         "path": "research/eu-newest/2026-12-15/A6/tweakers.json"
+      },
+      "previous_method_hold": {
+        "additional": null,
+        "reason": "Existing roster restriction: restricted_method",
+        "url": "https://tweakers.net/"
       }
     },
     {
@@ -5440,7 +5443,8 @@
         "agent": "A9",
         "commit": "f380644e699605e48c26d1774f21795c8bf6395f",
         "path": "research/eu-newest/2026-12-15/A9/vinted.json"
-      }
+      },
+      "phase": 2
     },
     {
       "source_id": "wallapop-es",
