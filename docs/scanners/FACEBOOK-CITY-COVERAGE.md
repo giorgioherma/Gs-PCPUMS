@@ -2,6 +2,8 @@
 
 ## Owner decision — Phase 2 acquisition adaptation, 2026-12-18
 
+License checkpoint (2026-12-18): upstream MIT license verified directly from LICENSE (blob `221fc5713521304d4b4f2b55650531a3efef41f1`), copyright (c) 2026 Daniel Kosc. Exact notice retained in [third-party license](../../licenses/danyk20-facebook-marketplace-scraper.txt). This applies to upstream code, not PCPUMS as a whole. Preserve the notice with substantial reused code; pin source revision and verify dependency notices before redistribution. No upstream implementation imported.
+
 Status: selected investigation path; implementation and live qualification pending. First candidate: [danyk20/facebook-marketplace-scraper](https://github.com/danyk20/facebook-marketplace-scraper). Its README reportedly describes Playwright, authenticated browser profiles, native structured listing data, numeric location IDs, newest-first retrieval and optional incremental tracking. These are upstream documentation claims, not independently verified capabilities. Inspect source and pin revision, verify license and preserve required notices before reuse. Adapt only the permitted acquisition layer into the existing Crawlee-based PCPUMS architecture; do not adopt a competing application, database or scheduler.
 
 - Reuse the existing 27 EU city IDs and PC hardware/desktop scope. Request 500 km and verify effective location, radius and sort in the delivered results.
