@@ -1,0 +1,6 @@
+# Direct dependencies verified in the owner's Python 3.14.11 environment.
+# Import vendored fb_scraper from its source directory; do not install its older Playwright pin.
+crawlee==1.11.7
+playwright==1.66.0
+beautifulsoup4==4.15.0
+lxml==6.2.1
