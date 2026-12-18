@@ -1,0 +1,47 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    # Pinned, not ubuntu-latest: Playwright supports only the Ubuntu
+    # versions it was released for, and ubuntu-latest moved to 26.04 in
+    # 2026-11 ("Playwright does not support chromium on ubuntu26.04-x64"
+    # with 1.60.0). Move it on together with a Playwright upgrade.
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python 3.13
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Install dependencies
+        # ruff is pinned exactly, and must match the Pipfile's pin: a newer
+        # ruff can change formatting rules (0.16 started formatting Python
+        # code blocks inside Markdown), which failed CI on code that passed
+        # `ruff format --check` locally. Bump both together.
+        run: |
+          python -m pip install --upgrade pip
+          pip install "playwright==1.60.0" "beautifulsoup4~=4.15" "lxml~=6.1" \
+                      "pytest~=9.1" "pytest-cov~=7.1" "pytest-xdist~=3.8" \
+                      "ruff==0.16.10" "mypy~=1.19"
+
+      - name: Install Playwright's Chromium browser
+        run: python -m playwright install --with-deps chromium
+
+      - name: Ruff lint
+        run: ruff check .
+
+      - name: Ruff format check
+        run: ruff format --check .
+
+      - name: Mypy
+        run: mypy
+
+      - name: Unit tests (no network, e2e excluded)
+        run: pytest

@@ -1,0 +1,16 @@
+__pycache__/
+*.pyc
+browser_profile/
+data/*.db
+data/*.json
+data/*.csv
+!data/.gitkeep
+.coverage
+htmlcov/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+build/
+dist/
+
