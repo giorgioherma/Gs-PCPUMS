@@ -1,0 +1,119 @@
+{
+  "sources": [
+    {
+      "id": "bolha",
+      "enabled": true,
+      "method": "http",
+      "urls": [
+        "https://www.bolha.com/amd-graficne-kartice"
+      ]
+    },
+    {
+      "id": "tweakers",
+      "enabled": true,
+      "method": "http",
+      "urls": [
+        "https://tweakers.net/basiscomponenten/vergelijken/"
+      ],
+      "note": "Supplied comparison route; used-offer scope not verified."
+    },
+    {
+      "id": "milanuncios",
+      "enabled": true,
+      "method": "http",
+      "urls": [
+        "https://www.milanuncios.com/componentes-de-segunda-mano/?orden=relevance&hitOrigin=home_carrusel"
+      ],
+      "note": "Prior access denial or documented restriction; pending permitted-method review."
+    },
+    {
+      "id": "soov",
+      "enabled": true,
+      "method": "http",
+      "urls": [
+        "https://soov.ee/222-arvutid/tuup-m%C3%BC%C3%BCa/listings.html"
+      ],
+      "note": "Prior access denial or documented restriction; pending permitted-method review."
+    },
+    {
+      "id": "allegro",
+      "enabled": true,
+      "method": "http",
+      "urls": [
+        "https://allegro.pl/kategoria/komputery-stacjonarne-486"
+      ],
+      "note": "Prior access denial or documented restriction; pending permitted-method review."
+    },
+    {
+      "id": "bakeca",
+      "enabled": true,
+      "method": "http",
+      "urls": [
+        "https://www.bakeca.it/annunci/computer-informatica/computerinformatica/pcfissi/"
+      ],
+      "note": "Prior access denial or documented restriction; pending permitted-method review."
+    },
+    {
+      "id": "bazaraki",
+      "enabled": true,
+      "method": "http",
+      "urls": [
+        "https://www.bazaraki.com/computers-and-games/hardware/"
+      ],
+      "note": "Prior access denial or documented restriction; pending permitted-method review."
+    },
+    {
+      "id": "okidoki",
+      "enabled": true,
+      "method": "http",
+      "urls": [
+        "https://www.okidoki.ee/buy/2502/"
+      ],
+      "note": "Prior access denial or documented restriction; pending permitted-method review."
+    },
+    {
+      "id": "osta-ee",
+      "enabled": true,
+      "method": "http",
+      "urls": [
+        "https://www.osta.ee/kategooria/arvutid/lauaarvutid"
+      ],
+      "note": "Prior access denial or documented restriction; pending permitted-method review."
+    },
+    {
+      "id": "publi24",
+      "enabled": true,
+      "method": "http",
+      "urls": [
+        "https://www.publi24.ro/anunturi/electronice/calculatoare/"
+      ],
+      "note": "Prior access denial or documented restriction; pending permitted-method review."
+    },
+    {
+      "id": "quoka",
+      "enabled": true,
+      "method": "http",
+      "urls": [
+        "https://www.quoka.de/anzeigen/elektronik/computer/"
+      ],
+      "note": "Prior access denial or documented restriction; pending permitted-method review."
+    },
+    {
+      "id": "sbazar",
+      "enabled": true,
+      "method": "http",
+      "urls": [
+        "https://www.sbazar.cz/68-pc-sestavy"
+      ],
+      "note": "Prior access denial or documented restriction; pending permitted-method review."
+    },
+    {
+      "id": "skelbiu",
+      "enabled": true,
+      "method": "http",
+      "urls": [
+        "https://www.skelbiu.lt/skelbimai/kompiuterija/kompiuteriu-komponentai/"
+      ]
+    }
+  ]
+}

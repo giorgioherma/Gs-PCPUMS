@@ -3326,7 +3326,10 @@
         "parameter": null
       },
       "research_status": "partial",
-      "method_hold": null,
+      "method_hold": {
+        "reason": "Official conditions prohibit automatic access for copying content without prior written consent; native saved-search alerts remain an alternative.",
+        "url": "https://www.milanuncios.com/legal/condiciones-uso"
+      },
       "coverage_in_scope": true,
       "operational_ordering_qualified": false,
       "enabled": false,
@@ -4421,7 +4424,10 @@
         "verified_parameter": null
       },
       "research_status": "blocked",
-      "method_hold": null,
+      "method_hold": {
+        "reason": "Official Austrian terms prohibit automated extraction and commercial use absent authorization; browser parser remains offline-only.",
+        "url": "https://www.shpock.com/de-at/terms-conditions"
+      },
       "coverage_in_scope": true,
       "operational_ordering_qualified": false,
       "enabled": false,
@@ -4625,7 +4631,10 @@
         "browser_evidence": "Owner supplied HTML after redirect to this route; automated policy and publication order remain unqualified."
       },
       "research_status": "verified_search_sort",
-      "method_hold": null,
+      "method_hold": {
+        "reason": "Official user terms prohibit automated access/systematic collection without prior written consent; browser parser remains offline-only.",
+        "url": "https://soov.ee/kasutajatugi/kasutustingimused"
+      },
       "coverage_in_scope": true,
       "operational_ordering_qualified": false,
       "enabled": false,
