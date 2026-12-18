@@ -14,9 +14,31 @@ OUTPUT = ROOT / "facebook_snapshots"
 sys.path.insert(0, str(UPSTREAM))
 
 
+def extract_snapshot(html, scraper):
+    """Read only embedded search-result JSON; never request listing details."""
+    nodes = {}
+    for doc in scraper._json_docs_from_html(html):
+        scraper._collect_search_listing_nodes(doc, nodes)
+
+    rows = []
+    errors = 0
+    for listing_id, node in nodes.items():
+        try:
+            row = scraper.flatten_listing(scraper.listing_from_json(node))
+            if not str(listing_id).isdigit() or row.get("listing_id") != listing_id:
+                raise ValueError("Invalid listing identity")
+            rows.append(row)
+        except Exception as exc:
+            errors += 1
+            print("Parser error:", listing_id, repr(exc))
+    return rows, errors
+
+
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--live", action="store_true")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--live", action="store_true")
+    mode.add_argument("--snapshot", type=Path, help="Replay saved HTML without network access")
     parser.add_argument("--city", default="110589025635590")
     parser.add_argument("--query", default="grafická karta")
     args = parser.parse_args()
@@ -33,13 +55,23 @@ def main():
     try:
         from fb_scraper import scraper
         from playwright.sync_api import sync_playwright
-        from bs4 import BeautifulSoup
     except Exception as exc:
         print("IMPORT FAILED:", repr(exc))
         return 1
 
     print("Upstream import: PASS")
     print("Source:", scraper.__file__)
+
+    if args.snapshot:
+        rows, errors = extract_snapshot(args.snapshot.read_text(encoding="utf-8"), scraper)
+        OUTPUT.mkdir(exist_ok=True)
+        (OUTPUT / "latest_structured.json").write_text(
+            json.dumps(rows, ensure_ascii=False, indent=2, default=str),
+            encoding="utf-8",
+        )
+        print("Listings:", len(rows))
+        print("Parser errors:", errors)
+        return 0 if rows and not errors else 2
 
     if not args.live:
         return 0
@@ -86,35 +118,7 @@ def main():
                 return 1
 
             html = page.content()
-            soup = BeautifulSoup(html, "html.parser")
-
-            rows = []
-            seen = set()
-            errors = 0
-
-            for anchor in soup.select(
-                'a[href*="/marketplace/item/"]'
-            ):
-                try:
-                    item = scraper.parse_tile(anchor)
-
-                    if item is None:
-                        continue
-
-                    row = scraper.flatten_listing(item)
-                    identity = str(
-                        row.get("url") or anchor.get("href")
-                    ).split("?")[0]
-
-                    if identity in seen:
-                        continue
-
-                    seen.add(identity)
-                    rows.append(row)
-
-                except Exception as exc:
-                    errors += 1
-                    print("Parser error:", repr(exc))
+            rows, errors = extract_snapshot(html, scraper)
 
             (OUTPUT / "latest.html").write_text(
                 html, encoding="utf-8"
@@ -146,7 +150,7 @@ def main():
             print("Parser errors:", errors)
             print("Output:", OUTPUT)
 
-            return 0 if rows else 2
+            return 0 if rows and not errors else 2
 
         finally:
             browser.close()
