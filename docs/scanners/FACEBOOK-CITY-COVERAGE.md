@@ -102,3 +102,6 @@ Commit `688a8bb50789c0ddc83f3bf23184f7486d947658` replaces post-radius alias mat
 
 ## Optional geographic evidence checkpoint — 2026-12-19
 Owner batch: 27/27 HTTP 200 and displayed 500 km, 27 exit code 3, 684.6 seconds. Route metadata absent or default 65 km; vanity IDs may be aliases. Policy commit `2b820ca286d5a68a9f8030c612ccf252133c6bdd`; runtime commit `caa07a0a83eefb1c5de15c39a69489f1358ca745` makes optional route evidence advisory, deduplicates it and separates requested/displayed/verified radius. Existing URL/UI/access and extraction gates remain. Route mismatches are recorded rather than independently classified as confirmed refreshed-feed mismatches; actual refreshed coverage remains unknown. Source readback passed; live retest and regression tests pending.
+
+## Headless browser checkpoint — 2026-12-19
+Owner requested background Chromium. Facebook local test now defaults to headless; `--headed` restores visible debugging. No access, pacing or scope changes. Source readback verified; headless live delivery parity pending owner test.
