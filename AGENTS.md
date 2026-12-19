@@ -1,5 +1,11 @@
 # European Used PC Hardware Scanner
 
+## Permanent owner rule — acquisition must not depend on optional geographic metadata (2026-12-19)
+
+**The acquisition worker should collect data, not discard successful deliveries because optional geographic metadata is missing.**
+
+Record requested, displayed and independently verified geographic scope separately. Missing optional metadata remains unknown and is resolved offline where possible; it must not gate otherwise successful snapshot delivery. Preserve access-denial, challenge and confirmed scope-mismatch safeguards. Do not label unverified coverage as verified.
+
 ## Permanent owner rule — complete listing snapshots, offline resolution (2026-12-19)
 
 Applies to every marketplace and every agent. This rule supersedes all earlier minimal-field acquisition instructions in this repository, including CURRENT-TASK.md, architecture documents and source work packages. Acquire complete available listing records from the permitted targeted newest-listing response, retaining native listing payloads and all delivered listing fields rather than projecting only a minimal screening schema. Preserve original values, identities, descriptions, specifications, condition, availability, timestamps, location, price/currency and image references when delivered. Missing fields remain unknown. Do not retain unrelated account/session data, credentials or unnecessary seller personal information.
