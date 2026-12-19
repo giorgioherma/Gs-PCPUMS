@@ -1,5 +1,13 @@
 # European Used PC Hardware Scanner
 
+## Permanent owner rule — complete listing snapshots, offline resolution (2026-12-19)
+
+Applies to every marketplace and every agent. This rule supersedes all earlier minimal-field acquisition instructions in this repository, including CURRENT-TASK.md, architecture documents and source work packages. Acquire complete available listing records from the permitted targeted newest-listing response, retaining native listing payloads and all delivered listing fields rather than projecting only a minimal screening schema. Preserve original values, identities, descriptions, specifications, condition, availability, timestamps, location, price/currency and image references when delivered. Missing fields remain unknown. Do not retain unrelated account/session data, credentials or unnecessary seller personal information.
+
+Online workers perform targeted retrieval, scope/boundary validation and local snapshot delivery only; keep network interaction minimal and preserve existing pacing, access and failure safeguards. No currency conversion, hardware recognition, condition classification, novelty filtering, valuation or ranking in the online acquisition path. Preserve the latest successful snapshot on failure. Complete available listing data means all relevant fields already delivered within the bounded acquisition response, not automatic traversal of every detail page, image download, historical crawling or expanded request volume. Additional permitted detail retrieval remains selective under existing policy.
+
+The offline resolver independently extracts and normalizes records, uses cached dated currency rates, identifies hardware and condition, recognizes new/overlapping listings, compares existing valuations and generates alerts. Replay must require no marketplace requests. Retain raw listing evidence locally so improved analysis can reuse it. Keep current retention limits and private-data safeguards; no raw captures in public GitHub. Prioritize acquisition coverage before resolver enrichment; verify field preservation and replay independently. Existing lean screening remains a downstream decision policy, not an acquisition field limit. No production activation, scheduling or valuation rebuild authorized by this rule.
+
 ## Owner clarification — lean screening, 2026-12-17
 
 Snapshot-first changes transport, not screening policy. Keep first-pass extraction minimal; identify hardware, price/currency and condition, then compare against existing baseline. Investigate only candidates surviving screening. Follow CURRENT-TASK.md; do not expand extraction indiscriminately.
