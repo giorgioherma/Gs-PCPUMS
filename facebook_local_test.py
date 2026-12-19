@@ -70,7 +70,7 @@ def matches_search(url, scope, query, effective_radius=None):
     parts = urlsplit(url)
     params = parse_qs(parts.query)
     # Only accept a city alias observed in the native Apply redirect.
-    aliases = {"110589025635590": "prague"}
+    aliases = {"110589025635590": "prague", "108429795855423": "brussels"}
     locations = {scope["native_location_id"]}
     if effective_radius is not None and scope["native_location_id"] in aliases:
         locations.add(aliases[scope["native_location_id"]])
@@ -291,7 +291,7 @@ def acquire_scope(scope, query, scraper, sync_playwright):
                 print("STOP: search changed after radius selection")
                 print("Requested URL:", url)
                 print("Final URL:", page.url)
-                return 1
+                return 3
             if not page.get_by_role("button", name=scraper._LOCATION_BUTTON_RE).count():
                 print("STOP: location control missing")
                 return 1
