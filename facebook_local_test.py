@@ -202,6 +202,7 @@ def main():
     parser.add_argument("--all-cities", action="store_true", help="Select every registered scope for --plan or --live")
     parser.add_argument("--city", help="Registered country code, city name or native ID; default registry pilot")
     parser.add_argument("--query", default="grafická karta")
+    parser.add_argument("--headed", action="store_true", help="Show Chromium for visual debugging")
     args = parser.parse_args()
 
     if args.all_cities and (args.city or not (args.live or args.plan)):
@@ -269,7 +270,7 @@ def main():
             time.sleep(15)
         print("Scope:", scope["country"], scope["city"])
         try:
-            code = acquire_scope(scope, args.query, scraper, sync_playwright)
+            code = acquire_scope(scope, args.query, scraper, sync_playwright, headed=args.headed)
         except Exception as exc:
             print("STOP: acquisition exception:", str(exc))
             code = 1
@@ -286,7 +287,7 @@ def main():
     return 0 if all(item.get("exit_code") == 0 for item in outcomes) else 1
 
 
-def acquire_scope(scope, query, scraper, sync_playwright):
+def acquire_scope(scope, query, scraper, sync_playwright, headed=False):
     OUTPUT.mkdir(exist_ok=True)
 
     url = search_url(scope, query)
@@ -295,7 +296,7 @@ def acquire_scope(scope, query, scraper, sync_playwright):
     started = time.monotonic()
 
     with sync_playwright() as playwright:
-        browser = playwright.chromium.launch(headless=False)
+        browser = playwright.chromium.launch(headless=not headed)
 
         try:
             page = browser.new_page()
