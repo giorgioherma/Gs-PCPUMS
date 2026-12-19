@@ -1,11 +1,13 @@
 
 import argparse
 import importlib.metadata
+import hashlib
 import json
 import sys
 import time
 from pathlib import Path
-from urllib.parse import urlencode
+from urllib.parse import urlencode, urlsplit, parse_qs
+from datetime import datetime, timezone
 
 ROOT = Path(__file__).resolve().parent
 UPSTREAM = ROOT / "third-party" / "facebook-marketplace-scraper-main"
@@ -59,17 +61,40 @@ def select_scope(scopes, selector):
     return matches[0]
 
 
+def search_url(scope, query):
+    params = urlencode({"query": query, "sortBy": "creation_time_descend", "exact": "false"})
+    return f"https://www.facebook.com/marketplace/{scope['native_location_id']}/search/?{params}"
+
+
+def matches_search(url, scope, query):
+    parts = urlsplit(url)
+    params = parse_qs(parts.query)
+    return (
+        parts.scheme == "https"
+        and parts.hostname == "www.facebook.com"
+        and parts.path.rstrip("/") == f"/marketplace/{scope['native_location_id']}/search"
+        and params.get("query") == [query]
+        and params.get("sortBy") == ["creation_time_descend"]
+    )
+
+
+def snapshot_directory(scope, query):
+    query_key = hashlib.sha256(query.encode("utf-8")).hexdigest()[:16]
+    return OUTPUT / scope["country"] / query_key
+
+
 def main():
     parser = argparse.ArgumentParser()
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--live", action="store_true")
     mode.add_argument("--snapshot", type=Path, help="Replay saved HTML without network access")
     mode.add_argument("--list-scopes", action="store_true")
+    mode.add_argument("--plan", action="store_true", help="Print one search URL without network access")
     parser.add_argument("--city", help="Registered country code, city name or native ID; default registry pilot")
     parser.add_argument("--query", default="grafická karta")
     args = parser.parse_args()
 
-    if args.list_scopes or args.live:
+    if args.list_scopes or args.live or args.plan:
         try:
             registry, scopes = load_scopes()
             if args.list_scopes:
@@ -82,6 +107,12 @@ def main():
             scope = select_scope(scopes, args.city or registry["pilot"]["country"])
         except (OSError, ValueError, KeyError, TypeError) as exc:
             parser.error(str(exc))
+
+    if args.plan:
+        print(search_url(scope, args.query))
+        print("Snapshot directory:", snapshot_directory(scope, args.query))
+        print("Requested radius:", scope["requested_radius_km"], "(not applied or verified)")
+        return 0
 
     print("Python:", sys.version)
     print("Environment:", sys.executable)
@@ -118,16 +149,8 @@ def main():
 
     OUTPUT.mkdir(exist_ok=True)
 
-    params = urlencode({
-        "query": args.query,
-        "sortBy": "creation_time_descend",
-        "exact": "false",
-    })
-
-    url = (
-        f"https://www.facebook.com/marketplace/"
-        f"{scope['native_location_id']}/search/?{params}"
-    )
+    url = search_url(scope, args.query)
+    destination = snapshot_directory(scope, args.query)
 
     started = time.monotonic()
 
@@ -157,15 +180,26 @@ def main():
                 print("STOP: page not approved")
                 return 1
 
+            if not matches_search(page.url, scope, args.query):
+                print("STOP: final URL does not match requested newest-first search")
+                return 1
+
             html = page.content()
             rows, errors = extract_snapshot(html, scraper)
+            if not rows or errors:
+                print("STOP: incomplete extraction; previous snapshot preserved")
+                print("Listings:", len(rows), "Parser errors:", errors)
+                return 2
 
-            (OUTPUT / "latest.html").write_text(
-                html, encoding="utf-8"
-            )
+            destination.mkdir(parents=True, exist_ok=True)
+            (destination / "latest.html").write_text(html, encoding="utf-8")
 
             report = {
                 "scope": scope,
+                "captured_utc": datetime.now(timezone.utc).isoformat(),
+                "collection_boundary": "initial_render_no_scroll",
+                "ordering_verified": False,
+                "effective_radius_km": None,
                 "requested_url": url,
                 "final_url": page.url,
                 "http_status": status,
@@ -177,7 +211,7 @@ def main():
                 "listings": rows,
             }
 
-            (OUTPUT / "latest.json").write_text(
+            (destination / "latest.json").write_text(
                 json.dumps(
                     report,
                     ensure_ascii=False,
@@ -189,7 +223,7 @@ def main():
 
             print("Listings:", len(rows))
             print("Parser errors:", errors)
-            print("Output:", OUTPUT)
+            print("Output:", destination)
 
             return 0 if rows and not errors else 2
 
