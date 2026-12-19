@@ -296,7 +296,7 @@ def acquire_scope(scope, query, scraper, sync_playwright, headed=False):
     started = time.monotonic()
 
     with sync_playwright() as playwright:
-        browser = playwright.chromium.launch(headless=not headed)
+        browser = playwright.chromium.launch(channel="chromium", headless=not headed)
 
         try:
             page = browser.new_page()
