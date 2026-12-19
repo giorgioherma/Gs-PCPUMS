@@ -76,3 +76,7 @@ Owner observed that radius selection does not persist when switching city, keywo
 6. Capture initial rendered batch and process locally using existing structured reader.
 
 Acceptance test pending: owner manually applies 500 km on already sorted Prague GPU search and checks both controls remain selected simultaneously. Inspect resulting ordinary URL and UI before adapting Playwright selectors or final-URL validation. No guessed radius parameters, private request replay, extra database, scheduling or activation. Preserve previous successful snapshot on failure and stop on actual access denial or CAPTCHA. This is a documentation checkpoint, not an implemented radius change; price/currency normalization remains outstanding.
+
+### Radius-last implementation checkpoint
+
+Code commit `c3e1ece8c3f864c05b3e3d3f8961b1f84bfb1cdc` implements native location dialog selection after initial owner approval, reusing upstream supported radius and UI selectors without upstream reload/retry behavior. Requires unique controls, displayed target radius, final search URL and second owner approval before capture. GitHub source readback passed; local runtime and live selector verification pending. Repeat pilot before implementation returned 24 listings, zero errors, HTTP 200 in 22.95 seconds with owner-observed 65 km. English/upstream supported UI labels assumed; no claim of geographic coverage or automated chronology verification. No production activation.
