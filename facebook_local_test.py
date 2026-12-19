@@ -153,9 +153,13 @@ def main():
     mode.add_argument("--snapshot", type=Path, help="Replay saved HTML without network access")
     mode.add_argument("--list-scopes", action="store_true")
     mode.add_argument("--plan", action="store_true", help="Print one search URL without network access")
+    parser.add_argument("--all-cities", action="store_true", help="Select every registered scope for --plan or --live")
     parser.add_argument("--city", help="Registered country code, city name or native ID; default registry pilot")
     parser.add_argument("--query", default="grafická karta")
     args = parser.parse_args()
+
+    if args.all_cities and (args.city or not (args.live or args.plan)):
+        parser.error("--all-cities requires --live or --plan and cannot be combined with --city")
 
     if args.list_scopes or args.live or args.plan:
         try:
@@ -167,14 +171,16 @@ def main():
                           "verified radius:", scope["radius_km"], scope["status"])
                 print("Scopes:", len(scopes))
                 return 0
-            scope = select_scope(scopes, args.city or registry["pilot"]["country"])
+            selected = scopes if args.all_cities else [select_scope(scopes, args.city or registry["pilot"]["country"])]
         except (OSError, ValueError, KeyError, TypeError) as exc:
             parser.error(str(exc))
 
     if args.plan:
-        print(search_url(scope, args.query))
-        print("Snapshot directory:", snapshot_directory(scope, args.query))
-        print("Requested radius:", scope["requested_radius_km"], "(not applied or verified)")
+        for scope in selected:
+            print(scope["country"], search_url(scope, args.query))
+            print("Snapshot directory:", snapshot_directory(scope, args.query))
+            print("Requested radius:", scope["requested_radius_km"], "(not applied or verified)")
+        print("Scopes:", len(selected))
         return 0
 
     print("Python:", sys.version)
@@ -210,10 +216,35 @@ def main():
     if not args.live:
         return 0
 
+    started = time.monotonic()
+    outcomes = []
+    for index, scope in enumerate(selected):
+        if index:
+            time.sleep(15)
+        print("Scope:", scope["country"], scope["city"])
+        try:
+            code = acquire_scope(scope, args.query, scraper, sync_playwright)
+        except Exception as exc:
+            print("STOP: acquisition exception:", str(exc))
+            code = 1
+        outcomes.append({"country": scope["country"], "exit_code": code})
+        # A delivery/access/UI failure may affect the entire shared origin.
+        # Do not continue issuing requests after an ambiguous stop.
+        if code == 1:
+            break
+    attempted = {item["country"] for item in outcomes}
+    for scope in selected:
+        if scope["country"] not in attempted:
+            outcomes.append({"country": scope["country"], "status": "not_attempted"})
+    print(json.dumps({"outcomes": outcomes, "elapsed_seconds": round(time.monotonic()-started, 2)}, indent=2))
+    return 0 if all(item.get("exit_code") == 0 for item in outcomes) else 1
+
+
+def acquire_scope(scope, query, scraper, sync_playwright):
     OUTPUT.mkdir(exist_ok=True)
 
-    url = search_url(scope, args.query)
-    destination = snapshot_directory(scope, args.query)
+    url = search_url(scope, query)
+    destination = snapshot_directory(scope, query)
 
     started = time.monotonic()
 
@@ -241,7 +272,7 @@ def main():
                 print("STOP: public search unavailable:", str(exc))
                 return 1
 
-            if not matches_search(page.url, scope, args.query):
+            if not matches_search(page.url, scope, query):
                 print("STOP: final URL does not match requested newest-first search")
                 return 1
 
@@ -256,7 +287,7 @@ def main():
             except Exception as exc:
                 print("STOP: refreshed public search unavailable:", str(exc))
                 return 1
-            if not matches_search(page.url, scope, args.query, effective_radius):
+            if not matches_search(page.url, scope, query, effective_radius):
                 print("STOP: search changed after radius selection")
                 print("Requested URL:", url)
                 print("Final URL:", page.url)
