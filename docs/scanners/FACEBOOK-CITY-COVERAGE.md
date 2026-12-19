@@ -61,3 +61,18 @@ Owner confirmed revised step 1 offline replay: 24 listings, zero parser errors. 
 ## Bounded snapshot checkpoint — 2026-12-19
 
 Owner confirmed step 2 scope-list CLI. Step 3 `00bb909fe7307f9a833aea6a06120bc845fed7b3` adds offline `--plan`, one initial-render navigation with manual approval, final URL scope/query/sort validation, country/query-separated latest snapshots, UTC capture time and preservation of previous snapshots on extraction failure. Source readback verified one page.goto call; no scrolling or detail requests. Live runtime pending. URL sort is not proof of actual ordering; radius remains unknown, requested radius not applied. Manual pilot only, no scheduling or registry activation. Strict final URL validation may reject legitimate canonical redirects; investigate actual evidence before expanding accepted routes. Snapshot pair writes are not transactional.
+
+## Owner-verified acquisition and radius-last decision — 2026-12-19
+
+Step 3 live Prague pilot passed: capture UTC 2026-12-19T00:10:07.997054+00:00, HTTP 200, 24 unique listing IDs, 24 titles, CZK prices and locations, zero parser errors, 84.06 seconds including manual approval. Newest-first selection and default 65 km radius manually confirmed; actual publication chronology and geographic coverage remain unverified. Snapshot metadata still records ordering_verified=false and effective_radius_km=null; distinguish manual UI evidence from automated verification. No raw listing data committed.
+
+Owner observed that radius selection does not persist when switching city, keyword search or category. Supersede any assumption of a persistent account/profile radius: apply radius last, after city, query/category and newest-first selection. Required sequence:
+
+1. Open registered city and hardware search.
+2. Select/confirm newest-first.
+3. Open native location selector, select requested 500 km and apply.
+4. Wait for refreshed results without scrolling or pagination.
+5. Verify city, effective radius and newest-first simultaneously; record observed values separately from requested settings. Do not silently claim 500 km if reset or unavailable.
+6. Capture initial rendered batch and process locally using existing structured reader.
+
+Acceptance test pending: owner manually applies 500 km on already sorted Prague GPU search and checks both controls remain selected simultaneously. Inspect resulting ordinary URL and UI before adapting Playwright selectors or final-URL validation. No guessed radius parameters, private request replay, extra database, scheduling or activation. Preserve previous successful snapshot on failure and stop on actual access denial or CAPTCHA. This is a documentation checkpoint, not an implemented radius change; price/currency normalization remains outstanding.
