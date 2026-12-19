@@ -83,6 +83,35 @@ def snapshot_directory(scope, query):
     return OUTPUT / scope["country"] / query_key
 
 
+def apply_radius_last(page, scraper, requested):
+    """Use the native dialog on the current search; never reload afterward."""
+    import re
+    target = scraper.supported_radius_km(requested)
+    button = page.get_by_role("button", name=scraper._LOCATION_BUTTON_RE)
+    button.first.wait_for(timeout=10000)
+    if button.count() != 1:
+        raise ValueError("Ambiguous location button")
+    button.click(timeout=10000)
+    dialog = page.locator(scraper._RADIUS_DIALOG).last
+    field = dialog.locator('[role="combobox"][aria-haspopup="listbox"]')
+    field.first.wait_for(timeout=10000)
+    if field.count() != 1:
+        raise ValueError("Ambiguous radius selector")
+    field.click(timeout=10000)
+    option = page.get_by_role("option", name=re.compile(r"^\s*" + str(target) + r"\s*km\s*$", re.I))
+    option.wait_for(timeout=10000)
+    option.click(timeout=10000)
+    apply = dialog.get_by_role("button", name=re.compile(r"^(?:" + "|".join(map(re.escape, scraper._APPLY_LABELS)) + r")$", re.I))
+    apply.click(timeout=10000)
+    dialog.wait_for(state="hidden", timeout=10000)
+    confirmed = page.get_by_role("button", name=re.compile(r"\b" + str(target) + r"\s*km\b", re.I))
+    confirmed.wait_for(timeout=10000)
+    page.wait_for_timeout(3000)
+    if not confirmed.is_visible():
+        raise ValueError("Radius reverted after Apply")
+    return target
+
+
 def main():
     parser = argparse.ArgumentParser()
     mode = parser.add_mutually_exclusive_group()
@@ -184,6 +213,26 @@ def main():
                 print("STOP: final URL does not match requested newest-first search")
                 return 1
 
+            try:
+                effective_radius = apply_radius_last(page, scraper, scope["requested_radius_km"])
+            except Exception as exc:
+                print("STOP: radius selection failed:", str(exc))
+                return 1
+            print("Radius displayed:", effective_radius, "km")
+            print("Confirm refreshed results, city, radius and newest-first; type OK or STOP.")
+            if input("> ").strip().upper() != "OK":
+                return 1
+            if not matches_search(page.url, scope, args.query):
+                print("STOP: search changed after radius selection")
+                return 1
+            if not page.get_by_role("button", name=scraper._LOCATION_BUTTON_RE).count():
+                print("STOP: location control missing")
+                return 1
+            import re
+            if not page.get_by_role("button", name=re.compile(r"\\b" + str(effective_radius) + r"\\s*km\\b", re.I)).is_visible():
+                print("STOP: radius no longer displayed")
+                return 1
+
             html = page.content()
             rows, errors = extract_snapshot(html, scraper)
             if not rows or errors:
@@ -199,7 +248,8 @@ def main():
                 "captured_utc": datetime.now(timezone.utc).isoformat(),
                 "collection_boundary": "initial_render_no_scroll",
                 "ordering_verified": False,
-                "effective_radius_km": None,
+                "effective_radius_km": effective_radius,
+                "radius_evidence": "native location button; owner confirmed refreshed search",
                 "requested_url": url,
                 "final_url": page.url,
                 "http_status": status,
