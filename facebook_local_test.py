@@ -234,6 +234,9 @@ def main():
                 return 1
             if not matches_search(page.url, scope, args.query):
                 print("STOP: search changed after radius selection")
+                print("Requested URL:", url)
+                print("Final URL:", page.url)
+                input("Inspect city, query and sorting; press Enter to close. ")
                 return 1
             if not page.get_by_role("button", name=scraper._LOCATION_BUTTON_RE).count():
                 print("STOP: location control missing")
