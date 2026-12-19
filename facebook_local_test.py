@@ -127,6 +127,25 @@ def apply_radius_last(page, scraper, requested):
     return target
 
 
+def prepare_public_search(page, scraper):
+    """Dismiss optional overlays only; stop on required login or challenges."""
+    import re
+    page.wait_for_timeout(2000)
+    scraper._raise_if_blocked(page, "public search")
+    challenge = page.locator('iframe[src*="captcha" i], iframe[title*="captcha" i]')
+    blocked = page.get_by_text(re.compile(r"^(Access denied|Verify you are human|Security check|Complete the CAPTCHA)$", re.I))
+    if any(item.is_visible() for item in challenge.all() + blocked.all()):
+        raise ValueError("Access challenge or denial")
+    # Use the upstream ordinary UI controls (decline optional cookies).
+    scraper.dismiss_overlays(page)
+    scraper._raise_if_blocked(page, "public search")
+    if any(item.is_visible() for item in challenge.all() + blocked.all()):
+        raise ValueError("Access challenge or denial")
+    if any(item.is_visible() for item in page.get_by_role("dialog").all()):
+        raise ValueError("Unresolved dialog; manual inspection required")
+    page.get_by_role("button", name=scraper._LOCATION_BUTTON_RE).first.wait_for(timeout=10000)
+
+
 def main():
     parser = argparse.ArgumentParser()
     mode = parser.add_mutually_exclusive_group()
@@ -216,12 +235,10 @@ def main():
                 print("STOP: unsuccessful delivery")
                 return 1
 
-            print("Inspect the browser.")
-            print("If login, CAPTCHA or access denial appears,")
-            print("type STOP. Otherwise type OK when listings load.")
-
-            if input("> ").strip().upper() != "OK":
-                print("STOP: page not approved")
+            try:
+                prepare_public_search(page, scraper)
+            except Exception as exc:
+                print("STOP: public search unavailable:", str(exc))
                 return 1
 
             if not matches_search(page.url, scope, args.query):
@@ -232,23 +249,23 @@ def main():
                 effective_radius = apply_radius_last(page, scraper, scope["requested_radius_km"])
             except Exception as exc:
                 print("STOP: radius selection failed:", str(exc))
-                input("Inspect the browser; press Enter to close it. ")
                 return 1
             print("Radius displayed:", effective_radius, "km")
-            print("Confirm refreshed results, city, radius and newest-first; type OK or STOP.")
-            if input("> ").strip().upper() != "OK":
+            try:
+                prepare_public_search(page, scraper)
+            except Exception as exc:
+                print("STOP: refreshed public search unavailable:", str(exc))
                 return 1
             if not matches_search(page.url, scope, args.query, effective_radius):
                 print("STOP: search changed after radius selection")
                 print("Requested URL:", url)
                 print("Final URL:", page.url)
-                input("Inspect city, query and sorting; press Enter to close. ")
                 return 1
             if not page.get_by_role("button", name=scraper._LOCATION_BUTTON_RE).count():
                 print("STOP: location control missing")
                 return 1
             import re
-            if not page.get_by_role("button", name=re.compile(r"\\b" + str(effective_radius) + r"\\s*km\\b", re.I)).is_visible():
+            if not page.get_by_role("button", name=re.compile(r"\b" + str(effective_radius) + r"\s*km\b", re.I)).is_visible():
                 print("STOP: radius no longer displayed")
                 return 1
 
@@ -268,7 +285,7 @@ def main():
                 "collection_boundary": "initial_render_no_scroll",
                 "ordering_verified": False,
                 "effective_radius_km": effective_radius,
-                "radius_evidence": "native location button; owner confirmed refreshed search",
+                "radius_evidence": "native location button and validated final URL",
                 "requested_url": url,
                 "final_url": page.url,
                 "http_status": status,
