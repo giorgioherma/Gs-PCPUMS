@@ -91,3 +91,7 @@ Acceptance test pending: owner manually applies 500 km on already sorted Prague 
 ### Radius-last implementation checkpoint
 
 Code commit `c3e1ece8c3f864c05b3e3d3f8961b1f84bfb1cdc` implements native location dialog selection after initial owner approval, reusing upstream supported radius and UI selectors without upstream reload/retry behavior. Requires unique controls, displayed target radius, final search URL and second owner approval before capture. GitHub source readback passed; local runtime and live selector verification pending. Repeat pilot before implementation returned 24 listings, zero errors, HTTP 200 in 22.95 seconds with owner-observed 65 km. English/upstream supported UI labels assumed; no claim of geographic coverage or automated chronology verification. No production activation.
+
+## Registry batch implementation — 2026-12-19
+
+Commit `7f3f82085a61a56e636cf4de5c6de9fe52ac0a25` adds `--all-cities` to the existing local pilot, with offline `--plan`, sequential live scopes, 15 seconds between scopes, separate latest snapshots and outcome reporting. A delivery/access/UI failure stops the shared-origin batch; remaining scopes are explicitly not attempted. Extraction-only failure permits the next scope. Existing strict canonical URL validation is unchanged (Prague alias only); other redirects require actual evidence. Query is shared across scopes; localized query coverage is not yet qualified. Source readback passed; Windows runtime, all-city coverage and regression tests pending. No production activation or schedule change.
