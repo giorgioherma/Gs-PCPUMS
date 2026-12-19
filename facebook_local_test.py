@@ -67,21 +67,67 @@ def search_url(scope, query):
 
 
 def matches_search(url, scope, query, effective_radius=None):
+    import re
     parts = urlsplit(url)
     params = parse_qs(parts.query)
-    # Only accept a city alias observed in the native Apply redirect.
-    aliases = {"110589025635590": "prague", "108429795855423": "brussels"}
-    locations = {scope["native_location_id"]}
-    if effective_radius is not None and scope["native_location_id"] in aliases:
-        locations.add(aliases[scope["native_location_id"]])
+    path_ok = (parts.path.rstrip("/") == f"/marketplace/{scope['native_location_id']}/search"
+               if effective_radius is None else
+               re.fullmatch(r"/marketplace/[^/]+/search/?", parts.path) is not None)
     return (
         parts.scheme == "https"
         and parts.hostname == "www.facebook.com"
-        and parts.path.rstrip("/") in {f"/marketplace/{location}/search" for location in locations}
+        and path_ok
         and (effective_radius is None or params.get("radius") == [str(effective_radius)])
         and params.get("query") == [query]
         and params.get("sortBy") == ["creation_time_descend"]
     )
+
+
+def search_route_locations(payload):
+    """Only native search route props, never individual listing locations."""
+    if isinstance(payload, dict):
+        resource = payload.get("resource")
+        props = payload.get("props")
+        if (isinstance(resource, dict) and
+                resource.get("__jsr") == "CometMarketplaceSearchContentContainer.react"
+                and isinstance(props, dict) and isinstance(props.get("location"), dict)):
+            yield props["location"]
+        for value in payload.values():
+            yield from search_route_locations(value)
+    elif isinstance(payload, list):
+        for value in payload:
+            yield from search_route_locations(value)
+
+
+def matches_location(location, scope, radius):
+    import math
+    try:
+        lat, lon = float(location["latitude"]), float(location["longitude"])
+        return (math.isfinite(lat) and math.isfinite(lon)
+                and abs(lat - scope["latitude"]) <= 0.001
+                and abs(lon - scope["longitude"]) <= 0.001
+                and float(location["radius"]) == radius
+                and str(location["vanityPageId"]) == scope["native_location_id"])
+    except (KeyError, TypeError, ValueError):
+        return False
+
+
+def observe_route(response, locations):
+    """Observe normal browser route delivery; never replay requests."""
+    parts = urlsplit(response.url)
+    if (parts.hostname != "www.facebook.com" or
+            parts.path.rstrip("/") != "/ajax/bulk-route-definitions" or
+            response.status != 200):
+        return
+    try:
+        raw = response.text()
+        if raw.startswith("for (;;);"):
+            raw = raw[len("for (;;);"):]
+        for location in search_route_locations(json.loads(raw)):
+            locations.append({key: location.get(key) for key in
+                              ("latitude", "longitude", "radius", "vanityPageId")})
+    except (ValueError, TypeError):
+        return
 
 
 def snapshot_directory(scope, query):
@@ -276,6 +322,8 @@ def acquire_scope(scope, query, scraper, sync_playwright):
                 print("STOP: final URL does not match requested newest-first search")
                 return 1
 
+            locations = []
+            page.on("response", lambda response: observe_route(response, locations))
             try:
                 effective_radius = apply_radius_last(page, scraper, scope["requested_radius_km"])
             except Exception as exc:
@@ -300,6 +348,10 @@ def acquire_scope(scope, query, scraper, sync_playwright):
                 print("STOP: radius no longer displayed")
                 return 1
 
+            if not locations or not matches_location(locations[-1], scope, effective_radius):
+                print("STOP: native search centre not verified:", locations)
+                return 3
+            print("Native search centre verified:", locations[-1])
             html = page.content()
             rows, errors = extract_snapshot(html, scraper)
             if not rows or errors:
@@ -316,7 +368,8 @@ def acquire_scope(scope, query, scraper, sync_playwright):
                 "collection_boundary": "initial_render_no_scroll",
                 "ordering_verified": False,
                 "effective_radius_km": effective_radius,
-                "radius_evidence": "native location button and validated final URL",
+                "radius_evidence": "native search route coordinates, ID, radius and UI",
+                "native_search_location": locations[-1],
                 "requested_url": url,
                 "final_url": page.url,
                 "http_status": status,
