@@ -1,5 +1,16 @@
 # Facebook Marketplace — EU city-based coverage
 
+## Latest owner decision — acquisition-only online worker, 2026-12-19
+
+This decision supersedes conflicting earlier implementation priorities below. Keep online work targeted and fast: select city, hardware query, newest-first and radius last; capture the bounded initial batch of permitted native listing data and acquisition metadata, then release the browser and move to the next scope. Preserve complete native listing payloads already delivered, not just flattened fields, without extra detail requests or retention of credentials/session material. Keep raw prices and currencies unchanged. Store snapshots locally; preserve the last successful capture on failure. No historical crawling or additional requests for normalization.
+
+The independent offline resolver owns extraction, identity and price normalization, currency conversion using cached dated exchange rates (unknown or stale rates remain explicitly unresolved), hardware and condition recognition, first-sighting/overlap handling, existing valuation comparisons and opportunity alerts. It must support replay without marketplace requests. None of these processing stages may gate online acquisition. Reuse existing resolver and valuation contracts; no competing database or scheduler.
+
+Owner-verified unattended Prague pilot at code commit `3fda974f0f74f354855039a20e87cc10a3a960ad`: capture UTC 2026-12-19T00:30:38.020435+00:00, HTTP 200, 24 listings, zero parser errors, 10.67 seconds, final URL Prague with radius=500 and sortBy=creation_time_descend. Optional overlays handled automatically. Selected radius and URL confirmed; actual geographic coverage, refreshed embedded payload provenance and publication chronology remain unverified. Registry remains inactive.
+
+Next: qualify remaining 26 city scopes using bounded permitted acquisition; verify payload freshness and batch sufficiency. Preserve full native listing data for offline replay and separate acquisition from extraction in implementation. Then integrate the local resolver and run focused regression tests. No online currency conversion, production activation, schedule changes or new valuation work. This checkpoint documents the approved architecture and owner test evidence; it does not implement the separation.
+
+
 ## Owner decision — Phase 2 acquisition adaptation, 2026-12-18
 
 License checkpoint (2026-12-18): upstream MIT license verified directly from LICENSE (blob `221fc5713521304d4b4f2b55650531a3efef41f1`), copyright (c) 2026 Daniel Kosc. Exact notice retained in [third-party license](../../licenses/danyk20-facebook-marketplace-scraper.txt). This applies to upstream code, not PCPUMS as a whole. Preserve the notice with substantial reused code; pin source revision and verify dependency notices before redistribution. No upstream implementation imported.
