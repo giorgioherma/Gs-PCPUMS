@@ -105,3 +105,7 @@ Owner batch: 27/27 HTTP 200 and displayed 500 km, 27 exit code 3, 684.6 seconds.
 
 ## Headless browser checkpoint — 2026-12-19
 Owner requested background Chromium. Facebook local test now defaults to headless; `--headed` restores visible debugging. No access, pacing or scope changes. Source readback verified; headless live delivery parity pending owner test.
+
+
+## Unified headless compatibility checkpoint — 2026-12-19
+Owner Linz test: default headless shell stopped on unresolved dialog (HTTP 200); headed mode delivered 24 listings, zero parser errors, displayed 500 km, native scope unverified. Commit `dddd28f4d3afa35369abed9b56e2880e71800e0a` selects documented Chromium channel for unified headless compatibility. Exact source readback passed; live parity pending. No access safeguards changed. If unresolved dialog persists, inspect locally and preserve stop behavior.
