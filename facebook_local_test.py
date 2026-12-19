@@ -10,6 +10,7 @@ from urllib.parse import urlencode
 ROOT = Path(__file__).resolve().parent
 UPSTREAM = ROOT / "third-party" / "facebook-marketplace-scraper-main"
 OUTPUT = ROOT / "facebook_snapshots"
+REGISTRY = ROOT / "data" / "facebook_city_scopes.json"
 
 sys.path.insert(0, str(UPSTREAM))
 
@@ -34,14 +35,53 @@ def extract_snapshot(html, scraper):
     return rows, errors
 
 
+def load_scopes():
+    registry = json.loads(REGISTRY.read_text(encoding="utf-8"))
+    if registry.get("schema") != "facebook-city-scopes-v1":
+        raise ValueError("Unexpected Facebook registry schema")
+    scopes = registry["scopes"]
+    for field in ("country", "native_location_id"):
+        values = [scope[field] for scope in scopes]
+        if len(set(values)) != len(values):
+            raise ValueError(f"Duplicate scope {field}")
+    if not all(scope["native_location_id"].isascii() and
+               scope["native_location_id"].isdigit() for scope in scopes):
+        raise ValueError("Invalid native location ID")
+    return registry, scopes
+
+
+def select_scope(scopes, selector):
+    matches = [scope for scope in scopes if selector.casefold() in (
+        scope["country"].casefold(), scope["city"].casefold(),
+        scope["native_location_id"])]
+    if len(matches) != 1:
+        raise ValueError(f"Unknown or ambiguous registered scope: {selector}")
+    return matches[0]
+
+
 def main():
     parser = argparse.ArgumentParser()
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--live", action="store_true")
     mode.add_argument("--snapshot", type=Path, help="Replay saved HTML without network access")
-    parser.add_argument("--city", default="110589025635590")
+    mode.add_argument("--list-scopes", action="store_true")
+    parser.add_argument("--city", help="Registered country code, city name or native ID; default registry pilot")
     parser.add_argument("--query", default="grafická karta")
     args = parser.parse_args()
+
+    if args.list_scopes or args.live:
+        try:
+            registry, scopes = load_scopes()
+            if args.list_scopes:
+                for scope in scopes:
+                    print(scope["country"], scope["city"], scope["native_location_id"],
+                          "requested radius:", scope["requested_radius_km"],
+                          "verified radius:", scope["radius_km"], scope["status"])
+                print("Scopes:", len(scopes))
+                return 0
+            scope = select_scope(scopes, args.city or registry["pilot"]["country"])
+        except (OSError, ValueError, KeyError, TypeError) as exc:
+            parser.error(str(exc))
 
     print("Python:", sys.version)
     print("Environment:", sys.executable)
@@ -86,7 +126,7 @@ def main():
 
     url = (
         f"https://www.facebook.com/marketplace/"
-        f"{args.city}/search/?{params}"
+        f"{scope['native_location_id']}/search/?{params}"
     )
 
     started = time.monotonic()
@@ -125,6 +165,7 @@ def main():
             )
 
             report = {
+                "scope": scope,
                 "requested_url": url,
                 "final_url": page.url,
                 "http_status": status,
