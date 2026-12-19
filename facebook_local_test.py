@@ -66,13 +66,19 @@ def search_url(scope, query):
     return f"https://www.facebook.com/marketplace/{scope['native_location_id']}/search/?{params}"
 
 
-def matches_search(url, scope, query):
+def matches_search(url, scope, query, effective_radius=None):
     parts = urlsplit(url)
     params = parse_qs(parts.query)
+    # Only accept a city alias observed in the native Apply redirect.
+    aliases = {"110589025635590": "prague"}
+    locations = {scope["native_location_id"]}
+    if effective_radius is not None and scope["native_location_id"] in aliases:
+        locations.add(aliases[scope["native_location_id"]])
     return (
         parts.scheme == "https"
         and parts.hostname == "www.facebook.com"
-        and parts.path.rstrip("/") == f"/marketplace/{scope['native_location_id']}/search"
+        and parts.path.rstrip("/") in {f"/marketplace/{location}/search" for location in locations}
+        and (effective_radius is None or params.get("radius") == [str(effective_radius)])
         and params.get("query") == [query]
         and params.get("sortBy") == ["creation_time_descend"]
     )
@@ -232,7 +238,7 @@ def main():
             print("Confirm refreshed results, city, radius and newest-first; type OK or STOP.")
             if input("> ").strip().upper() != "OK":
                 return 1
-            if not matches_search(page.url, scope, args.query):
+            if not matches_search(page.url, scope, args.query, effective_radius):
                 print("STOP: search changed after radius selection")
                 print("Requested URL:", url)
                 print("Final URL:", page.url)
