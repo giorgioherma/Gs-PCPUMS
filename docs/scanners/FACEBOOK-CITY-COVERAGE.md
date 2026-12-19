@@ -57,3 +57,7 @@ Owner Windows Python 3.14.11 Prague pilot: HTTP 200, 24 search cards; upstream e
 ## Registry integration checkpoint — 2026-12-19
 
 Owner confirmed revised step 1 offline replay: 24 listings, zero parser errors. Step 2 `bf06f9dd6cdb789e20ae3bad78eeb913f38196e4` connects manual pilot to existing registry; 27 unique native IDs verified, registry unchanged and disabled. `--list-scopes` is offline; `--live --city CZ` selects the registered Prague scope. Country, city or native ID accepted. Requested radius is metadata only; no effective radius or chronological qualification. Source readback passed; Windows CLI verification pending. No new marketplace traffic or scheduling.
+
+## Bounded snapshot checkpoint — 2026-12-19
+
+Owner confirmed step 2 scope-list CLI. Step 3 `00bb909fe7307f9a833aea6a06120bc845fed7b3` adds offline `--plan`, one initial-render navigation with manual approval, final URL scope/query/sort validation, country/query-separated latest snapshots, UTC capture time and preservation of previous snapshots on extraction failure. Source readback verified one page.goto call; no scrolling or detail requests. Live runtime pending. URL sort is not proof of actual ordering; radius remains unknown, requested radius not applied. Manual pilot only, no scheduling or registry activation. Strict final URL validation may reject legitimate canonical redirects; investigate actual evidence before expanding accepted routes. Snapshot pair writes are not transactional.
