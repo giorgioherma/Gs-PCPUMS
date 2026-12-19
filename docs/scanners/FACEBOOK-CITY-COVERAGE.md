@@ -53,3 +53,7 @@ From the repository root, `python facebook_location_resolver.py "D:\\path\\to\\H
 ## Local native JSON extraction checkpoint — 2026-12-19
 
 Owner Windows Python 3.14.11 Prague pilot: HTTP 200, 24 search cards; upstream embedded JSON replay returned 24/24 identities, titles, formatted CZK prices and locations. Step 1 commit `0d5be3c004ee4240de23c6855242491b0c93d4a8` replaces tile parsing in `facebook_local_test.py` with the same search-feed JSON functions and adds `--snapshot` offline replay. Source readback verified; revised script runtime replay pending. No new marketplace requests, scope activation, radius or ordering qualification. Next run `python facebook_local_test.py --snapshot facebook_snapshots/latest.html` in the Python 3.14 environment.
+
+## Registry integration checkpoint — 2026-12-19
+
+Owner confirmed revised step 1 offline replay: 24 listings, zero parser errors. Step 2 `bf06f9dd6cdb789e20ae3bad78eeb913f38196e4` connects manual pilot to existing registry; 27 unique native IDs verified, registry unchanged and disabled. `--list-scopes` is offline; `--live --city CZ` selects the registered Prague scope. Country, city or native ID accepted. Requested radius is metadata only; no effective radius or chronological qualification. Source readback passed; Windows CLI verification pending. No new marketplace traffic or scheduling.
