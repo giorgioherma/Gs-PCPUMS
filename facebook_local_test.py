@@ -98,9 +98,18 @@ def apply_radius_last(page, scraper, requested):
     if field.count() != 1:
         raise ValueError("Ambiguous radius selector")
     field.click(timeout=10000)
-    option = page.get_by_role("option", name=re.compile(r"^\s*" + str(target) + r"\s*km\s*$", re.I))
-    option.wait_for(timeout=10000)
-    option.click(timeout=10000)
+    options = page.get_by_role("option")
+    options.first.wait_for(timeout=10000)
+    offered = {}
+    for option in options.all():
+        label = option.inner_text().strip()
+        print("Radius option:", repr(label))
+        number = re.match(r"^\s*(\d+)\b", label)
+        if number:
+            offered.setdefault(int(number.group(1)), []).append(option)
+    if len(offered.get(target, [])) != 1:
+        raise ValueError(f"Expected one {target} km option; found {sorted(offered)}")
+    offered[target][0].click(timeout=10000)
     apply = dialog.get_by_role("button", name=re.compile(r"^(?:" + "|".join(map(re.escape, scraper._APPLY_LABELS)) + r")$", re.I))
     apply.click(timeout=10000)
     dialog.wait_for(state="hidden", timeout=10000)
@@ -217,6 +226,7 @@ def main():
                 effective_radius = apply_radius_last(page, scraper, scope["requested_radius_km"])
             except Exception as exc:
                 print("STOP: radius selection failed:", str(exc))
+                input("Inspect the browser; press Enter to close it. ")
                 return 1
             print("Radius displayed:", effective_radius, "km")
             print("Confirm refreshed results, city, radius and newest-first; type OK or STOP.")
