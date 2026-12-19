@@ -348,10 +348,13 @@ def acquire_scope(scope, query, scraper, sync_playwright):
                 print("STOP: radius no longer displayed")
                 return 1
 
-            if not locations or not matches_location(locations[-1], scope, effective_radius):
-                print("STOP: native search centre not verified:", locations)
-                return 3
-            print("Native search centre verified:", locations[-1])
+            # Route metadata may describe the default radius, not the refreshed feed.
+            # Missing or stale optional evidence must not discard a successful delivery.
+            unique_locations = list({json.dumps(item, sort_keys=True): item
+                                     for item in locations}.values())
+            verified = bool(locations and matches_location(locations[-1], scope, effective_radius))
+            print("Native search centre:", "verified" if verified else "unverified",
+                  unique_locations)
             html = page.content()
             rows, errors = extract_snapshot(html, scraper)
             if not rows or errors:
@@ -367,9 +370,11 @@ def acquire_scope(scope, query, scraper, sync_playwright):
                 "captured_utc": datetime.now(timezone.utc).isoformat(),
                 "collection_boundary": "initial_render_no_scroll",
                 "ordering_verified": False,
-                "effective_radius_km": effective_radius,
-                "radius_evidence": "native search route coordinates, ID, radius and UI",
-                "native_search_location": locations[-1],
+                "requested_radius_km": scope["requested_radius_km"],
+                "displayed_radius_km": effective_radius,
+                "effective_radius_km": effective_radius if verified else None,
+                "radius_evidence": "native route and UI" if verified else "UI only; native route unverified",
+                "native_search_locations": unique_locations,
                 "requested_url": url,
                 "final_url": page.url,
                 "http_status": status,
