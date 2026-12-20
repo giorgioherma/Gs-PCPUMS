@@ -241,7 +241,7 @@ def native_city_probe(page, scraper, scope, query, previous_scope):
                          "operation": operation, "content_type": response.headers.get("content-type", "")}
                 manifest.append(entry)
                 # Save only marketplace search/route bodies, not unrelated account traffic.
-                relevant = ("Marketplace" in operation and "Search" in operation) or entry["path"].rstrip("/") == "/ajax/bulk-route-definitions"
+                relevant = ("Marketplace" in operation and "Search" in operation) or entry["path"].rstrip("/") == "/ajax/route-definition"
                 try:
                     if relevant and response.status == 200:
                         body = response.body()
@@ -249,9 +249,18 @@ def native_city_probe(page, scraper, scope, query, previous_scope):
                         name = f"response_{len(manifest):03d}.json"
                         (capture / name).write_bytes(body)
                         entry["file"] = name
+                        for doc in scraper._json_docs_from_graphql(body.decode("utf-8-sig")):
+                            found = {}
+                            scraper._collect_search_listing_nodes(doc, found)
+                            if found:
+                                nodes.update(found)
+                                payloads.append(doc)
+                        entry["recognized_ids"] = len(nodes)
                 except Exception as exc:
                     entry["error"] = type(exc).__name__
                 print("Observed:", json.dumps(entry))
+            if len(nodes) >= 24 and set(nodes) != before_ids:
+                break
             page.wait_for_timeout(250)
     finally:
         page.remove_listener("requestfinished", observe_finished)
@@ -269,12 +278,20 @@ def native_city_probe(page, scraper, scope, query, previous_scope):
         except Exception as exc:
             errors += 1
             print("Parser error:", listing_id, repr(exc))
+    # Upstream rendered tile parser provides independent evidence of visible results.
+    visible = {}
+    for anchor in scraper.BeautifulSoup(html, "lxml").find_all("a", href=scraper.ITEM_RE):
+        item = scraper.parse_tile(anchor)
+        if item and item.get("listing_id"):
+            visible[item["listing_id"]] = scraper.flatten_listing(item)
+    print("Rendered tile IDs:", len(visible), "new:", len(set(visible) - before_ids))
     ids = {row["listing_id"] for row in rows}
     destination = snapshot_directory(scope, query)
     destination.mkdir(parents=True, exist_ok=True)
     (destination / "native_probe.html").write_text(html, encoding="utf-8")
     (destination / "native_response_listings.json").write_text(json.dumps(rows, ensure_ascii=False, indent=2, default=str), encoding="utf-8")
-    report = {"observed_responses": len(manifest), "saved_bodies": sum("file" in item for item in manifest), "capture_directory": str(capture), "response_payload_count": len(payloads), "previous_country": previous_scope["country"], "country": scope["country"],
+    (destination / "native_rendered_listings.json").write_text(json.dumps(list(visible.values()), ensure_ascii=False, indent=2, default=str), encoding="utf-8")
+    report = {"rendered_count": len(visible), "rendered_new_ids": len(set(visible) - before_ids), "response_rendered_overlap": len(ids & set(visible)), "observed_responses": len(manifest), "saved_bodies": sum("file" in item for item in manifest), "capture_directory": str(capture), "response_payload_count": len(payloads), "previous_country": previous_scope["country"], "country": scope["country"],
               "final_url": page.url, "before_count": len(before_ids), "after_count": len(ids),
               "shared_ids": len(before_ids & ids), "new_ids": len(ids - before_ids),
               "parser_errors": errors, "city_verified": False}
