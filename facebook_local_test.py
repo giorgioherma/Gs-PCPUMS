@@ -203,7 +203,16 @@ def native_city_probe(page, scraper, scope, query, previous_scope, batch=False):
     if not before or errors:
         raise ValueError("Initial listing identities unavailable")
     before_ids = {row["listing_id"] for row in before}
-    page.get_by_role("button", name=scraper._LOCATION_BUTTON_RE).click(timeout=10000)
+    scraper._raise_if_blocked(page, "native city transition")
+    location_button = page.get_by_role("button", name=scraper._LOCATION_BUTTON_RE)
+    if not location_button.is_visible() or any(item.is_visible() for item in page.get_by_role("dialog").all()):
+        print("UI recovery: upstream overlay dismissal")
+        scraper.dismiss_overlays(page)
+        scraper._raise_if_blocked(page, "native city transition after dismissal")
+        if not location_button.is_visible() or any(item.is_visible() for item in page.get_by_role("dialog").all()):
+            print("STOP: unresolved overlay or missing location control")
+            return 1
+    location_button.click(timeout=10000)
     dialog = page.locator(scraper._RADIUS_DIALOG).last
     field = dialog.locator('input:not([readonly])')
     field.first.wait_for(timeout=10000)
