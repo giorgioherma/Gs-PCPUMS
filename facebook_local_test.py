@@ -212,10 +212,9 @@ def native_city_probe(page, scraper, scope, query, previous_scope, batch=False):
         if not location_button.is_visible() or any(item.is_visible() for item in page.get_by_role("dialog").all()):
             print("STOP: unresolved overlay or missing location control")
             return 1
-    location_button.click(timeout=10000)
-    dialog = page.locator(scraper._RADIUS_DIALOG).last
+    # Reuse upstream dialog readiness and ordinary UI recovery.
+    dialog = scraper._open_location_dialog(page, page.url, 'input:not([readonly])')
     field = dialog.locator('input:not([readonly])')
-    field.first.wait_for(timeout=10000)
     if field.count() != 1:
         raise ValueError("Ambiguous city input")
     field.fill(scope["city"])
