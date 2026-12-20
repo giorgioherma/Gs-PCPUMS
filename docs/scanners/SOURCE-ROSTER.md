@@ -8,7 +8,6 @@
 ## Owner priorities
 - Mandatory acquisition targets: Bolha, eBay, Vinted, Wallapop, Facebook Marketplace. Priority does not imply verified access.
 - Broad EU acquisition; SI, HR, nearby Italy/Trieste, Austria and Germany prioritized for logistics research. Other feasible EU markets remain eligible.
-- Scanner A: SI first, HR comparator, independent EU destinations. Bolha/Njuškalo primary local/regional references; historical forum evidence remains useful even where forums are excluded from recurring acquisition.
 - Preserve forum exclusions and deferred sources in registry/ledger. Allegro and auction integrations deferred to later phase unless owner changes scope.
 - Reuse shared platform families; distinguish physical origin, dispatch, currency and actual transaction geography from locale. Non-EU import routes deferred pending owner approval/cost review.
 
