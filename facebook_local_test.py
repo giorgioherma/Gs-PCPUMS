@@ -265,20 +265,27 @@ def main():
 
     started = time.monotonic()
     outcomes = []
-    for index, scope in enumerate(selected):
-        if index:
-            time.sleep(15)
-        print("Scope:", scope["country"], scope["city"])
+    with sync_playwright() as playwright:
+        launch_started = time.monotonic()
+        browser = playwright.chromium.launch(channel="chromium", headless=not args.headed)
+        print("Browser startup seconds:", round(time.monotonic() - launch_started, 2))
         try:
-            code = acquire_scope(scope, args.query, scraper, sync_playwright, headed=args.headed)
-        except Exception as exc:
-            print("STOP: acquisition exception:", str(exc))
-            code = 1
-        outcomes.append({"country": scope["country"], "exit_code": code})
-        # A delivery/access/UI failure may affect the entire shared origin.
-        # Do not continue issuing requests after an ambiguous stop.
-        if code == 1:
-            break
+            for index, scope in enumerate(selected):
+                if index:
+                    time.sleep(15)
+                print("Scope:", scope["country"], scope["city"])
+                try:
+                    code = acquire_scope(scope, args.query, scraper, browser)
+                except Exception as exc:
+                    print("STOP: acquisition exception:", str(exc))
+                    code = 1
+                outcomes.append({"country": scope["country"], "exit_code": code})
+                # A delivery/access/UI failure may affect the entire shared origin.
+                # Do not continue issuing requests after an ambiguous stop.
+                if code == 1:
+                    break
+        finally:
+            browser.close()
     attempted = {item["country"] for item in outcomes}
     for scope in selected:
         if scope["country"] not in attempted:
@@ -287,7 +294,7 @@ def main():
     return 0 if all(item.get("exit_code") == 0 for item in outcomes) else 1
 
 
-def acquire_scope(scope, query, scraper, sync_playwright, headed=False):
+def acquire_scope(scope, query, scraper, browser):
     OUTPUT.mkdir(exist_ok=True)
 
     url = search_url(scope, query)
@@ -295,116 +302,120 @@ def acquire_scope(scope, query, scraper, sync_playwright, headed=False):
 
     started = time.monotonic()
 
-    with sync_playwright() as playwright:
-        browser = playwright.chromium.launch(channel="chromium", headless=not headed)
+    context = browser.new_context()
+    try:
+        page = context.new_page()
+        navigation_started = time.monotonic()
+        response = page.goto(
+            url,
+            wait_until="domcontentloaded",
+            timeout=60000,
+        )
+
+        print("Navigation seconds:", round(time.monotonic() - navigation_started, 2))
+        ui_started = time.monotonic()
+        status = response.status if response else None
+        print("HTTP status:", status)
+
+        if status is None or status >= 400:
+            print("STOP: unsuccessful delivery")
+            return 1
 
         try:
-            page = browser.new_page()
-            response = page.goto(
-                url,
-                wait_until="domcontentloaded",
-                timeout=60000,
-            )
+            prepare_public_search(page, scraper)
+        except Exception as exc:
+            print("STOP: public search unavailable:", str(exc))
+            return 1
 
-            status = response.status if response else None
-            print("HTTP status:", status)
+        if not matches_search(page.url, scope, query):
+            print("STOP: final URL does not match requested newest-first search")
+            return 1
 
-            if status is None or status >= 400:
-                print("STOP: unsuccessful delivery")
-                return 1
+        locations = []
+        page.on("response", lambda response: observe_route(response, locations))
+        try:
+            effective_radius = apply_radius_last(page, scraper, scope["requested_radius_km"])
+        except Exception as exc:
+            print("STOP: radius selection failed:", str(exc))
+            return 1
+        print("Radius displayed:", effective_radius, "km")
+        try:
+            prepare_public_search(page, scraper)
+        except Exception as exc:
+            print("STOP: refreshed public search unavailable:", str(exc))
+            return 1
+        if not matches_search(page.url, scope, query, effective_radius):
+            print("STOP: search changed after radius selection")
+            print("Requested URL:", url)
+            print("Final URL:", page.url)
+            return 3
+        if not page.get_by_role("button", name=scraper._LOCATION_BUTTON_RE).count():
+            print("STOP: location control missing")
+            return 1
+        import re
+        if not page.get_by_role("button", name=re.compile(r"\b" + str(effective_radius) + r"\s*km\b", re.I)).is_visible():
+            print("STOP: radius no longer displayed")
+            return 1
 
-            try:
-                prepare_public_search(page, scraper)
-            except Exception as exc:
-                print("STOP: public search unavailable:", str(exc))
-                return 1
+        # Route metadata may describe the default radius, not the refreshed feed.
+        # Missing or stale optional evidence must not discard a successful delivery.
+        unique_locations = list({json.dumps(item, sort_keys=True): item
+                                 for item in locations}.values())
+        verified = bool(locations and matches_location(locations[-1], scope, effective_radius))
+        print("Native search centre:", "verified" if verified else "unverified",
+              unique_locations)
+        print("UI preparation seconds:", round(time.monotonic() - ui_started, 2))
+        extraction_started = time.monotonic()
+        html = page.content()
+        rows, errors = extract_snapshot(html, scraper)
+        print("Extraction seconds:", round(time.monotonic() - extraction_started, 2))
+        if not rows or errors:
+            print("STOP: incomplete extraction; previous snapshot preserved")
+            print("Listings:", len(rows), "Parser errors:", errors)
+            return 2
 
-            if not matches_search(page.url, scope, query):
-                print("STOP: final URL does not match requested newest-first search")
-                return 1
+        destination.mkdir(parents=True, exist_ok=True)
+        (destination / "latest.html").write_text(html, encoding="utf-8")
 
-            locations = []
-            page.on("response", lambda response: observe_route(response, locations))
-            try:
-                effective_radius = apply_radius_last(page, scraper, scope["requested_radius_km"])
-            except Exception as exc:
-                print("STOP: radius selection failed:", str(exc))
-                return 1
-            print("Radius displayed:", effective_radius, "km")
-            try:
-                prepare_public_search(page, scraper)
-            except Exception as exc:
-                print("STOP: refreshed public search unavailable:", str(exc))
-                return 1
-            if not matches_search(page.url, scope, query, effective_radius):
-                print("STOP: search changed after radius selection")
-                print("Requested URL:", url)
-                print("Final URL:", page.url)
-                return 3
-            if not page.get_by_role("button", name=scraper._LOCATION_BUTTON_RE).count():
-                print("STOP: location control missing")
-                return 1
-            import re
-            if not page.get_by_role("button", name=re.compile(r"\b" + str(effective_radius) + r"\s*km\b", re.I)).is_visible():
-                print("STOP: radius no longer displayed")
-                return 1
+        report = {
+            "scope": scope,
+            "captured_utc": datetime.now(timezone.utc).isoformat(),
+            "collection_boundary": "initial_render_no_scroll",
+            "ordering_verified": False,
+            "requested_radius_km": scope["requested_radius_km"],
+            "displayed_radius_km": effective_radius,
+            "effective_radius_km": effective_radius if verified else None,
+            "radius_evidence": "native route and UI" if verified else "UI only; native route unverified",
+            "native_search_locations": unique_locations,
+            "requested_url": url,
+            "final_url": page.url,
+            "http_status": status,
+            "listing_count": len(rows),
+            "parser_errors": errors,
+            "elapsed_seconds": round(
+                time.monotonic() - started, 2
+            ),
+            "listings": rows,
+        }
 
-            # Route metadata may describe the default radius, not the refreshed feed.
-            # Missing or stale optional evidence must not discard a successful delivery.
-            unique_locations = list({json.dumps(item, sort_keys=True): item
-                                     for item in locations}.values())
-            verified = bool(locations and matches_location(locations[-1], scope, effective_radius))
-            print("Native search centre:", "verified" if verified else "unverified",
-                  unique_locations)
-            html = page.content()
-            rows, errors = extract_snapshot(html, scraper)
-            if not rows or errors:
-                print("STOP: incomplete extraction; previous snapshot preserved")
-                print("Listings:", len(rows), "Parser errors:", errors)
-                return 2
+        (destination / "latest.json").write_text(
+            json.dumps(
+                report,
+                ensure_ascii=False,
+                indent=2,
+                default=str,
+            ),
+            encoding="utf-8",
+        )
 
-            destination.mkdir(parents=True, exist_ok=True)
-            (destination / "latest.html").write_text(html, encoding="utf-8")
+        print("Listings:", len(rows))
+        print("Parser errors:", errors)
+        print("Output:", destination)
 
-            report = {
-                "scope": scope,
-                "captured_utc": datetime.now(timezone.utc).isoformat(),
-                "collection_boundary": "initial_render_no_scroll",
-                "ordering_verified": False,
-                "requested_radius_km": scope["requested_radius_km"],
-                "displayed_radius_km": effective_radius,
-                "effective_radius_km": effective_radius if verified else None,
-                "radius_evidence": "native route and UI" if verified else "UI only; native route unverified",
-                "native_search_locations": unique_locations,
-                "requested_url": url,
-                "final_url": page.url,
-                "http_status": status,
-                "listing_count": len(rows),
-                "parser_errors": errors,
-                "elapsed_seconds": round(
-                    time.monotonic() - started, 2
-                ),
-                "listings": rows,
-            }
+        return 0 if rows and not errors else 2
 
-            (destination / "latest.json").write_text(
-                json.dumps(
-                    report,
-                    ensure_ascii=False,
-                    indent=2,
-                    default=str,
-                ),
-                encoding="utf-8",
-            )
-
-            print("Listings:", len(rows))
-            print("Parser errors:", errors)
-            print("Output:", destination)
-
-            return 0 if rows and not errors else 2
-
-        finally:
-            browser.close()
+    finally:
+        context.close()
 
 
 if __name__ == "__main__":
