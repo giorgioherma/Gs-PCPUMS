@@ -300,8 +300,22 @@ def native_city_probe(page, scraper, scope, query, previous_scope, batch=False, 
                             payloads.append(doc)
                     (capture / "pagination_response.json").write_bytes(body)
                 return len(nodes)
-            scraper.scroll_to_load(page, max_scrolls=1, pause_ms=4000, progress=collect_extra)
-            collect_extra()
+            feeds = [feed for doc in payloads for feed in scraper._search_feed_units(doc)]
+            print("Initial page_info:", json.dumps([feed.get("page_info") for feed in feeds], default=str))
+            if any(item.is_visible() for item in page.get_by_role("dialog").all()):
+                scraper.dismiss_overlays(page)
+                if any(item.is_visible() for item in page.get_by_role("dialog").all()):
+                    raise ValueError("Unresolved overlay; pagination stopped")
+            grid_link = page.locator('a[href*="/marketplace/item/"]').filter(visible=True).first
+            grid_link.hover(timeout=10000)
+            def scroll_state():
+                return page.evaluate("""() => ({windowY: window.scrollY, height: document.body.scrollHeight,
+                    containers: Array.from(document.querySelectorAll('*')).filter(e => e.scrollTop > 0).map(e => ({tag: e.tagName, top: e.scrollTop}))})""")
+            print("Scroll before:", json.dumps(scroll_state()))
+            if not feeds or not all((feed.get("page_info") or {}).get("has_next_page") is False for feed in feeds):
+                scraper.scroll_to_load(page, max_scrolls=1, pause_ms=4000, progress=collect_extra)
+                collect_extra()
+            print("Scroll after:", json.dumps(scroll_state()))
             scraper._raise_if_blocked(page, "after pagination")
             print("Pagination:", json.dumps({"initial": len(initial_ids), "additional": len(set(nodes)-initial_ids), "total": len(nodes)}))
     finally:
