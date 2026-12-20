@@ -277,7 +277,7 @@ def main():
                     time.sleep(15)
                 print("Scope:", scope["country"], scope["city"])
                 try:
-                    code = acquire_scope(scope, args.query, scraper, page)
+                    code = acquire_scope(scope, args.query, scraper, page, initialize=(index == 0))
                 except Exception as exc:
                     print("STOP: acquisition exception:", str(exc))
                     code = 1
@@ -299,7 +299,7 @@ def main():
     return 0 if all(item.get("exit_code") == 0 for item in outcomes) else 1
 
 
-def acquire_scope(scope, query, scraper, page):
+def acquire_scope(scope, query, scraper, page, initialize=True):
     OUTPUT.mkdir(exist_ok=True)
 
     url = search_url(scope, query)
@@ -323,44 +323,72 @@ def acquire_scope(scope, query, scraper, page):
         print("STOP: unsuccessful delivery")
         return 1
 
-    try:
-        prepare_public_search(page, scraper)
-    except Exception as exc:
-        print("STOP: public search unavailable:", str(exc))
-        return 1
-
-    if not matches_search(page.url, scope, query):
-        print("STOP: final URL does not match requested newest-first search")
-        return 1
-
-    locations = []
-    observer = lambda response: observe_route(response, locations)
-    page.on("response", observer)
-    try:
-        effective_radius = apply_radius_last(page, scraper, scope["requested_radius_km"])
-    except Exception as exc:
-        print("STOP: radius selection failed:", str(exc))
-        return 1
-    finally:
-        page.remove_listener("response", observer)
-    print("Radius displayed:", effective_radius, "km")
-    try:
-        prepare_public_search(page, scraper)
-    except Exception as exc:
-        print("STOP: refreshed public search unavailable:", str(exc))
-        return 1
-    if not matches_search(page.url, scope, query, effective_radius):
-        print("STOP: search changed after radius selection")
-        print("Requested URL:", url)
-        print("Final URL:", page.url)
-        return 3
-    if not page.get_by_role("button", name=scraper._LOCATION_BUTTON_RE).count():
-        print("STOP: location control missing")
-        return 1
     import re
-    if not page.get_by_role("button", name=re.compile(r"\b" + str(effective_radius) + r"\s*km\b", re.I)).is_visible():
-        print("STOP: radius no longer displayed")
-        return 1
+    locations = []
+    effective_radius = scraper.supported_radius_km(scope["requested_radius_km"])
+    if initialize:
+        try:
+            prepare_public_search(page, scraper)
+        except Exception as exc:
+            print("STOP: public search unavailable:", str(exc))
+            return 1
+
+        if not matches_search(page.url, scope, query):
+            print("STOP: final URL does not match requested newest-first search")
+            return 1
+
+        observer = lambda response: observe_route(response, locations)
+        page.on("response", observer)
+        try:
+            effective_radius = apply_radius_last(page, scraper, scope["requested_radius_km"])
+        except Exception as exc:
+            print("STOP: radius selection failed:", str(exc))
+            return 1
+        finally:
+            page.remove_listener("response", observer)
+        print("Radius displayed:", effective_radius, "km")
+        try:
+            prepare_public_search(page, scraper)
+        except Exception as exc:
+            print("STOP: refreshed public search unavailable:", str(exc))
+            return 1
+        if not matches_search(page.url, scope, query, effective_radius):
+            print("STOP: search changed after radius selection")
+            print("Requested URL:", url)
+            print("Final URL:", page.url)
+            return 3
+        if not page.get_by_role("button", name=scraper._LOCATION_BUTTON_RE).count():
+            print("STOP: location control missing")
+            return 1
+        if not page.get_by_role("button", name=re.compile(r"\b" + str(effective_radius) + r"\s*km\b", re.I)).is_visible():
+            print("STOP: radius no longer displayed")
+            return 1
+
+
+    else:
+        scraper._raise_if_blocked(page, "public search")
+        challenge = page.locator('iframe[src*="captcha" i], iframe[title*="captcha" i]')
+        blocked = page.get_by_text(re.compile(r"^(Access denied|Verify you are human|Security check|Complete the CAPTCHA)$", re.I))
+        if any(item.is_visible() for item in challenge.all() + blocked.all()):
+            print("STOP: access challenge or denial")
+            return 1
+        if not matches_search(page.url, scope, query):
+            print("STOP: city or newest-first search changed:", page.url)
+            return 1
+        confirmed = page.get_by_role("button", name=re.compile(r"\b" + str(effective_radius) + r"\s*km\b", re.I))
+        try:
+            confirmed.wait_for(timeout=10000)
+        except Exception:
+            print("STOP: radius did not persist for", scope["country"], "expected", effective_radius)
+            return 1
+        scraper._raise_if_blocked(page, "public search")
+        if any(item.is_visible() for item in challenge.all() + blocked.all() + page.get_by_role("dialog").all()):
+            print("STOP: unresolved overlay or challenge")
+            return 1
+        if not matches_search(page.url, scope, query) or not confirmed.is_visible():
+            print("STOP: search settings changed")
+            return 1
+        print("Radius retained:", effective_radius, "km")
 
     # Route metadata may describe the default radius, not the refreshed feed.
     # Missing or stale optional evidence must not discard a successful delivery.
