@@ -13,7 +13,7 @@ Evaluate component resale, assembling complete PCs and dismantling purchased PCs
 4. **Documentation discipline.** One authoritative location per decision; reference rather than duplicate. AGENTS governs agent behaviour; CURRENT-TASK current execution; ARCHITECTURE current design/interfaces; MARKET-RESEARCH valuation/evidence; OPERATIONS runtime/deployment/publication; scanner specs role/source contracts; MILESTONE-RECAP historical achievements. Replace superseded sections and reconcile references; separate current state from history. Update only affected documents; reuse existing files. Use descriptive headings and compact retrieval sections (~50 lines). Verify documentation against implementation and owner decisions; distinguish implemented, planned and unverified. Never change architecture or business policy silently through documentation.
 5. **Handoff discipline.** Maintain a self-contained checkpoint: objective, branch, verified commit, completed work, unresolved issues, relevant files, tests and exact next action. Target 50 lines. Enable fresh-chat continuation without repeating completed investigations.
 6. **Investigation.** Establish capabilities, available data, access constraints, reliability and economic relevance before implementation. Reuse verified research; investigate unresolved questions or material changes.
-7. **Valuation.** Separate advertised prices from realized payments. Prioritize completed sales, historical prices, duration, reductions, supply and buyer demand. Preserve uncertainty and evidence quality.
+7. **Valuation.** Consume HWIndex and existing reviewed references read-only; distinguish provider estimates, asks and payments. No independent market intelligence scanner, sale-tracking program, valuation-building campaign or recurring market reports.
 8. **Geography.** Evaluate acquisition and resale independently. Prioritize Slovenian resale; use Croatia as preferred foreign comparator without pooling markets. Evaluate viable independent EU exits.
 9. **Economics.** Include purchase, transport, payment, marketplace, tax, duty, repair, testing, missing accessory, packaging, resale, warranty and return costs. Never present gross spread as net profit.
 10. **Identification.** Resolve exact models, variants, specifications, generations, revisions and condition. Detect misleading descriptions, defects and incomplete systems. Preserve ambiguity.
@@ -23,7 +23,7 @@ Evaluate component resale, assembling complete PCs and dismantling purchased PCs
 14. **Evidence.** Preserve sources, timestamps and methods. Distinguish facts, estimates, predictions and unknowns. Never fabricate availability, demand, prices or outcomes. Missing evidence is not zero; failed retrieval is not sale.
 15. **Marketplace access.** Prefer permitted lightweight HTTP, structured data and official APIs. Reuse Crawlee; render in browser where necessary. Use appropriate pacing, incremental retrieval and caching. Respect restrictions and privacy; never bypass authentication, CAPTCHA or anti-bot protections.
 16. **Architecture.** Separate acquisition, identification, normalization, valuation, inventory, build planning and ranking. Reuse verified infrastructure; avoid competing retrieval systems, unnecessary abstractions and speculative redesigns.
-17. **Progressive development.** Establish reliable valuation evidence and independently qualify integrations before production use. Keep first-pass screening minimal. Prefer reproducible deterministic logic.
+17. **Progressive development.** Reuse existing valuation references and independently qualify integrations before production use. Keep first-pass screening minimal. Prefer reproducible deterministic logic.
 18. **Verification.** Reproduce defects, test relevant changes, verify exact revisions and qualify integrations through controlled tests and CI before deployment. Avoid unjustified repeat tests; report verification gaps. Preserve unrelated work and never rewrite shared history.
 19. **Profitability feedback.** Track actual costs, sale prices, selling time and realized profit. Compare forecasts against successful and unsuccessful outcomes; avoid overfitting.
 20. **Blockers.** After two materially different failed implementation attempts, stop speculative fixes. Reconstruct the problem and identify the next decisive experiment.
@@ -37,9 +37,9 @@ Evaluate component resale, assembling complete PCs and dismantling purchased PCs
 
 - [Detailed agent contracts](docs/AGENT-DETAILED-CONTRACT.md): issue/review/release safeguards, evidence storage, ledger, scanner responsibilities, valuation and discovery contracts. Consult relevant sections before changing affected behavior; historical assignments and superseded execution directives are not active instructions. The latest owner-approved snapshot contract takes precedence over earlier minimal-field rules.
 - [Architecture](docs/ARCHITECTURE.md): system boundaries and affected interfaces.
-- [Market research](docs/MARKET-RESEARCH.md): research methods and evidence policy.
+- [Market research](docs/MARKET-RESEARCH.md): existing valuation reference usage and evidence policy.
 - [Operations](docs/OPERATIONS.md): operational execution and publication.
-- [Scanner A](docs/scanners/MARKET-INTELLIGENCE.md), [Scanner B](docs/scanners/OPPORTUNITY.md), [source roster](docs/scanners/SOURCE-ROSTER.md): role-specific contracts.
+- [Opportunity scanner](docs/scanners/OPPORTUNITY.md), [source roster](docs/scanners/SOURCE-ROSTER.md): role-specific contracts.
 - [Milestones](docs/MILESTONE-RECAP.md): historical reference only, never mandatory initialization.
 - Preserve detailed safeguards unless explicitly superseded by owner policy. Resolve material conflicts before implementation; do not revive obsolete assignments.
 
