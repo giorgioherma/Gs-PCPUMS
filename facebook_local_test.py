@@ -206,11 +206,11 @@ def native_city_probe(page, scraper, scope, query, previous_scope):
     if field.count() != 1:
         raise ValueError("Ambiguous city input")
     field.fill(scope["city"])
-    option = page.get_by_role("option").filter(has_text=re.compile(r"\\b" + re.escape(scope["city"]) + r"\\b", re.I))
-    option.first.wait_for(timeout=10000)
-    if option.count() != 1:
-        raise ValueError("Ambiguous city suggestion")
-    option.click(timeout=10000)
+    # Owner observed the intended registered city is the first suggestion.
+    # Bounded diagnostic: allow autocomplete to settle before keyboard selection.
+    page.wait_for_timeout(1500)
+    field.press("ArrowDown")
+    field.press("Enter")
     apply = dialog.get_by_role("button", name=re.compile(r"^(?:" + "|".join(map(re.escape, scraper._APPLY_LABELS)) + r")$", re.I))
     apply.click(timeout=10000)
     dialog.wait_for(state="hidden", timeout=10000)
