@@ -192,6 +192,49 @@ def prepare_public_search(page, scraper):
     page.get_by_role("button", name=scraper._LOCATION_BUTTON_RE).first.wait_for(timeout=10000)
 
 
+def native_city_probe(page, scraper, scope, query, previous_scope):
+    """Diagnostic only: never publish a potentially stale native-navigation snapshot."""
+    import re
+    before, errors = extract_snapshot(page.content(), scraper)
+    if not before or errors:
+        raise ValueError("Initial listing identities unavailable")
+    before_ids = {row["listing_id"] for row in before}
+    page.get_by_role("button", name=scraper._LOCATION_BUTTON_RE).click(timeout=10000)
+    dialog = page.locator(scraper._RADIUS_DIALOG).last
+    field = dialog.locator('input:not([readonly])')
+    field.first.wait_for(timeout=10000)
+    if field.count() != 1:
+        raise ValueError("Ambiguous city input")
+    field.fill(scope["city"])
+    option = page.get_by_role("option").filter(has_text=re.compile(r"\\b" + re.escape(scope["city"]) + r"\\b", re.I))
+    option.first.wait_for(timeout=10000)
+    if option.count() != 1:
+        raise ValueError("Ambiguous city suggestion")
+    option.click(timeout=10000)
+    apply = dialog.get_by_role("button", name=re.compile(r"^(?:" + "|".join(map(re.escape, scraper._APPLY_LABELS)) + r")$", re.I))
+    apply.click(timeout=10000)
+    dialog.wait_for(state="hidden", timeout=10000)
+    deadline = time.monotonic() + 15
+    while True:
+        scraper._raise_if_blocked(page, "native city probe")
+        html = page.content()
+        rows, errors = extract_snapshot(html, scraper)
+        ids = {row["listing_id"] for row in rows}
+        if (ids and not errors and ids != before_ids) or time.monotonic() >= deadline:
+            break
+        page.wait_for_timeout(500)
+    destination = snapshot_directory(scope, query)
+    destination.mkdir(parents=True, exist_ok=True)
+    (destination / "native_probe.html").write_text(html, encoding="utf-8")
+    report = {"previous_country": previous_scope["country"], "country": scope["country"],
+              "final_url": page.url, "before_count": len(before_ids), "after_count": len(ids),
+              "shared_ids": len(before_ids & ids), "new_ids": len(ids - before_ids),
+              "parser_errors": errors, "city_verified": False}
+    (destination / "native_probe.json").write_text(json.dumps(report, indent=2), encoding="utf-8")
+    print("Native probe:", json.dumps(report))
+    return 0 if ids and not errors and ids != before_ids else 2
+
+
 def main():
     parser = argparse.ArgumentParser()
     mode = parser.add_mutually_exclusive_group()
@@ -199,12 +242,15 @@ def main():
     mode.add_argument("--snapshot", type=Path, help="Replay saved HTML without network access")
     mode.add_argument("--list-scopes", action="store_true")
     mode.add_argument("--plan", action="store_true", help="Print one search URL without network access")
+    parser.add_argument("--native-probe", action="store_true", help="Diagnostic AT to BE native city switch")
     parser.add_argument("--all-cities", action="store_true", help="Select every registered scope for --plan or --live")
     parser.add_argument("--city", help="Registered country code, city name or native ID; default registry pilot")
     parser.add_argument("--query", default="grafická karta")
     parser.add_argument("--headed", action="store_true", help="Show Chromium for visual debugging")
     args = parser.parse_args()
 
+    if args.native_probe and (not args.live or args.all_cities or args.city):
+        parser.error("--native-probe requires --live without other scope selectors")
     if args.all_cities and (args.city or not (args.live or args.plan)):
         parser.error("--all-cities requires --live or --plan and cannot be combined with --city")
 
@@ -218,7 +264,7 @@ def main():
                           "verified radius:", scope["radius_km"], scope["status"])
                 print("Scopes:", len(scopes))
                 return 0
-            selected = scopes if args.all_cities else [select_scope(scopes, args.city or registry["pilot"]["country"])]
+            selected = [select_scope(scopes, c) for c in ("AT", "BE")] if args.native_probe else scopes if args.all_cities else [select_scope(scopes, args.city or registry["pilot"]["country"])]
         except (OSError, ValueError, KeyError, TypeError) as exc:
             parser.error(str(exc))
 
@@ -277,7 +323,10 @@ def main():
                     time.sleep(15)
                 print("Scope:", scope["country"], scope["city"])
                 try:
-                    code = acquire_scope(scope, args.query, scraper, page, initialize=(index == 0))
+                    if args.native_probe and index:
+                        code = native_city_probe(page, scraper, scope, args.query, selected[index-1])
+                    else:
+                        code = acquire_scope(scope, args.query, scraper, page, initialize=(index == 0))
                 except Exception as exc:
                     print("STOP: acquisition exception:", str(exc))
                     code = 1
