@@ -1,6 +1,6 @@
 # Marketplace qualification procedure
 
-Qualify Scanner A and B capabilities independently. Public research within source restrictions may proceed without blanket permission gating; never bypass authentication, CAPTCHA or anti-bot controls.
+Qualify opportunity acquisition capabilities. Public research within source restrictions may proceed without blanket permission gating; never bypass authentication, CAPTCHA or anti-bot controls.
 
 ## Bounded acquisition test
 1. Record source/family, route, country/scope, method, profile revision, UTC, restrictions, query/filter/order and category.
@@ -10,11 +10,10 @@ Qualify Scanner A and B capabilities independently. Public research within sourc
 5. Check newest sort, timestamps, promoted/renewed/reordered rows, opaque IDs and pagination as needed. Measure head overlap and potential missed listings. No completeness claim from one head; failed/partial scopes cannot advance qualified checkpoints.
 6. Test failure isolation, last-valid snapshot retention, replay and resolver linkage. Record actual results in data/marketplace-coverage-ledger.json.
 
-## Independent market and risk tests
-- A: prospectively selected ordinary sample, targeted sold evidence, repeat status/price follow-up, exact cohort, paid versus reported sold, dates, coverage and unresolved cases.
-- B: fresh acquisition, generic/multilingual titles, included units, price/currency, condition, availability and route feasibility. Compare same reviewed sample across title/description/specs and actually inspected permitted images; no recall claim without denominator.
-- Both: origin/dispatch, pickup/shipping, payment protection, fees, returns/warranty and applicable risk clues. Record evidence-backed warnings and benign counterexamples; missing checks are not fraud or safety proof.
-- Use verified, partial, unavailable, unresolved or not applicable per capability. A source may support B despite weak sold history, or A despite unsuitable acquisition cadence.
+## Opportunity and risk tests
+- Opportunity: fresh acquisition, generic/multilingual titles, included units, price/currency, condition, availability and route feasibility. Compare same reviewed sample across title/description/specs and actually inspected permitted images; no recall claim without denominator.
+- Risk: origin/dispatch, pickup/shipping, payment protection, fees, returns/warranty and applicable risk clues. Record evidence-backed warnings and benign counterexamples; missing checks are not fraud or safety proof.
+- Use verified, partial, unavailable, unresolved or not applicable per capability. Sold history is not required for acquisition.
 
 ## Acceptance and records
 - Separate saved reader, live capture, repeat qualification and production activation. No automatic financial action or schedule change.
