@@ -1,7 +1,9 @@
 # Scanner B — Opportunity Detection
 
 ## Mission
-Find undervalued European hardware for sustainable risk-adjusted net profit, capital efficiency and turnover. Consume Scanner A references read-only; compare SI and independent feasible EU exits. Follow [architecture](../ARCHITECTURE.md), [market methodology](../MARKET-RESEARCH.md) and [operations](../OPERATIONS.md).
+Find undervalued European hardware for sustainable risk-adjusted net profit, capital efficiency and turnover. Consume HWIndex and existing reviewed references read-only; compare SI and independent feasible EU exits. Follow [architecture](../ARCHITECTURE.md), [market methodology](../MARKET-RESEARCH.md) and [operations](../OPERATIONS.md).
+
+Independent market intelligence is retired. No separate sale tracking, valuation construction or market reports.
 
 ## Discovery and screening
 - Hourly bounded newest-listing acquisition, no initial historical census. Preserve complete relevant delivered payloads; resolve offline. Overlap, promoted and renewed listings acceptable; first seen is not publication. No mandatory online deduplication or valuation gate.
