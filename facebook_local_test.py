@@ -213,9 +213,13 @@ def native_city_probe(page, scraper, scope, query, previous_scope):
     field.press("Enter")
     apply = dialog.get_by_role("button", name=re.compile(r"^(?:" + "|".join(map(re.escape, scraper._APPLY_LABELS)) + r")$", re.I))
     responses = []
+    destination = snapshot_directory(scope, query)
+    capture = destination / ("native_capture_" + datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S%fZ"))
+    capture.mkdir(parents=True, exist_ok=False)
+    manifest = []
     def observe_finished(request):
         parts = urlsplit(request.url)
-        if parts.hostname == "www.facebook.com" and parts.path.rstrip("/") == "/api/graphql":
+        if parts.hostname == "www.facebook.com" and request.resource_type in ("xhr", "fetch"):
             responses.append(request)
     page.on("requestfinished", observe_finished)
     nodes = {}
@@ -229,30 +233,30 @@ def native_city_probe(page, scraper, scope, query, previous_scope):
             while responses:
                 request = responses.pop(0)
                 response = request.response()
-                if not response or response.status != 200:
+                if not response:
                     continue
+                params = parse_qs(request.post_data or "")
+                operation = params.get("fb_api_req_friendly_name", [""])[0]
+                entry = {"path": urlsplit(request.url).path, "status": response.status,
+                         "operation": operation, "content_type": response.headers.get("content-type", "")}
+                manifest.append(entry)
+                # Save only marketplace search/route bodies, not unrelated account traffic.
+                relevant = ("Marketplace" in operation and "Search" in operation) or entry["path"].rstrip("/") == "/ajax/bulk-route-definitions"
                 try:
-                    raw = response.text()
-                    for line in raw.splitlines():
-                        line = line.removeprefix("for (;;);").strip()
-                        if not line:
-                            continue
-                        try:
-                            doc = json.loads(line)
-                        except ValueError:
-                            continue
-                        found = {}
-                        scraper._collect_search_listing_nodes(doc, found)
-                        if found:
-                            nodes.update(found)
-                            payloads.append(doc)
+                    if relevant and response.status == 200:
+                        body = response.body()
+                        entry["bytes"] = len(body)
+                        name = f"response_{len(manifest):03d}.json"
+                        (capture / name).write_bytes(body)
+                        entry["file"] = name
                 except Exception as exc:
-                    print("Response extraction warning:", type(exc).__name__)
-            if len(set(nodes) - before_ids) >= 24:
-                break
+                    entry["error"] = type(exc).__name__
+                print("Observed:", json.dumps(entry))
             page.wait_for_timeout(250)
     finally:
         page.remove_listener("requestfinished", observe_finished)
+        (capture / "manifest.json").write_text(json.dumps(manifest, indent=2), encoding="utf-8")
+        print("Raw diagnostic capture:", capture)
     html = page.content()
     rows = []
     errors = 0
@@ -270,7 +274,7 @@ def native_city_probe(page, scraper, scope, query, previous_scope):
     destination.mkdir(parents=True, exist_ok=True)
     (destination / "native_probe.html").write_text(html, encoding="utf-8")
     (destination / "native_response_listings.json").write_text(json.dumps(rows, ensure_ascii=False, indent=2, default=str), encoding="utf-8")
-    report = {"response_payload_count": len(payloads), "previous_country": previous_scope["country"], "country": scope["country"],
+    report = {"observed_responses": len(manifest), "saved_bodies": sum("file" in item for item in manifest), "capture_directory": str(capture), "response_payload_count": len(payloads), "previous_country": previous_scope["country"], "country": scope["country"],
               "final_url": page.url, "before_count": len(before_ids), "after_count": len(ids),
               "shared_ids": len(before_ids & ids), "new_ids": len(ids - before_ids),
               "parser_errors": errors, "city_verified": False}
