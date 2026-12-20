@@ -5,7 +5,7 @@ This document defines the approved development design, not production readiness.
 ## 1. System boundaries and data flow
 
 - Online acquisition → private local snapshot → offline resolver → hardware/condition normalization → read-only valuation comparison → selective review → opportunity alerts.
-- Independent market intelligence → reviewed evidence → versioned valuation ledger → read-only opportunity consumer.
+- HWIndex and existing reviewed valuation references → read-only opportunity screening. Independent market intelligence is retired.
 - Inventory and build planning are separate from discovery and valuation. Compare component resale, assembly and part-out as alternative uses of capital.
 - Acquisition never depends on recognition, condition, currency conversion, novelty filtering, valuation or ranking.
 - Reuse shared interfaces and source readers; replace implementations only when verified simpler or more reliable. No competing retrieval frameworks.
@@ -31,19 +31,9 @@ This document defines the approved development design, not production readiness.
 - Lean first-pass screening uses readily available identity, condition and price against existing references. Selective additional permitted detail retrieval only for promising or materially ambiguous candidates.
 - Keep auction bids, alternative configurations and nonfixed amounts distinct from fixed asks. No inferred working condition or exact inclusion from a title alone.
 
-## 4. Two independent scanner workflows
+## 4. Opportunity scanner
 
-### A. Market Intelligence Scanner (valuation producer)
-
-Own independent ordinary market samples, sale evidence, lifecycle review and versioned valuation publication. Keep opportunity-selected observations separate from representative research. Prefer SI, then HR comparator, then independent EU markets. Preserve exact cohort, country, evidence basis, counts, cutoff and uncertainty. Only Scanner A publishes reviewed valuation references; retain last valid revision on failure.
-
-### B. Opportunity Scanner (valuation consumer)
-
-Consume a pinned verified valuation revision read-only. Search broadly across European acquisition markets and compare independent feasible resale destinations. Use existing recognition, economics and risk logic; never admit a candidate's own ask or aliases into its reference. Preserve uncertain leads for review, source links, observation age and material revision. No live-availability guarantee or automatic financial action.
-
-### Shared contract
-
-Use common evidence, identity, cost and risk interfaces; separate selection purpose, run identity and output ownership. Existing offline modules include scanners.py, lifecycle.py, evidence.py, resale.py, tracking.py, discovery.py, risk.py, exits.py and partout.py. Verify pinned digest, recomputed references and cutoff. One workflow's failure must not corrupt the other's last valid output.
+Consume existing verified references read-only. Search European acquisition markets and compare feasible resale exits. Use existing recognition, economics and risk logic; preserve uncertainty, source links and observation age. No independent valuation producer, sale-tracking program or recurring market reports.
 
 ## 5. Valuation and screening interfaces
 
@@ -52,7 +42,7 @@ Use common evidence, identity, cost and risk interfaces; separate selection purp
 - Preserve independent local and foreign references, paid evidence, sold-associated asks, provisional approximate-sale projections and active asks. Never pool countries or evidence bases; missing evidence is unknown, not zero.
 - Two valuation classes: factory sealed only = New; reviewed working used/open-box/refurbished = Used. Retain raw condition and warranty/packaging evidence. Faulty, untested and unresolved excluded from normal price classes, not erased from discovery evidence.
 - Exact CPU/GPU model and suffix, GPU VRAM, DDR generation and RAM capacity are material. Supporting PSU wattage and other group estimates may be provisional only with dated reviewed evidence; no invented defaults or fixed haircuts.
-- Market methodology, admission rules, liquidity and uncertainty belong in MARKET-RESEARCH.md and Scanner A specification. No automatic financial threshold or valuation rebuild authorized by acquisition work.
+- Market methodology, admission rules, liquidity and uncertainty belong in MARKET-RESEARCH.md. No automatic financial threshold or valuation rebuild authorized by acquisition work.
 
 ## 6. Economic and risk boundaries
 
@@ -75,6 +65,6 @@ Use common evidence, identity, cost and risk interfaces; separate selection purp
 - [Current task](../CURRENT-TASK.md) — execution state and next actions.
 - [Market research](MARKET-RESEARCH.md) — valuation and evidence methodology.
 - [Operations](OPERATIONS.md) — runtime and publication.
-- [Scanner A](scanners/MARKET-INTELLIGENCE.md), [Scanner B](scanners/OPPORTUNITY.md), [source roster](scanners/SOURCE-ROSTER.md).
+- [Opportunity scanner](scanners/OPPORTUNITY.md), [source roster](scanners/SOURCE-ROSTER.md).
 - [Detailed legacy contracts](AGENT-DETAILED-CONTRACT.md) and [architecture history](ARCHITECTURE-HISTORY.md) — targeted migration/reference only. Preserve compatible safeguards; superseded execution and acquisition designs are not active.
 - Current design is approved direction, not a claim that every component or marketplace is implemented. Exact branch/code qualification remains in execution records.
