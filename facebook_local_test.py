@@ -372,23 +372,10 @@ def acquire_scope(scope, query, scraper, page, initialize=True):
         if any(item.is_visible() for item in challenge.all() + blocked.all()):
             print("STOP: access challenge or denial")
             return 1
-        if not matches_search(page.url, scope, query):
-            print("STOP: city or newest-first search changed:", page.url)
+        if any(item.is_visible() for item in page.get_by_role("dialog").all()):
+            print("STOP: unresolved overlay")
             return 1
-        confirmed = page.get_by_role("button", name=re.compile(r"\b" + str(effective_radius) + r"\s*km\b", re.I))
-        try:
-            confirmed.wait_for(timeout=10000)
-        except Exception:
-            print("STOP: radius did not persist for", scope["country"], "expected", effective_radius)
-            return 1
-        scraper._raise_if_blocked(page, "public search")
-        if any(item.is_visible() for item in challenge.all() + blocked.all() + page.get_by_role("dialog").all()):
-            print("STOP: unresolved overlay or challenge")
-            return 1
-        if not matches_search(page.url, scope, query) or not confirmed.is_visible():
-            print("STOP: search settings changed")
-            return 1
-        print("Radius retained:", effective_radius, "km")
+        print("Session settings reused; radius and sorting not verified")
 
     # Route metadata may describe the default radius, not the refreshed feed.
     # Missing or stale optional evidence must not discard a successful delivery.
@@ -416,9 +403,9 @@ def acquire_scope(scope, query, scraper, page, initialize=True):
         "collection_boundary": "initial_render_no_scroll",
         "ordering_verified": False,
         "requested_radius_km": scope["requested_radius_km"],
-        "displayed_radius_km": effective_radius,
+        "displayed_radius_km": effective_radius if initialize else None,
         "effective_radius_km": effective_radius if verified else None,
-        "radius_evidence": "native route and UI" if verified else "UI only; native route unverified",
+        "radius_evidence": ("native route and UI" if verified else "UI only; native route unverified") if initialize else "session reuse; radius unverified",
         "native_search_locations": unique_locations,
         "requested_url": url,
         "final_url": page.url,
