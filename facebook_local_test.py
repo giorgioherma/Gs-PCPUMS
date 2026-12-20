@@ -214,16 +214,52 @@ def native_city_probe(page, scraper, scope, query, previous_scope, batch=False, 
             return 1
     # Reuse upstream dialog readiness and ordinary UI recovery.
     dialog = scraper._open_location_dialog(page, page.url, 'input:not([readonly])')
-    field = dialog.locator('input:not([readonly])')
+    field = dialog.locator('input[role="combobox"]')
     if field.count() != 1:
         raise ValueError("Ambiguous city input")
-    field.fill(scope["city"])
-    # Select the exact city label, never a keyboard-highlighted district.
-    suggestion = dialog.get_by_text(re.compile(r"^" + re.escape(scope["city"]) + r"(?:, .+)?$", re.I))
-    suggestion.first.wait_for(state="visible", timeout=10000)
-    if suggestion.count() != 1:
-        raise ValueError("Ambiguous exact city suggestion")
-    suggestion.click(timeout=10000)
+    suggestions = []
+    def observe_suggestions(response):
+        if scraper.GRAPHQL_URL_PART not in response.url:
+            return
+        if scope["city"] not in scraper._request_texts(response.request.post_data):
+            return
+        try:
+            body = response.text()
+            if "city_street_search" in body:
+                suggestions[:] = [item for doc in scraper._json_docs_from_graphql(body) for item in scraper._location_suggestions(doc)]
+        except Exception as exc:
+            print("Autocomplete read error:", type(exc).__name__)
+    page.on("response", observe_suggestions)
+    try:
+        field.click(timeout=10000)
+        field.fill("")
+        field.press_sequentially(scope["city"], delay=scraper.TYPING_DELAY_MS)
+        for _ in range(40):
+            if suggestions:
+                break
+            page.wait_for_timeout(250)
+    finally:
+        page.remove_listener("response", observe_suggestions)
+    print("Autocomplete suggestions:", json.dumps(suggestions, ensure_ascii=False))
+    if not suggestions:
+        raise ValueError("No complete city autocomplete response")
+    import math
+    def distance(item):
+        return math.hypot(item["lat"] - scope["latitude"], (item["lon"] - scope["longitude"]) * math.cos(math.radians(scope["latitude"])))
+    ranked = sorted(suggestions, key=distance)
+    target = ranked[0]
+    if distance(target) > 0.1 or (len(ranked) > 1 and abs(distance(ranked[1]) - distance(target)) < 0.00001):
+        raise ValueError("City coordinates ambiguous or outside diagnostic tolerance")
+    print("Resolved city:", json.dumps(target, ensure_ascii=False))
+    # Inspect the page-wide dropdown; use the live full address only when unique.
+    label = target.get("name")
+    if not label:
+        raise ValueError("Resolved city has no display label")
+    candidate = page.get_by_text(label, exact=True).filter(visible=True)
+    if candidate.count() != 1:
+        print("Autocomplete UI:", json.dumps(page.evaluate("""() => Array.from(document.querySelectorAll('[role="option"],[role="listbox"],[role="combobox"]')).filter(e => e.getClientRects().length).map(e => ({role:e.getAttribute('role'),text:(e.innerText||'').slice(0,500),label:e.getAttribute('aria-label'),controls:e.getAttribute('aria-controls')}))"""), ensure_ascii=False))
+        raise ValueError("Resolved city label not uniquely visible; inspect autocomplete UI")
+    candidate.click(timeout=10000)
     apply = dialog.get_by_role("button", name=re.compile(r"^(?:" + "|".join(map(re.escape, scraper._APPLY_LABELS)) + r")$", re.I))
     responses = []
     destination = snapshot_directory(scope, query)
