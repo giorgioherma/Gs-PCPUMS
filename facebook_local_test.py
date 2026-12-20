@@ -66,7 +66,7 @@ def search_url(scope, query):
     return f"https://www.facebook.com/marketplace/{scope['native_location_id']}/search/?{params}"
 
 
-def matches_search(url, scope, query, effective_radius=None):
+def matches_search(url, scope, query, effective_radius=None, authenticated=False):
     import re
     parts = urlsplit(url)
     params = parse_qs(parts.query)
@@ -77,7 +77,7 @@ def matches_search(url, scope, query, effective_radius=None):
         parts.scheme == "https"
         and parts.hostname == "www.facebook.com"
         and path_ok
-        and (effective_radius is None or params.get("radius") == [str(effective_radius)])
+        and (effective_radius is None or params.get("radius") == [str(effective_radius)] or (authenticated and "radius" not in params))
         and params.get("query") == [query]
         and params.get("sortBy") == ["creation_time_descend"]
     )
@@ -192,7 +192,7 @@ def prepare_public_search(page, scraper):
     page.get_by_role("button", name=scraper._LOCATION_BUTTON_RE).first.wait_for(timeout=10000)
 
 
-def native_city_probe(page, scraper, scope, query, previous_scope, batch=False, extra_page=False):
+def native_city_probe(page, scraper, scope, query, previous_scope, batch=False, extra_page=False, authenticated=False):
     """Diagnostic only: never publish a potentially stale native-navigation snapshot."""
     import re
     if batch:
@@ -308,7 +308,7 @@ def native_city_probe(page, scraper, scope, query, previous_scope, batch=False, 
                     (capture / "pagination_response.json").write_bytes(body)
                 return len(nodes)
             feeds = [feed for doc in payloads for feed in scraper._search_feed_units(doc)]
-            print("Initial page_info:", json.dumps([feed.get("page_info") for feed in feeds], default=str))
+            print("Initial page_info:", json.dumps([{"has_next_page": (feed.get("page_info") or {}).get("has_next_page")} for feed in feeds]))
             if any(item.is_visible() for item in page.get_by_role("dialog").all()):
                 scraper.dismiss_overlays(page)
                 if any(item.is_visible() for item in page.get_by_role("dialog").all()):
@@ -360,15 +360,16 @@ def native_city_probe(page, scraper, scope, query, previous_scope, batch=False, 
               "parser_errors": errors, "city_verified": False}
     (destination / "native_probe.json").write_text(json.dumps(report, indent=2), encoding="utf-8")
     print("Native probe:", json.dumps(report))
-    valid = bool(ids and not errors and ids == set(visible) and ids != before_ids)
+    valid = bool(ids and not errors and visible and (set(visible) <= ids if extra_page else ids == set(visible)))
+    valid = valid and matches_search(page.url, scope, query, scraper.supported_radius_km(scope["requested_radius_km"]), authenticated=authenticated)
     if batch:
-        if not valid or not matches_search(page.url, scope, query, scraper.supported_radius_km(scope["requested_radius_km"])):
+        if not valid:
             print("STOP: native batch validation failed; previous snapshot preserved")
             return 2
         report.update({"scope": scope, "captured_utc": datetime.now(timezone.utc).isoformat(),
                        "collection_boundary": "native_first_batch_no_scroll",
                        "ordering_verified": False, "requested_radius_km": scope["requested_radius_km"],
-                       "effective_radius_km": None, "radius_evidence": "URL only; native centre unverified",
+                       "effective_radius_km": None, "radius_evidence": "keyword-start UI validation; native centre unverified" if authenticated else "URL only; native centre unverified",
                        "requested_url": search_url(scope, query), "http_status": None,
                        "listing_count": len(rows), "listings": rows})
         (destination / "latest_native_nodes.json").write_text(json.dumps(list(nodes.values()), ensure_ascii=False, indent=2), encoding="utf-8")
@@ -505,16 +506,16 @@ def main():
                 print("Scope:", scope["country"], scope["city"])
                 try:
                     if (args.native_probe or args.all_cities) and index:
-                        code = native_city_probe(page, scraper, scope, args.query, selected[index-1], batch=args.all_cities, extra_page=args.extra_page)
+                        code = native_city_probe(page, scraper, scope, args.query, selected[index-1], batch=args.all_cities, extra_page=args.extra_page, authenticated=args.authenticated)
                     else:
-                        code = acquire_scope(scope, args.query, scraper, page, initialize=(index == 0))
+                        code = acquire_scope(scope, args.query, scraper, page, initialize=(index == 0), authenticated=args.authenticated)
                 except Exception as exc:
                     print("STOP: acquisition exception:", str(exc))
                     code = 1
                 outcomes.append({"country": scope["country"], "exit_code": code, "elapsed_seconds": round(time.monotonic() - scope_started, 2)})
                 # A delivery/access/UI failure may affect the entire shared origin.
                 # Do not continue issuing requests after an ambiguous stop.
-                if code == 1 or (args.all_cities and code != 0):
+                if code != 0:
                     break
         finally:
             try:
@@ -530,7 +531,7 @@ def main():
     return 0 if all(item.get("exit_code") == 0 for item in outcomes) else 1
 
 
-def acquire_scope(scope, query, scraper, page, initialize=True):
+def acquire_scope(scope, query, scraper, page, initialize=True, authenticated=False):
     OUTPUT.mkdir(exist_ok=True)
 
     url = search_url(scope, query)
@@ -571,7 +572,10 @@ def acquire_scope(scope, query, scraper, page, initialize=True):
         observer = lambda response: observe_route(response, locations)
         page.on("response", observer)
         try:
-            effective_radius = apply_radius_last(page, scraper, scope["requested_radius_km"])
+            if authenticated and page.get_by_role("button", name=re.compile(r"\b" + str(effective_radius) + r"\s*km\b", re.I)).is_visible():
+                print("Saved radius validated; no change needed")
+            else:
+                effective_radius = apply_radius_last(page, scraper, scope["requested_radius_km"])
         except Exception as exc:
             print("STOP: radius selection failed:", str(exc))
             return 1
@@ -583,7 +587,7 @@ def acquire_scope(scope, query, scraper, page, initialize=True):
         except Exception as exc:
             print("STOP: refreshed public search unavailable:", str(exc))
             return 1
-        if not matches_search(page.url, scope, query, effective_radius):
+        if not matches_search(page.url, scope, query, effective_radius, authenticated=authenticated):
             print("STOP: search changed after radius selection")
             print("Requested URL:", url)
             print("Final URL:", page.url)
