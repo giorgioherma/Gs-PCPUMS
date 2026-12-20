@@ -192,7 +192,7 @@ def prepare_public_search(page, scraper):
     page.get_by_role("button", name=scraper._LOCATION_BUTTON_RE).first.wait_for(timeout=10000)
 
 
-def native_city_probe(page, scraper, scope, query, previous_scope, batch=False, extra_page=False, authenticated=False):
+def native_city_probe(page, scraper, scope, query, previous_scope, batch=False, extra_page=False, authenticated=False, batch_nodes=None):
     """Diagnostic only: never publish a potentially stale native-navigation snapshot."""
     import re
     if batch:
@@ -271,8 +271,14 @@ def native_city_probe(page, scraper, scope, query, previous_scope, batch=False, 
                 except Exception as exc:
                     entry["error"] = type(exc).__name__
                 print("Observed:", json.dumps(entry))
-            if len(nodes) >= 24 and set(nodes) != before_ids:
+            if len(nodes) >= 24:
                 break
+            if batch_nodes:
+                rendered_ids = {item['listing_id'] for anchor in scraper.BeautifulSoup(page.content(), 'lxml').find_all('a', href=scraper.ITEM_RE) if (item := scraper.parse_tile(anchor)) and item.get('listing_id')}
+                if rendered_ids and rendered_ids <= batch_nodes.keys() and rendered_ids != before_ids:
+                    nodes.update({key: batch_nodes[key] for key in rendered_ids})
+                    print('Batch-wide structured ID match:', len(rendered_ids))
+                    break
             page.wait_for_timeout(250)
         if extra_page and nodes:
             initial_ids = set(nodes)
@@ -499,6 +505,26 @@ def main():
                     return 1
                 scraper._raise_if_blocked(page, "authenticated session")
                 print("Authenticated session: PASS")
+            batch_nodes = {}
+            def collect_batch_response(request):
+                parts = urlsplit(request.url)
+                if parts.hostname != 'www.facebook.com' or request.resource_type not in ('xhr', 'fetch'):
+                    return
+                operation = parse_qs(request.post_data or '').get('fb_api_req_friendly_name', [''])[0]
+                if not (('Marketplace' in operation and 'Search' in operation) or parts.path.rstrip('/') == '/ajax/route-definition'):
+                    return
+                try:
+                    response = request.response()
+                    if response and response.status == 200:
+                        found = {}
+                        for doc in scraper._json_docs_from_graphql(response.body().decode('utf-8-sig')):
+                            scraper._collect_search_listing_nodes(doc, found)
+                        if found:
+                            batch_nodes.update(found)
+                            print('Batch collector:', parts.path, operation, len(found), 'IDs')
+                except Exception as exc:
+                    print('Batch collector read error:', type(exc).__name__)
+            page.on('requestfinished', collect_batch_response)
             for index, scope in enumerate(selected):
                 if index:
                     time.sleep(2 if args.all_cities else 15)
@@ -506,7 +532,7 @@ def main():
                 print("Scope:", scope["country"], scope["city"])
                 try:
                     if (args.native_probe or args.all_cities) and index:
-                        code = native_city_probe(page, scraper, scope, args.query, selected[index-1], batch=args.all_cities, extra_page=args.extra_page, authenticated=args.authenticated)
+                        code = native_city_probe(page, scraper, scope, args.query, selected[index-1], batch=args.all_cities, extra_page=args.extra_page, authenticated=args.authenticated, batch_nodes=batch_nodes)
                     else:
                         code = acquire_scope(scope, args.query, scraper, page, initialize=(index == 0), authenticated=args.authenticated)
                 except Exception as exc:
