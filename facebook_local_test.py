@@ -212,21 +212,65 @@ def native_city_probe(page, scraper, scope, query, previous_scope):
     field.press("ArrowDown")
     field.press("Enter")
     apply = dialog.get_by_role("button", name=re.compile(r"^(?:" + "|".join(map(re.escape, scraper._APPLY_LABELS)) + r")$", re.I))
-    apply.click(timeout=10000)
-    dialog.wait_for(state="hidden", timeout=10000)
-    deadline = time.monotonic() + 15
-    while True:
-        scraper._raise_if_blocked(page, "native city probe")
-        html = page.content()
-        rows, errors = extract_snapshot(html, scraper)
-        ids = {row["listing_id"] for row in rows}
-        if (ids and not errors and ids != before_ids) or time.monotonic() >= deadline:
-            break
-        page.wait_for_timeout(500)
+    responses = []
+    def observe_finished(request):
+        parts = urlsplit(request.url)
+        if parts.hostname == "www.facebook.com" and parts.path.rstrip("/") == "/api/graphql":
+            responses.append(request)
+    page.on("requestfinished", observe_finished)
+    nodes = {}
+    payloads = []
+    try:
+        apply.click(timeout=10000)
+        dialog.wait_for(state="hidden", timeout=10000)
+        deadline = time.monotonic() + 15
+        while time.monotonic() < deadline:
+            scraper._raise_if_blocked(page, "native city probe")
+            while responses:
+                request = responses.pop(0)
+                response = request.response()
+                if not response or response.status != 200:
+                    continue
+                try:
+                    raw = response.text()
+                    for line in raw.splitlines():
+                        line = line.removeprefix("for (;;);").strip()
+                        if not line:
+                            continue
+                        try:
+                            doc = json.loads(line)
+                        except ValueError:
+                            continue
+                        found = {}
+                        scraper._collect_search_listing_nodes(doc, found)
+                        if found:
+                            nodes.update(found)
+                            payloads.append(doc)
+                except Exception as exc:
+                    print("Response extraction warning:", type(exc).__name__)
+            if len(set(nodes) - before_ids) >= 24:
+                break
+            page.wait_for_timeout(250)
+    finally:
+        page.remove_listener("requestfinished", observe_finished)
+    html = page.content()
+    rows = []
+    errors = 0
+    for listing_id, node in nodes.items():
+        try:
+            row = scraper.flatten_listing(scraper.listing_from_json(node))
+            if not str(listing_id).isdigit() or row.get("listing_id") != listing_id:
+                raise ValueError("Invalid listing identity")
+            rows.append(row)
+        except Exception as exc:
+            errors += 1
+            print("Parser error:", listing_id, repr(exc))
+    ids = {row["listing_id"] for row in rows}
     destination = snapshot_directory(scope, query)
     destination.mkdir(parents=True, exist_ok=True)
     (destination / "native_probe.html").write_text(html, encoding="utf-8")
-    report = {"previous_country": previous_scope["country"], "country": scope["country"],
+    (destination / "native_response_listings.json").write_text(json.dumps(rows, ensure_ascii=False, indent=2, default=str), encoding="utf-8")
+    report = {"response_payload_count": len(payloads), "previous_country": previous_scope["country"], "country": scope["country"],
               "final_url": page.url, "before_count": len(before_ids), "after_count": len(ids),
               "shared_ids": len(before_ids & ids), "new_ids": len(ids - before_ids),
               "parser_errors": errors, "city_verified": False}
