@@ -277,10 +277,17 @@ def native_city_probe(page, scraper, scope, query, previous_scope, batch=False, 
         if extra_page and nodes:
             initial_ids = set(nodes)
             initial_visible = set()
-            for anchor in scraper.BeautifulSoup(page.content(), "lxml").find_all("a", href=scraper.ITEM_RE):
-                item = scraper.parse_tile(anchor)
-                if item and item.get("listing_id"):
-                    initial_visible.add(item["listing_id"])
+            for attempt in range(41):
+                initial_visible = set()
+                for anchor in scraper.BeautifulSoup(page.content(), "lxml").find_all("a", href=scraper.ITEM_RE):
+                    item = scraper.parse_tile(anchor)
+                    if item and item.get("listing_id"):
+                        initial_visible.add(item["listing_id"])
+                if initial_ids == initial_visible:
+                    break
+                if attempt < 40:
+                    page.wait_for_timeout(250)
+            print("Render readiness:", json.dumps({"structured": len(initial_ids), "rendered": len(initial_visible), "overlap": len(initial_ids & initial_visible), "wait_iterations": attempt}))
             if initial_ids != initial_visible:
                 raise ValueError("Initial batch not rendered; pagination not attempted")
             scraper._raise_if_blocked(page, "before pagination")
