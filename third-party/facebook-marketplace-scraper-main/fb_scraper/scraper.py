@@ -509,8 +509,8 @@ def _json_docs_from_graphql(body: str) -> list[Any]:
     prefixed with "for (;;);" and possibly several documents, one per line
     (streamed responses)."""
     docs = []
-    for line in body.removeprefix("for (;;);").splitlines():
-        line = line.strip()
+    for line in body.splitlines():
+        line = line.strip().removeprefix("for (;;);").strip()
         if not line:
             continue
         try:
