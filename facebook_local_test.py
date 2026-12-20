@@ -218,11 +218,12 @@ def native_city_probe(page, scraper, scope, query, previous_scope, batch=False, 
     if field.count() != 1:
         raise ValueError("Ambiguous city input")
     field.fill(scope["city"])
-    # Owner observed the intended registered city is the first suggestion.
-    # Bounded diagnostic: allow autocomplete to settle before keyboard selection.
-    page.wait_for_timeout(1500)
-    field.press("ArrowDown")
-    field.press("Enter")
+    # Select the exact city label, never a keyboard-highlighted district.
+    suggestion = dialog.get_by_text(re.compile(r"^" + re.escape(scope["city"]) + r"(?:, .+)?$", re.I))
+    suggestion.first.wait_for(state="visible", timeout=10000)
+    if suggestion.count() != 1:
+        raise ValueError("Ambiguous exact city suggestion")
+    suggestion.click(timeout=10000)
     apply = dialog.get_by_role("button", name=re.compile(r"^(?:" + "|".join(map(re.escape, scraper._APPLY_LABELS)) + r")$", re.I))
     responses = []
     destination = snapshot_directory(scope, query)
@@ -271,8 +272,10 @@ def native_city_probe(page, scraper, scope, query, previous_scope, batch=False, 
                 except Exception as exc:
                     entry["error"] = type(exc).__name__
                 print("Observed:", json.dumps(entry))
-            if len(nodes) >= 24:
-                break
+            if nodes:
+                rendered_ids = {item["listing_id"] for anchor in scraper.BeautifulSoup(page.content(), "lxml").find_all("a", href=scraper.ITEM_RE) if (item := scraper.parse_tile(anchor)) and item.get("listing_id")}
+                if rendered_ids == set(nodes):
+                    break
             if batch_nodes:
                 rendered_ids = {item['listing_id'] for anchor in scraper.BeautifulSoup(page.content(), 'lxml').find_all('a', href=scraper.ITEM_RE) if (item := scraper.parse_tile(anchor)) and item.get('listing_id')}
                 if rendered_ids and rendered_ids <= batch_nodes.keys() and rendered_ids != before_ids:
