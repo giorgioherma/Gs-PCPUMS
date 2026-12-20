@@ -381,6 +381,8 @@ def main():
     parser = argparse.ArgumentParser()
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--live", action="store_true")
+    mode.add_argument("--login", action="store_true", help="Manually authenticate a dedicated local browser profile")
+    parser.add_argument("--authenticated", action="store_true", help="Reuse the local authenticated profile")
     mode.add_argument("--snapshot", type=Path, help="Replay saved HTML without network access")
     mode.add_argument("--list-scopes", action="store_true")
     mode.add_argument("--plan", action="store_true", help="Print one search URL without network access")
@@ -392,6 +394,8 @@ def main():
     parser.add_argument("--headed", action="store_true", help="Show Chromium for visual debugging")
     args = parser.parse_args()
 
+    if args.authenticated and not args.live:
+        parser.error("--authenticated requires --live")
     if args.extra_page and not args.native_probe:
         parser.error("--extra-page requires --native-probe")
     if args.native_probe and (not args.live or args.all_cities or args.city):
@@ -431,7 +435,7 @@ def main():
             print(package, "NOT INSTALLED")
 
     try:
-        from fb_scraper import scraper
+        from fb_scraper import scraper, browser as upstream_browser
         from playwright.sync_api import sync_playwright
     except Exception as exc:
         print("IMPORT FAILED:", repr(exc))
@@ -451,18 +455,49 @@ def main():
         print("Parser errors:", errors)
         return 0 if rows and not errors else 2
 
+    import os
+    profile = Path(os.environ.get("LOCALAPPDATA", str(Path.home() / ".local" / "share"))) / "PCPUMS" / "facebook-profile"
+    if args.login:
+        profile.mkdir(parents=True, exist_ok=True)
+        with sync_playwright() as playwright:
+            context = playwright.chromium.launch_persistent_context(str(profile), channel="chromium", headless=False)
+            try:
+                page = context.pages[0] if context.pages else context.new_page()
+                page.goto("https://www.facebook.com/marketplace/", wait_until="domcontentloaded")
+                input("Log in manually, complete any verification, then press Enter here (leave Chromium open): ")
+                scraper._raise_if_blocked(page, "manual login")
+                if not upstream_browser.is_logged_in(page) or not any(c["name"] == "c_user" and c.get("value") for c in context.cookies("https://www.facebook.com/")):
+                    print("STOP: authentication not confirmed")
+                    return 1
+                print("Authenticated profile saved locally:", profile)
+                return 0
+            finally:
+                context.close()
     if not args.live:
         return 0
+    if args.authenticated and not profile.is_dir():
+        print("STOP: run --login first")
+        return 1
 
     started = time.monotonic()
     outcomes = []
     with sync_playwright() as playwright:
         launch_started = time.monotonic()
-        browser = playwright.chromium.launch(channel="chromium", headless=not args.headed)
+        browser = None
+        if args.authenticated:
+            context = playwright.chromium.launch_persistent_context(str(profile), channel="chromium", headless=not args.headed)
+        else:
+            browser = playwright.chromium.launch(channel="chromium", headless=not args.headed)
+            context = browser.new_context()
         print("Browser startup seconds:", round(time.monotonic() - launch_started, 2))
-        context = browser.new_context()
         try:
-            page = context.new_page()
+            page = context.pages[0] if context.pages else context.new_page()
+            if args.authenticated:
+                if not upstream_browser.is_logged_in(page) or not any(c["name"] == "c_user" and c.get("value") for c in context.cookies("https://www.facebook.com/")):
+                    print("STOP: authentication expired or unavailable; run --login")
+                    return 1
+                scraper._raise_if_blocked(page, "authenticated session")
+                print("Authenticated session: PASS")
             for index, scope in enumerate(selected):
                 if index:
                     time.sleep(2 if args.all_cities else 15)
@@ -485,7 +520,8 @@ def main():
             try:
                 context.close()
             finally:
-                browser.close()
+                if browser is not None:
+                    browser.close()
     attempted = {item["country"] for item in outcomes}
     for scope in selected:
         if scope["country"] not in attempted:
