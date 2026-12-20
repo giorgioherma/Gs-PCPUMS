@@ -192,7 +192,7 @@ def prepare_public_search(page, scraper):
     page.get_by_role("button", name=scraper._LOCATION_BUTTON_RE).first.wait_for(timeout=10000)
 
 
-def native_city_probe(page, scraper, scope, query, previous_scope, batch=False):
+def native_city_probe(page, scraper, scope, query, previous_scope, batch=False, extra_page=False):
     """Diagnostic only: never publish a potentially stale native-navigation snapshot."""
     import re
     if batch:
@@ -274,6 +274,36 @@ def native_city_probe(page, scraper, scope, query, previous_scope, batch=False):
             if len(nodes) >= 24 and set(nodes) != before_ids:
                 break
             page.wait_for_timeout(250)
+        if extra_page and nodes:
+            initial_ids = set(nodes)
+            initial_visible = set()
+            for anchor in scraper.BeautifulSoup(page.content(), "lxml").find_all("a", href=scraper.ITEM_RE):
+                item = scraper.parse_tile(anchor)
+                if item and item.get("listing_id"):
+                    initial_visible.add(item["listing_id"])
+            if initial_ids != initial_visible:
+                raise ValueError("Initial batch not rendered; pagination not attempted")
+            scraper._raise_if_blocked(page, "before pagination")
+            def collect_extra():
+                while responses:
+                    request = responses.pop(0)
+                    response = request.response()
+                    operation = parse_qs(request.post_data or "").get("fb_api_req_friendly_name", [""])[0]
+                    if not response or response.status != 200 or "MarketplaceSearch" not in operation:
+                        continue
+                    body = response.body()
+                    for doc in scraper._json_docs_from_graphql(body.decode("utf-8-sig")):
+                        found = {}
+                        scraper._collect_search_listing_nodes(doc, found)
+                        if found:
+                            nodes.update(found)
+                            payloads.append(doc)
+                    (capture / "pagination_response.json").write_bytes(body)
+                return len(nodes)
+            scraper.scroll_to_load(page, max_scrolls=1, pause_ms=4000, progress=collect_extra)
+            collect_extra()
+            scraper._raise_if_blocked(page, "after pagination")
+            print("Pagination:", json.dumps({"initial": len(initial_ids), "additional": len(set(nodes)-initial_ids), "total": len(nodes)}))
     finally:
         page.remove_listener("requestfinished", observe_finished)
         (capture / "manifest.json").write_text(json.dumps(manifest, indent=2), encoding="utf-8")
@@ -333,6 +363,7 @@ def main():
     mode.add_argument("--snapshot", type=Path, help="Replay saved HTML without network access")
     mode.add_argument("--list-scopes", action="store_true")
     mode.add_argument("--plan", action="store_true", help="Print one search URL without network access")
+    parser.add_argument("--extra-page", action="store_true", help="Test one extra scroll on the native probe destination")
     parser.add_argument("--native-probe", action="store_true", help="Diagnostic AT to BE native city switch")
     parser.add_argument("--all-cities", action="store_true", help="Select every registered scope for --plan or --live")
     parser.add_argument("--city", help="Registered country code, city name or native ID; default registry pilot")
@@ -340,6 +371,8 @@ def main():
     parser.add_argument("--headed", action="store_true", help="Show Chromium for visual debugging")
     args = parser.parse_args()
 
+    if args.extra_page and not args.native_probe:
+        parser.error("--extra-page requires --native-probe")
     if args.native_probe and (not args.live or args.all_cities or args.city):
         parser.error("--native-probe requires --live without other scope selectors")
     if args.all_cities and (args.city or not (args.live or args.plan)):
@@ -416,7 +449,7 @@ def main():
                 print("Scope:", scope["country"], scope["city"])
                 try:
                     if (args.native_probe or args.all_cities) and index:
-                        code = native_city_probe(page, scraper, scope, args.query, selected[index-1], batch=args.all_cities)
+                        code = native_city_probe(page, scraper, scope, args.query, selected[index-1], batch=args.all_cities, extra_page=args.extra_page)
                     else:
                         code = acquire_scope(scope, args.query, scraper, page, initialize=(index == 0))
                 except Exception as exc:
