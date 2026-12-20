@@ -192,10 +192,14 @@ def prepare_public_search(page, scraper):
     page.get_by_role("button", name=scraper._LOCATION_BUTTON_RE).first.wait_for(timeout=10000)
 
 
-def native_city_probe(page, scraper, scope, query, previous_scope):
+def native_city_probe(page, scraper, scope, query, previous_scope, batch=False):
     """Diagnostic only: never publish a potentially stale native-navigation snapshot."""
     import re
-    before, errors = extract_snapshot(page.content(), scraper)
+    if batch:
+        previous = json.loads((snapshot_directory(previous_scope, query) / "latest.json").read_text(encoding="utf-8"))
+        before, errors = previous["listings"], previous["parser_errors"]
+    else:
+        before, errors = extract_snapshot(page.content(), scraper)
     if not before or errors:
         raise ValueError("Initial listing identities unavailable")
     before_ids = {row["listing_id"] for row in before}
@@ -297,7 +301,21 @@ def native_city_probe(page, scraper, scope, query, previous_scope):
               "parser_errors": errors, "city_verified": False}
     (destination / "native_probe.json").write_text(json.dumps(report, indent=2), encoding="utf-8")
     print("Native probe:", json.dumps(report))
-    return 0 if ids and not errors and ids != before_ids else 2
+    valid = bool(ids and not errors and ids == set(visible) and ids != before_ids)
+    if batch:
+        if not valid or not matches_search(page.url, scope, query, scraper.supported_radius_km(scope["requested_radius_km"])):
+            print("STOP: native batch validation failed; previous snapshot preserved")
+            return 2
+        report.update({"scope": scope, "captured_utc": datetime.now(timezone.utc).isoformat(),
+                       "collection_boundary": "native_first_batch_no_scroll",
+                       "ordering_verified": False, "requested_radius_km": scope["requested_radius_km"],
+                       "effective_radius_km": None, "radius_evidence": "URL only; native centre unverified",
+                       "requested_url": search_url(scope, query), "http_status": None,
+                       "listing_count": len(rows), "listings": rows})
+        (destination / "latest_native_nodes.json").write_text(json.dumps(list(nodes.values()), ensure_ascii=False, indent=2), encoding="utf-8")
+        (destination / "latest.html").write_text(html, encoding="utf-8")
+        (destination / "latest.json").write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
+    return 0 if valid else 2
 
 
 def main():
@@ -385,20 +403,21 @@ def main():
             page = context.new_page()
             for index, scope in enumerate(selected):
                 if index:
-                    time.sleep(15)
+                    time.sleep(2 if args.all_cities else 15)
+                scope_started = time.monotonic()
                 print("Scope:", scope["country"], scope["city"])
                 try:
-                    if args.native_probe and index:
-                        code = native_city_probe(page, scraper, scope, args.query, selected[index-1])
+                    if (args.native_probe or args.all_cities) and index:
+                        code = native_city_probe(page, scraper, scope, args.query, selected[index-1], batch=args.all_cities)
                     else:
                         code = acquire_scope(scope, args.query, scraper, page, initialize=(index == 0))
                 except Exception as exc:
                     print("STOP: acquisition exception:", str(exc))
                     code = 1
-                outcomes.append({"country": scope["country"], "exit_code": code})
+                outcomes.append({"country": scope["country"], "exit_code": code, "elapsed_seconds": round(time.monotonic() - scope_started, 2)})
                 # A delivery/access/UI failure may affect the entire shared origin.
                 # Do not continue issuing requests after an ambiguous stop.
-                if code == 1:
+                if code == 1 or (args.all_cities and code != 0):
                     break
         finally:
             try:
