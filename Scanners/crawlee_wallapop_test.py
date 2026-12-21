@@ -10,7 +10,7 @@ from urllib.parse import urlsplit, parse_qs
 from crawlee import ConcurrencySettings, Request
 from crawlee.crawlers import PlaywrightCrawler
 
-ROOT = Path(__file__).resolve().parent
+PROJECT_ROOT = Path(__file__).resolve().parent.parent
 REQUEST_DELAY = 15
 DOMAINS = {'es': 'es.wallapop.com', 'it': 'it.wallapop.com', 'pt': 'pt.wallapop.com'}
 CATEGORIES = ('10309', '10304')
@@ -31,7 +31,7 @@ async def main():
     if any(c not in DOMAINS for c in countries):
         p.error('Countries must be es,it,pt')
     sources = {f'wallapop_{c}_{cat}': f'https://{DOMAINS[c]}/search?category_id=24200&subcategory_ids={cat}&order_by=newest' for c in countries for cat in CATEGORIES}
-    out = ROOT / 'wallapop_snapshots' / datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%S%fZ')
+    out = PROJECT_ROOT / 'wallapop_snapshots' / datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%S%fZ')
     out.mkdir(parents=True)
     results, ids = [], {}
     last_finished = None
