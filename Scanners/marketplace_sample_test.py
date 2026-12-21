@@ -186,7 +186,8 @@ async def run(args: argparse.Namespace) -> int:
             captured_utc=utc_now(),
             bytes=len(body),
             sha256=hashlib.sha256(body).hexdigest(),
-            page_path=str(raw_path.relative_to(PROJECT_ROOT)),
+            page_path=(str(raw_path.relative_to(PROJECT_ROOT))
+                       if raw_path.is_relative_to(PROJECT_ROOT) else str(raw_path)),
         )
         if status == "access_challenge":
             row["error"] = error
