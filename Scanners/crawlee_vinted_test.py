@@ -15,8 +15,8 @@ from crawlee import ConcurrencySettings, Request
 from crawlee.crawlers import PlaywrightCrawler
 
 
-ROOT = Path(__file__).resolve().parent
-OUTPUT = ROOT / "vinted_snapshots"
+PROJECT_ROOT = Path(__file__).resolve().parent.parent
+OUTPUT = PROJECT_ROOT / "vinted_snapshots"
 REQUEST_DELAY = 15
 
 SOURCES = {
