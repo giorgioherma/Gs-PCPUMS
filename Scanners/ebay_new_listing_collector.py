@@ -324,9 +324,10 @@ def collect_sample(args: argparse.Namespace, client: EbayClient) -> int:
                             .get(kind, {}).get("leafCategoryIds", []))
                 if not leaf_ids:
                     raise RuntimeError("category audit has no leafCategoryIds; rerun --audit-categories")
-                if auction_cap:
+                auction_leaf_ids = [str(leaf_ids[0])] if leaf_ids else []
+                if auction_cap and auction_leaf_ids:
                     auctions, auction_total = fetch_auction_window(
-                        client, market, [str(value) for value in leaf_ids],
+                        client, market, auction_leaf_ids,
                         run_end, auction_end, api_limit)
                 else:
                     auctions, auction_total = [], 0
@@ -346,7 +347,8 @@ def collect_sample(args: argparse.Namespace, client: EbayClient) -> int:
                     "fixedPrice": {"returned": len(page.get("itemSummaries", []) or []),
                                    "totalInWindow": int(page.get("total", 0)),
                                    "saved": saved_fixed},
-                    "auctions": {"totalAcrossLeafCategories": auction_total,
+                    "auctions": {"sampleLeafCategoryId": auction_leaf_ids[0] if auction_leaf_ids else None,
+                                 "totalAcrossSampleLeaf": auction_total,
                                  "uniqueReturned": len(auctions), "saved": saved_auctions},
                 })
                 print(f"SAMPLE {key}: fixed_saved={len(saved_fixed)} auctions_saved={len(saved_auctions)}")
