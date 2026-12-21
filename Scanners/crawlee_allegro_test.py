@@ -10,7 +10,7 @@ from bs4 import BeautifulSoup
 from crawlee import ConcurrencySettings, Request
 from crawlee.crawlers import PlaywrightCrawler
 
-ROOT = Path(__file__).resolve().parent
+PROJECT_ROOT = Path(__file__).resolve().parent.parent
 SOURCES = {'allegro_pl_486': 'https://allegro.pl/kategoria/komputery-stacjonarne-486?order=n',
            'allegro_pl_4226': 'https://allegro.pl/kategoria/podzespoly-komputerowe-4226?order=n',
            'allegrolokalnie_pl_486': 'https://allegrolokalnie.pl/oferty/komputery/komputery-stacjonarne-486?sort=startingTime-desc',
@@ -64,7 +64,7 @@ async def main():
     parser.add_argument('--market', choices=['all', 'allegro', 'lokalnie'], default='all')
     args = parser.parse_args()
     selected = {k:v for k,v in SOURCES.items() if args.market == 'all' or k.startswith('allegro_pl_' if args.market == 'allegro' else 'allegrolokalnie_')}
-    run = ROOT / 'allegro_snapshots' / datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%S%fZ')
+    run = PROJECT_ROOT / 'allegro_snapshots' / datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%S%fZ')
     run.mkdir(parents=True)
     results = []
     last_attempt = None
