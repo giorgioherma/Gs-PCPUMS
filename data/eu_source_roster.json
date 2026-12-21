@@ -154,11 +154,17 @@
       "country": "CZ",
       "family": "bazos",
       "reference_url": "https://pc.bazos.cz/",
-      "status": "prior_parser_trial",
+      "status": "candidate",
       "enabled": false,
       "newest_url": null,
       "ordering": null,
-      "adapter": null
+      "adapter": null,
+      "owner_route_capture_update": {
+        "date": "2026-12-21",
+        "decision": "Existing owner-reported 50-item RSS tests establish a working acquisition route; broad PC and component HTML routes are now configured for category coverage.",
+        "prior_status": "prior_parser_trial",
+        "evidence": "data/marketplace-coverage-ledger.json (2026-12-17 PASS, 50 items) and 2026-12-21 owner gap audit. RSS category breadth and newest/hourly coverage remain unqualified."
+      }
     },
     {
       "id": "hyperinzerce",
@@ -1036,11 +1042,17 @@
       "country": "SK",
       "family": "bazos",
       "reference_url": "https://pc.bazos.sk/",
-      "status": "prior_parser_trial",
+      "status": "candidate",
       "enabled": false,
       "newest_url": null,
       "ordering": null,
-      "adapter": null
+      "adapter": null,
+      "owner_route_capture_update": {
+        "date": "2026-12-21",
+        "decision": "Existing owner-reported 50-item RSS tests establish a working acquisition route; broad PC and component HTML routes are now configured for category coverage.",
+        "prior_status": "prior_parser_trial",
+        "evidence": "data/marketplace-coverage-ledger.json (2026-12-17 PASS, 50 items) and 2026-12-21 owner gap audit. RSS category breadth and newest/hourly coverage remain unqualified."
+      }
     }
   ]
 }
