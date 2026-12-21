@@ -277,12 +277,14 @@ def collect_sample(args: argparse.Namespace, client: EbayClient) -> int:
     sample_dir = out_dir / "sample_runs" / run_end.strftime("%Y%m%dT%H%M%SZ")
     audit = json.loads((out_dir / "category_audit.json").read_text(encoding="utf-8"))
     auction_end = run_end + timedelta(minutes=args.auction_minutes)
+    selected_categories = ({args.category: CATEGORIES[args.category]}
+                           if args.category else CATEGORIES)
     scan: dict[str, Any] = {
         "schema": "ebay-sample-scan-v1",
         "recordedAtUtc": iso_utc(run_end),
         "fixedPriceWindow": {"startUtc": iso_utc(window_start), "endUtc": iso_utc(run_end)},
         "auctionEndingWindow": {"startUtc": iso_utc(run_end), "endUtc": iso_utc(auction_end)},
-        "scope": {"marketplaces": list(MARKETPLACES), "categories": list(CATEGORIES),
+        "scope": {"marketplaces": list(MARKETPLACES), "categories": list(selected_categories),
                   "sampleLimitPerRoute": args.sample_limit,
                   "itemDetailsFetched": False,
                   "detailPolicy": "summary snapshot only; local resolution is out of this collector pass"},
@@ -290,8 +292,10 @@ def collect_sample(args: argparse.Namespace, client: EbayClient) -> int:
         "errors": [],
     }
     errors = 0
+    fixed_cap = (args.sample_limit + 1) // 2
+    auction_cap = args.sample_limit - fixed_cap
     for market in MARKETPLACES:
-        for kind, market_categories in CATEGORIES.items():
+        for kind, market_categories in selected_categories.items():
             category_id = market_categories[market]
             key = route_key(market, kind)
             try:
@@ -299,7 +303,7 @@ def collect_sample(args: argparse.Namespace, client: EbayClient) -> int:
                 page = fetch_page(client, market, category_id, window_start, run_end, 0, api_limit)
                 saved_fixed: list[dict[str, Any]] = []
                 for summary in page.get("itemSummaries", []) or []:
-                    if len(saved_fixed) >= args.sample_limit:
+                    if len(saved_fixed) >= fixed_cap:
                         break
                     item_id = summary.get("itemId")
                     if not item_id or not is_fixed_price(summary):
@@ -320,9 +324,12 @@ def collect_sample(args: argparse.Namespace, client: EbayClient) -> int:
                             .get(kind, {}).get("leafCategoryIds", []))
                 if not leaf_ids:
                     raise RuntimeError("category audit has no leafCategoryIds; rerun --audit-categories")
-                auctions, auction_total = fetch_auction_window(
-                    client, market, [str(value) for value in leaf_ids],
-                    run_end, auction_end, api_limit)
+                if auction_cap:
+                    auctions, auction_total = fetch_auction_window(
+                        client, market, [str(value) for value in leaf_ids],
+                        run_end, auction_end, api_limit)
+                else:
+                    auctions, auction_total = [], 0
                 saved_auctions = [{
                     "recordedAtUtc": iso_utc(run_end),
                     "marketplaceId": market,
@@ -333,7 +340,7 @@ def collect_sample(args: argparse.Namespace, client: EbayClient) -> int:
                     "categoryId": category_id,
                     "itemType": "auction_ending_within_window",
                     "itemSummary": summary,
-                } for summary in auctions[:args.sample_limit]]
+                } for summary in auctions[:auction_cap]]
                 scan["routes"].append({
                     "route": key,
                     "fixedPrice": {"returned": len(page.get("itemSummaries", []) or []),
@@ -379,11 +386,13 @@ def collect(args: argparse.Namespace, client: EbayClient) -> int:
     route_errors = 0
     auction_end = run_end + timedelta(minutes=args.auction_minutes)
     audit = json.loads((out_dir / "category_audit.json").read_text(encoding="utf-8"))
+    selected_categories = ({args.category: CATEGORIES[args.category]}
+                           if args.category else CATEGORIES)
     scan: dict[str, Any] = {
         "schema": "ebay-collection-scan-v1",
         "recordedAtUtc": iso_utc(run_end),
         "auctionEndingWindow": {"startUtc": iso_utc(run_end), "endUtc": iso_utc(auction_end)},
-        "scope": {"marketplaces": list(MARKETPLACES), "categories": list(CATEGORIES),
+        "scope": {"marketplaces": list(MARKETPLACES), "categories": list(selected_categories),
                   "itemDetailsFetched": False,
                   "detailPolicy": "probe only IDs selected by the local screening stage"},
         "routes": [],
@@ -391,7 +400,7 @@ def collect(args: argparse.Namespace, client: EbayClient) -> int:
     }
 
     for market in MARKETPLACES:
-        for kind, market_categories in CATEGORIES.items():
+        for kind, market_categories in selected_categories.items():
             category_id = market_categories[market]
             key = route_key(market, kind)
             route_state = state["routes"].get(key)
@@ -532,6 +541,8 @@ def main() -> int:
     parser.add_argument("--state", default=PROJECT_ROOT / "ebay_collection" / "state.json", help="checkpoint and seen-ID JSON")
     parser.add_argument("--baseline-count", type=int, default=5,
                         help="newest existing listings to save as the initial baseline per route (1-200)")
+    parser.add_argument("--category", choices=tuple(CATEGORIES),
+                        help="restrict collection to one category (e.g. components)")
     parser.add_argument("--sample-minutes", type=int,
                         help="one-shot recent-listing sample window; does not read or change checkpoints")
     parser.add_argument("--sample-limit", type=int, default=5,
