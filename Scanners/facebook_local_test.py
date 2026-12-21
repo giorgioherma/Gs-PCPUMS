@@ -437,9 +437,13 @@ def main():
     parser.add_argument("--all-cities", action="store_true", help="Select every registered scope for --plan or --live")
     parser.add_argument("--city", help="Registered country code, city name or native ID; default registry pilot")
     parser.add_argument("--query", default="grafická karta")
+    parser.add_argument("--sample-limit", type=int,
+                        help="retain at most this many listing summaries; raw first-page HTML remains local")
     parser.add_argument("--headed", action="store_true", help="Show Chromium for visual debugging")
     args = parser.parse_args()
 
+    if args.sample_limit is not None and args.sample_limit < 1:
+        parser.error("--sample-limit must be at least 1")
     if args.authenticated and not args.live:
         parser.error("--authenticated requires --live")
     if args.extra_page and not args.native_probe:
@@ -573,7 +577,7 @@ def main():
                     if (args.native_probe or args.all_cities) and index:
                         code = native_city_probe(page, scraper, scope, args.query, selected[index-1], batch=args.all_cities, extra_page=args.extra_page, authenticated=args.authenticated, batch_nodes=batch_nodes)
                     else:
-                        code = acquire_scope(scope, args.query, scraper, page, initialize=(index == 0), authenticated=args.authenticated)
+                        code = acquire_scope(scope, args.query, scraper, page, initialize=(index == 0), authenticated=args.authenticated, sample_limit=args.sample_limit)
                 except Exception as exc:
                     print("STOP: acquisition exception:", str(exc))
                     code = 1
@@ -596,7 +600,7 @@ def main():
     return 0 if all(item.get("exit_code") == 0 for item in outcomes) else 1
 
 
-def acquire_scope(scope, query, scraper, page, initialize=True, authenticated=False):
+def acquire_scope(scope, query, scraper, page, initialize=True, authenticated=False, sample_limit=None):
     OUTPUT.mkdir(exist_ok=True)
 
     url = search_url(scope, query)
@@ -711,11 +715,12 @@ def acquire_scope(scope, query, scraper, page, initialize=True, authenticated=Fa
         "final_url": page.url,
         "http_status": status,
         "listing_count": len(rows),
+        "sample_limit": sample_limit,
         "parser_errors": errors,
         "elapsed_seconds": round(
             time.monotonic() - started, 2
         ),
-        "listings": rows,
+        "listings": rows[:sample_limit] if sample_limit is not None else rows,
     }
 
     (destination / "latest.json").write_text(
