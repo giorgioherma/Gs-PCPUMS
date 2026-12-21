@@ -1,5 +1,5 @@
 {
-  "scope": "75-source expanded connection test; full research roster reconciliation pending",
+  "scope": "91-source EU roster reconciliation. Original 75-source December 17 test remains historical baseline; later owner-reported pilots are tracked separately and do not imply hourly acquisition qualification.",
   "source_evidence": "expanded-test-results.txt, 2026-12-17",
   "counts": {
     "HOLD": 18,
@@ -1383,6 +1383,161 @@
         "priced": 30,
         "live_acquisition_verified": false
       }
+    }
+  ],
+  "reconciliation_as_of": "2026-12-21",
+  "registry_reconciliation": {
+    "roster_date": "2026-12-15",
+    "roster_source_count": 91,
+    "december_17_test_count": 75,
+    "not_in_december_17_test": [
+      {
+        "source": "alo-bg",
+        "country": "BG",
+        "status": "owner_deferred",
+        "reason": "Not present in the December 17 expanded-test ledger; no current qualification inferred."
+      },
+      {
+        "source": "computerbase",
+        "country": "DE",
+        "status": "candidate",
+        "reason": "Not present in the December 17 expanded-test ledger; no current qualification inferred."
+      },
+      {
+        "source": "hardwareluxx",
+        "country": "DE",
+        "status": "candidate",
+        "reason": "Not present in the December 17 expanded-test ledger; no current qualification inferred."
+      },
+      {
+        "source": "zoll-auktion",
+        "country": "DE",
+        "status": "restricted_method",
+        "reason": "Not present in the December 17 expanded-test ledger; no current qualification inferred."
+      },
+      {
+        "source": "hinnavaatlus",
+        "country": "EE",
+        "status": "candidate",
+        "reason": "Not present in the December 17 expanded-test ledger; no current qualification inferred."
+      },
+      {
+        "source": "htcmania",
+        "country": "ES",
+        "status": "candidate",
+        "reason": "Not present in the December 17 expanded-test ledger; no current qualification inferred."
+      },
+      {
+        "source": "techbbs",
+        "country": "FI",
+        "status": "candidate",
+        "reason": "Not present in the December 17 expanded-test ledger; no current qualification inferred."
+      },
+      {
+        "source": "hardware-fr",
+        "country": "FR",
+        "status": "candidate",
+        "reason": "Not present in the December 17 expanded-test ledger; no current qualification inferred."
+      },
+      {
+        "source": "rakuten-fr",
+        "country": "FR",
+        "status": "owner_deferred",
+        "reason": "Not present in the December 17 expanded-test ledger; no current qualification inferred."
+      },
+      {
+        "source": "bug-hr",
+        "country": "HR",
+        "status": "runtime_unverified",
+        "reason": "Not present in the December 17 expanded-test ledger; no current qualification inferred."
+      },
+      {
+        "source": "hardware-upgrade",
+        "country": "IT",
+        "status": "candidate",
+        "reason": "Not present in the December 17 expanded-test ledger; no current qualification inferred."
+      },
+      {
+        "source": "toms-hardware-it",
+        "country": "IT",
+        "status": "candidate",
+        "reason": "Not present in the December 17 expanded-test ledger; no current qualification inferred."
+      },
+      {
+        "source": "zwame",
+        "country": "PT",
+        "status": "candidate",
+        "reason": "Not present in the December 17 expanded-test ledger; no current qualification inferred."
+      },
+      {
+        "source": "sweclockers",
+        "country": "SE",
+        "status": "candidate",
+        "reason": "Not present in the December 17 expanded-test ledger; no current qualification inferred."
+      },
+      {
+        "source": "tradera",
+        "country": "SE",
+        "status": "owner_deferred",
+        "reason": "Not present in the December 17 expanded-test ledger; no current qualification inferred."
+      },
+      {
+        "source": "slo-tech",
+        "country": "SI",
+        "status": "runtime_unverified",
+        "reason": "Not present in the December 17 expanded-test ledger; no current qualification inferred."
+      }
+    ]
+  },
+  "latest_owner_reported_evidence": [
+    {
+      "source": "bolha",
+      "date": "2026-12-21",
+      "evidence": "Current task log reports owner-tested 26/26 cards with prices. Existing Crawlee pilot URL still targets AMD graphics only.",
+      "scope": "Single component route; desktop and broad component coverage, hourly window and retained snapshot remain unqualified.",
+      "source_ref": "CURRENT-TASK.md T-01"
+    },
+    {
+      "source": "facebook-marketplace",
+      "date": "2026-12-20",
+      "evidence": "Owner local full single-keyword head sweep: 27/27 exits 0, 648 records, zero parser errors; authenticated extra-page probe previously returned 48 structured records.",
+      "scope": "Single keyword; repeat reliability, full snapshots, safeguards, city/route provenance and four-keyword orchestration remain open.",
+      "source_ref": "CURRENT-TASK.md T-05"
+    },
+    {
+      "source": "vinted",
+      "date": "2026-12-21",
+      "evidence": "Owner local DE/PL run: 4/4 HTTP 200, 384 observations in both headed and headless pilots; no failures or retries.",
+      "scope": "Desktop/components on DE and PL first pages; broader regional coverage, offline extraction, incremental safeguards and integration remain open.",
+      "source_ref": "CURRENT-TASK.md T-06"
+    },
+    {
+      "source": "wallapop",
+      "date": "2026-12-21",
+      "evidence": "Owner local run: 6/6 HTTP 200, 240 priced observations, 80 unique IDs, zero failures/retries; ES/IT/PT returned identical listings per category in tested session.",
+      "scope": "Two-request ES-default optimization accepted for pilot; repeat coverage, full-field replay, last-valid retention and production integration remain open.",
+      "source_ref": "CURRENT-TASK.md T-07"
+    },
+    {
+      "source": "allegro",
+      "date": "2026-12-21",
+      "evidence": "Owner local headed run: four requests HTTP 200, 250 observations, zero terminal failures; desktop and components each 65/65 priced. Four intermediate HTTP 403 session errors occurred.",
+      "scope": "One successful pilot; retry spacing/cause of intermediate 403s and repeat reliability remain unverified.",
+      "source_ref": "CURRENT-TASK.md T-08"
+    },
+    {
+      "source": "allegro-lokalnie",
+      "date": "2026-12-21",
+      "evidence": "Owner local headed run: 60 listing links in each of desktop and component routes.",
+      "scope": "Discovery pilot; prices and stable listing identities remain pending in latest evidence.",
+      "source_ref": "CURRENT-TASK.md T-08"
+    },
+    {
+      "source": "ebay",
+      "date": "2026-12-21",
+      "evidence": "API acquisition design discussed; no live API operation recorded in current task log.",
+      "scope": "Live acquisition and implementation reconciliation remain open.",
+      "source_ref": "CURRENT-TASK.md T-01"
     }
   ]
 }
