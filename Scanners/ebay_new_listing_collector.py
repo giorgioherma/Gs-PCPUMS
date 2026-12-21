@@ -23,6 +23,7 @@ from pathlib import Path
 from typing import Any
 
 
+PROJECT_ROOT = Path(__file__).resolve().parent.parent
 API_ROOT = "https://api.ebay.com"
 MARKETPLACES = (
     "EBAY_AT", "EBAY_BE", "EBAY_CH", "EBAY_DE", "EBAY_ES", "EBAY_FR",
@@ -527,8 +528,8 @@ def probe_selected_details(args: argparse.Namespace, client: EbayClient) -> int:
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--out", default="ebay_collection", help="JSON output directory")
-    parser.add_argument("--state", default="ebay_collection/state.json", help="checkpoint and seen-ID JSON")
+    parser.add_argument("--out", default=PROJECT_ROOT / "ebay_collection", help="JSON output directory")
+    parser.add_argument("--state", default=PROJECT_ROOT / "ebay_collection" / "state.json", help="checkpoint and seen-ID JSON")
     parser.add_argument("--baseline-count", type=int, default=5,
                         help="newest existing listings to save as the initial baseline per route (1-200)")
     parser.add_argument("--sample-minutes", type=int,
