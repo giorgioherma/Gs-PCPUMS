@@ -153,6 +153,46 @@
         "https://www.willhaben.at/iad/kaufen-und-verkaufen/marktplatz/pc-komponenten-5878"
       ],
       "note": "Owner confirms successful public-route capture clears prior restricted_method flag. Desktop and component category routes; newest selection and repeat-window coverage remain to qualify."
+    },
+    {
+      "id": "olx-pl",
+      "enabled": true,
+      "method": "http",
+      "urls": [
+        "https://www.olx.pl/elektronika/komputery/komputery-stacjonarne/",
+        "https://www.olx.pl/elektronika/komputery/podzespoly-i-czesci/"
+      ],
+      "note": "Shared OLX family route pair: desktop PCs and broad components. Current public sort label is recommendation-based; newest sort and hourly-window coverage remain unqualified."
+    },
+    {
+      "id": "olx-ro",
+      "enabled": true,
+      "method": "http",
+      "urls": [
+        "https://www.olx.ro/electronice-si-electrocasnice/q-calculatoare-desktop/",
+        "https://www.olx.ro/electronice-si-electrocasnice/componente-laptop-pc/"
+      ],
+      "note": "Shared OLX family route pair: desktop search and broad components category. Current public sort label is recommendation-based; newest sort and hourly-window coverage remain unqualified."
+    },
+    {
+      "id": "olx-bg",
+      "enabled": true,
+      "method": "http",
+      "urls": [
+        "https://www.olx.bg/elektronika/kompyutri/nastolni-kompyutri/",
+        "https://www.olx.bg/elektronika/kompyutri/chasti-i-komponenti/"
+      ],
+      "note": "Shared OLX family route pair: desktop PCs and broad components. Newest sort and hourly-window coverage remain unqualified."
+    },
+    {
+      "id": "olx-pt",
+      "enabled": true,
+      "method": "http",
+      "urls": [
+        "https://www.olx.pt/tecnologia-e-informatica/computadores-informatica/computadores/",
+        "https://www.olx.pt/tecnologia-e-informatica/computadores-informatica/componentes-e-pecas/"
+      ],
+      "note": "Shared OLX family route pair: broad computer category and components/parts. Newest sort and hourly-window coverage remain unqualified."
     }
   ]
 }
