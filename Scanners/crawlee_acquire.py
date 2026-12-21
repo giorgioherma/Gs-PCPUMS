@@ -15,7 +15,8 @@ from crawlee import ConcurrencySettings
 from crawlee.crawlers import HttpCrawler
 
 
-ROOT = Path(__file__).resolve().parent
+SCRIPT_DIR = Path(__file__).resolve().parent
+PROJECT_ROOT = SCRIPT_DIR.parent
 REQUEST_DELAY = 15
 
 
@@ -25,7 +26,7 @@ async def main():
     p.add_argument(
         "--config",
         type=Path,
-        default=ROOT / "crawlee_sources.json",
+        default=SCRIPT_DIR / "crawlee_sources.json",
     )
     args = p.parse_args()
 
@@ -130,7 +131,7 @@ async def main():
                 ).hexdigest()[:16]
 
                 path = (
-                    ROOT / "snapshots" / sid / (key + ".html")
+                    PROJECT_ROOT / "snapshots" / sid / (key + ".html")
                 )
 
                 path.parent.mkdir(
@@ -144,7 +145,7 @@ async def main():
 
                 rec.update(
                     status="SAVED",
-                    path=str(path.relative_to(ROOT)),
+                    path=str(path.relative_to(PROJECT_ROOT)),
                     bytes=len(body),
                     sha256=hashlib.sha256(body).hexdigest(),
                     content_validated=False,
@@ -185,7 +186,7 @@ async def main():
 
                 break
 
-    out = ROOT / "snapshots" / "latest-run.json"
+    out = PROJECT_ROOT / "snapshots" / "latest-run.json"
     out.parent.mkdir(parents=True, exist_ok=True)
 
     out.write_text(
