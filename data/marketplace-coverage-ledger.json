@@ -1539,5 +1539,13 @@
       "scope": "Live acquisition and implementation reconciliation remain open.",
       "source_ref": "CURRENT-TASK.md T-01"
     }
-  ]
+  ],
+  "current_route_configuration": {
+    "date": "2026-12-21",
+    "file": "crawlee_sources.json",
+    "commit": "1d7c8e8e256f146d7e4a065f01e607ba9e1ba4c4",
+    "configured_source_count": 29,
+    "scope": "Nearby owner-cleared routes; OLX PL/RO/BG/PT; Bazoš CZ/SK; Benelux and Nordic families; prior 13-source pilot entries retained.",
+    "qualification": "Route configuration only. No new Crawlee run, newest-sort qualification, 60-minute capacity qualification, complete snapshot replay, or production activation is implied."
+  }
 }
