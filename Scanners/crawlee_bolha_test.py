@@ -1,5 +1,7 @@
 import asyncio
 from pathlib import Path
+
+PROJECT_ROOT = Path(__file__).resolve().parent.parent
 from crawlee.crawlers import HttpCrawler
 
 URL = "https://www.bolha.com/amd-graficne-kartice"
@@ -17,7 +19,7 @@ async def main():
     async def handler(context):
         body = context.parsed_content
 
-        path = Path("snapshots/bolha.html")
+        path = PROJECT_ROOT / "snapshots" / "bolha.html"
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_bytes(body)
 
