@@ -1546,6 +1546,8 @@
     "commit": "357f6eb3becb96ddaeb43f3fbdb1879e61986b3f",
     "configured_source_count": 29,
     "scope": "Nearby owner-cleared routes; OLX PL/RO/BG/PT; Bazoš CZ/SK; Benelux and Nordic families; prior 13-source pilot entries retained. Allegro desktop+components added from owner-passed pilot; prior held routes are disabled by default.",
-    "qualification": "Route configuration only. No new Crawlee run, newest-sort qualification, 60-minute capacity qualification, complete snapshot replay, or production activation is implied."
+    "qualification": "Route configuration only. No new Crawlee run, newest-sort qualification, 60-minute capacity qualification, complete snapshot replay, or production activation is implied.",
+    "url_count": 41,
+    "enabled_source_count": 18
   }
 }
