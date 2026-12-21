@@ -809,7 +809,13 @@
       "enabled": false,
       "newest_url": null,
       "ordering": null,
-      "adapter": null
+      "adapter": null,
+      "owner_route_capture_update": {
+        "date": "2026-12-21",
+        "decision": "Owner headed pilot passed both desktop and components routes (65/65 priced each); prior internal hold is cleared for route configuration.",
+        "prior_status": "candidate",
+        "evidence": "CURRENT-TASK.md T-08: run allegro_snapshots/20261221T085722958108Z. Four intermediate HTTP 403 session errors remain a reliability issue; no explicit denial/CAPTCHA bypass, repeat qualification or production activation inferred."
+      }
     },
     {
       "id": "allegro-lokalnie",
