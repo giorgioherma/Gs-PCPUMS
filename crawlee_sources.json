@@ -213,6 +213,63 @@
         "https://pc.bazos.sk/inzeraty/komponenty/"
       ],
       "note": "Shared Bazoš CZ/SK family: PC category for complete systems plus broad component category. Existing 50-item RSS sample showed GPU/component-heavy records and no clear desktop-PC titles, so it does not establish both-category coverage. Newest ordering, promoted-item behavior and 60-minute capacity remain unqualified."
+    },
+    {
+      "id": "2dehands",
+      "enabled": true,
+      "method": "http",
+      "urls": [
+        "https://www.2dehands.be/l/computers-en-software/"
+      ],
+      "note": "Broad computer category used to cover desktop PCs and parts in one capture; includes unrelated software/peripheral inventory. Newest sort and first-page hourly coverage remain unqualified."
+    },
+    {
+      "id": "2ememain",
+      "enabled": true,
+      "method": "http",
+      "urls": [
+        "https://www.2ememain.be/l/informatique-logiciels/"
+      ],
+      "note": "Broad computer category used to cover desktop PCs and parts in one capture; includes unrelated software/peripheral inventory. Newest sort and first-page hourly coverage remain unqualified."
+    },
+    {
+      "id": "marktplaats",
+      "enabled": true,
+      "method": "http",
+      "urls": [
+        "https://www.marktplaats.nl/l/computers-en-software/"
+      ],
+      "note": "Broad computer category used to cover desktop PCs and parts in one capture; includes unrelated software/peripheral inventory. Historical component parser was partial (0/18 priced); newest sort and first-page hourly coverage remain unqualified."
+    },
+    {
+      "id": "blocket",
+      "enabled": true,
+      "method": "http",
+      "urls": [
+        "https://www.blocket.se/recommerce/forsale/search?product_category=2.93.3215.44",
+        "https://www.blocket.se/recommerce/forsale/search?product_category=2.93.3215.8368"
+      ],
+      "note": "Shared Nordic taxonomy: category 2.93.3215.44 is desktop computers; 2.93.3215.8368 is broad desktop components. Newest sort and first-page hourly coverage remain unqualified."
+    },
+    {
+      "id": "dba",
+      "enabled": true,
+      "method": "http",
+      "urls": [
+        "https://www.dba.dk/recommerce/forsale/search?product_category=2.93.3215.44",
+        "https://www.dba.dk/recommerce/forsale/search?product_category=2.93.3215.8368"
+      ],
+      "note": "Shared Nordic taxonomy: category 2.93.3215.44 is desktop computers; 2.93.3215.8368 is broad desktop components. Newest sort and first-page hourly coverage remain unqualified."
+    },
+    {
+      "id": "tori",
+      "enabled": true,
+      "method": "http",
+      "urls": [
+        "https://www.tori.fi/recommerce/forsale/search?product_category=2.93.3215.44",
+        "https://www.tori.fi/recommerce/forsale/search?product_category=2.93.3215.8368"
+      ],
+      "note": "Configured from the shared Nordic route family; desktop category mapping needs direct Tori confirmation. Component route matches the historical saved route. Newest sort and first-page hourly coverage remain unqualified."
     }
   ]
 }
