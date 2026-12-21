@@ -14,7 +14,8 @@ from crawlee import ConcurrencySettings
 from crawlee.crawlers import PlaywrightCrawler
 
 
-ROOT = Path(__file__).resolve().parent
+SCRIPT_DIR = Path(__file__).resolve().parent
+PROJECT_ROOT = SCRIPT_DIR.parent
 REQUEST_DELAY = 15
 
 
@@ -30,7 +31,7 @@ async def main():
     p.add_argument(
         "--config",
         type=Path,
-        default=ROOT / "crawlee_sources.json",
+        default=SCRIPT_DIR / "crawlee_sources.json",
     )
 
     args = p.parse_args()
@@ -180,7 +181,7 @@ async def main():
             ).hexdigest()[:16]
 
             path = (
-                ROOT
+                PROJECT_ROOT
                 / "browser_snapshots"
                 / sid
                 / (key + ".html")
@@ -197,7 +198,7 @@ async def main():
 
             rec.update(
                 status="SAVED",
-                path=str(path.relative_to(ROOT)),
+                path=str(path.relative_to(PROJECT_ROOT)),
                 bytes=len(body),
                 sha256=hashlib.sha256(body).hexdigest(),
                 final_url=page.url,
@@ -223,7 +224,7 @@ async def main():
 
         results.append(rec)
 
-    out = ROOT / "browser_snapshots" / "latest-run.json"
+    out = PROJECT_ROOT / "browser_snapshots" / "latest-run.json"
 
     out.parent.mkdir(
         parents=True,
