@@ -193,6 +193,26 @@
         "https://www.olx.pt/tecnologia-e-informatica/computadores-informatica/componentes-e-pecas/"
       ],
       "note": "Shared OLX family route pair: broad computer category and components/parts. Newest sort and hourly-window coverage remain unqualified."
+    },
+    {
+      "id": "bazos-cz",
+      "enabled": true,
+      "method": "http",
+      "urls": [
+        "https://pc.bazos.cz/pc/",
+        "https://pc.bazos.cz/inzeraty/komponenty/"
+      ],
+      "note": "Shared Bazoš CZ/SK family: PC category for complete systems plus broad component category. Existing 50-item RSS sample showed GPU/component-heavy records and no clear desktop-PC titles, so it does not establish both-category coverage. Newest ordering, promoted-item behavior and 60-minute capacity remain unqualified."
+    },
+    {
+      "id": "bazos-sk",
+      "enabled": true,
+      "method": "http",
+      "urls": [
+        "https://pc.bazos.sk/pc/",
+        "https://pc.bazos.sk/inzeraty/komponenty/"
+      ],
+      "note": "Shared Bazoš CZ/SK family: PC category for complete systems plus broad component category. Existing 50-item RSS sample showed GPU/component-heavy records and no clear desktop-PC titles, so it does not establish both-category coverage. Newest ordering, promoted-item behavior and 60-minute capacity remain unqualified."
     }
   ]
 }
