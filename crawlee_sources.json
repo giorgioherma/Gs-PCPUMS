@@ -11,110 +11,112 @@
     },
     {
       "id": "tweakers",
-      "enabled": true,
+      "enabled": false,
       "method": "http",
       "urls": [
         "https://tweakers.net/basiscomponenten/vergelijken/"
       ],
-      "note": "Supplied comparison route; used-offer scope not verified."
+      "note": "Supplied comparison route; used-offer scope not verified. Disabled in the pilot config while the documented access/scope hold remains; no request is queued by default."
     },
     {
       "id": "milanuncios",
-      "enabled": true,
+      "enabled": false,
       "method": "http",
       "urls": [
         "https://www.milanuncios.com/componentes-de-segunda-mano/?orden=relevance&hitOrigin=home_carrusel"
       ],
-      "note": "Prior access denial or documented restriction; pending permitted-method review."
+      "note": "Prior access denial or documented restriction; pending permitted-method review. Disabled in the pilot config while the documented access/scope hold remains; no request is queued by default."
     },
     {
       "id": "soov",
-      "enabled": true,
+      "enabled": false,
       "method": "http",
       "urls": [
         "https://soov.ee/222-arvutid/tuup-m%C3%BC%C3%BCa/listings.html"
       ],
-      "note": "Prior access denial or documented restriction; pending permitted-method review."
+      "note": "Prior access denial or documented restriction; pending permitted-method review. Disabled in the pilot config while the documented access/scope hold remains; no request is queued by default."
     },
     {
       "id": "allegro",
       "enabled": true,
       "method": "http",
       "urls": [
-        "https://allegro.pl/kategoria/komputery-stacjonarne-486"
+        "https://allegro.pl/kategoria/komputery-stacjonarne-486",
+        "https://allegro.pl/kategoria/podzespoly-komputerowe-4226"
       ],
-      "note": "Prior access denial or documented restriction; pending permitted-method review."
+      "note": "Owner headed pilot on 2026-12-21 returned HTTP 200 for both desktop (65/65 priced) and component (65/65 priced) routes. Four intermediate HTTP 403 session errors; transient retry cause/spacing and repeat reliability remain unverified. Stop on explicit denial/CAPTCHA."
     },
     {
       "id": "bakeca",
-      "enabled": true,
+      "enabled": false,
       "method": "http",
       "urls": [
         "https://www.bakeca.it/annunci/computer-informatica/computerinformatica/pcfissi/"
       ],
-      "note": "Prior access denial or documented restriction; pending permitted-method review."
+      "note": "Prior access denial or documented restriction; pending permitted-method review. Disabled in the pilot config while the documented access/scope hold remains; no request is queued by default."
     },
     {
       "id": "bazaraki",
-      "enabled": true,
+      "enabled": false,
       "method": "http",
       "urls": [
         "https://www.bazaraki.com/computers-and-games/hardware/"
       ],
-      "note": "Prior access denial or documented restriction; pending permitted-method review."
+      "note": "Prior access denial or documented restriction; pending permitted-method review. Disabled in the pilot config while the documented access/scope hold remains; no request is queued by default."
     },
     {
       "id": "okidoki",
-      "enabled": true,
+      "enabled": false,
       "method": "http",
       "urls": [
         "https://www.okidoki.ee/buy/2502/"
       ],
-      "note": "Prior access denial or documented restriction; pending permitted-method review."
+      "note": "Prior access denial or documented restriction; pending permitted-method review. Disabled in the pilot config while the documented access/scope hold remains; no request is queued by default."
     },
     {
       "id": "osta-ee",
-      "enabled": true,
+      "enabled": false,
       "method": "http",
       "urls": [
         "https://www.osta.ee/kategooria/arvutid/lauaarvutid"
       ],
-      "note": "Prior access denial or documented restriction; pending permitted-method review."
+      "note": "Prior access denial or documented restriction; pending permitted-method review. Disabled in the pilot config while the documented access/scope hold remains; no request is queued by default."
     },
     {
       "id": "publi24",
-      "enabled": true,
+      "enabled": false,
       "method": "http",
       "urls": [
         "https://www.publi24.ro/anunturi/electronice/calculatoare/"
       ],
-      "note": "Prior access denial or documented restriction; pending permitted-method review."
+      "note": "Prior access denial or documented restriction; pending permitted-method review. Disabled in the pilot config while the documented access/scope hold remains; no request is queued by default."
     },
     {
       "id": "quoka",
-      "enabled": true,
+      "enabled": false,
       "method": "http",
       "urls": [
         "https://www.quoka.de/anzeigen/elektronik/computer/"
       ],
-      "note": "Prior access denial or documented restriction; pending permitted-method review."
+      "note": "Prior access denial or documented restriction; pending permitted-method review. Disabled in the pilot config while the documented access/scope hold remains; no request is queued by default."
     },
     {
       "id": "sbazar",
-      "enabled": true,
+      "enabled": false,
       "method": "http",
       "urls": [
         "https://www.sbazar.cz/68-pc-sestavy"
       ],
-      "note": "Prior access denial or documented restriction; pending permitted-method review."
+      "note": "Prior access denial or documented restriction; pending permitted-method review. Disabled in the pilot config while the documented access/scope hold remains; no request is queued by default."
     },
     {
       "id": "skelbiu",
-      "enabled": true,
+      "enabled": false,
       "method": "http",
       "urls": [
         "https://www.skelbiu.lt/skelbimai/kompiuterija/kompiuteriu-komponentai/"
-      ]
+      ],
+      "note": "Disabled in the pilot config while the documented access/scope hold remains; no request is queued by default."
     },
     {
       "id": "njuskalo",
