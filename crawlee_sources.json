@@ -5,8 +5,9 @@
       "enabled": true,
       "method": "http",
       "urls": [
-        "https://www.bolha.com/amd-graficne-kartice"
-      ]
+        "https://www.bolha.com/racunalnistvo"
+      ],
+      "note": "Owner confirms successful public-route capture clears prior restricted_method flag. Broad computing category contains desktops and PC components; newest selection, first-page turnover and complete hourly window remain to qualify."
     },
     {
       "id": "tweakers",
@@ -114,6 +115,44 @@
       "urls": [
         "https://www.skelbiu.lt/skelbimai/kompiuterija/kompiuteriu-komponentai/"
       ]
+    },
+    {
+      "id": "njuskalo",
+      "enabled": true,
+      "method": "http",
+      "urls": [
+        "https://www.njuskalo.hr/pc-racunala",
+        "https://www.njuskalo.hr/pc-komponente"
+      ],
+      "note": "Owner confirms successful public-route captures clear prior restricted_method flag. Desktop and component routes; category pages show newest controls, but exact sort parameter and repeat-window coverage remain unverified."
+    },
+    {
+      "id": "index-oglasi",
+      "enabled": true,
+      "method": "http",
+      "urls": [
+        "https://www.index.hr/oglasi/informatika/pc-racunala"
+      ],
+      "note": "Owner confirms successful public-route capture clears prior restricted_method flag. Broad PC category contains desktop and component subcategories; newest control/ordering and hourly window remain to qualify."
+    },
+    {
+      "id": "subito",
+      "enabled": true,
+      "method": "http",
+      "urls": [
+        "https://www.subito.it/annunci-italia/vendita/informatica/?order=datedesc"
+      ],
+      "note": "Owner confirms successful public-route capture clears prior restricted_method flag. Broad computing category; datedesc ordering observed in saved route. Repeat-window and first-page coverage remain to qualify."
+    },
+    {
+      "id": "willhaben",
+      "enabled": true,
+      "method": "http",
+      "urls": [
+        "https://www.willhaben.at/iad/kaufen-und-verkaufen/marktplatz/computer-tablets/pcs-5833",
+        "https://www.willhaben.at/iad/kaufen-und-verkaufen/marktplatz/pc-komponenten-5878"
+      ],
+      "note": "Owner confirms successful public-route capture clears prior restricted_method flag. Desktop and component category routes; newest selection and repeat-window coverage remain to qualify."
     }
   ]
 }
