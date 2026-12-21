@@ -38,11 +38,17 @@
       "country": "AT",
       "family": "willhaben",
       "reference_url": "https://www.willhaben.at/",
-      "status": "restricted_method",
+      "status": "candidate",
       "enabled": false,
       "newest_url": null,
       "ordering": null,
-      "adapter": null
+      "adapter": null,
+      "owner_route_capture_update": {
+        "date": "2026-12-21",
+        "decision": "Owner confirmed successful public-page captures clear the prior restricted_method status for route configuration.",
+        "prior_status": "restricted_method",
+        "evidence": "Owner-supplied Round 5 snapshot archive and current marketplace gap audit; does not establish hourly qualification or production activation."
+      }
     },
     {
       "id": "2dehands",
@@ -522,22 +528,34 @@
       "country": "HR",
       "family": "index",
       "reference_url": "https://www.index.hr/",
-      "status": "restricted_method",
+      "status": "candidate",
       "enabled": false,
       "newest_url": null,
       "ordering": null,
-      "adapter": null
+      "adapter": null,
+      "owner_route_capture_update": {
+        "date": "2026-12-21",
+        "decision": "Owner confirmed successful public-page captures clear the prior restricted_method status for route configuration.",
+        "prior_status": "restricted_method",
+        "evidence": "Owner-supplied Round 5 snapshot archive and current marketplace gap audit; does not establish hourly qualification or production activation."
+      }
     },
     {
       "id": "njuskalo",
       "country": "HR",
       "family": "njuskalo",
       "reference_url": "https://www.njuskalo.hr/",
-      "status": "restricted_method",
+      "status": "candidate",
       "enabled": false,
       "newest_url": null,
       "ordering": null,
-      "adapter": null
+      "adapter": null,
+      "owner_route_capture_update": {
+        "date": "2026-12-21",
+        "decision": "Owner confirmed successful public-page captures clear the prior restricted_method status for route configuration.",
+        "prior_status": "restricted_method",
+        "evidence": "Owner-supplied Round 5 snapshot archive and current marketplace gap audit; does not establish hourly qualification or production activation."
+      }
     },
     {
       "id": "oglasnik",
@@ -632,11 +650,17 @@
       "country": "IT",
       "family": "subito",
       "reference_url": "https://www.subito.it/",
-      "status": "restricted_method",
+      "status": "candidate",
       "enabled": false,
       "newest_url": null,
       "ordering": null,
-      "adapter": null
+      "adapter": null,
+      "owner_route_capture_update": {
+        "date": "2026-12-21",
+        "decision": "Owner confirmed successful public-page captures clear the prior restricted_method status for route configuration.",
+        "prior_status": "restricted_method",
+        "evidence": "Owner-supplied Round 5 snapshot archive and current marketplace gap audit; does not establish hourly qualification or production activation."
+      }
     },
     {
       "id": "toms-hardware-it",
@@ -951,11 +975,17 @@
       "country": "SI",
       "family": "bolha",
       "reference_url": "https://www.bolha.com/",
-      "status": "restricted_method",
+      "status": "candidate",
       "enabled": false,
       "newest_url": null,
       "ordering": null,
-      "adapter": null
+      "adapter": null,
+      "owner_route_capture_update": {
+        "date": "2026-12-21",
+        "decision": "Owner confirmed successful public-page captures clear the prior restricted_method status for route configuration.",
+        "prior_status": "restricted_method",
+        "evidence": "Owner-supplied Round 5 snapshot archive and current marketplace gap audit; does not establish hourly qualification or production activation."
+      }
     },
     {
       "id": "salomon",
