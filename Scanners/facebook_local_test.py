@@ -9,10 +9,10 @@ from pathlib import Path
 from urllib.parse import urlencode, urlsplit, parse_qs
 from datetime import datetime, timezone
 
-ROOT = Path(__file__).resolve().parent
-UPSTREAM = ROOT / "third-party" / "facebook-marketplace-scraper-main"
-OUTPUT = ROOT / "facebook_snapshots"
-REGISTRY = ROOT / "data" / "facebook_city_scopes.json"
+PROJECT_ROOT = Path(__file__).resolve().parent.parent
+UPSTREAM = PROJECT_ROOT / "third-party" / "facebook-marketplace-scraper-main"
+OUTPUT = PROJECT_ROOT / "facebook_snapshots"
+REGISTRY = PROJECT_ROOT / "data" / "facebook_city_scopes.json"
 
 sys.path.insert(0, str(UPSTREAM))
 
